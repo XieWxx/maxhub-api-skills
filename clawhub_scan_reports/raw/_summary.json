@@ -1,0 +1,71 @@
+{
+  "completed": 4,
+  "pending": [
+    "maxhub-lemon8",
+    "maxhub-linkedin",
+    "maxhub-pipixia",
+    "maxhub-reddit",
+    "maxhub-sora2",
+    "maxhub-temp-mail",
+    "maxhub-threads",
+    "maxhub-tiktok",
+    "maxhub-toutiao",
+    "maxhub-twitter",
+    "maxhub-wechat",
+    "maxhub-weibo",
+    "maxhub-xiaohongshu",
+    "maxhub-xigua",
+    "maxhub-youtube",
+    "maxhub-zhihu"
+  ],
+  "results": [
+    {
+      "name": "maxhub-bilibili",
+      "verdict": "CONCERN",
+      "confidence": "high",
+      "sp_status": "suspicious",
+      "sp_score": 100,
+      "sp_severity": "CRITICAL",
+      "issue_count": 10,
+      "scan_id": "w1768ee1zzadbqz4e4zyj8sgth88324t",
+      "size": 14418,
+      "dimensions": 5
+    },
+    {
+      "name": "maxhub-douyin",
+      "verdict": "CONCERN",
+      "confidence": "high",
+      "sp_status": "suspicious",
+      "sp_score": 100,
+      "sp_severity": "CRITICAL",
+      "issue_count": 25,
+      "scan_id": "w17ckw5xppkhtgc1afjvshvdz9883mh4",
+      "size": 30740,
+      "dimensions": 5
+    },
+    {
+      "name": "maxhub-instagram",
+      "verdict": "CONCERN",
+      "confidence": "high",
+      "sp_status": "suspicious",
+      "sp_score": 100,
+      "sp_severity": "CRITICAL",
+      "issue_count": 9,
+      "scan_id": "w17fv50sc48gc27dtde1vt7mkd883pbw",
+      "size": 14316,
+      "dimensions": 5
+    },
+    {
+      "name": "maxhub-kuaishou",
+      "verdict": "CONCERN",
+      "confidence": "medium",
+      "sp_status": "suspicious",
+      "sp_score": 90,
+      "sp_severity": "CRITICAL",
+      "issue_count": 6,
+      "scan_id": "w175myz5v6gpq60h1t3dw7b17d882whh",
+      "size": 10247,
+      "dimensions": 5
+    }
+  ]
+}

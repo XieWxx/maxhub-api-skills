@@ -1,0 +1,174 @@
+[32m✔[39m Scan complete (w1768ee1zzadbqz4e4zyj8sgth88324t)
+{
+  "artifact": {
+    "fileCount": 9,
+    "version": "local"
+  },
+  "completedAt": 1780648366802,
+  "createdAt": 1780648170051,
+  "jobId": "v5725aqegxrjda192c5qnp2ggs883st0",
+  "ok": true,
+  "report": {
+    "clawscan": {
+      "checkedAt": 1780648366191,
+      "confidence": "high",
+      "dimensions": [
+        {
+          "detail": "The Bilibili data-query purpose matches most documented endpoints, but video playurl and VIP playurl support goes beyond metadata into media stream URL retrieval, including premium-quality streams.",
+          "label": "Purpose & Capability",
+          "name": "purpose_capability",
+          "rating": "concern"
+        },
+        {
+          "detail": "The skill discloses third-party data flow and read-only behavior in SKILL.md, but broad single-word triggers and unrelated Douyin/Xiaohongshu fallback examples create real routing and scoping ambiguity.",
+          "label": "Instruction Scope",
+          "name": "instruction_scope",
+          "rating": "concern"
+        },
+        {
+          "detail": "Installation is a normal ClawHub skill install plus MAXHUB_API_KEY configuration; artifacts are markdown/json only with no executable install scripts.",
+          "label": "Install Mechanism",
+          "name": "install_mechanism",
+          "rating": "note"
+        },
+        {
+          "detail": "Network access to https://www.aconfig.cn and an API key are proportionate for this integration, but sending raw platform session cookies for VIP playback is high-impact and not tightly scoped.",
+          "label": "Credentials",
+          "name": "environment_proportionality",
+          "rating": "concern"
+        },
+        {
+          "detail": "No background workers, persistence, local indexing, file mutation, or privilege escalation were found; the main privilege risk is credential/session material handled during API calls.",
+          "label": "Persistence & Privilege",
+          "name": "persistence_privilege",
+          "rating": "note"
+        }
+      ],
+      "findings": "[SDI-4] unexpected: Confirmed: SKILL.md contains non-Bilibili Douyin and Xiaohongshu fallback paths inside a Bilibili skill, which is inconsistent and could misroute calls.\n[SDI-1] expected: Partly confirmed: play-info and playurl endpoints are explicitly documented; they are purpose-adjacent for video data but raise higher abuse and compliance risk than metadata-only queries.\n[SDI-2] unexpected: Confirmed material concern: the VIP playurl endpoint documents use of a premium user's cookie to obtain member-quality stream URLs through the third-party API.\n[SQP-1] unexpected: Confirmed: README examples use very generic trigger words such as video, user, search, comments, live, and recommendation, increasing accidental invocation risk.\n[SQP-2] expected: Partly mitigated: SKILL.md has a clear third-party data-flow and credential warning, but the README and reference files are thinner, and the cookie endpoint remains under-scoped.",
+      "guidance": "Review before installing. Use a dedicated MaxHub API key, avoid sensitive searches, and do not provide a real Bilibili browser cookie or premium-account cookie unless you fully trust the provider and accept the account and content-access risks. The skill has no hidden executable payload, but its broad triggers and VIP playback-cookie flow need careful user control.",
+      "model": "gpt-5.5",
+      "status": "suspicious",
+      "summary": "This is a mostly transparent Bilibili data-query skill, but it asks agents to send API keys and, for one endpoint, raw Bilibili premium cookies to a third-party service to retrieve stream URLs.",
+      "verdict": "suspicious"
+    },
+    "skillspector": {
+      "checkedAt": 1780648315238,
+      "issueCount": 10,
+      "issues": [
+        {
+          "confidence": 0.97,
+          "endLine": 312,
+          "explanation": "The file claims to be a read-only Bilibili skill, but the error-handling and downgrade guidance references unrelated Douyin and Xiaohongshu paths. This inconsistency can cause the agent to call the wrong third-party APIs, sending user queries and credentials to unintended endpoints and producing incorrect or cross-service data access behavior.",
+          "file": "SKILL.md",
+          "issueId": "SDI-4",
+          "remediation": "Remove all non-Bilibili endpoint references from the Bilibili skill and verify every documented path matches the intended product namespace. Add a validation step in documentation and tests to ensure downgrade mappings and examples only reference approved `/api/v1/bilibili/...` endpoints for this skill.",
+          "severity": "MEDIUM",
+          "startLine": 255
+        },
+        {
+          "confidence": 0.95,
+          "endLine": 677,
+          "explanation": "The documented play-info/playurl endpoints go beyond simple metadata querying and enable retrieval of stream URLs, including access paths for protected content. In this skill context, that materially increases abuse potential because the skill can be used to extract media delivery URLs rather than merely inspect public video metadata.",
+          "file": "references/api-video.md",
+          "issueId": "SDI-1",
+          "remediation": "Restrict the skill to metadata-only endpoints unless stream retrieval is explicitly justified in the manifest and user-facing description. If playback support is required, add clear policy boundaries, prohibit access to protected/member-only streams, and document the privacy/compliance implications of transmitting video URLs and identifiers to the external service.",
+          "severity": "MEDIUM",
+          "startLine": 575
+        },
+        {
+          "confidence": 0.99,
+          "endLine": 677,
+          "explanation": "The VIP playurl endpoint explicitly instructs users to provide a premium user's cookie to obtain high-quality member-only stream URLs. That creates a direct credential-handling risk and can enable account/session theft, unauthorized use of paid entitlements, or redistribution of protected content through an external third-party service.",
+          "file": "references/api-video.md",
+          "issueId": "SDI-2",
+          "remediation": "Remove this endpoint from the skill, or redesign it so the service never accepts raw user cookies. Use provider-approved OAuth/session delegation mechanisms, prohibit processing of premium account cookies, add explicit credential-handling warnings, and enforce controls preventing access to member-only streams through user-supplied session material.",
+          "severity": "HIGH",
+          "startLine": 654
+        },
+        {
+          "confidence": 0.94,
+          "endLine": 34,
+          "explanation": "The example trigger phrases are extremely generic terms like '视频', '详情', '用户', and '搜索', which are likely to appear in normal conversation and can cause accidental invocation of the skill. In an agent environment, this increases the chance that unrelated user input is routed to this skill, causing unintended external API calls and disclosure of user queries or identifiers to a third-party service.",
+          "file": "README.md",
+          "issueId": "SQP-1",
+          "remediation": "Use more specific invocation phrases that clearly reference Bilibili or the skill name, such as '用Bilibili助手查询视频详情' or 'search Bilibili user'. Document explicit activation patterns, require stronger intent matching, and avoid single-word triggers that overlap with everyday language.",
+          "severity": "MEDIUM",
+          "startLine": 30
+        },
+        {
+          "confidence": 0.89,
+          "endLine": 25,
+          "explanation": "The README describes extensive data-fetching capabilities and setup for an external API key, but does not clearly warn that user-supplied queries, usernames, video IDs, or other identifiers may be sent to external MaxHub/Bilibili-related services. This lack of transparency can lead users to unknowingly expose search terms or identifiers to third parties, which is particularly risky when broad triggers may activate the skill unintentionally.",
+          "file": "README.md",
+          "issueId": "SQP-2",
+          "remediation": "Add a clear privacy and data-handling notice stating that the skill makes external API requests and may transmit user prompts, video IDs, user IDs, search keywords, and related metadata to MaxHub or upstream services. Explain what data is sent, for what purpose, whether it is logged or retained, and provide guidance for avoiding sensitive inputs.",
+          "severity": "MEDIUM",
+          "startLine": 5
+        },
+        {
+          "confidence": 0.93,
+          "endLine": 34,
+          "explanation": "The example trigger phrases are extremely generic single-word terms like “视频”, “用户”, “搜索”, “评论”, “直播”, and “推荐”, which are likely to appear in normal user conversation. In an agent skill system, overly broad triggers can cause accidental invocation, unintended API calls, and routing of unrelated user queries into this skill, especially because the skill exposes many data-fetching actions across multiple domains.",
+          "file": "README_CN.md",
+          "issueId": "SQP-1",
+          "remediation": "Use narrower, intent-specific trigger phrases that clearly reference Bilibili or the specific function, such as “查询B站视频详情”, “获取Bilibili用户信息”, or “查看B站直播数据”. Add disambiguation rules requiring product/entity context before activation, and prefer multi-word triggers over generic category labels.",
+          "severity": "MEDIUM",
+          "startLine": 30
+        },
+        {
+          "confidence": 0.91,
+          "endLine": 4,
+          "explanation": "The document instructs use of a Bearer API key and directs user queries to an external service, but provides no guidance on protecting the credential or on the privacy implications of sending search terms and usage metadata off-platform. In a skill centered on search and feed retrieval, users are likely to transmit potentially sensitive interests or identifiers, so the omission increases risk of credential mishandling and unintentional data disclosure.",
+          "file": "references/api-search.md",
+          "issueId": "SQP-2",
+          "remediation": "Add explicit security and privacy guidance near the authentication section: state that the API key is secret, must not be logged, hardcoded, shared, or exposed client-side, and should be stored in a secure secret manager. Also disclose that search requests and related metadata are sent to https://www.aconfig.cn, document retention/privacy expectations, recommend least-privilege/server-side proxying, and provide examples that redact secrets.",
+          "severity": "MEDIUM",
+          "startLine": 3
+        },
+        {
+          "confidence": 0.92,
+          "endLine": 5,
+          "explanation": "The documentation exposes authenticated endpoints for retrieving user-related Bilibili data but provides no guidance on privacy expectations, lawful use, retention, or handling of returned personal data. In a skill explicitly designed to query user profiles, dynamics, relation stats, and collections, this omission increases the risk of over-collection, misuse, and unsafe downstream processing of personal information.",
+          "file": "references/api-user.md",
+          "issueId": "SQP-2",
+          "remediation": "Add a privacy and data-handling section near the authentication and endpoint overview that defines permitted use, minimum necessary collection, storage/retention limits, logging restrictions, and compliance requirements. Clearly document which endpoints return personal data, require consent or a valid legal basis where applicable, and instruct integrators to avoid exposing API keys or redistributing user data.",
+          "severity": "MEDIUM",
+          "startLine": 3
+        },
+        {
+          "confidence": 0.91,
+          "endLine": 5,
+          "explanation": "The file tells users to authenticate to a third-party base URL with a bearer API key but does not warn that requests, identifiers, and retrieved data are being sent to an external service. In a skill that aggregates user, comment, video, and live data, that omission weakens informed consent and increases the risk of users exposing secrets or sensitive lookup targets to infrastructure they may not realize is external.",
+          "file": "references/api-video.md",
+          "issueId": "SQP-2",
+          "remediation": "Add an explicit upfront warning that all requests are sent to https://www.aconfig.cn, that Authorization headers and query parameters are transmitted to that service, and that users should only supply credentials intended for this provider. Include a privacy/security section covering data handling, retention, and appropriate use of identifiers.",
+          "severity": "MEDIUM",
+          "startLine": 3
+        },
+        {
+          "confidence": 0.99,
+          "endLine": 676,
+          "explanation": "The VIP playurl description asks for a user's premium cookie but provides no warning that this is highly sensitive session material that could grant account access if mishandled. In this skill context, sending such a cookie to an external service is especially dangerous because it can enable session hijacking, abuse of paid membership, and unauthorized content access.",
+          "file": "references/api-video.md",
+          "issueId": "SQP-2",
+          "remediation": "Do not request or accept raw cookies in the skill documentation or API design. Remove the endpoint or replace it with a safer auth model, and if any sensitive token handling remains, add prominent warnings, narrow scopes, short lifetimes, secure storage/transport requirements, and explicit prohibitions on reusing consumer session cookies.",
+          "severity": "HIGH",
+          "startLine": 670
+        }
+      ],
+      "recommendation": "DO_NOT_INSTALL",
+      "scannerVersion": "2.1.1",
+      "score": 100,
+      "severity": "CRITICAL",
+      "status": "suspicious"
+    },
+    "staticAnalysis": null,
+    "virustotal": null
+  },
+  "scanId": "w1768ee1zzadbqz4e4zyj8sgth88324t",
+  "sourceKind": "upload",
+  "status": "succeeded",
+  "update": false,
+  "updatedAt": 1780648367142,
+  "writtenBack": false
+}

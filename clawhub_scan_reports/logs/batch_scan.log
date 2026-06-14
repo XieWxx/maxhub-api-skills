@@ -1,0 +1,38 @@
+输出目录: /tmp/clawhub_scans
+并发数: 4
+目标: /Users/mac/Ai学习/skill/maxhub-skills
+==========================================
+发现 20 个 skill:
+  - maxhub-bilibili
+  - maxhub-douyin
+  - maxhub-instagram
+  - maxhub-kuaishou
+  - maxhub-lemon8
+  - maxhub-linkedin
+  - maxhub-pipixia
+  - maxhub-reddit
+  - maxhub-sora2
+  - maxhub-temp-mail
+  - maxhub-threads
+  - maxhub-tiktok
+  - maxhub-toutiao
+  - maxhub-twitter
+  - maxhub-wechat
+  - maxhub-weibo
+  - maxhub-xiaohongshu
+  - maxhub-xigua
+  - maxhub-youtube
+  - maxhub-zhihu
+==========================================
+[maxhub-bilibili] 开始扫描...
+[maxhub-douyin] 开始扫描...
+[maxhub-instagram] 开始扫描...
+[maxhub-kuaishou] 开始扫描...
+[maxhub-kuaishou] ✅ 完成 (186s) -> /tmp/clawhub_scans/maxhub-kuaishou.json
+[maxhub-lemon8] 开始扫描...
+[maxhub-instagram] ✅ 完成 (207s) -> /tmp/clawhub_scans/maxhub-instagram.json
+[maxhub-linkedin] 开始扫描...
+[maxhub-bilibili] ✅ 完成 (207s) -> /tmp/clawhub_scans/maxhub-bilibili.json
+[maxhub-pipixia] 开始扫描...
+[maxhub-douyin] ✅ 完成 (230s) -> /tmp/clawhub_scans/maxhub-douyin.json
+[maxhub-reddit] 开始扫描...

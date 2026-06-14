@@ -1,0 +1,87 @@
+{
+  "success": 20,
+  "failed": 0,
+  "skipped": 0,
+  "results": [
+    {
+      "name": "临时邮箱隐私工具",
+      "status": "success"
+    },
+    {
+      "name": "Threads社媒数据采集",
+      "status": "success"
+    },
+    {
+      "name": "今日头条资讯采集",
+      "status": "success"
+    },
+    {
+      "name": "西瓜视频中视频采集",
+      "status": "success"
+    },
+    {
+      "name": "快手短视频数据采集",
+      "status": "success"
+    },
+    {
+      "name": "Twitter/X舆情采集",
+      "status": "success"
+    },
+    {
+      "name": "Reddit海外社区采集",
+      "status": "success"
+    },
+    {
+      "name": "Sora AI视频生成工具",
+      "status": "success"
+    },
+    {
+      "name": "皮皮虾社区数据采集",
+      "status": "success"
+    },
+    {
+      "name": "Lemon8生活方式数据",
+      "status": "success"
+    },
+    {
+      "name": "微信生态数据采集",
+      "status": "success"
+    },
+    {
+      "name": "知乎知识数据采集",
+      "status": "success"
+    },
+    {
+      "name": "YouTube频道数据采集",
+      "status": "success"
+    },
+    {
+      "name": "B站UP主数据采集",
+      "status": "success"
+    },
+    {
+      "name": "微博舆情数据采集",
+      "status": "success"
+    },
+    {
+      "name": "Instagram社媒数据采集",
+      "status": "success"
+    },
+    {
+      "name": "LinkedIn商业情报采集",
+      "status": "success"
+    },
+    {
+      "name": "小红书种草数据采集",
+      "status": "success"
+    },
+    {
+      "name": "TikTok全球数据采集",
+      "status": "success"
+    },
+    {
+      "name": "抖音数据采集Pro",
+      "status": "success"
+    }
+  ]
+}
