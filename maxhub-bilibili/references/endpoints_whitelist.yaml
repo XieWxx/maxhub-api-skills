@@ -16,10 +16,11 @@
 # ║    241–276    Comments (comments.md)                    (  5 endpoints)
 # ║    277–305    Live (live.md)                            (  4 endpoints)
 # ║    306–320    Collections (collections.md)              (  2 endpoints)
-# ║    321–330    Pre-call verification protocol            (  0 endpoints)
+# ║    321–327    MaxHub Meta API                           (  1 endpoint)
+# ║    328–337    Pre-call verification protocol            (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
-skill: maxhub-bilibili
-version: "3.7.2"
+skill: bilibili-pro
+version: "4.0.0"
 base_url: https://www.aconfig.cn
 
 endpoints:
@@ -180,14 +181,14 @@ endpoints:
     path: /api/v1/bilibili/app/fetch_search_all
     risk: low
     required: [keyword]
-    optional: [page, page_size, order]
+    optional: [cursor, page_size, order]
 
   - id: fetch_search_by_type
     method: GET
     path: /api/v1/bilibili/app/fetch_search_by_type
     risk: low
     required: [keyword]
-    optional: [search_type, page, page_size, order]
+    optional: [search_type, cursor, page_size, order]
 
   - id: fetch_home_feed
     method: GET
@@ -317,6 +318,14 @@ endpoints:
     risk: low
     required: [folder_id]
     optional: [pn]
+
+  # ========== MaxHub Meta API ==========
+  - id: maxhub_get_balance
+    method: GET
+    path: /api/maxhub/balance
+    risk: low
+    required: []
+    optional: []
 
 # ===== Pre-call verification protocol =====
 # Before EVERY API call, the assistant MUST silently verify:

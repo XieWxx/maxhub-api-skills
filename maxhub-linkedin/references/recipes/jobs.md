@@ -10,8 +10,8 @@
 ### Atomic Steps
 | step | atom | in_map | extract (json_path → var) | on_err |
 |------|------|--------|--------------------------|--------|
-| 1 | v2_search_jobs | keyword → keyword | $.data.elements[].job_id → jid | STOP |
-| 2 | v2_get_job_detail | jid → job_id | — | 返回搜索列表+"详情暂不可取" |
+| 1 | v2_search_jobs | keyword → keywords | $.data.elements[].job_id → jid | STOP |
+| 2 | v2_get_job_detail | jid → url | — | 返回搜索列表+"详情暂不可取" |
 
 ### Output
 - 职位搜索列表（必有）

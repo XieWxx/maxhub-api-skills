@@ -1,8 +1,7 @@
 {
   "ownerId": "maxhub-skills",
-  "slug": "maxhub-toutiao",
-  "version": "3.8.0",
+  "slug": "toutiao-pro",
+  "version": "4.0.0",
   "publishedAt": 0,
-  "homepage": "https://www.aconfig.cn",
-  "repository": "https://github.com/XieWxx/maxhub-api-skills"
+  "homepage": "https://skillhub.cn/skills/toutiao-pro"
 }

@@ -19,7 +19,6 @@
 | user_info_with_social | 用户信息+社交圈 | "用户关注" "用户粉丝" "社交圈" | 3 | 3 | recipes/user.md |
 | search_articles_to_detail | 搜索文章→详情 | "搜索文章" "知乎搜索" | 2 | 2 | recipes/search.md |
 | search_user_to_profile | 搜索用户→资料 | "搜索用户" "找人" | 2 | 2 | recipes/search.md |
-| ai_search_full | AI搜索完整流程 | "AI搜索" "智能搜索" | 2 | 2 | recipes/search.md |
 
 
 ## 🔗 Recipe 串联图谱 (Chain Graph)

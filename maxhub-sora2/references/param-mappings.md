@@ -1,6 +1,6 @@
 # Param & Field Mapping Index / 参数与字段映射索引
 
-Skill: `maxhub-sora2` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
+Skill: `sora2` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 > 本文件不重复端点完整说明（详见各 reference 文件），仅承担六个职能：
 > 1. **全局红线 + 不支持能力清单**：防臆造的最强约束
@@ -8,7 +8,7 @@ Skill: `maxhub-sora2` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 > 3. **字段流字典**：跨端点链式调用的字段索引
 > 4. **错误处理总览 + 端点替换矩阵**：全 skill 共享的错误策略
 > 5. **路径合法性硬校验**：以 `endpoints_whitelist.yaml` 为唯一可信源
-> 6. **SKILL 更新机制**：版本检查 + ClawHub / SkillHub 更新，详见 [`update.md`](./update.md)
+> 6. **SKILL 更新机制**：版本检查 + SkillHub 更新，详见 [`update.md`](./update.md)
 
 ---
 
@@ -93,8 +93,8 @@ Skill: `maxhub-sora2` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | get_user_following | 用 user_id 取关注列表 | user.md | GET | low |
 | get_user_followers | 用 user_id 取粉丝列表 | user.md | GET | low |
 | get_user_cameo_appearances | 用 user_id 取 Cameo 出镜记录 | user.md | GET | low |
-| upload_image | 上传图片获 image_id | tools.md | GET | **high ⚠️** |
-| create_video | 创建视频生成任务 | tools.md | GET | **high ⚠️** |
+| upload_image | 上传图片获 image_id | tools.md | POST | **high ⚠️** |
+| create_video | 创建视频生成任务 | tools.md | POST | **high ⚠️** |
 | get_task_status | 用 task_id 查任务状态（轮询） | tools.md | GET | low |
 | get_task_detail | 用 task_id 查任务详情 | tools.md | GET | low |
 | get_cameo_leaderboard | 取 Cameo 全平台热榜 | tools.md | GET | low |
@@ -310,7 +310,7 @@ Skill: `maxhub-sora2` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 ---
 
-## 6. SKILL 更新机制（版本检查 + ClawHub / SkillHub 更新）
+## 6. SKILL 更新机制（版本检查 + SkillHub 更新）
 
 > 完整流程见 [`update.md`](./update.md)。本节给出关键索引：
 
@@ -326,10 +326,8 @@ Skill: `maxhub-sora2` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 - ❌ §3.1(A) 自检**失败**——这是 Agent 臆造路径，不是 SKILL 过时
 
 ### 更新通道（按优先级）
-1. **国内首选 ⭐⭐⭐**：`skillhub upgrade maxhub-sora2`（腾讯云 CDN 加速 + 安全审计）
-   - Web 入口：https://skillhub.cn/skills/maxhub-sora2
-2. **国际主源 ⭐⭐⭐**：`clawhub upgrade maxhub-sora2`
-3. **降级方案**：`git pull` 仓库 https://github.com/XieWxx/maxhub-api-skills
+1. **国内首选 ⭐⭐⭐**：`skillhub upgrade sora2`（腾讯云 CDN 加速 + 安全审计）
+   - Web 入口：https://skillhub.cn/skills/sora2
 
 ### 当前版本
 - 读取 [`../_meta.json`](../_meta.json) 中的 `version` 字段（当前：`3.7.2`）

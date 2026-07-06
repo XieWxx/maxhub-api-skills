@@ -1,6 +1,6 @@
 # Param & Field Mapping Index / 参数与字段映射索引
 
-Skill: `maxhub-pipixia` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
+Skill: `pipixia-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 > 本文件不重复端点完整说明（详见各 reference 文件），仅承担六个职能：
 > 1. **全局红线 + 不支持能力清单**：防臆造的最强约束
@@ -8,7 +8,7 @@ Skill: `maxhub-pipixia` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2
 > 3. **字段流字典**：跨端点链式调用的字段索引
 > 4. **错误处理总览 + 端点替换矩阵**：全 skill 共享的错误策略
 > 5. **路径合法性硬校验**：以 `endpoints_whitelist.yaml` 为唯一可信源
-> 6. **SKILL 更新机制**：版本检查 + ClawHub / SkillHub 更新，详见 [`update.md`](./update.md)
+> 6. **SKILL 更新机制**：版本检查 + SkillHub 更新，详见 [`update.md`](./update.md)
 
 ---
 
@@ -94,7 +94,7 @@ Skill: `maxhub-pipixia` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2
 | ID | 一句话用途 | Reference File | Method | Risk |
 |----|----------|---------------|--------|------|
 | fetch_post_detail | 用 cell_id 取作品完整详情（链式起点） | post.md | GET | low |
-| fetch_increase_post_view_count | 增加作品浏览数（写入操作） | post.md | GET | **medium ⚠️** |
+| fetch_increase_post_view_count | 增加作品浏览数（写入操作，RESTRICTED） | post.md | GET | **critical 🚨** |
 | fetch_post_statistics | 用 cell_id 取作品统计数据 | post.md | GET | low |
 | fetch_post_comment_list | 用 cell_id 取作品评论列表 | post.md | GET | low |
 | fetch_home_feed | 取首页推荐 Feed | post.md | GET | low |
@@ -301,7 +301,7 @@ Skill: `maxhub-pipixia` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2
 
 ---
 
-## 6. SKILL 更新机制（版本检查 + ClawHub / SkillHub 更新）
+## 6. SKILL 更新机制（版本检查 + SkillHub 更新）
 
 > 完整流程见 [`update.md`](./update.md)。本节给出关键索引：
 
@@ -317,10 +317,8 @@ Skill: `maxhub-pipixia` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2
 - ❌ §3.1(A) 自检**失败**——这是 Agent 臆造路径，不是 SKILL 过时
 
 ### 更新通道（按优先级）
-1. **国内首选 ⭐⭐⭐**：`skillhub upgrade maxhub-pipixia`（腾讯云 CDN 加速 + 安全审计）
-   - Web 入口：https://skillhub.cn/skills/maxhub-pipixia
-2. **国际主源 ⭐⭐⭐**：`clawhub upgrade maxhub-pipixia`
-3. **降级方案**：`git pull` 仓库 https://github.com/XieWxx/maxhub-api-skills
+1. **国内首选 ⭐⭐⭐**：`skillhub upgrade pipixia-pro`（腾讯云 CDN 加速 + 安全审计）
+   - Web 入口：https://skillhub.cn/skills/pipixia-pro
 
 ### 当前版本
 - 读取 [`../_meta.json`](../_meta.json) 中的 `version` 字段（当前：`3.7.2`）

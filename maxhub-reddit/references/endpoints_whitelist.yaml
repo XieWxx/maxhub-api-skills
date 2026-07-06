@@ -17,10 +17,11 @@
 # ║    122–150    Search / 搜索 (search.md)                   (  4 endpoints)
 # ║    151–193    Subreddit / 版块 (subreddit.md)             (  6 endpoints)
 # ║    194–229    User / 用户 (user.md)                       (  5 endpoints)
-# ║    230–237    Pre-call verification protocol            (  0 endpoints)
+# ║    230–236    MaxHub Meta API                           (  1 endpoint)
+# ║    237–244    Pre-call verification protocol            (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
-skill: maxhub-reddit
-version: "3.7.2"
+skill: reddit-pro
+version: "4.0.0"
 base_url: https://www.aconfig.cn
 
 endpoints:
@@ -226,6 +227,14 @@ endpoints:
     risk: low
     required: [username]
     optional: [need_format]
+
+  # ========== MaxHub Meta API ==========
+  - id: maxhub_get_balance
+    method: GET
+    path: /api/maxhub/balance
+    risk: low
+    required: []
+    optional: []
 
 # ===== Pre-call verification protocol =====
 # Before EVERY API call, the assistant MUST silently verify:

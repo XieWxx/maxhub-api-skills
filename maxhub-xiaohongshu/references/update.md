@@ -1,6 +1,6 @@
 # SKILL 更新机制 / Update Mechanism
 
-Skill: `maxhub-xiaohongshu` · Current version: `3.7.2` · Owner: `maxhub-skills`
+Skill: `xiaohongshu-pro` · Current version: `4.0.0` · Owner: `maxhub-skills`
 
 > 本文件定义本 SKILL 的版本检查与更新流程。**Agent 在判断到 SKILL 可能过时**（如频繁 404、字段语义不符、用户主动询问"有没有新版"）时，应引导用户走更新流程。
 
@@ -39,87 +39,27 @@ Skill version 采用 **MAJOR.MINOR.PATCH** 三段式：
 
 ---
 
-## 3. 通过 SkillHub / ClawHub / GitHub 更新
+## 3. 通过 SkillHub 更新
 
-本 skill 同时发布于多个 registry。Agent 在检测到需要更新时，**优先**指引用户使用本地已安装的 CLI；若两者都不可用，再降级到手动 git 拉取。
+本 skill 发布于 SkillHub registry。Agent 在检测到需要更新时，指引用户使用本地已安装的 SkillHub CLI。
 
 ### 3.1 SkillHub（推荐 ⭐⭐⭐ 国内加速镜像）
 
-**适用环境**：中国大陆用户、ClawHub 下载慢、需要安全审计版本。
-
 ```bash
 # 检查本地版本
-skillhub list | grep maxhub-xiaohongshu
+skillhub list | grep xiaohongshu-pro
 
 # 检查远端最新版本（含 release_note）
-skillhub info maxhub-xiaohongshu
+skillhub info xiaohongshu-pro
 
 # 升级到最新版
-skillhub upgrade maxhub-xiaohongshu
+skillhub upgrade xiaohongshu-pro
 
 # 强制重装最新版
-skillhub install --force maxhub-xiaohongshu
+skillhub install --force xiaohongshu-pro
 ```
 
-**Web 入口**：https://skillhub.cn/skills/maxhub-xiaohongshu （查看版本号与更新日志）
-
-**特性**：
-- 通过腾讯云 CDN 加速下载
-- 经过科恩实验室 + 云鼎实验室双安全审计
-- 与 ClawHub 完全兼容（同一份 SKILL.md）
-
-### 3.2 ClawHub（推荐 ⭐⭐⭐ 国际版主源）
-
-**适用环境**：用户已安装 ClawHub CLI（`clawhub` 命令）。
-
-```bash
-# 检查本地版本
-clawhub list | grep maxhub-xiaohongshu
-
-# 检查远端最新版本
-clawhub info maxhub-xiaohongshu
-
-# 升级到最新版（保留本地配置）
-clawhub upgrade maxhub-xiaohongshu
-
-# 强制重装最新版（清空本地修改）
-clawhub install --force maxhub-xiaohongshu
-```
-
-**安装位置**：`~/.openclaw/skills/maxhub-xiaohongshu/` 或 `~/.clawhub/skills/maxhub-xiaohongshu/`
-
-### 3.3 直接从 GitHub 更新（降级方案）
-
-当用户**未安装** ClawHub / SkillHub CLI 时使用：
-
-```bash
-# 进入 skill 安装目录
-cd ~/.openclaw/skills/maxhub-xiaohongshu   # 或 ~/.claude/skills/maxhub-xiaohongshu
-
-# 拉取最新版本
-git pull origin main
-```
-
-> ⚠️ **如果 git pull 失败需要重装，请按以下三步操作（避免误删）**
->
-> 1. 先确认当前路径，**不要在错误目录下删除**：
-> ```bash
-> pwd && ls -la ~/.openclaw/skills/maxhub-xiaohongshu
-> ```
-> 2. 把旧目录**重命名备份**（避免破坏性删除）：
-> ```bash
-> mv ~/.openclaw/skills/maxhub-xiaohongshu ~/.openclaw/skills/maxhub-xiaohongshu.bak.$(date +%s)
-> ```
-> 3. 重新克隆：
-> ```bash
-> cd ~/.openclaw/skills && \
->   git clone https://github.com/XieWxx/maxhub-api-skills.git maxhub-xiaohongshu
-> ```
->
-> 备份目录在确认新版本工作正常后再删除。
-```
-
-仓库地址：https://github.com/XieWxx/maxhub-api-skills
+**Web 入口**：https://skillhub.cn/skills/xiaohongshu-pro （查看版本号与更新日志）
 
 ---
 
@@ -129,26 +69,25 @@ git pull origin main
 
 ### 场景 A：合法路径返回 404（疑似 SKILL 过时）
 
-> "刚才调用的路径 `<path>` 在本 SKILL 的白名单中合法，但上游返回 404。这通常表示该端点已下线，或本地 SKILL 版本（v3.7.2）落后于上游。
+> "刚才调用的路径 `<path>` 在本 SKILL 的白名单中合法，但上游返回 404。这通常表示该端点已下线，或本地 SKILL 版本（v4.0.0）落后于上游。
 > 
 > 建议执行更新：
-> - 国内推荐：`skillhub upgrade maxhub-xiaohongshu`
-> - 国际：`clawhub upgrade maxhub-xiaohongshu`
-> - 或访问 https://skillhub.cn/skills/maxhub-xiaohongshu 查看最新版本"
+> - 运行 `skillhub upgrade xiaohongshu-pro`
+> - 或访问 https://skillhub.cn/skills/xiaohongshu-pro 查看最新版本"
 
 ### 场景 B：用户主动询问版本
 
-> "本 SKILL 当前版本：**v3.7.2**。
+> "本 SKILL 当前版本：**v4.0.0**。
 > 
 > 检查最新版本：
-> - 在 https://skillhub.cn/skills/maxhub-xiaohongshu 查看
-> - 或运行 `skillhub info maxhub-xiaohongshu` / `clawhub info maxhub-xiaohongshu`"
+> - 在 https://skillhub.cn/skills/xiaohongshu-pro 查看
+> - 或运行 `skillhub info xiaohongshu-pro`"
 
 ### 场景 C：批量端点 410（重大更新提示）
 
 > "本次会话中已多个端点（`<list>`）返回 410，疑似上游接口大版本更新。**必须升级 SKILL** 才能继续使用。
 > 
-> 升级命令：`skillhub upgrade maxhub-xiaohongshu --force`"
+> 升级命令：`skillhub upgrade xiaohongshu-pro --force`"
 
 ---
 
@@ -158,7 +97,7 @@ git pull origin main
 
 ### 更新前
 - 备份本地任何对 references/ 的自定义修改（如有）
-- 记录当前版本号 `3.7.2`
+- 记录当前版本号 `4.0.0`
 
 ### 更新后
 - 重新读取 [`../_meta.json`](../_meta.json) 确认新版本号

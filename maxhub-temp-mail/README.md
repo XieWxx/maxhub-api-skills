@@ -1,10 +1,9 @@
 # 临时邮箱助手
 
-临时邮箱（一次性邮箱）Skill，通过 MaxHub API 提供生成临时邮件地址、查询收件箱与读取邮件详情三件套能力，共 **3 个端点**。专注服务自动化测试、网站注册验证码接收、隐私保护与匿名注册场景。
+临时邮箱（一次性邮箱）Skill，通过 MaxHub API 提供生成临时邮件地址、查询收件箱与读取邮件详情三件套能力，共 **4 个端点**。专注服务自动化测试、网站注册验证码接收、隐私保护与匿名注册场景。
 
 - 官网：[https://www.aconfig.cn](https://www.aconfig.cn)
 - SkillHub 商店：[https://skillhub.cn/user/user_2a9d366c](https://skillhub.cn/user/user_2a9d366c)
-- 仓库：[https://github.com/XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)
 
 ## 功能
 
@@ -26,7 +25,7 @@
 ## 安装
 
 ```bash
-npx clawhub install maxhub-temp-mail
+npx skillhub install temp-mail
 ```
 
 ## 配置

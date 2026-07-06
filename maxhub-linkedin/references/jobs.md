@@ -19,19 +19,19 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | ID | 推荐度 | 一句话用途 | Method | Path | Risk |
 |----|-------|----------|--------|------|------|
 | v2_search_jobs | ⭐⭐⭐ 首选 | 搜索职位（V2） | GET | /api/v1/linkedin/web_v2/search_jobs | low |
-| v2_get_job_detail | ⭐⭐⭐ 首选 | 用 job_id 取职位详情（V2） | GET | /api/v1/linkedin/web_v2/get_job_detail | low |
+| v2_get_job_detail | ⭐⭐⭐ 首选 | 用 url 取职位详情（V2） | GET | /api/v1/linkedin/web_v2/get_job_detail | low |
 
 ## 链式调用图谱 (Chain Recipes)
 
 | 用户目标 | 链路 | 字段流 | 中间步失败时的容错 |
 |---------|------|-------|-------------------|
 | 搜索职位→详情 | web_search_jobs → web_get_job_detail | `$.data.jobs[].job_id` → `job_id` | 第 1 步空：STOP |
-| V2 搜索→详情 | v2_search_jobs → v2_get_job_detail | `$.data.elements[].job_id` → `job_id` | 第 1 步空：STOP |
+| V2 搜索→详情 | v2_search_jobs → v2_get_job_detail | `$.data.elements[].job_id` → `url` | 第 1 步空：STOP |
 | 公司职位→详情 | company.md 的 web_get_company_jobs → web_get_job_detail | `$.data.jobs[].job_id` → `job_id` | 跨文件链路 |
 | 位置搜索→职位搜索 | user.md 的 web_search_location → web_search_jobs | `$.data.locations[].geocode` → `geocode` | 跨文件链路 |
 
 ## 跨 reference 链路 (In-Chain)
-- **流入本文件**：`company.md` 的 `web_get_company_jobs` / `v2_get_company_jobs` 输出 `job_id` → 本文件
+- **流入本文件**：`company.md` 的 `web_get_company_jobs` 输出 `job_id` → 本文件
 - **流入本文件**：`user.md` 的 `web_search_location` 输出 `geocode` → 本文件 `web_search_jobs`
 - **流出本文件**：`web_search_jobs` / `v2_search_jobs` 输出 `job_id` → 本文件 `web_get_job_detail` / `v2_get_job_detail`
 
@@ -134,12 +134,12 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 **Method:** GET · **Risk:** low
 
 #### 用途
-用 job_id 获取职位详情（V2 版本，字段更丰富）。
+用 url 获取职位详情（V2 版本，字段更丰富）。
 
 #### 输入 (IN)
 | name | type | required | constraints | 说明 |
 |------|------|----------|-------------|------|
-| job_id | string | yes | — | LinkedIn 职位数字 ID |
+| url | string | yes | — | LinkedIn 职位 URL |
 
 #### 输出可链式字段 (OUT)
 | 字段 | json_path | 语义 | 下游端点 |

@@ -1,10 +1,10 @@
 ---
-name: maxhub-twitter
+name: x-pro
 description: Twitter/X 公开社交数据查询与传播分析 skill，通过 MaxHub API 查询推文、回复、用户资料、关注/粉丝、搜索、趋势和相关互动。适合舆情监测、账号画像、话题传播、竞品研究和内容分析。默认 read-only；agent 应优先使用 recipes，按 tweet_id/user_id/username/query 等字段流链式调用，并对个人社交数据与 UGC 做最小化处理。所有请求发送到 https://www.aconfig.cn。
 license: MIT-0
 metadata:
   author: maxhub
-  version: 3.8.0
+  version: 4.0.0
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -75,7 +75,7 @@ metadata:
 
 ## 1. 简介
 
-Twitter/X 数据查询与海外舆情研究工具，通过 MaxHub API 接入 Twitter / X（twitter.com / x.com）平台，覆盖推文详情、评论（最新/热门）、转推用户列表、搜索时间线、趋势话题、用户资料、用户推文 / 回复 / 媒体、关注 / 粉丝、用户精选推文等全部能力。专注服务于海外舆情监控、Twitter KOL 影响力分析、推文爆款研究、趋势话题追踪等场景，帮助用户快速采集 X 平台全域数据，构建跨语种海外社媒洞察。
+Twitter/X 数据查询与海外舆情研究工具，通过 MaxHub API 接入 Twitter / X（twitter.com / x.com）平台，覆盖推文详情、评论（最新/热门）、转推用户列表、搜索时间线、趋势话题、用户资料、用户推文 / 回复 / 媒体、关注 / 粉丝等全部能力。专注服务于海外舆情监控、Twitter KOL 影响力分析、推文爆款研究、趋势话题追踪等场景，帮助用户快速采集 X 平台全域数据，构建跨语种海外社媒洞察。
 
 ## 2. 详细功能
 
@@ -108,11 +108,15 @@ Twitter/X 数据查询与海外舆情研究工具，通过 MaxHub API 接入 Twi
 - 拉取用户的回复时间线（仅回复其他人的推文），分析其互动行为模式
 - 拉取用户的媒体推文（仅含图片/视频的推文），快速浏览视觉内容
 - 拉取用户的关注列表与粉丝列表，分析社交圈层与影响力辐射
-- 拉取用户主页的精选/置顶高光推文集合，识别其代表作与人设输出
 
 ### screen_name ↔ rest_id 互通
 - 同时支持用户名（@handle）与数字账号 ID 两种入口定位用户
 - 当账号改名或更换 handle 后，可继续使用稳定的数字 ID 持续追踪同一账号
+
+### 账号余额查询
+- 查询 MaxHub API 账号剩余额度，支持 `x-api-key` 或 `Authorization: Bearer` 两种认证方式
+- 频率限制：最快每 3 秒调用一次
+- 接口路径：`GET /api/maxhub/balance`
 
 > ### 📋 数据传输与隐私声明（请认真阅读）
 >
@@ -238,7 +242,7 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | 用户目标 | 加载文件 | 覆盖范围 |
 |---------|---------|---------|
 | 查推文详情 / 评论 / 搜索 / 趋势 / 转推 | `references/content.md` | 推文详情、热门/最新评论、转推用户、搜索时间线、趋势（6 端点） |
-| 查用户 / 推文 / 关注 / 粉丝 / 媒体 / 精选 | `references/user.md` | 用户资料、推文、回复、媒体、关注、粉丝、精选推文（7 端点） |
+| 查用户 / 推文 / 关注 / 粉丝 / 媒体 | `references/user.md` | 用户资料、推文、回复、媒体、关注、粉丝（6 端点） |
 | 跨端点参数查询 / 字段流追溯 | `references/param-mappings.md` | 全局红线 + 端点路由 + 字段流字典 + 错误处理总览 |
 | 路径白名单硬校验 | `references/endpoints_whitelist.yaml` | 13 个端点的硬白名单 + Pre-call 4 步自检协议 |
 
@@ -268,14 +272,13 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | 查转推用户 → 用户画像 | `fetch_retweet_user_list` → 取 `screen_name` → `fetch_user_profile` | `tweet_id` → `screen_name` |
 | 查用户全面分析 | `fetch_user_profile` + `fetch_user_post_tweet` + `fetch_user_media` + `fetch_user_followers` + `fetch_user_followings` | `screen_name` 复用 |
 | 趋势 → 搜索 → 详情 | `fetch_trending` → 取趋势词 → `fetch_search_timeline` → `fetch_tweet_detail` | trend → `keyword` → `tweet_id` |
-| 用户精选推文 | `fetch_user_profile` → 取 `rest_id`（作为 `userId`） → `fetch_user_highlights_tweets` | `rest_id` → `userId` |
 
 #### 防臆造自检清单（强制前置步骤）
 
 **收到 404 时（A）**：
 1. 路径白名单逐字符比对 → 不在清单中 STOP
 2. Method 比对（全部为 GET）→ 不等 STOP
-3. 参数键名比对（注意 `userId` 仅用于 `fetch_user_highlights_tweets`，其它端点用 `screen_name` / `rest_id`）→ 有清单外参数 STOP
+3. 参数键名比对（`screen_name` / `rest_id` 按端点要求区分）→ 有清单外参数 STOP
 4. 资源 ID 来源溯源 → Agent 编造的 STOP
 5. 全通过才判定"上游资源不存在"
 
@@ -298,9 +301,9 @@ export MAXHUB_API_KEY="ak_xxxx..."
 
 | 触发条件 | 推荐操作 |
 |---------|---------|
-| 合法路径持续 404 / 410 | `skillhub upgrade maxhub-twitter`（国内）或 `clawhub upgrade maxhub-twitter`（国际） |
-| 用户问"版本是多少" | 当前版本 v3.7.2，访问 https://skillhub.cn/skills/maxhub-twitter |
-| 多端点连续 410 | `skillhub upgrade maxhub-twitter --force` |
+| 合法路径持续 404 / 410 | `skillhub upgrade x-pro` |
+| 用户问"版本是多少" | 当前版本 v4.0.0，访问 https://skillhub.cn/skills/x-pro |
+| 多端点连续 410 | `skillhub upgrade x-pro --force` |
 | 401 / 402 / 403 | **不是版本问题**，去 https://www.aconfig.cn 处理 |
 
 ### 常用命令速查表
@@ -314,7 +317,7 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | 查用户推文 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/twitter/web/fetch_user_post_tweet?screen_name=elonmusk"` |
 | 搜索时间线 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/twitter/web/fetch_search_timeline?keyword=AI"` |
 | 趋势话题（美国） | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/twitter/web/fetch_trending?country=US"` |
-| 检查 SKILL 更新 | `skillhub info maxhub-twitter` 或 `clawhub info maxhub-twitter` |
+| 检查 SKILL 更新 | `skillhub info x-pro` |
 
 
 ### 📌 端到端使用示例（agent 快速上手）
@@ -377,12 +380,12 @@ maxhub-twitter/
 ├── SKILL.md                            # Skill 定义与使用文档（本文件）
 ├── README.md                           # 英文项目说明
 ├── README_CN.md                        # 中文项目说明
-├── _meta.json                          # 版本元信息（version: 3.7.2）
+├── _meta.json                          # 版本元信息（version: 4.0.0）
 └── references/
     ├── endpoints_whitelist.yaml        # 13 端点路径硬白名单 + Pre-call 4 步自检协议
     ├── param-mappings.md               # 中枢索引（全局红线 + 字段流字典 + 错误处理）
     ├── content.md                      # 推文域：详情/评论/搜索/趋势/转推（6 端点）
-    └── user.md                         # 用户域：资料/推文/回复/媒体/关注/粉丝/精选（7 端点）
+    └── user.md                         # 用户域：资料/推文/回复/媒体/关注/粉丝（6 端点）
 ```
 
 ### 技术栈
@@ -395,14 +398,14 @@ maxhub-twitter/
 | 错误处理 | 决策表 + 自检清单 | HTTP 状态码权威定义 + 防臆造自检（A/B 双轨）+ 重试策略矩阵 |
 | 翻页机制 | Cursor 不透明令牌 | 平台签发，禁止编造，按响应 next_cursor 接力 |
 | 输出格式 | JSON Standard MaxHub Response | `{code, message, message_zh, data, cache_url}` |
-| 更新通道 | SkillHub / ClawHub / GitHub | 国内 ⭐⭐⭐ SkillHub（腾讯云 CDN）/ 国际 ⭐⭐⭐ ClawHub / 降级 GitHub |
+| 更新通道 | SkillHub | ⭐⭐⭐ SkillHub（腾讯云 CDN） |
 
 ### API 覆盖范围
 
 | 领域 | 端点数 | Reference 文件 |
 |------|--------|---------------|
 | 推文内容（Content） | 6 | `content.md` |
-| 用户（Users） | 7 | `user.md` |
+| 用户（Users） | 6 | `user.md` |
 | **合计** | **13** | — |
 
 ### 关键设计理念

@@ -1,10 +1,9 @@
 # Reddit 数据助手
 
-Reddit 数据查询 Skill，通过 MaxHub API 接入 Reddit 社区平台。覆盖 Subreddit 版块信息、Home/Popular/Games/News/Explore/Topic 多类 Feed、帖子详情与批量、评论与子回复、用户资料/帖子/评论/奖杯、综合搜索与社区亮点等全部能力，共 **28 个端点**。专注服务海外社区舆情监控、产品反馈采集、Reddit KOL 追踪与趋势话题挖掘业务。
+Reddit 数据查询 Skill，通过 MaxHub API 接入 Reddit 社区平台。覆盖 Subreddit 版块信息、Home/Popular/Games/News/Explore/Topic 多类 Feed、帖子详情与批量、评论与子回复、用户资料/帖子/评论/奖杯、综合搜索与社区亮点等全部能力，共 **29 个端点**。专注服务海外社区舆情监控、产品反馈采集、Reddit KOL 追踪与趋势话题挖掘业务。
 
 - 官网：[https://www.aconfig.cn](https://www.aconfig.cn)
 - SkillHub 商店：[https://skillhub.cn/user/user_2a9d366c](https://skillhub.cn/user/user_2a9d366c)
-- 仓库：[https://github.com/XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)
 
 ## 功能
 
@@ -44,7 +43,7 @@ Reddit 数据查询 Skill，通过 MaxHub API 接入 Reddit 社区平台。覆�
 ## 安装
 
 ```bash
-npx clawhub install maxhub-reddit
+npx skillhub install reddit-pro
 ```
 
 ## 配置

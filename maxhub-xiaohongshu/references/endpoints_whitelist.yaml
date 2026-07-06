@@ -7,23 +7,25 @@
 
 
 # ╔══════════════════════════════════════════════════════════════════╗
-# ║  📍 LOADING MAP — 314 lines total. Agent: load by section.  ║
+# ║  📍 LOADING MAP — 372 lines total. Agent: load by section.  ║
 # ║  Use:  sed -n '<from>,<to>p' references/endpoints_whitelist.yaml  ║
 # ╠══════════════════════════════════════════════════════════════════╣
 # ║     30–58     Notes (note.md) — App V2                  (  4 endpoints)
 # ║     59–87     Notes (note.md) — Web V2                  (  4 endpoints)
-# ║     88–109    Notes (note.md) — Web V3                  (  3 endpoints)
-# ║    110–131    Users (user.md) — App V2                  (  3 endpoints)
-# ║    132–146    Users (user.md) — Web V2                  (  2 endpoints)
-# ║    147–161    Users (user.md) — Web V3                  (  2 endpoints)
-# ║    162–197    Search (search.md) — App V2               (  5 endpoints)
-# ║    198–205    Search (search.md) — Web V2               (  1 endpoints)
-# ║    206–248    Search (search.md) — Web V3               (  6 endpoints)
-# ║    249–305    Products & Topics (product.md) — App V2   (  8 endpoints)
-# ║    306–313    Pre-call verification protocol            (  0 endpoints)
+# ║     88–95     Notes (note.md) — Web V3                  (  1 endpoints)
+# ║     96–117    Users (user.md) — App V2                  (  3 endpoints)
+# ║    118–132    Users (user.md) — Web V2                  (  2 endpoints)
+# ║    133–147    Users (user.md) — Web V3                  (  1 endpoints)
+# ║    148–183    Search (search.md) — App V2               (  5 endpoints)
+# ║    184–191    Search (search.md) — Web V2               (  1 endpoints)
+# ║    192–207    Search (search.md) — Web V3               (  3 endpoints)
+# ║    209–264    Products & Topics (product.md) — App V2   (  8 endpoints)
+# ║    266–355    PGY API (pgy.md) — 蒲公英创作者数据       ( 10 endpoints)
+# ║    357–363    Search (search.md) — Web V3 Hot List      (  1 endpoints)
+# ║    365–372    Pre-call verification protocol            (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
-skill: maxhub-xiaohongshu
-version: "3.7.2"
+skill: xiaohongshu-pro
+version: "4.0.0"
 base_url: https://www.aconfig.cn
 
 endpoints:
@@ -93,20 +95,6 @@ endpoints:
     required: [note_id, xsec_token]
     optional: []
 
-  - id: fetch_note_comments_web_v3
-    method: GET
-    path: /api/v1/xiaohongshu/web_v3/fetch_note_comments
-    risk: low
-    required: [note_id, xsec_token]
-    optional: [cursor]
-
-  - id: fetch_sub_comments_web_v3
-    method: GET
-    path: /api/v1/xiaohongshu/web_v3/fetch_sub_comments
-    risk: low
-    required: [note_id, root_comment_id, xsec_token]
-    optional: [num, cursor]
-
   # ========== Users (user.md) — App V2 ==========
   - id: get_user_info
     method: GET
@@ -151,13 +139,6 @@ endpoints:
     risk: low
     required: [user_id]
     optional: []
-
-  - id: fetch_user_notes
-    method: GET
-    path: /api/v1/xiaohongshu/web_v3/fetch_user_notes
-    risk: low
-    required: [user_id]
-    optional: [cursor, num]
 
   # ========== Search (search.md) — App V2 ==========
   - id: search_notes
@@ -204,27 +185,6 @@ endpoints:
     optional: []
 
   # ========== Search (search.md) — Web V3 ==========
-  - id: fetch_search_notes
-    method: GET
-    path: /api/v1/xiaohongshu/web_v3/fetch_search_notes
-    risk: low
-    required: [keyword]
-    optional: [page, sort, note_type]
-
-  - id: fetch_search_users
-    method: GET
-    path: /api/v1/xiaohongshu/web_v3/fetch_search_users
-    risk: low
-    required: [keyword]
-    optional: [page]
-
-  - id: fetch_trending
-    method: GET
-    path: /api/v1/xiaohongshu/web_v3/fetch_trending
-    risk: low
-    required: []
-    optional: []
-
   - id: fetch_search_suggest
     method: GET
     path: /api/v1/xiaohongshu/web_v3/fetch_search_suggest
@@ -302,6 +262,113 @@ endpoints:
     risk: low
     required: []
     optional: [cursor]
+
+  # ========== PGY API (pgy.md) — 蒲公英创作者数据分析 ==========
+  - id: pgy_get_blogger_core_data
+    method: POST
+    path: /api/v1/xiaohongshu/pgy/get_blogger_core_data
+    risk: high
+    requires_user_confirmation: true
+    write_operation: true
+    required: [user_id]
+    optional: [note_type, date_type, advertise_switch]
+
+  - id: pgy_get_blogger_data_summary
+    method: POST
+    path: /api/v1/xiaohongshu/pgy/get_blogger_data_summary
+    risk: high
+    requires_user_confirmation: true
+    write_operation: true
+    required: [user_id]
+    optional: []
+
+  - id: pgy_get_blogger_detail
+    method: POST
+    path: /api/v1/xiaohongshu/pgy/get_blogger_detail
+    risk: high
+    requires_user_confirmation: true
+    write_operation: true
+    required: [user_id]
+    optional: []
+
+  - id: pgy_get_blogger_fans_history
+    method: POST
+    path: /api/v1/xiaohongshu/pgy/get_blogger_fans_history
+    risk: high
+    requires_user_confirmation: true
+    write_operation: true
+    required: [user_id]
+    optional: [date_type]
+
+  - id: pgy_get_blogger_fans_profile
+    method: POST
+    path: /api/v1/xiaohongshu/pgy/get_blogger_fans_profile
+    risk: high
+    requires_user_confirmation: true
+    write_operation: true
+    required: [user_id]
+    optional: []
+
+  - id: pgy_get_blogger_fans_summary
+    method: POST
+    path: /api/v1/xiaohongshu/pgy/get_blogger_fans_summary
+    risk: high
+    requires_user_confirmation: true
+    write_operation: true
+    required: [user_id]
+    optional: []
+
+  - id: pgy_get_blogger_list
+    method: POST
+    path: /api/v1/xiaohongshu/pgy/get_blogger_list
+    risk: high
+    requires_user_confirmation: true
+    write_operation: true
+    required: [brand_user_id]
+    optional: [page_num, page_size, fans_number_lower, fans_number_upper]
+
+  - id: pgy_get_blogger_notes
+    method: POST
+    path: /api/v1/xiaohongshu/pgy/get_blogger_notes
+    risk: high
+    requires_user_confirmation: true
+    write_operation: true
+    required: [user_id]
+    optional: [page_number, page_size, note_type, order_type, advertise_switch]
+
+  - id: pgy_get_blogger_notes_rate
+    method: POST
+    path: /api/v1/xiaohongshu/pgy/get_blogger_notes_rate
+    risk: high
+    requires_user_confirmation: true
+    write_operation: true
+    required: [user_id]
+    optional: [note_type, date_type, advertise_switch]
+
+  - id: pgy_get_note_detail
+    method: POST
+    path: /api/v1/xiaohongshu/pgy/get_note_detail
+    risk: high
+    requires_user_confirmation: true
+    write_operation: true
+    required: [note_id]
+    optional: []
+
+  # ========== Web V3 Hot List API (search.md) ==========
+  - id: web_v3_fetch_hot_list
+    method: GET
+    path: /api/v1/xiaohongshu/web_v3/fetch_hot_list
+    risk: low
+    required: []
+    optional: []
+
+  # ========== MaxHub Meta API ==========
+  - id: maxhub_get_balance
+    method: GET
+    path: /api/maxhub/balance
+    risk: low
+    required: []
+    optional: []
 
 # ===== Pre-call verification protocol =====
 # Before EVERY API call, the assistant MUST silently verify:

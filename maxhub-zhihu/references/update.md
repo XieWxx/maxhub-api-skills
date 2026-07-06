@@ -1,6 +1,6 @@
 # SKILL 更新机制 / Update Mechanism
 
-Skill: `maxhub-zhihu` · Current version: `3.7.2` · Owner: `maxhub-skills`
+Skill: `zhihu-pro` · Current version: `4.0.0` · Owner: `maxhub-skills`
 
 > 本文件定义本 SKILL 的版本检查与更新流程。**Agent 在判断到 SKILL 可能过时**（如频繁 404、字段语义不符、用户主动询问"有没有新版"）时，应引导用户走更新流程。
 
@@ -39,36 +39,18 @@ Skill version 采用 **MAJOR.MINOR.PATCH** 三段式：
 
 ---
 
-## 3. 通过 ClawHub / SkillHub 更新
+## 3. 通过 SkillHub 更新
 
-### 3.1 ClawHub（推荐 ⭐⭐⭐ 国际版主源）
-
-```bash
-clawhub list | grep maxhub-zhihu
-clawhub info maxhub-zhihu
-clawhub upgrade maxhub-zhihu
-clawhub install --force maxhub-zhihu
-```
-
-### 3.2 SkillHub（推荐 ⭐⭐⭐ 国内加速镜像）
+### 3.1 SkillHub（推荐 ⭐⭐⭐ 国内加速镜像）
 
 ```bash
-skillhub list | grep maxhub-zhihu
-skillhub info maxhub-zhihu
-skillhub upgrade maxhub-zhihu
-skillhub install --force maxhub-zhihu
+skillhub list | grep zhihu-pro
+skillhub info zhihu-pro
+skillhub upgrade zhihu-pro
+skillhub install --force zhihu-pro
 ```
 
-**Web 入口**：https://skillhub.cn/skills/maxhub-zhihu
-
-### 3.3 直接从 GitHub 更新（降级方案）
-
-```bash
-cd ~/.openclaw/skills/maxhub-zhihu
-git pull origin main
-```
-
-仓库地址：https://github.com/XieWxx/maxhub-api-skills
+**Web 入口**：https://skillhub.cn/skills/zhihu-pro
 
 ---
 
@@ -76,25 +58,24 @@ git pull origin main
 
 ### 场景 A：合法路径返回 404
 
-> "刚才调用的路径 `<path>` 在本 SKILL 的白名单中合法，但上游返回 404。这通常表示该端点已下线，或本地 SKILL 版本（v3.7.2）落后于上游。
+> "刚才调用的路径 `<path>` 在本 SKILL 的白名单中合法，但上游返回 404。这通常表示该端点已下线，或本地 SKILL 版本（v4.0.0）落后于上游。
 >
 > 建议执行更新：
-> - 国内推荐：`skillhub upgrade maxhub-zhihu`
-> - 国际：`clawhub upgrade maxhub-zhihu`"
+> - 运行 `skillhub upgrade zhihu-pro`"
 
 ### 场景 B：用户主动询问版本
 
-> "本 SKILL 当前版本：**v3.7.2**。
+> "本 SKILL 当前版本：**v4.0.0**。
 >
 > 检查最新版本：
-> - 在 https://skillhub.cn/skills/maxhub-zhihu 查看
-> - 或运行 `skillhub info maxhub-zhihu` / `clawhub info maxhub-zhihu`"
+> - 在 https://skillhub.cn/skills/zhihu-pro 查看
+> - 或运行 `skillhub info zhihu-pro`"
 
 ### 场景 C：批量端点 410
 
 > "本次会话中已多个端点返回 410，疑似上游接口大版本更新。**必须升级 SKILL**。
 >
-> 升级命令：`skillhub upgrade maxhub-zhihu --force`"
+> 升级命令：`skillhub upgrade zhihu-pro --force`"
 
 ---
 
@@ -102,7 +83,7 @@ git pull origin main
 
 ### 更新前
 - 备份本地对 references/ 的自定义修改（如有）
-- 记录当前版本号 `3.7.2`
+- 记录当前版本号 `4.0.0`
 
 ### 更新后
 - 重新读取 [`../_meta.json`](../_meta.json) 确认新版本号

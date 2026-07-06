@@ -1,6 +1,6 @@
 # Param & Field Mapping Index / 参数与字段映射索引
 
-Skill: `maxhub-linkedin` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
+Skill: `linkedin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 > 本文件不重复端点完整说明（详见各 reference 文件），仅承担六个职能：
 > 1. **全局红线 + 不支持能力清单**：防臆造的最强约束
@@ -8,7 +8,7 @@ Skill: `maxhub-linkedin` · Base URL: `https://www.aconfig.cn` · Version: `3.7.
 > 3. **字段流字典**：跨端点链式调用的字段索引
 > 4. **错误处理总览 + 端点替换矩阵**：全 skill 共享的错误策略
 > 5. **路径合法性硬校验**：以 `endpoints_whitelist.yaml` 为唯一可信源
-> 6. **SKILL 更新机制**：版本检查 + SkillHub / ClawHub 更新，详见 [`update.md`](./update.md)
+> 6. **SKILL 更新机制**：版本检查 + SkillHub 更新，详见 [`update.md`](./update.md)
 
 ---
 
@@ -18,7 +18,7 @@ Skill: `maxhub-linkedin` · Base URL: `https://www.aconfig.cn` · Version: `3.7.
 
 1. **路径禁止臆造**：所有路径必须逐字符匹配 [`endpoints_whitelist.yaml`](./endpoints_whitelist.yaml)；不在清单中 → **STOP**，禁止"换一个版本试试"、"改一改路径段试试"、"把 web 改成 web_v2 试探"。
 2. **404 / 400 必须先做防臆造自检**：见 [§ 3.1](#-31-防臆造自检清单404--400-处理前置步骤)，绕过自检直接重试或改路径都属于违反防臆造红线。
-3. **Web 与 Web V2 不可混用参数**：Web API 用 `urn` / `company_id`，Web V2 API 用 `username` / `universal_name`；禁止跨版本拼接参数。
+3. **Web 与 Web V2 不可混用参数**：Web API 用 `urn` / `company_id` / `username`，Web V2 API 用 `url`；禁止跨版本拼接参数。
 4. **读取端点 5xx 重试 ≤ 1 次**：避免重复扣配额。
 5. **找不到能力必须 STOP 并告知用户**：用户请求 LinkedIn 不支持的能力（见下方"不支持能力清单"）→ 直接告知该 skill 不支持，**禁止**用其他端点拼凑伪造结果。
 6. **URN / username 不可臆造**：`urn` 形如 `ACoA...`，`username` 是 LinkedIn URL slug；Agent 不可自行编造。
@@ -74,11 +74,9 @@ Skill: `maxhub-linkedin` · Base URL: `https://www.aconfig.cn` · Version: `3.7.
 
 
 
-
-
 ## 0.4 📍 endpoints_whitelist.yaml 域内导航 (Loading Map)
 
-> 此 yaml 共 **639 行**。**禁止全文加载**——按下表用 `sed -n` 精确加载所需 domain 段。
+> 此 yaml 共 **393 行**。**禁止全文加载**——按下表用 `sed -n` 精确加载所需 domain 段。
 > Agent 调用前用 `grep '<endpoint_id>' references/endpoints_whitelist.yaml` 一次确认 id 存在即可，无需读完整文件。
 
 | 域 (Domain) | 端点数 | 行号区间 | 加载命令 |
@@ -87,11 +85,11 @@ Skill: `maxhub-linkedin` · Base URL: `https://www.aconfig.cn` · Version: `3.7.
 | `Web API — Company (company.md)` | 8 | 183–239 | `sed -n '183,239p' references/endpoints_whitelist.yaml` |
 | `Web API — Content (content.md)` | 10 | 240–310 | `sed -n '240,310p' references/endpoints_whitelist.yaml` |
 | `Web API — Jobs (jobs.md)` | 2 | 311–325 | `sed -n '311,325p' references/endpoints_whitelist.yaml` |
-| `Web V2 API — User (user.md)` | 23 | 326–487 | `sed -n '326,487p' references/endpoints_whitelist.yaml` |
-| `Web V2 API — Company (company.md)` | 12 | 488–572 | `sed -n '488,572p' references/endpoints_whitelist.yaml` |
-| `Web V2 API — Content (content.md)` | 6 | 573–615 | `sed -n '573,615p' references/endpoints_whitelist.yaml` |
-| `Web V2 API — Jobs (jobs.md)` | 2 | 616–630 | `sed -n '616,630p' references/endpoints_whitelist.yaml` |
-| `Pre-call verification protocol` | 0 | 631–638 | `sed -n '631,638p' references/endpoints_whitelist.yaml` |
+| `Web V2 API — User (user.md)` | 2 | 326–340 | `sed -n '326,340p' references/endpoints_whitelist.yaml` |
+| `Web V2 API — Company (company.md)` | 2 | 341–355 | `sed -n '341,355p' references/endpoints_whitelist.yaml` |
+| `Web V2 API — Content (content.md)` | 1 | 356–363 | `sed -n '356,363p' references/endpoints_whitelist.yaml` |
+| `Web V2 API — Jobs (jobs.md)` | 3 | 364–385 | `sed -n '364,385p' references/endpoints_whitelist.yaml` |
+| `Pre-call verification protocol` | 0 | 386–393 | `sed -n '386,393p' references/endpoints_whitelist.yaml` |
 
 ## 1. 端点路由索引 (Endpoint Routing Index)
 
@@ -146,49 +144,14 @@ Skill: `maxhub-linkedin` · Base URL: `https://www.aconfig.cn` · Version: `3.7.
 
 | ID | 一句话用途 | Reference File | Method | Risk |
 |----|----------|---------------|--------|------|
-| v2_get_user_profile | 用 username 取用户主页（V2，**推荐**） | user.md | GET | low |
-| v2_get_user_posts | 用 username 取用户帖子（V2） | user.md | GET | low |
-| v2_get_user_comments | 用 username 取用户评论（V2） | user.md | GET | low |
-| v2_get_user_contact_info | 用 username 取联系信息（V2） | user.md | GET | low |
-| v2_get_user_recommendations | 用 username 取推荐信（V2） | user.md | GET | low |
-| v2_get_user_videos | 用 username 取视频帖子（V2） | user.md | GET | low |
-| v2_get_user_images | 用 username 取图片帖子（V2） | user.md | GET | low |
-| v2_get_user_bio | 用 username 取简介摘要（V2） | user.md | GET | low |
-| v2_get_user_follower_and_connection_count | 用 username 取粉丝/连接数（V2） | user.md | GET | low |
-| v2_get_user_profile_cards | 用 username 取全部卡片（V2） | user.md | GET | low |
-| v2_get_user_experiences | 用 username 取工作经历（V2） | user.md | GET | low |
-| v2_get_user_skills | 用 username 取技能（V2） | user.md | GET | low |
-| v2_get_user_educations | 用 username 取教育背景（V2） | user.md | GET | low |
-| v2_get_user_publications | 用 username 取出版物（V2） | user.md | GET | low |
-| v2_get_user_certifications | 用 username 取认证（V2） | user.md | GET | low |
-| v2_get_user_honors | 用 username 取荣誉奖项（V2） | user.md | GET | low |
-| v2_get_user_interested_groups | 用 username 取关注的群组（V2） | user.md | GET | low |
-| v2_get_user_interested_companies | 用 username 取关注的公司（V2） | user.md | GET | low |
-| v2_get_user_top_card | 用 username 取顶部卡片（V2） | user.md | GET | low |
-| v2_get_user_top_card_supplementary | 用 username 取顶部卡片补充（V2） | user.md | GET | low |
-| v2_get_user_recent_activity | 用 username 取近期动态（V2） | user.md | GET | low |
-| v2_get_discovery_relevant_to_user | 用 username 取相关推荐（V2） | user.md | GET | low |
-| v2_search_users | 用 keywords 搜索用户（V2） | user.md | GET | low |
-| v2_get_company_profile | 用 universal_name 取公司资料（V2，**推荐**） | company.md | GET | low |
-| v2_get_company_employees | 用 universal_name 取员工（V2） | company.md | GET | low |
-| v2_get_company_posts | 用 universal_name 取公司帖子（V2） | company.md | GET | low |
-| v2_get_company_jobs | 用 universal_name 取职位（V2） | company.md | GET | low |
-| v2_get_company_job_count | 用 universal_name 取职位数量（V2） | company.md | GET | low |
-| v2_get_company_similar_companies | 用 universal_name 取相似公司（V2） | company.md | GET | low |
-| v2_get_company_competitors | 用 universal_name 取竞争对手（V2） | company.md | GET | low |
-| v2_get_company_stock_quote | 用 universal_name 取股价（V2） | company.md | GET | low |
-| v2_get_company_call_to_actions | 用 universal_name 取 CTA 按钮（V2） | company.md | GET | low |
-| v2_get_company_employee_count_ranges | 用 universal_name 取员工分布（V2） | company.md | GET | low |
-| v2_get_company_grouped_locations | 用 universal_name 取办公地点（V2） | company.md | GET | low |
-| v2_get_discovery_relevant_to_company | 用 universal_name 取相关推荐（V2） | company.md | GET | low |
-| v2_get_post_detail | 用 post_urn 取帖子详情（V2，**推荐**） | content.md | GET | low |
-| v2_get_post_detail_by_slug | 用 slug 取帖子详情（V2） | content.md | GET | low |
-| v2_get_post_comments | 用 post_urn 取评论（V2） | content.md | GET | low |
-| v2_get_comment_replies | 用 comment_urn 取回复（V2） | content.md | GET | low |
-| v2_get_post_reactions | 用 post_urn 取反应（V2） | content.md | GET | low |
-| v2_get_hashtag_feed | 用 hashtag 取话题动态（V2） | content.md | GET | low |
-| v2_get_job_detail | 用 job_id 取职位详情（V2） | jobs.md | GET | low |
+| v2_get_user_profile | 用 url 取用户主页（V2，**推荐**） | user.md | GET | low |
+| v2_get_user_posts | 用 url 取用户帖子（V2） | user.md | GET | low |
+| v2_get_company_profile | 用 url 取公司资料（V2，**推荐**） | company.md | GET | low |
+| v2_get_company_posts | 用 url 取公司帖子（V2） | company.md | GET | low |
+| v2_get_post_detail | 用 url 取帖子详情（V2，**推荐**） | content.md | GET | low |
+| v2_get_job_detail | 用 url 取职位详情（V2） | jobs.md | GET | low |
 | v2_search_jobs | 用 keywords 搜索职位（V2） | jobs.md | GET | low |
+| v2_search_jobs_by_url | 用 url 搜索职位（V2） | jobs.md | GET | low |
 
 ---
 
@@ -197,36 +160,32 @@ Skill: `maxhub-linkedin` · Base URL: `https://www.aconfig.cn` · Version: `3.7.
 > 当用户需要的数据需要"先 A 再 B"才能取到时，查此表确认字段如何在端点间传递。
 
 ### `username` — LinkedIn 用户名（URL slug）
-- **产出**：用户直接提供 / `web_search_people` → `$.data.people[].public_identifier` / `v2_search_users` → `$.data.elements[].public_identifier`
-- **输入**：Web 版 `web_get_user_profile` / `web_get_user_contact` / `web_get_user_follower_and_connection`；V2 版全部 user 系端点
+- **产出**：用户直接提供 / `web_search_people` → `$.data.people[].public_identifier`
+- **输入**：Web 版 `web_get_user_profile` / `web_get_user_contact` / `web_get_user_follower_and_connection`
 
 ### `urn` — 用户 URN（形如 `ACoA...`）
 - **产出**：`web_get_user_profile` → `$.data.urn`
 - **输入**：Web 版 `web_get_user_posts` / `web_get_user_comments` / `web_get_user_recommendations` / `web_get_user_videos` / `web_get_user_images` / `web_get_user_about` / `web_get_user_experience` / `web_get_user_skills` / `web_get_user_educations` / `web_get_user_publications` / `web_get_user_certifications` / `web_get_user_honors` / `web_get_user_interests_groups` / `web_get_user_interests_companies` / `web_get_user_reactions` / `web_get_user_volunteers`
 
+### `url` — LinkedIn 资源 URL（V2 通用参数）
+- **产出**：用户直接提供（用户主页 URL / 公司主页 URL / 帖子 URL / 职位 URL）
+- **输入**：V2 版全部端点（`v2_get_user_profile` / `v2_get_user_posts` / `v2_get_company_profile` / `v2_get_company_posts` / `v2_get_post_detail` / `v2_get_job_detail` / `v2_search_jobs_by_url`）
+
 ### `company_id` — 公司数字 ID
 - **产出**：`web_get_company_profile` → `$.data.company_id`
 - **输入**：Web 版 `web_get_company_people` / `web_get_company_posts` / `web_get_company_jobs` / `web_get_company_job_count` / `web_get_company_affiliated_pages` / `web_get_company_associated_member_insights`
-
-### `universal_name` — 公司 URL slug
-- **产出**：`v2_get_company_profile` → `$.data.universal_name` / 用户直接提供
-- **输入**：V2 版全部 company 系端点
 
 ### `post_id` — 帖子数字 ID（Web 版）
 - **产出**：`web_search_posts` → `$.data.posts[].post_id` / `web_get_user_posts` → `$.data.posts[].post_id` / `web_get_company_posts` → `$.data.posts[].post_id`
 - **输入**：Web 版 `web_get_post_detail` / `web_get_post_comments` / `web_get_post_reactions` / `web_get_post_reposts` / `web_get_comments_replies`
 
-### `post_urn` — 帖子 URN（V2 版，形如 `urn:li:activity:X`）
-- **产出**：`v2_get_user_posts` → `$.data.elements[].post_urn` / `v2_get_company_posts` → `$.data.elements[].post_urn` / `v2_get_hashtag_feed` → `$.data.elements[].post_urn`
-- **输入**：V2 版 `v2_get_post_detail` / `v2_get_post_comments` / `v2_get_post_reactions`
-
 ### `comment_id` / `comment_urn` — 评论 ID / URN
-- **产出**：`web_get_post_comments` → `$.data.comments[].comment_id` / `v2_get_post_comments` → `$.data.elements[].comment_urn`
-- **输入**：`web_get_comments_replies` / `v2_get_comment_replies`
+- **产出**：`web_get_post_comments` → `$.data.comments[].comment_id`
+- **输入**：`web_get_comments_replies`
 
 ### `job_id` — 职位数字 ID
-- **产出**：`web_search_jobs` → `$.data.jobs[].job_id` / `v2_search_jobs` → `$.data.elements[].job_id` / `web_get_company_jobs` → `$.data.jobs[].job_id` / `v2_get_company_jobs` → `$.data.elements[].job_id`
-- **输入**：`web_get_job_detail` / `v2_get_job_detail`
+- **产出**：`web_search_jobs` → `$.data.jobs[].job_id` / `v2_search_jobs` → `$.data.elements[].job_id` / `web_get_company_jobs` → `$.data.jobs[].job_id`
+- **输入**：`web_get_job_detail`
 
 ### `geocode` — 地理位置代码
 - **产出**：`web_search_location` → `$.data.locations[].geocode`
@@ -239,10 +198,6 @@ Skill: `maxhub-linkedin` · Base URL: `https://www.aconfig.cn` · Version: `3.7.
 ### `ad_id` — 广告 ID
 - **产出**：`web_search_ads` → `$.data.ads[].ad_id`
 - **输入**：`web_get_ad_detail`
-
-### `forum_id` — 话题 ID
-- **产出**：`v2_get_hashtag_feed` → `$.data.metadata.forum_id` / `v2_get_post_detail` → `$.data.hashtag.forum_id`
-- **输入**：`v2_get_hashtag_feed`（间接）
 
 ---
 
@@ -336,17 +291,14 @@ Skill: `maxhub-linkedin` · Base URL: `https://www.aconfig.cn` · Version: `3.7.
 | 首选端点 | 替代端点 | 替代条件 | 数据差异 |
 |---------|---------|---------|---------|
 | v2_get_user_profile | web_get_user_profile | V2 失败时 | V2 字段更丰富；Web 版需 urn 做后续调用 |
-| v2_get_user_posts | web_get_user_posts | V2 失败且已有 urn | Web 版需 urn 非 username；分页方式不同 |
-| v2_get_post_detail | web_get_post_detail | V2 失败且已有 post_id | V2 支持 URN 多格式；Web 版仅支持数字 ID |
-| v2_get_post_comments | web_get_post_comments | V2 失败且已有 post_id | V2 排序选项更多 |
-| v2_get_company_profile | web_get_company_profile | V2 失败时 | V2 用 universal_name；Web 用 company/company_id |
-| v2_get_company_jobs | web_get_company_jobs | V2 失败且已有 company_id | Web 版过滤参数更多 |
+| v2_get_user_posts | web_get_user_posts | V2 失败且已有 urn | Web 版需 urn 非 url；分页方式不同 |
+| v2_get_post_detail | web_get_post_detail | V2 失败且已有 post_id | V2 支持 URL 多格式；Web 版仅支持数字 ID |
+| v2_get_company_profile | web_get_company_profile | V2 失败时 | V2 用 url；Web 用 company/company_id |
 | v2_search_jobs | web_search_jobs | V2 失败时 | Web 版过滤参数更多 |
 | v2_get_job_detail | web_get_job_detail | V2 失败时 | V2 字段更丰富 |
-| web_get_user_profile | v2_get_user_profile | Web 版失败时 | V2 用 username（同 Web），字段更丰富 |
-| web_get_post_detail | v2_get_post_detail | Web 版失败且已有 post_urn | V2 需 post_urn |
-| web_search_people | v2_search_users | Web 版失败时 | V2 用 keywords；Web 用 name/first_name/last_name |
-| web_get_company_profile | v2_get_company_profile | Web 版失败时 | 需先取得 universal_name |
+| web_get_user_profile | v2_get_user_profile | Web 版失败时 | V2 用 url，字段更丰富 |
+| web_get_post_detail | v2_get_post_detail | Web 版失败且已有帖子 URL | V2 需 url |
+| web_get_company_profile | v2_get_company_profile | Web 版失败时 | 需先取得公司 URL |
 
 ---
 
@@ -357,7 +309,7 @@ Skill: `maxhub-linkedin` · Base URL: `https://www.aconfig.cn` · Version: `3.7.
 
 ---
 
-## 6. SKILL 更新机制（版本检查 + SkillHub / ClawHub 更新）
+## 6. SKILL 更新机制（版本检查 + SkillHub 更新）
 
 > 完整流程见 [`update.md`](./update.md)。本节给出关键索引：
 
@@ -373,9 +325,7 @@ Skill: `maxhub-linkedin` · Base URL: `https://www.aconfig.cn` · Version: `3.7.
 - ❌ §3.1(A) 自检**失败**
 
 ### 更新通道（按优先级）
-1. **国内首选 ⭐⭐⭐**：`skillhub upgrade maxhub-linkedin`
-2. **国际主源 ⭐⭐⭐**：`clawhub upgrade maxhub-linkedin`
-3. **降级方案**：`git pull` 仓库 https://github.com/XieWxx/maxhub-api-skills
+1. **国内首选 ⭐⭐⭐**：`skillhub upgrade linkedin-pro`
 
 ### 当前版本
 - 读取 [`../_meta.json`](../_meta.json) 中的 `version` 字段（当前：`3.7.2`）

@@ -22,10 +22,11 @@
 # ║    524–587    V3 — 帖子 (post.md)                         (  9 endpoints)
 # ║    588–602    V3 — 评论 (comments.md)                     (  2 endpoints)
 # ║    603–652    V3 — 搜索 (search.md)                       (  7 endpoints)
-# ║    653–660    Pre-call verification protocol            (  0 endpoints)
+# ║    653–659    MaxHub Meta API                           (  1 endpoint)
+# ║    660–667    Pre-call verification protocol            (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
-skill: maxhub-instagram
-version: "3.7.2"
+skill: instagram-pro
+version: "4.0.0"
 base_url: https://www.aconfig.cn
 
 endpoints:
@@ -648,6 +649,14 @@ endpoints:
     path: /api/v1/instagram/v3/get_location_nearby
     risk: low
     required: [location_id]
+    optional: []
+
+  # ========== MaxHub Meta API ==========
+  - id: maxhub_get_balance
+    method: GET
+    path: /api/maxhub/balance
+    risk: low
+    required: []
     optional: []
 
 # ===== Pre-call verification protocol =====

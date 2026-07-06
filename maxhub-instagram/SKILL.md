@@ -4,7 +4,7 @@ description: Instagram 公开社交数据查询与内容分析 skill，通过 Ma
 license: MIT-0
 metadata:
   author: maxhub
-  version: 3.8.0
+  version: 4.0.0
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -127,6 +127,11 @@ Instagram 数据查询工具，通过 MaxHub API 接入 Instagram 平台，覆�
 - 同时提供三套接口版本并行运行，覆盖不同稳定性与数据丰富度需求
 - 不同版本之间端点互为备份，单版本异常时可降级切换
 - 不同版本字段丰富度各有侧重，可按业务场景择优调用
+
+### 账号余额查询
+- 查询 MaxHub API 账号剩余额度，支持 `x-api-key` 或 `Authorization: Bearer` 两种认证方式
+- 频率限制：最快每 3 秒调用一次
+- 接口路径：`GET /api/maxhub/balance`
 
 > ### 📋 数据传输与隐私声明（请认真阅读）
 >
@@ -251,12 +256,12 @@ export MAXHUB_API_KEY="ak_xxxx..."
 
 | 用户目标 | 加载文件 | 覆盖范围 |
 |---------|---------|---------|
-| 查帖子 / Reels / Stories / Highlights / 音乐帖 / 翻译 | `references/post.md` | 帖子详情、Reels、Stories、Highlights、点赞、标记、shortcode↔media_id 转换、评论翻译（34 端点） |
-| 查用户 / 粉丝 / 关注 / About / 曾用名 / 相似用户 | `references/user.md` | 用户资料、帖子、Reels、Followers、Following、Tagged、相似推荐（24 端点） |
-| 搜索 / 探索 / 话题 / 地点 / 坐标 | `references/search.md` | 用户搜索、综合搜索、Hashtag、Location、坐标、城市、Explore（23 端点） |
+| 查帖子 / Reels / Stories / Highlights / 音乐帖 / 翻译 | `references/post.md` | 帖子详情、Reels、Stories、Highlights、点赞、标记、shortcode↔media_id 转换、评论翻译（20 端点） |
+| 查用户 / 粉丝 / 关注 / About / 曾用名 / 相似用户 | `references/user.md` | 用户资料、帖子、Reels、Followers、Following、Tagged、相似推荐（37 端点） |
+| 搜索 / 探索 / 话题 / 地点 / 坐标 | `references/search.md` | 用户搜索、综合搜索、Hashtag、Location、坐标、城市、Explore（24 端点） |
 | 查评论 / 回复 | `references/comments.md` | V1/V2/V3 帖子评论与子评论回复（6 端点） |
 | 跨端点参数查询 / 字段流追溯 | `references/param-mappings.md` | 全局红线 + 端点路由 + V1/V2/V3 字段流字典 + 错误处理总览 |
-| 路径白名单硬校验 | `references/endpoints_whitelist.yaml` | 87 端点的硬白名单 + Pre-call 4 步自检协议 |
+| 路径白名单硬校验 | `references/endpoints_whitelist.yaml` | 88 端点的硬白名单 + Pre-call 4 步自检协议 |
 
 **Step 3 — 构建最小调用计划**
 
@@ -317,9 +322,9 @@ export MAXHUB_API_KEY="ak_xxxx..."
 
 | 触发条件 | 推荐操作 |
 |---------|---------|
-| 合法路径持续 404 / 410 | `skillhub upgrade maxhub-instagram`（国内）或 `clawhub upgrade maxhub-instagram`（国际） |
-| 用户问"版本是多少" | 当前版本 v3.7.2，访问 https://skillhub.cn/skills/maxhub-instagram |
-| 多端点连续 410 | `skillhub upgrade maxhub-instagram --force` |
+| 合法路径持续 404 / 410 | `skillhub upgrade instagram-pro` |
+| 用户问"版本是多少" | 当前版本 v4.0.0，访问 https://skillhub.cn/skills/instagram-pro |
+| 多端点连续 410 | `skillhub upgrade instagram-pro --force` |
 | 401 / 402 / 403 | **不是版本问题**，去 https://www.aconfig.cn 处理 |
 
 ### 常用命令速查表
@@ -331,7 +336,7 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | 查用户资料（V3） | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/instagram/v3/get_user_profile?username=xxx"` |
 | 查帖子评论（V3） | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/instagram/v3/get_post_comments?code=Cxxxx"` |
 | 综合搜索（V3） | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/instagram/v3/general_search?query=xxx"` |
-| 检查 SKILL 更新 | `skillhub info maxhub-instagram` 或 `clawhub info maxhub-instagram` |
+| 检查 SKILL 更新 | `skillhub info instagram-pro` |
 
 
 ### 📌 端到端使用示例（agent 快速上手）
@@ -394,13 +399,13 @@ maxhub-instagram/
 ├── SKILL.md                            # Skill 定义与使用文档（本文件）
 ├── README.md                           # 英文项目说明
 ├── README_CN.md                        # 中文项目说明
-├── _meta.json                          # 版本元信息（version: 3.7.2）
+├── _meta.json                          # 版本元信息（version: 4.0.0）
 └── references/
-    ├── endpoints_whitelist.yaml        # 87 端点路径硬白名单 + Pre-call 4 步自检协议
+    ├── endpoints_whitelist.yaml        # 88 端点路径硬白名单 + Pre-call 4 步自检协议
     ├── param-mappings.md               # 中枢索引（全局红线 + 字段流字典 + 错误处理 + 版本差异）
-    ├── post.md                         # 帖子域：详情/Reels/Stories/Highlights/点赞/标记/转换/翻译（34 端点）
-    ├── user.md                         # 用户域：资料/帖子/粉丝/关注/About/曾用名/相似用户（24 端点）
-    ├── search.md                       # 搜索域：用户/综合/Hashtag/Location/坐标/Explore（23 端点）
+    ├── post.md                         # 帖子域：详情/Reels/Stories/Highlights/点赞/标记/转换/翻译（20 端点）
+    ├── user.md                         # 用户域：资料/帖子/粉丝/关注/About/曾用名/相似用户（37 端点）
+    ├── search.md                       # 搜索域：用户/综合/Hashtag/Location/坐标/Explore（24 端点）
     └── comments.md                     # 评论域：V1/V2/V3 帖子评论与子回复（6 端点）
 ```
 
@@ -410,10 +415,10 @@ maxhub-instagram/
 |------|------|------|
 | 调用方式 | `curl` + Bearer Token | HTTP GET 请求，参数通过 query string 传递 |
 | 数据接口 | MaxHub API | `https://www.aconfig.cn/api/v1/instagram/*`，通过 `MAXHUB_API_KEY` 鉴权 |
-| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 87 端点的逐字符校验 + 4 步 Pre-call 协议 |
+| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 88 端点的逐字符校验 + 4 步 Pre-call 协议 |
 | 错误处理 | 决策表 + 自检清单 | HTTP 状态码权威定义 + 防臆造自检（A/B 双轨）+ V1↔V2↔V3 替换矩阵 |
 | 输出格式 | JSON Standard MaxHub Response | `{code, message, message_zh, data, cache_url}` |
-| 更新通道 | SkillHub / ClawHub / GitHub | 国内 ⭐⭐⭐ SkillHub（腾讯云 CDN）/ 国际 ⭐⭐⭐ ClawHub / 降级 GitHub |
+| 更新通道 | SkillHub | ⭐⭐⭐ SkillHub（腾讯云 CDN） |
 
 ### API 覆盖范围
 
@@ -423,7 +428,7 @@ maxhub-instagram/
 | 用户（Users） | 24 | `user.md` |
 | 搜索（Search / Explore / Location / Hashtag） | 23 | `search.md` |
 | 评论（Comments） | 6 | `comments.md` |
-| **合计** | **87** | — |
+| **合计** | **88** | — |
 
 ### 关键设计理念
 

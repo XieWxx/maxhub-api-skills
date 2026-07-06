@@ -3,7 +3,7 @@
 Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_KEY`
 
 ## 本文件覆盖
-文章搜索、用户搜索、话题搜索、论文搜索、AI 搜索、视频搜索、专栏搜索、盐选搜索、电子书搜索、搜索预设词/发现/预测词 —— 围绕"搜索"的全部入口。
+文章搜索、用户搜索、话题搜索、论文搜索、视频搜索、专栏搜索、盐选搜索、电子书搜索、搜索预设词/发现/预测词 —— 围绕"搜索"的全部入口。
 
 ## 端点索引 (Endpoint Index)
 | ID | 推荐度 | 一句话用途 | Method | Path | Risk |
@@ -12,8 +12,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | fetch_user_search_v3 | ⭐⭐⭐ 首选 | 按关键词搜索用户（**用户名→user_url_token 入口**） | GET | /api/v1/zhihu/web/fetch_user_search_v3 | low |
 | fetch_topic_search_v3 | ⭐⭐ 条件 | 按关键词搜索话题 | GET | /api/v1/zhihu/web/fetch_topic_search_v3 | low |
 | fetch_scholar_search_v3 | ⭐⭐ 条件 | 按关键词搜索论文 | POST | /api/v1/zhihu/web/fetch_scholar_search_v3 | low |
-| fetch_ai_search | ⭐⭐ 条件 | 发起 AI 搜索（异步） | GET | /api/v1/zhihu/web/fetch_ai_search | low |
-| fetch_ai_search_result | ⭐⭐ 条件 | 用 message_id 取 AI 搜索结果 | GET | /api/v1/zhihu/web/fetch_ai_search_result | low |
 | fetch_video_search_v3 | ⭐⭐ 条件 | 按关键词搜索视频 | GET | /api/v1/zhihu/web/fetch_video_search_v3 | low |
 | fetch_column_search_v3 | ⭐⭐ 条件 | 按关键词搜索专栏 | GET | /api/v1/zhihu/web/fetch_column_search_v3 | low |
 | fetch_salt_search_v3 | ⭐ 条件 | 按关键词搜索盐选内容 | GET | /api/v1/zhihu/web/fetch_salt_search_v3 | low |
@@ -28,7 +26,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 |---------|------|-------|------|
 | 搜索用户 → 用户主页 | fetch_user_search_v3 → user.md fetch_user_info | `$.data.data[0].url_token` → `user_url_token` | 第 1 步空：STOP |
 | 搜索文章 → 文章详情 | fetch_article_search_v3 → post.md fetch_column_article_detail | `$.data.data[].id` → `article_id` | 跨文件 |
-| AI 搜索 | fetch_ai_search → fetch_ai_search_result | `$.data.message_id` → `message_id` | 第 1 步失败：STOP；第 2 步需轮询 |
 | 搜索专栏 → 专栏文章 | fetch_column_search_v3 → post.md fetch_column_articles | `$.data.data[].id` → `column_id` | 跨文件 |
 
 ## 跨 reference 链路 (In-Chain)
@@ -132,41 +129,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | limit | string | no | default="25" | 每页数量 |
 
 > ⚠️ 本端点为 POST 方法，keyword 通过 query 传递。
-
----
-
-### fetch_ai_search — 发起 AI 搜索
-
-**Full path:** `/api/v1/zhihu/web/fetch_ai_search`
-**Method:** GET · **Risk:** low
-
-#### 用途
-发起知乎 AI 搜索，返回 message_id 用于获取搜索结果。**异步链路的第一步**。
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| message_content | string | yes | — | 搜索内容 |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| message_id | `$.data.message_id` | 消息 ID | fetch_ai_search_result |
-
----
-
-### fetch_ai_search_result — 获取 AI 搜索结果
-
-**Full path:** `/api/v1/zhihu/web/fetch_ai_search_result`
-**Method:** GET · **Risk:** low
-
-#### 用途
-用 message_id 获取 AI 搜索结果。需配合 fetch_ai_search 使用。
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| message_id | string | yes | — | 消息 ID（来自 fetch_ai_search） |
 
 ---
 

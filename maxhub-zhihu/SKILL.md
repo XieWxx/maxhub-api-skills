@@ -1,10 +1,10 @@
 ---
-name: maxhub-zhihu
-description: 知乎（Zhihu）公开内容与用户数据分析 skill，通过 MaxHub API 查询问题、回答、文章、专栏、评论、热榜、搜索、AI 搜索和用户画像。适合问答内容研究、KOL 分析、舆情监控、选题挖掘和营销洞察。默认 read-only；agent 应按 recipes 选择问题/回答/文章/用户/搜索链路，正确传递 question_id/answer_id/article_id/url_token 等参数，避免混用 ID。所有请求发送到 https://www.aconfig.cn。
+name: zhihu-pro
+description: 知乎（Zhihu）公开内容与用户数据分析 skill，通过 MaxHub API 查询问题、回答、文章、专栏、评论、热榜、搜索和用户画像。适合问答内容研究、KOL 分析、舆情监控、选题挖掘和营销洞察。默认 read-only；agent 应按 recipes 选择问题/回答/文章/用户/搜索链路，正确传递 question_id/answer_id/article_id/url_token 等参数，避免混用 ID。所有请求发送到 https://www.aconfig.cn。
 license: MIT-0
 metadata:
   author: maxhub
-  version: 3.8.0
+  version: 4.0.0
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -58,7 +58,6 @@ metadata:
     - 评论
     - 热榜
     - 搜索
-    - AI搜索
     - 用户画像
     category: data-analysis
     intents:
@@ -76,7 +75,7 @@ metadata:
 
 ## 1. 简介
 
-知乎数据查询工具，通过 MaxHub API 接入中文专业问答与知识社区知乎，覆盖问题回答、专栏文章、评论 / 子评论、热榜推荐、视频列表、用户资料、用户关注 / 粉丝 / 文章 / 收藏 / 话题、综合搜索 + AI 搜索 + 多类目搜索（文章 / 用户 / 话题 / 视频 / 专栏 / 学者 / 盐选 / 电子书）等核心能力。专注服务于知乎内容研究、问答营销、KOL 分析、话题追踪与舆情场景，帮助用户深度挖掘知乎高质量内容与专业用户画像。
+知乎数据查询工具，通过 MaxHub API 接入中文专业问答与知识社区知乎，覆盖问题回答、问题详情、专栏文章、评论 / 子评论、热榜推荐、视频列表、想法（Pin）、AI 搜索（流式）、用户资料、用户关注 / 粉丝 / 文章 / 收藏 / 话题 / 回答 / 收藏夹 / 想法 / 划线、综合搜索 + 多类目搜索（文章 / 用户 / 话题 / 视频 / 专栏 / 学者 / 盐选 / 电子书）等核心能力。专注服务于知乎内容研究、问答营销、KOL 分析、话题追踪与舆情场景，帮助用户深度挖掘知乎高质量内容与专业用户画像。
 
 ## 2. 详细功能
 
@@ -87,6 +86,7 @@ metadata:
 - 查询专栏的推荐位与关联专栏，挖掘同主题优质内容
 - 获取专栏的关注关系与评论开关配置，判断社区互动状态
 - 拉取任意问题下的全部回答，可按热度或时间排序遍历
+- 获取知乎问题详情（标题、描述、关注数、浏览数等元信息）
 
 ### 评论双链路
 
@@ -100,7 +100,21 @@ metadata:
 - 获取首页热门推荐流，捕捉算法分发的爆款内容
 - 拉取知乎视频热门列表，洞察视频化内容的流量分布
 
-### 搜索 13 件套
+### AI 搜索（流式）
+
+- 获取知乎 AI 搜索（新版）结果，支持自然语言提问获取 AI 生成的搜索结果
+- 支持多轮对话模式，通过 session_id 关联上下文
+- 失败时可降级到普通文章搜索（fetch_article_search_v3）
+
+> 注：本端点为  真实提供的流式版本（fetch_ai_search_stream），与早期已移除的异步链路（fetch_ai_search / fetch_ai_search_result）不同。
+
+### 想法（Pin）
+
+- 获取知乎想法（Pin）的完整详情，包含正文、作者、互动数据
+- 拉取想法评论区，还原想法下的讨论氛围
+- 配合用户想法列表（fetch_user_pins）构建用户的想法内容矩阵
+
+### 搜索 11 件套
 
 - 按关键词检索全站文章，定位垂类领域的优质长文
 - 按关键词检索用户，找到对应行业的活跃创作者与专家
@@ -108,19 +122,22 @@ metadata:
 - 检索学者库，定位学术领域的专业作者
 - 获取首页预设搜索词、推荐搜索词、输入联想词，挖掘搜索流量入口
 
-### AI 搜索异步链路
-
-- 向知乎 AI 直答提交问题，触发智能问答任务
-- 支持轮询任务状态，等待 AI 生成完整答复后获取结果
-- 在 AI 检索失败或超时时自动降级到普通文章搜索兜底
-
 ### 用户全景画像
 
 - 读取任意用户的基础资料、签名、认证身份与统计数据
 - 拉取用户的关注列表与粉丝列表，构建社交关系图谱
 - 查看用户发布的全部文章与收藏过的文章
 - 查询用户关注的专栏、问题、收藏夹、话题，识别其兴趣圈层
+- 拉取用户的全部回答列表，可按时间或点赞数排序
+- 获取用户创建的收藏夹列表，挖掘其内容策展偏好
+- 拉取用户发布的想法（Pin）列表，洞察其短内容输出
+- 查看用户的划线列表，了解其阅读标记与内容偏好
 - 拉取知乎给该用户推荐的潜在关注者，扩展账号矩阵研究
+
+### 账号余额查询
+- 查询 MaxHub API 账号剩余额度，支持 `x-api-key` 或 `Authorization: Bearer` 两种认证方式
+- 频率限制：最快每 3 秒调用一次
+- 接口路径：`GET /api/maxhub/balance`
 
 > ### 📋 数据传输与隐私声明（请认真阅读）
 >
@@ -244,17 +261,18 @@ export MAXHUB_API_KEY="ak_xxxx..."
 
 | 用户目标 | 加载文件 | 覆盖范围 |
 |---------|---------|---------|
-| 查文章 / 专栏 / 评论 / 问答 / 热榜 / 视频 | `references/post.md` | 专栏文章、专栏详情、推荐、关系、评论配置、v5 评论、v5 子评论、问题回答、热门推荐、热榜、视频列表（11 端点） |
-| 多类目搜索 / AI 搜索 / 联想 | `references/search.md` | 文章/用户/话题/学者/AI/视频/专栏/盐选/电子书 v3 + 预设/推荐/联想（13 端点） |
-| 查用户 / 关注 / 粉丝 / 收藏 / 话题 | `references/user.md` | 用户资料、关注/粉丝、文章、收藏文章、关注专栏/问题/收藏夹/话题、推荐用户（10 端点） |
+| 查文章 / 专栏 / 评论 / 问答 / 问题详情 / 热榜 / 视频 | `references/post.md` | 专栏文章、专栏详情、推荐、关系、评论配置、v5 评论、v5 子评论、问题回答、问题详情、热门推荐、热榜、视频列表（12 端点） |
+| 多类目搜索 / 联想 | `references/search.md` | 文章/用户/话题/学者/视频/专栏/盐选/电子书 v3 + 预设/推荐/联想（11 端点） |
+| 查用户 / 关注 / 粉丝 / 收藏 / 话题 / 回答 / 想法 / 划线 | `references/user.md` | 用户资料、关注/粉丝、文章、收藏文章、关注专栏/问题/收藏夹/话题、推荐用户、用户回答、用户创建收藏夹、用户想法、用户划线（14 端点） |
+| AI 搜索（流式） | `references/ai.md` | 知乎 AI 搜索新版流式（1 端点） |
+| 查想法（Pin）/ 想法评论 | `references/pin.md` | 想法详情、想法评论区（2 端点） |
 | 跨端点参数查询 / 字段流追溯 | `references/param-mappings.md` | 全局红线 + 端点路由 + 字段流字典 + 错误处理总览 |
-| 路径白名单硬校验 | `references/endpoints_whitelist.yaml` | 34 个端点的硬白名单 + Pre-call 4 步自检协议 |
-| SKILL 版本检查与升级 | `references/update.md` | SkillHub / ClawHub / GitHub 三通道更新 |
+| 路径白名单硬校验 | `references/endpoints_whitelist.yaml` | 41 个端点的硬白名单 + Pre-call 4 步自检协议 |
+| SKILL 版本检查与升级 | `references/update.md` | SkillHub 更新 |
 
 **Step 3 — 构建最小调用计划**
 
 - ✅ 优先使用最少端点完成任务，能用一个端点就不用两个
-- ✅ AI 搜索是**异步链路**：必须 `fetch_ai_search` → 轮询 `fetch_ai_search_result`
 - ❌ 禁止"先 head/tail 试运行"或"先调一个看看"等探索性调用
 
 **Step 4 — 执行并验证**
@@ -272,12 +290,14 @@ export MAXHUB_API_KEY="ak_xxxx..."
 |---------|------|-------|
 | 文章 → 详情 → 评论 | `fetch_column_articles` → `fetch_column_article_detail` → `fetch_comment_v5` | `column_id` → `article_id` → `answer_id` |
 | 评论 → 子评论 | `fetch_comment_v5` → `fetch_sub_comment_v5` | `comment_id` 接力 |
+| 问题详情 → 全部回答 → 子评论 | `web_fetch_question_detail` → `fetch_question_answers` → `fetch_comment_v5` → `fetch_sub_comment_v5` | `question_id` 复用 → `answer_id` → `comment_id` |
 | 问题 → 全部回答 → 子评论 | `fetch_question_answers` → `fetch_comment_v5` → `fetch_sub_comment_v5` | `question_id` → `answer_id` → `comment_id` |
-| 热榜 → 问题回答 → 评论 | `fetch_hot_list` → `fetch_question_answers` → `fetch_comment_v5` | 热榜 → `question_id` → `answer_id` |
+| 热榜 → 问题详情 / 回答 → 评论 | `fetch_hot_list` → `web_fetch_question_detail` / `fetch_question_answers` → `fetch_comment_v5` | 热榜 → `question_id` → `answer_id` |
 | 关键词 → 文章搜索 → 详情 | `fetch_article_search_v3` → `fetch_column_article_detail` | `keyword` → `article_id` |
-| AI 搜索（异步） | `fetch_ai_search` → 轮询 `fetch_ai_search_result` | `message_content` → `message_id` |
-| 用户 → 文章 / 关注 | `fetch_user_info` → `fetch_user_articles` + `fetch_user_followees` + `fetch_user_followers` | `user_url_token` 复用 |
+| 用户 → 文章 / 关注 / 回答 / 想法 | `fetch_user_info` → `fetch_user_articles` + `fetch_user_followees` + `fetch_user_followers` + `web_fetch_user_answers` + `web_fetch_user_pins` | `user_url_token` 复用 |
+| 用户想法 → 想法详情 → 评论 | `web_fetch_user_pins` → `web_fetch_pin_detail` → `web_fetch_pin_comments` | `user_url_token` → `pin_id` 复用 |
 | 用户搜索 → 主页 → 收藏 / 关注话题 | `fetch_user_search_v3` → `fetch_user_info` → `fetch_user_follow_topics` | `keyword` → `user_url_token` |
+| AI 搜索 → 关键词文章搜索 | `web_fetch_ai_search_stream` → `fetch_article_search_v3` | `message_content` 提取关键词 → `keyword` |
 
 #### 防臆造自检清单（强制前置步骤）
 
@@ -290,27 +310,20 @@ export MAXHUB_API_KEY="ak_xxxx..."
 6. 全通过才判定"上游资源不存在"
 
 **收到 400 / 422 时（B）**：
-1. 参数名严格比对（`answer_id` / `question_id` / `article_id` / `column_id` / `user_url_token` / `comment_id` / `message_id` 不可混用）
+1. 参数名严格比对（`answer_id` / `question_id` / `article_id` / `column_id` / `user_url_token` / `comment_id` 不可混用）
 2. 必填项齐全
 3. 类型与格式严格匹配（pattern / enum）
 4. 传参方式正确（GET 用 query / POST 用 body）
 5. 没有 IN 表外的臆造参数
 6. 全通过才按 `message_zh` 排查
 
-#### 异步任务最佳实践（仅适用 fetch_ai_search）
-
-- **轮询间隔**：3–5 秒一次
-- **状态语义**：未返回最终结果即继续轮询
-- **轮询上限**：建议 2 分钟封顶；超时后把 `message_id` 返回用户
-- **推荐**：宿主 Agent 支持子会话时，spawn 子会话专职轮询，主会话保持响应
-
 #### SKILL 版本更新
 
 | 触发条件 | 推荐操作 |
 |---------|---------|
-| 合法路径持续 404 / 410 | `skillhub upgrade maxhub-zhihu`（国内）或 `clawhub upgrade maxhub-zhihu`（国际） |
-| 用户问"版本是多少" | 当前版本 v3.7.2，访问 https://skillhub.cn/skills/maxhub-zhihu |
-| 多端点连续 410 | `skillhub upgrade maxhub-zhihu --force` |
+| 合法路径持续 404 / 410 | `skillhub upgrade zhihu-pro` |
+| 用户问"版本是多少" | 当前版本 v4.0.0，访问 https://skillhub.cn/skills/zhihu-pro |
+| 多端点连续 410 | `skillhub upgrade zhihu-pro --force` |
 | 401 / 402 / 403 | **不是版本问题**，去 https://www.aconfig.cn 处理 |
 
 ### 常用命令速查表
@@ -323,7 +336,7 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | 查回答评论 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/zhihu/web/fetch_comment_v5?answer_id=xxx"` |
 | 查用户主页 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/zhihu/web/fetch_user_info?user_url_token=xxx"` |
 | 文章搜索 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/zhihu/web/fetch_article_search_v3?keyword=AI"` |
-| 检查 SKILL 更新 | `skillhub info maxhub-zhihu` 或 `clawhub info maxhub-zhihu` |
+| 检查 SKILL 更新 | `skillhub info zhihu-pro` |
 
 
 ### 📌 端到端使用示例（agent 快速上手）
@@ -386,14 +399,16 @@ maxhub-zhihu/
 ├── SKILL.md                            # Skill 定义与使用文档（本文件）
 ├── README.md                           # 英文项目说明
 ├── README_CN.md                        # 中文项目说明
-├── _meta.json                          # 版本元信息（version: 3.7.2）
+├── _meta.json                          # 版本元信息（version: 4.0.0）
 └── references/
-    ├── endpoints_whitelist.yaml        # 34 端点路径硬白名单 + Pre-call 4 步自检协议
+    ├── endpoints_whitelist.yaml        # 41 端点路径硬白名单 + Pre-call 4 步自检协议
     ├── param-mappings.md               # 中枢索引（全局红线 + 字段流字典 + 错误处理）
-    ├── post.md                         # 内容域：专栏/文章/评论/问答/热榜/视频（11 端点）
-    ├── search.md                       # 搜索域：文章/用户/话题/学者/AI/视频/专栏/盐选/电子书（13 端点）
-    ├── user.md                         # 用户域：资料/关注/粉丝/文章/收藏/话题（10 端点）
-    └── update.md                       # SKILL 更新机制（SkillHub / ClawHub / GitHub）
+    ├── post.md                         # 内容域：专栏/文章/评论/问答/问题详情/热榜/视频（12 端点）
+    ├── search.md                       # 搜索域：文章/用户/话题/学者/视频/专栏/盐选/电子书（11 端点）
+    ├── user.md                         # 用户域：资料/关注/粉丝/文章/收藏/话题/回答/收藏夹/想法/划线（14 端点）
+    ├── ai.md                           # AI 搜索域：知乎 AI 搜索新版流式（1 端点）
+    ├── pin.md                          # 想法域：想法详情/想法评论（2 端点）
+    └── update.md                       # SKILL 更新机制（SkillHub）
 ```
 
 ### 技术栈
@@ -402,23 +417,24 @@ maxhub-zhihu/
 |------|------|------|
 | 调用方式 | `curl` + Bearer Token | HTTP GET / POST 请求，参数通过 query string 或 body 传递 |
 | 数据接口 | MaxHub API | `https://www.aconfig.cn/api/v1/zhihu/web/*`，通过 `MAXHUB_API_KEY` 鉴权 |
-| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 34 端点的逐字符校验 + 4 步 Pre-call 协议 |
+| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 41 端点的逐字符校验 + 4 步 Pre-call 协议 |
 | 错误处理 | 决策表 + 自检清单 | HTTP 状态码权威定义 + 防臆造自检（A/B 双轨）+ 搜索域降级矩阵 |
 | 输出格式 | JSON Standard MaxHub Response | `{code, message, message_zh, data, cache_url}` |
-| 更新通道 | SkillHub / ClawHub / GitHub | 国内 ⭐⭐⭐ SkillHub（腾讯云 CDN）/ 国际 ⭐⭐⭐ ClawHub / 降级 GitHub |
+| 更新通道 | SkillHub | ⭐⭐⭐ SkillHub（腾讯云 CDN） |
 
 ### API 覆盖范围
 
 | 领域 | 端点数 | Reference 文件 |
 |------|--------|---------------|
-| 内容（Post / Content） | 11 | `post.md` |
-| 搜索（Search） | 13 | `search.md` |
-| 用户（User） | 10 | `user.md` |
-| **合计** | **34** | — |
+| 内容（Post / Content） | 12 | `post.md` |
+| 搜索（Search） | 11 | `search.md` |
+| 用户（User） | 14 | `user.md` |
+| AI 搜索（AI Search） | 1 | `ai.md` |
+| 想法（Pin） | 2 | `pin.md` |
+| **合计** | **41** | — |
 
 ### 关键设计理念
 
 - **防臆造四道闸**：白名单（endpoints_whitelist.yaml）→ 强标记（Full path）→ 禁止规则（Forbidden）→ 错误反馈（STOP）
-- **AI 搜索异步契约**：`fetch_ai_search` + 轮询 `fetch_ai_search_result` + 超时降级到 v3 文章搜索
-- **链式调用图谱**：字段流字典（`article_id` / `answer_id` / `question_id` / `column_id` / `user_url_token` / `comment_id` / `message_id`）+ Chain Recipes + 跨 reference 链路三层联动
+- **链式调用图谱**：字段流字典（`article_id` / `answer_id` / `question_id` / `column_id` / `user_url_token` / `comment_id` / `pin_id`）+ Chain Recipes + 跨 reference 链路三层联动
 - **错误处理契约**：HTTP 状态码权威定义 + 防臆造自检清单（A: 5 步 / B: 6 步）+ 搜索域降级矩阵

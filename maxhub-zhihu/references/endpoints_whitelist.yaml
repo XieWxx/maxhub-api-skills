@@ -6,16 +6,17 @@
 
 
 # ╔══════════════════════════════════════════════════════════════════╗
-# ║  📍 LOADING MAP — 270 lines total. Agent: load by section.  ║
+# ║  📍 LOADING MAP — 313 lines total. Agent: load by section.  ║
 # ║  Use:  sed -n '<from>,<to>p' references/endpoints_whitelist.yaml  ║
 # ╠══════════════════════════════════════════════════════════════════╣
-# ║     22–99     Posts / Content (post.md)                 ( 11 endpoints)
-# ║    100–191    Search (search.md)                        ( 13 endpoints)
-# ║    192–262    Users (user.md)                           ( 10 endpoints)
-# ║    263–269    调用前验证协议                                   (  0 endpoints)
+# ║     22–98     Posts / Content (post.md)                 ( 11 endpoints)
+# ║    100–176    Search (search.md)                        ( 11 endpoints)
+# ║    178–247    Users (user.md)                           ( 10 endpoints)
+# ║    250–305    Web API Additional (ai/pin/post/user)     (  8 endpoints)
+# ║    307–313    调用前验证协议                                   (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
-skill: maxhub-zhihu
-version: "3.7.2"
+skill: zhihu-pro
+version: "4.0.0"
 base_url: https://www.aconfig.cn
 
 endpoints:
@@ -125,20 +126,6 @@ endpoints:
     risk: low
     required: [keyword]
     optional: [offset, limit]
-
-  - id: fetch_ai_search
-    method: GET
-    path: /api/v1/zhihu/web/fetch_ai_search
-    risk: low
-    required: [message_content]
-    optional: []
-
-  - id: fetch_ai_search_result
-    method: GET
-    path: /api/v1/zhihu/web/fetch_ai_search_result
-    risk: low
-    required: [message_id]
-    optional: []
 
   - id: fetch_video_search_v3
     method: GET
@@ -256,6 +243,71 @@ endpoints:
   - id: fetch_recommend_followees
     method: GET
     path: /api/v1/zhihu/web/fetch_recommend_followees
+    risk: low
+    required: []
+    optional: []
+
+  # ========== Web API Additional Endpoints ==========
+  - id: web_fetch_ai_search_stream
+    method: GET
+    path: /api/v1/zhihu/web/fetch_ai_search_stream
+    risk: low
+    required: [message_content]
+    optional: [chat_mode, session_id]
+
+  - id: web_fetch_pin_comments
+    method: GET
+    path: /api/v1/zhihu/web/fetch_pin_comments
+    risk: low
+    required: [pin_id]
+    optional: [order_by, limit, offset]
+
+  - id: web_fetch_pin_detail
+    method: GET
+    path: /api/v1/zhihu/web/fetch_pin_detail
+    risk: low
+    required: [pin_id]
+    optional: []
+
+  - id: web_fetch_question_detail
+    method: GET
+    path: /api/v1/zhihu/web/fetch_question_detail
+    risk: low
+    required: [question_id]
+    optional: []
+
+  - id: web_fetch_user_answers
+    method: GET
+    path: /api/v1/zhihu/web/fetch_user_answers
+    risk: low
+    required: [user_url_token]
+    optional: [offset, limit, sort_type]
+
+  - id: web_fetch_user_collections
+    method: GET
+    path: /api/v1/zhihu/web/fetch_user_collections
+    risk: low
+    required: [user_url_token]
+    optional: [offset, limit]
+
+  - id: web_fetch_user_pins
+    method: GET
+    path: /api/v1/zhihu/web/fetch_user_pins
+    risk: low
+    required: [user_url_token]
+    optional: [offset, limit]
+
+  - id: web_fetch_user_segments
+    method: GET
+    path: /api/v1/zhihu/web/fetch_user_segments
+    risk: low
+    required: [user_url_token]
+    optional: [content_type, offset, limit]
+
+  # ========== MaxHub Meta API ==========
+  - id: maxhub_get_balance
+    method: GET
+    path: /api/maxhub/balance
     risk: low
     required: []
     optional: []

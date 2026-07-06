@@ -1,6 +1,6 @@
 # SKILL 更新机制 / Update Mechanism
 
-Skill: `maxhub-toutiao` · Current version: `3.7.2` · Owner: `maxhub-skills`
+Skill: `toutiao-pro` · Current version: `4.0.0` · Owner: `maxhub-skills`
 
 > 本文件定义本 SKILL 的版本检查与更新流程。
 
@@ -26,34 +26,23 @@ Skill: `maxhub-toutiao` · Current version: `3.7.2` · Owner: `maxhub-skills`
 
 ---
 
-## 3. 通过 ClawHub / SkillHub 更新
+## 3. 通过 SkillHub 更新
 
-### 3.1 ClawHub（国际版主源）
+### 3.1 SkillHub（国内加速镜像）
 ```bash
-clawhub upgrade maxhub-toutiao
+skillhub upgrade toutiao-pro
 ```
-
-### 3.2 SkillHub（国内加速镜像）
-```bash
-skillhub upgrade maxhub-toutiao
-```
-Web 入口：https://skillhub.cn/skills/maxhub-toutiao
-
-### 3.3 GitHub（降级方案）
-```bash
-cd ~/.openclaw/skills/maxhub-toutiao && git pull origin main
-```
-仓库地址：https://github.com/XieWxx/maxhub-api-skills
+Web 入口：https://skillhub.cn/skills/toutiao-pro
 
 ---
 
 ## 4. Agent 推荐对话话术
 
 ### 场景 A：合法路径返回 404
-> "路径 `<path>` 在白名单中合法，但上游返回 404。建议更新：`skillhub upgrade maxhub-toutiao`"
+> "路径 `<path>` 在白名单中合法，但上游返回 404。建议更新：`skillhub upgrade toutiao-pro`"
 
 ### 场景 B：用户询问版本
-> "本 SKILL 当前版本：**v3.7.2**。检查最新版本：`skillhub info maxhub-toutiao`"
+> "本 SKILL 当前版本：**v4.0.0**。检查最新版本：`skillhub info toutiao-pro`"
 
 ---
 
@@ -61,7 +50,7 @@ cd ~/.openclaw/skills/maxhub-toutiao && git pull origin main
 
 ### 更新前
 - 备份本地对 references/ 的自定义修改
-- 记录当前版本号 `3.7.2`
+- 记录当前版本号 `4.0.0`
 
 ### 更新后
 - 重新读取 [`../_meta.json`](../_meta.json) 确认新版本号

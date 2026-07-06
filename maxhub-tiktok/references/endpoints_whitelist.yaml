@@ -28,8 +28,8 @@
 # ║   1208–1341   Tools — Web API (tools.md)                ( 15 endpoints)
 # ║   1342–1349   Pre-call verification protocol            (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
-skill: maxhub-tiktok
-version: "3.7.2"
+skill: tiktok-pro
+version: "4.0.0"
 base_url: https://www.aconfig.cn
 
 endpoints:
@@ -990,35 +990,35 @@ endpoints:
     method: POST
     path: /api/v1/tiktok/creator/get_video_associated_product_list
     risk: low
-    required: [cookie]
+    required: [cookie, item_ids]
     optional: []
 
   - id: get_video_detailed_stats
     method: POST
     path: /api/v1/tiktok/creator/get_video_detailed_stats
     risk: low
-    required: [cookie]
+    required: [cookie, item_id]
     optional: []
 
   - id: get_video_to_product_stats
     method: POST
     path: /api/v1/tiktok/creator/get_video_to_product_stats
     risk: low
-    required: [cookie]
+    required: [cookie, item_id, product_id]
     optional: []
 
   - id: get_product_related_videos
     method: POST
     path: /api/v1/tiktok/creator/get_product_related_videos
     risk: low
-    required: [cookie]
+    required: [cookie, item_id, product_id]
     optional: []
 
   - id: get_video_audience_stats
     method: POST
     path: /api/v1/tiktok/creator/get_video_audience_stats
     risk: low
-    required: [cookie]
+    required: [cookie, item_id]
     optional: []
 
   # ========== Shop — App V3 (shop.md) ==========
@@ -1266,21 +1266,21 @@ endpoints:
     method: POST
     path: /api/v1/tiktok/web/generate_xbogus
     risk: low
-    required: []
+    required: [url, user_agent]
     optional: []
 
   - id: generate_xgnarly
     method: POST
     path: /api/v1/tiktok/web/generate_xgnarly
     risk: low
-    required: []
+    required: [url]
     optional: []
 
   - id: generate_xgnarly_and_xbogus
     method: POST
     path: /api/v1/tiktok/web/generate_xgnarly_and_xbogus
     risk: low
-    required: []
+    required: [url]
     optional: []
 
   - id: generate_x_mssdk_info
@@ -1335,6 +1335,14 @@ endpoints:
     tos_compliance_warning: "may violate platform Terms of Service"
     method: POST
     path: /api/v1/tiktok/app/v3/encrypt_decrypt_login_request
+    risk: low
+    required: []
+    optional: []
+
+  # ========== MaxHub Meta API ==========
+  - id: maxhub_get_balance
+    method: GET
+    path: /api/maxhub/balance
     risk: low
     required: []
     optional: []

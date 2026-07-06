@@ -1,10 +1,9 @@
 # 西瓜视频数据助手
 
-西瓜视频数据查询 Skill，通过 MaxHub API 接入字节跳动旗下中视频平台西瓜视频。覆盖视频详情（v1+v2）、视频播放地址、视频评论列表、视频综合搜索、用户资料、用户作品列表等核心能力，共 **7 个端点**。专注服务西瓜视频内容采集、用户研究、中视频内容分析与跨平台数据对齐场景。
+西瓜视频数据查询 Skill，通过 MaxHub API 接入字节跳动旗下中视频平台西瓜视频。覆盖视频详情（v1+v2）、视频播放地址、视频评论列表、视频综合搜索、用户资料、用户作品列表等核心能力，共 **8 个端点**。专注服务西瓜视频内容采集、用户研究、中视频内容分析与跨平台数据对齐场景。
 
 - 官网：[https://www.aconfig.cn](https://www.aconfig.cn)
 - SkillHub 商店：[https://skillhub.cn/user/user_2a9d366c](https://skillhub.cn/user/user_2a9d366c)
-- 仓库：[https://github.com/XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)
 
 ## 功能
 
@@ -32,7 +31,7 @@
 ## 安装
 
 ```bash
-npx clawhub install maxhub-xigua
+npx skillhub install xigua-pro
 ```
 
 ## 配置

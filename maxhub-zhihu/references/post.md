@@ -3,7 +3,7 @@
 Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_KEY`
 
 ## 本文件覆盖
-专栏文章、文章详情、评论、子评论、问题回答、首页推荐、热榜、视频榜 —— 围绕"内容"的全部读取入口。**article_id / answer_id / question_id 多在本文件首步产出**，是其他链式调用的常见起点。
+专栏文章、文章详情、评论、子评论、问题回答、问题详情、首页推荐、热榜、视频榜 —— 围绕"内容"的全部读取入口。**article_id / answer_id / question_id 多在本文件首步产出**，是其他链式调用的常见起点。
 
 ## 端点索引 (Endpoint Index)
 | ID | 推荐度 | 一句话用途 | Method | Path | Risk |
@@ -16,6 +16,7 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | fetch_comment_v5 | ⭐⭐⭐ 首选 | 用 answer_id 取评论区 | GET | /api/v1/zhihu/web/fetch_comment_v5 | low |
 | fetch_sub_comment_v5 | ⭐⭐ 条件 | 用 comment_id 取子评论 | GET | /api/v1/zhihu/web/fetch_sub_comment_v5 | low |
 | fetch_question_answers | ⭐⭐⭐ 首选 | 用 question_id 取问题回答列表 | GET | /api/v1/zhihu/web/fetch_question_answers | low |
+| web_fetch_question_detail | ⭐⭐ 条件 | 用 question_id 取问题详情 | GET | /api/v1/zhihu/web/fetch_question_detail | low |
 | fetch_hot_recommend | ⭐⭐⭐ 首选 | 取首页推荐（**内容冷启动入口**） | GET | /api/v1/zhihu/web/fetch_hot_recommend | low |
 | fetch_hot_list | ⭐⭐⭐ 首选 | 取首页热榜 | GET | /api/v1/zhihu/web/fetch_hot_list | low |
 | fetch_video_list | ⭐⭐ 条件 | 取首页视频榜 | GET | /api/v1/zhihu/web/fetch_video_list | low |
@@ -27,8 +28,10 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | 专栏文章 → 文章详情 | fetch_column_articles → fetch_column_article_detail | `$.data.data[].id` → `article_id` | 第 2 步失败：返回列表 + "详情暂不可取" |
 | 文章详情 → 互动关系 | fetch_column_article_detail → fetch_column_relationship | `$.data.id` → `article_id` | 第 2 步失败：返回详情 + "互动数据暂不可取" |
 | 文章详情 → 相似专栏 | fetch_column_article_detail → fetch_column_recommend | `$.data.id` → `article_id` | 第 2 步空：返回详情 + "暂无推荐" |
+| 问题详情 → 问题回答 → 评论 | web_fetch_question_detail → fetch_question_answers → fetch_comment_v5 | `question_id` 复用 → `$.data.data[].id` → `answer_id` | 中间步失败：返回已有数据 |
 | 问题 → 回答 → 评论 | fetch_question_answers → fetch_comment_v5 | `$.data.data[].id` → `answer_id` | 中间步失败：返回已有数据 |
 | 评论 → 子评论 | fetch_comment_v5 → fetch_sub_comment_v5 | `$.data.data[].id` → `comment_id` | 第 2 步空：返回已有评论 |
+| 热榜 → 问题详情 | fetch_hot_list → web_fetch_question_detail | `$.data.data[].target.id` → `question_id` | 跨文件链路 |
 | 热榜 → 问题回答 | fetch_hot_list → fetch_question_answers | `$.data.data[].target.id` → `question_id` | 跨文件链路 |
 | 推荐/热榜 → 用户 | fetch_hot_list → user.md fetch_user_info | `$.data.data[].target.author.url_token` → `user_url_token` | 跨文件链路 |
 
@@ -270,3 +273,37 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 |------|------|----------|-------------|------|
 | offset | string | no | default="0" | 偏移量 |
 | limit | string | no | default="12" | 每页数量 |
+
+---
+
+### web_fetch_question_detail — 获取知乎问题详情
+
+**Full path:** `/api/v1/zhihu/web/fetch_question_detail`
+**Method:** GET · **Risk:** low
+
+#### 用途
+获取指定知乎问题的完整详情（问题标题、描述、关注数、浏览数等元信息）。常作为 `fetch_question_answers` 的前置步骤，先看问题元信息再拉回答列表。
+
+> ⚠️ 注意：本端点 id 在白名单中为 `web_fetch_question_detail`（带 `web_` 前缀），调用前需按白名单逐字符核对。
+
+#### 何时使用 / 不使用
+- ✅ 已知 question_id，想查看问题标题、描述、统计数据
+- ✅ 作为 `fetch_question_answers` 的前置：先详情后回答
+- ❌ 想直接拉回答列表 → 用 `fetch_question_answers`
+
+#### 输入 (IN)
+| name | type | required | constraints | 说明 |
+|------|------|----------|-------------|------|
+| question_id | string | yes | — | 问题 ID（可从 fetch_hot_list 或搜索结果获取） |
+
+#### 输出可链式字段 (OUT)
+| 字段 | json_path | 语义 | 下游端点 |
+|------|-----------|------|---------|
+| id | `$.data.id` | 问题 ID（回显） | fetch_question_answers |
+| author.url_token | `$.data.author.url_token` | 提问者标识（如有） | user.md |
+
+#### 错误处理 (ERR)
+| code | 含义 | 行动 | 重试 | 降级/替换 |
+|------|------|------|------|----------|
+| 404 | 问题不存在 | STOP | 0 | — |
+| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 无替代 |

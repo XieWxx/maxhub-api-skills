@@ -1,10 +1,9 @@
 # Twitter/X 数据助手
 
-Twitter/X 数据查询与海外舆情研究 Skill，通过 MaxHub API 接入 Twitter/X 平台。覆盖推文详情、评论（最新/热门）、转推用户列表、搜索时间线、趋势话题、用户资料、用户推文/回复/媒体、关注/粉丝、用户精选推文等全部能力，共 **13 个端点**。专注服务海外舆情监控、Twitter KOL 影响力分析、推文爆款研究、趋势话题追踪等场景。
+Twitter/X 数据查询与海外舆情研究 Skill，通过 MaxHub API 接入 Twitter/X 平台。覆盖推文详情、评论（最新/热门）、转推用户列表、搜索时间线、趋势话题、用户资料、用户推文/回复/媒体、关注/粉丝等全部能力，共 **13 个端点**。专注服务海外舆情监控、Twitter KOL 影响力分析、推文爆款研究、趋势话题追踪等场景。
 
 - 官网：[https://www.aconfig.cn](https://www.aconfig.cn)
 - SkillHub 商店：[https://skillhub.cn/user/user_2a9d366c](https://skillhub.cn/user/user_2a9d366c)
-- 仓库：[https://github.com/XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)
 
 ## 功能
 
@@ -31,13 +30,12 @@ Twitter/X 数据查询与海外舆情研究 Skill，通过 MaxHub API 接入 Twi
 - 完整资料（头像/简介/注册时间/所在地/认证/粉丝关注数）
 - 推文时间线、回复时间线、媒体推文
 - 关注/粉丝列表
-- 精选/置顶高光推文
 - screen_name ↔ rest_id 互通（用户名与数字 ID 双入口）
 
 ## 安装
 
 ```bash
-npx clawhub install maxhub-twitter
+npx skillhub install x-pro
 ```
 
 ## 配置

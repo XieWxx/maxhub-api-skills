@@ -1,10 +1,10 @@
 ---
-name: maxhub-xiaohongshu
-description: 小红书（Xiaohongshu/RED）公开笔记与用户数据分析 skill，通过 MaxHub API 查询笔记详情、评论、用户资料、搜索、话题、商品/种草内容和推荐流。适合品牌种草分析、KOL 画像、内容选题、竞品监控和评论洞察。默认 read-only；agent 应按 recipes 选择笔记/用户/搜索/评论链路，使用 note_id/user_id/keyword 等字段流传参，并避免采集超出授权的个人数据。所有请求发送到 https://www.aconfig.cn。
+name: xiaohongshu-pro
+description: 小红书（Xiaohongshu/RED）公开笔记与用户数据分析 skill，通过 MaxHub API 查询笔记详情、评论、用户资料、搜索、话题、商品/种草内容、推荐流与蒲公英（PGY）创作者商业化数据。适合品牌种草分析、KOL 画像、内容选题、竞品监控、评论洞察与蒲公英博主选号。默认 read-only；PGY 域为 POST 写入式查询（high risk），调用前需用户显式确认；agent 应按 recipes 选择笔记/用户/搜索/评论/PGY 链路，使用 note_id/user_id/keyword/brand_user_id 等字段流传参，并避免采集超出授权的个人数据。所有请求发送到 https://www.aconfig.cn。
 license: MIT-0
 metadata:
   author: maxhub
-  version: 3.8.0
+  version: 4.0.0
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -76,7 +76,7 @@ metadata:
 
 ## 1. 简介
 
-小红书数据查询与种草内容研究工具，通过 MaxHub API 接入小红书（xiaohongshu.com）平台，覆盖笔记详情、评论与子评论、用户资料、用户发布/收藏笔记、综合搜索（笔记/用户/图片/商品/话题）、热榜与首页推荐、商品详情与评价、话题信息与 Feed、创作者灵感等全部能力。专注服务于内容种草研究、商品选品、KOL 数据采集、笔记爆款规律分析等场景，帮助用户快速采集小红书全域数据，提炼可复用的内容创作模板。
+小红书数据查询与种草内容研究工具，通过 MaxHub API 接入小红书（xiaohongshu.com）平台，覆盖笔记详情、评论与子评论、用户资料、用户发布/收藏笔记、综合搜索（笔记/用户/图片/商品/话题）、热榜与首页推荐、商品详情与评价、话题信息与 Feed、创作者灵感、蒲公英（PGY）创作者商业化数据分析等全部能力，共 43 个端点。专注服务于内容种草研究、商品选品、KOL 数据采集、笔记爆款规律分析、蒲公英博主选号与笔记效果评估等场景，帮助用户快速采集小红书全域数据，提炼可复用的内容创作模板。
 
 ## 2. 详细功能
 
@@ -124,6 +124,19 @@ metadata:
 - 拉取话题下的笔记 Feed，绘制话题传播链与参与创作者图谱
 - 拉取创作者灵感中心的最新选题 Feed，获取平台官方推荐的创作选题
 - 拉取创作者灵感中心的热门选题 Feed，识别近期高潜爆款选题方向
+
+### 蒲公英创作者数据分析（PGY）
+- 拉取蒲公英博主列表（选号），按 brand_user_id 与粉丝数区间批量筛候选博主
+- 查询蒲公英博主详情、数据概览、核心数据指标（含 CPE/CPM/互动率等商业化字段）
+- 拉取博主粉丝概览、粉丝画像、粉丝增长历史，分析 KOL 粉丝构成与增长趋势
+- 拉取博主笔记明细列表与笔记转化率（CTR/互动率/收藏率），评估内容效果
+- 查询单篇蒲公英笔记详情，识别广告笔记与合作品牌
+- **POST 写入式查询**：本类端点全部为 `method: POST` + `risk: high` + `write_operation: true`，每次调用消耗蒲公英侧查询额度；调用前 **必须** 显式向用户确认参数与意图；参数通过 JSON body 传递，详见 `references/pgy.md`
+
+### 账号余额查询
+- 查询 MaxHub API 账号剩余额度，支持 `x-api-key` 或 `Authorization: Bearer` 两种认证方式
+- 频率限制：最快每 3 秒调用一次
+- 接口路径：`GET /api/maxhub/balance`
 
 > ### 📋 数据传输与隐私声明（请认真阅读）
 >
@@ -226,8 +239,8 @@ export MAXHUB_API_KEY="ak_xxxx..."
 
 | 规则 | 说明 |
 |------|------|
-| 🔒 只读 | 本技能仅用于数据查询和分析，**不执行写入 / 账户 / 发布操作** |
-| 🚫 禁止臆造路径 | 仅使用 `references/endpoints_whitelist.yaml` 中的端点，**不得自行拼接、改版本号（app_v2/web_v2/web_v3）、加路径段** |
+| 🔒 默认只读 | 非 PGY 域端点（33 个）为 GET 只读；PGY 域 10 个端点为 POST 写入式查询（`write_operation: true`），仅查询蒲公英侧数据，不写入用户账户/发布内容，但调用前必须显式向用户确认 |
+| 🚫 禁止臆造路径 | 仅使用 `references/endpoints_whitelist.yaml` 中的端点，**不得自行拼接、改版本号（app_v2/web_v2/web_v3/pgy）、加路径段** |
 | 📋 数据流向第三方 | 所有请求发送至 `https://www.aconfig.cn`，请使用独立测试账号并定期轮换 API Key |
 | 🔑 凭证保护 | 不暴露 API Key、Cookie、Token 至日志或对话 |
 
@@ -247,12 +260,13 @@ export MAXHUB_API_KEY="ak_xxxx..."
 
 | 用户目标 | 加载文件 | 覆盖范围 |
 |---------|---------|---------|
-| 查笔记 / 评论 / 子评论 | `references/note.md` | 图文/视频笔记详情、评论、子评论（App V2 + Web V2 + Web V3，11 端点） |
-| 查用户 / 主页 / 笔记列表 | `references/user.md` | 用户信息、发布笔记、收藏笔记、主页 Feed（7 端点） |
-| 搜索 / 热榜 / 发现 | `references/search.md` | 笔记/用户/图片/商品/群组搜索、热榜、趋势、首页推荐（13 端点） |
+| 查笔记 / 评论 / 子评论 | `references/note.md` | 图文/视频笔记详情、评论、子评论（App V2 + Web V2 + Web V3，9 端点） |
+| 查用户 / 主页 / 笔记列表 | `references/user.md` | 用户信息、发布笔记、收藏笔记、主页 Feed（6 端点） |
+| 搜索 / 热榜 / 发现 | `references/search.md` | 笔记/用户/图片/商品/群组搜索、热榜（V2 + V3）、趋势、首页推荐（10 端点） |
 | 查商品 / 评价 / 话题 / 灵感 | `references/product.md` | 商品详情、评价、推荐、话题信息、话题 Feed、创作者灵感（8 端点） |
+| 查蒲公英博主 / 选号 / 笔记效果 | `references/pgy.md` | 蒲公英博主列表、详情、核心数据、粉丝画像、笔记明细、转化率、笔记详情（10 端点，全部 POST + high risk） |
 | 跨端点参数查询 / 字段流追溯 | `references/param-mappings.md` | 全局红线 + 端点路由 + 字段流字典 + 错误处理总览 |
-| 路径白名单硬校验 | `references/endpoints_whitelist.yaml` | 37 个端点的硬白名单 + Pre-call 4 步自检协议 |
+| 路径白名单硬校验 | `references/endpoints_whitelist.yaml` | 44 个端点的硬白名单 + Pre-call 4 步自检协议 |
 
 **Step 3 — 构建最小调用计划**
 
@@ -285,7 +299,7 @@ export MAXHUB_API_KEY="ak_xxxx..."
 
 **收到 404 时（A）**：
 1. 路径白名单逐字符比对 → 不在清单中 STOP
-2. Method 比对（全部为 GET）→ 不等 STOP
+2. Method 比对（非 PGY 域为 GET；PGY 域为 POST）→ 不等 STOP
 3. 参数键名比对（`note_id` vs `noteId`、`user_id` vs `userId`）→ 有清单外参数 STOP
 4. 资源 ID 来源溯源 → Agent 编造的 STOP
 5. 全通过才判定"上游资源不存在"
@@ -302,9 +316,9 @@ export MAXHUB_API_KEY="ak_xxxx..."
 
 | 触发条件 | 推荐操作 |
 |---------|---------|
-| 合法路径持续 404 / 410 | `skillhub upgrade maxhub-xiaohongshu`（国内）或 `clawhub upgrade maxhub-xiaohongshu`（国际） |
-| 用户问"版本是多少" | 当前版本 v3.7.2，访问 https://skillhub.cn/skills/maxhub-xiaohongshu |
-| 多端点连续 410 | `skillhub upgrade maxhub-xiaohongshu --force` |
+| 合法路径持续 404 / 410 | `skillhub upgrade xiaohongshu-pro` |
+| 用户问"版本是多少" | 当前版本 v4.0.0，访问 https://skillhub.cn/skills/xiaohongshu-pro |
+| 多端点连续 410 | `skillhub upgrade xiaohongshu-pro --force` |
 | 401 / 402 / 403 | **不是版本问题**，去 https://www.aconfig.cn 处理 |
 
 ### 常用命令速查表
@@ -317,7 +331,7 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | 搜索笔记 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/xiaohongshu/app_v2/search_notes?keyword=咖啡"` |
 | 查商品详情 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/xiaohongshu/app_v2/get_product_detail?sku_id=xxx"` |
 | 查热榜 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/xiaohongshu/web_v2/fetch_hot_list"` |
-| 检查 SKILL 更新 | `skillhub info maxhub-xiaohongshu` 或 `clawhub info maxhub-xiaohongshu` |
+| 检查 SKILL 更新 | `skillhub info xiaohongshu-pro` |
 
 
 ### 📌 端到端使用示例（agent 快速上手）
@@ -380,36 +394,38 @@ maxhub-xiaohongshu/
 ├── SKILL.md                            # Skill 定义与使用文档（本文件）
 ├── README.md                           # 英文项目说明
 ├── README_CN.md                        # 中文项目说明
-├── _meta.json                          # 版本元信息（version: 3.7.2）
+├── _meta.json                          # 版本元信息（version: 4.0.0）
 └── references/
-    ├── endpoints_whitelist.yaml        # 37 端点路径硬白名单 + Pre-call 4 步自检协议
+    ├── endpoints_whitelist.yaml        # 44 端点路径硬白名单 + Pre-call 4 步自检协议
     ├── param-mappings.md               # 中枢索引（全局红线 + 字段流字典 + 错误处理）
-    ├── note.md                         # 笔记域：详情/评论/子评论（App V2 + Web V2 + Web V3，11 端点）
-    ├── user.md                         # 用户域：资料/发布/收藏/主页 Feed（7 端点）
-    ├── search.md                       # 搜索域：笔记/用户/图片/商品/群组/热榜/趋势/首页（13 端点）
-    └── product.md                      # 商品/话题域：商品详情/评价/话题/灵感（8 端点）
+    ├── note.md                         # 笔记域：详情/评论/子评论（App V2 + Web V2 + Web V3，9 端点）
+    ├── user.md                         # 用户域：资料/发布/收藏/主页 Feed（6 端点）
+    ├── search.md                       # 搜索域：笔记/用户/图片/商品/群组/热榜(V2+V3)/趋势/首页（10 端点）
+    ├── product.md                      # 商品/话题域：商品详情/评价/话题/灵感（8 端点）
+    └── pgy.md                          # 蒲公英域：博主列表/详情/核心数据/粉丝画像/笔记明细/转化率/笔记详情（10 端点，全 POST）
 ```
 
 ### 技术栈
 
 | 组件 | 技术 | 说明 |
 |------|------|------|
-| 调用方式 | `curl` + Bearer Token | HTTP GET 请求，参数通过 query string 传递 |
-| 数据接口 | MaxHub API | `https://www.aconfig.cn/api/v1/xiaohongshu/{app_v2\|web_v2\|web_v3}/*`，通过 `MAXHUB_API_KEY` 鉴权 |
-| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 37 端点的逐字符校验 + 4 步 Pre-call 协议 |
+| 调用方式 | `curl` + Bearer Token | HTTP GET 请求（query string 传参）+ POST 请求（JSON body 传参，仅 PGY 域） |
+| 数据接口 | MaxHub API | `https://www.aconfig.cn/api/v1/xiaohongshu/{app_v2\|web_v2\|web_v3\|pgy}/*`，通过 `MAXHUB_API_KEY` 鉴权 |
+| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 44 端点的逐字符校验 + 4 步 Pre-call 协议 |
 | 错误处理 | 决策表 + 自检清单 | HTTP 状态码权威定义 + 防臆造自检（A/B 双轨）+ 重试策略矩阵 |
 | 输出格式 | JSON Standard MaxHub Response | `{code, message, message_zh, data, cache_url}` |
-| 更新通道 | SkillHub / ClawHub / GitHub | 国内 ⭐⭐⭐ SkillHub（腾讯云 CDN）/ 国际 ⭐⭐⭐ ClawHub / 降级 GitHub |
+| 更新通道 | SkillHub | ⭐⭐⭐ SkillHub（腾讯云 CDN） |
 
 ### API 覆盖范围
 
 | 领域 | 端点数 | Reference 文件 |
 |------|--------|---------------|
-| 笔记（Notes） | 11 | `note.md` |
-| 用户（Users） | 7 | `user.md` |
-| 搜索与发现（Search） | 13 | `search.md` |
+| 笔记（Notes） | 9 | `note.md` |
+| 用户（Users） | 6 | `user.md` |
+| 搜索与发现（Search） | 10 | `search.md` |
 | 商品与话题（Product） | 8 | `product.md` |
-| **合计** | **37（去重 1 个白名单内合并端点后对外暴露 37）** | — |
+| 蒲公英创作者数据（PGY） | 10 | `pgy.md` |
+| **合计** | **44** | — |
 
 ### 关键设计理念
 

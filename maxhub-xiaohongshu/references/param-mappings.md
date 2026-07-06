@@ -1,6 +1,6 @@
 # Param & Field Mapping Index / 参数与字段映射索引
 
-Skill: `maxhub-xiaohongshu` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
+Skill: `xiaohongshu-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 > 本文件不重复端点完整说明（详见各 reference 文件），仅承担六个职能：
 > 1. **全局红线 + 不支持能力清单**：防臆造的最强约束
@@ -8,7 +8,7 @@ Skill: `maxhub-xiaohongshu` · Base URL: `https://www.aconfig.cn` · Version: `3
 > 3. **字段流字典**：跨端点链式调用的字段索引
 > 4. **错误处理总览 + 端点替换矩阵**：全 skill 共享的错误策略
 > 5. **路径合法性硬校验**：以 `endpoints_whitelist.yaml` 为唯一可信源
-> 6. **SKILL 更新机制**：版本检查 + SkillHub / ClawHub 更新，详见 [`update.md`](./update.md)
+> 6. **SKILL 更新机制**：版本检查 + SkillHub 更新，详见 [`update.md`](./update.md)
 
 ---
 
@@ -18,8 +18,8 @@ Skill: `maxhub-xiaohongshu` · Base URL: `https://www.aconfig.cn` · Version: `3
 
 1. **路径禁止臆造**：所有路径必须逐字符匹配 [`endpoints_whitelist.yaml`](./endpoints_whitelist.yaml)；不在清单中 → **STOP**，禁止"换一个版本试试"、"改一改路径段试试"、"把 app_v2 改成 web_v2 试探"。
 2. **404 / 400 必须先做防臆造自检**：见 [§ 3.1](#-31-防臆造自检清单404--400-处理前置步骤)，绕过自检直接重试或改路径都属于违反防臆造红线。
-3. **只读 Skill 无写入操作**：本 skill 全部 37 个端点均为 **GET 只读**，不存在写入/删除/修改操作；用户请求写入类操作必须直接告知不支持。
-4. **读取端点 5xx 重试 ≤ 1 次**：所有端点均为只读，5xx 可重试 1 次。
+3. **只读 Skill 无写入操作（PGY 域例外）**：本 skill 33 个端点为 **GET 只读**，PGY 域 10 个端点为 **POST 写入式查询**（`write_operation: true`，仅查询蒲公英侧数据，不写入用户账户/发布内容，但调用前必须显式向用户确认）；用户请求写入/删除/修改账户/发布类操作必须直接告知不支持。
+4. **5xx 重试 ≤ 1 次**：所有端点（含 PGY 域 POST 写入式查询）5xx 可重试 1 次；业务 `code != 0` 不重试。
 5. **找不到能力必须 STOP 并告知用户**：用户请求小红书不支持的能力（见下方"不支持能力清单"）→ 直接告知该 skill 不支持，**禁止**用其他端点拼凑伪造结果。
 6. **替换/降级前必须显式告知用户**：例如"由于 X 失败，已切换到 Y，数据完整度可能下降"；禁止静默降级。
 7. **404 / 410 强制 STOP**：禁止 Agent 自行修改路径段后重试。**自检通过 + 持续 404** 时才建议用户更新 SKILL（详见 [`update.md`](./update.md)）。
@@ -31,7 +31,7 @@ Skill: `maxhub-xiaohongshu` · Base URL: `https://www.aconfig.cn` · Version: `3
 
 ## 0.1 ❌ 本 skill 不支持的能力 (Out of Scope)
 
-> 用户请求以下功能时，**直接告知不支持并 STOP**。**禁止**用现有 37 个端点"拼凑"或"模拟"以下能力：
+> 用户请求以下功能时，**直接告知不支持并 STOP**。**禁止**用现有 43 个端点"拼凑"或"模拟"以下能力：
 
 | 不支持的能力 | 说明 |
 |------------|------|
@@ -78,22 +78,24 @@ Skill: `maxhub-xiaohongshu` · Base URL: `https://www.aconfig.cn` · Version: `3
 
 ## 0.4 📍 endpoints_whitelist.yaml 域内导航 (Loading Map)
 
-> 此 yaml 共 **314 行**。**禁止全文加载**——按下表用 `sed -n` 精确加载所需 domain 段。
+> 此 yaml 共 **372 行**。**禁止全文加载**——按下表用 `sed -n` 精确加载所需 domain 段。
 > Agent 调用前用 `grep '<endpoint_id>' references/endpoints_whitelist.yaml` 一次确认 id 存在即可，无需读完整文件。
 
 | 域 (Domain) | 端点数 | 行号区间 | 加载命令 |
 |------------|-------|---------|---------|
 | `Notes (note.md) — App V2` | 4 | 30–58 | `sed -n '30,58p' references/endpoints_whitelist.yaml` |
 | `Notes (note.md) — Web V2` | 4 | 59–87 | `sed -n '59,87p' references/endpoints_whitelist.yaml` |
-| `Notes (note.md) — Web V3` | 3 | 88–109 | `sed -n '88,109p' references/endpoints_whitelist.yaml` |
-| `Users (user.md) — App V2` | 3 | 110–131 | `sed -n '110,131p' references/endpoints_whitelist.yaml` |
-| `Users (user.md) — Web V2` | 2 | 132–146 | `sed -n '132,146p' references/endpoints_whitelist.yaml` |
-| `Users (user.md) — Web V3` | 2 | 147–161 | `sed -n '147,161p' references/endpoints_whitelist.yaml` |
-| `Search (search.md) — App V2` | 5 | 162–197 | `sed -n '162,197p' references/endpoints_whitelist.yaml` |
-| `Search (search.md) — Web V2` | 1 | 198–205 | `sed -n '198,205p' references/endpoints_whitelist.yaml` |
-| `Search (search.md) — Web V3` | 6 | 206–248 | `sed -n '206,248p' references/endpoints_whitelist.yaml` |
-| `Products & Topics (product.md) — App V2` | 8 | 249–305 | `sed -n '249,305p' references/endpoints_whitelist.yaml` |
-| `Pre-call verification protocol` | 0 | 306–313 | `sed -n '306,313p' references/endpoints_whitelist.yaml` |
+| `Notes (note.md) — Web V3` | 1 | 88–95 | `sed -n '88,95p' references/endpoints_whitelist.yaml` |
+| `Users (user.md) — App V2` | 3 | 96–117 | `sed -n '96,117p' references/endpoints_whitelist.yaml` |
+| `Users (user.md) — Web V2` | 2 | 118–132 | `sed -n '118,132p' references/endpoints_whitelist.yaml` |
+| `Users (user.md) — Web V3` | 1 | 133–147 | `sed -n '133,147p' references/endpoints_whitelist.yaml` |
+| `Search (search.md) — App V2` | 5 | 148–183 | `sed -n '148,183p' references/endpoints_whitelist.yaml` |
+| `Search (search.md) — Web V2` | 1 | 184–191 | `sed -n '184,191p' references/endpoints_whitelist.yaml` |
+| `Search (search.md) — Web V3` | 3 | 192–207 | `sed -n '192,207p' references/endpoints_whitelist.yaml` |
+| `Products & Topics (product.md) — App V2` | 8 | 209–264 | `sed -n '209,264p' references/endpoints_whitelist.yaml` |
+| `PGY API (pgy.md) — 蒲公英创作者数据` | 10 | 266–355 | `sed -n '266,355p' references/endpoints_whitelist.yaml` |
+| `Search (search.md) — Web V3 Hot List` | 1 | 357–363 | `sed -n '357,363p' references/endpoints_whitelist.yaml` |
+| `Pre-call verification protocol` | 0 | 365–372 | `sed -n '365,372p' references/endpoints_whitelist.yaml` |
 
 ## 1. 端点路由索引 (Endpoint Routing Index)
 
@@ -126,6 +128,7 @@ Skill: `maxhub-xiaohongshu` · Base URL: `https://www.aconfig.cn` · Version: `3
 | search_products | 用 keyword 搜索商品（App V2） | search.md | GET | low |
 | search_groups | 用 keyword 搜索群聊（App V2） | search.md | GET | low |
 | fetch_hot_list | 取小红书热榜（Web V2，无参数） | search.md | GET | low |
+| web_v3_fetch_hot_list | 取小红书热榜（Web V3，无参数） | search.md | GET | low |
 | fetch_search_notes | 用 keyword 搜索笔记（Web V3） | search.md | GET | low |
 | fetch_search_users | 用 keyword 搜索用户（Web V3） | search.md | GET | low |
 | fetch_trending | 取热搜词（Web V3，无参数） | search.md | GET | low |
@@ -141,6 +144,17 @@ Skill: `maxhub-xiaohongshu` · Base URL: `https://www.aconfig.cn` · Version: `3
 | get_topic_feed | 用 page_id 取话题笔记列表（App V2） | product.md | GET | low |
 | get_creator_inspiration_feed | 取创作者推荐灵感列表（App V2） | product.md | GET | low |
 | get_creator_hot_inspiration_feed | 取创作者热点灵感列表（App V2） | product.md | GET | low |
+| **pgy.md**（POST + high risk + write_operation，调用前必须显式向用户确认） |||||
+| pgy_get_blogger_core_data | 用 user_id 取蒲公英博主核心数据（CPE/CPM/互动率） | pgy.md | POST | high |
+| pgy_get_blogger_data_summary | 用 user_id 取蒲公英博主数据概览 | pgy.md | POST | high |
+| pgy_get_blogger_detail | 用 user_id 取蒲公英博主详情（标签/报价/合作历史） | pgy.md | POST | high |
+| pgy_get_blogger_fans_history | 用 user_id 取博主粉丝增长历史 | pgy.md | POST | high |
+| pgy_get_blogger_fans_profile | 用 user_id 取博主粉丝画像 | pgy.md | POST | high |
+| pgy_get_blogger_fans_summary | 用 user_id 取博主粉丝概览 | pgy.md | POST | high |
+| pgy_get_blogger_list | 用 brand_user_id 取蒲公英博主列表（选号） | pgy.md | POST | high |
+| pgy_get_blogger_notes | 用 user_id 取博主笔记明细 | pgy.md | POST | high |
+| pgy_get_blogger_notes_rate | 用 user_id 取博主笔记转化率 | pgy.md | POST | high |
+| pgy_get_note_detail | 用 note_id 取蒲公英笔记详情 | pgy.md | POST | high |
 
 ---
 
@@ -158,6 +172,8 @@ Skill: `maxhub-xiaohongshu` · Base URL: `https://www.aconfig.cn` · Version: `3
   - `fetch_home_notes_app` → `$.data.notes[].note_id`
   - `get_topic_feed` → `$.data.notes[].note_id`
   - `fetch_feed_notes` / `fetch_feed_notes_v2` → `$.data.note_id`（回显）
+  - `pgy_get_blogger_notes` → `$.data.notes[].note_id`（PGY 域，POST）
+  - `pgy_get_note_detail` → `$.data.note_id`（PGY 域回显，POST）
 - **可作为输入（IN）**：
   - `get_image_note_detail` / `get_video_note_detail`（与 share_text 二选一）
   - `get_note_comments`（与 share_text 二选一）
@@ -165,6 +181,7 @@ Skill: `maxhub-xiaohongshu` · Base URL: `https://www.aconfig.cn` · Version: `3
   - `fetch_note_comments_web_v2` / `fetch_note_comments_web_v3`（必填）
   - `fetch_note_detail`（必填，需同时传 xsec_token）
   - `get_topic_info`（可选，从笔记跳转话题时传）
+  - `pgy_get_note_detail`（PGY 域必填，POST）
 
 ### `user_id` — 用户 ID（24 位 hex 字符串）
 - **可从这些端点产出（OUT）**：
@@ -174,9 +191,19 @@ Skill: `maxhub-xiaohongshu` · Base URL: `https://www.aconfig.cn` · Version: `3
   - `get_user_info` → `$.data.data.user_id`（回显）
   - `fetch_user_info` / `fetch_user_info_app` → `$.data.user_id`（回显）
   - `get_note_comments` → `$.data.data.comments[].user.user_id`
+  - `pgy_get_blogger_list` → `$.data.list[].user_id`（PGY 域，POST；候选博主 user_id）
+  - `pgy_get_note_detail` → `$.data.user_id`（PGY 域，笔记作者 user_id）
+  - PGY 域博主系端点（`pgy_get_blogger_*`）的 `$.data.user_id` 均回显
 - **可作为输入（IN）**：
   - `get_user_info` / `get_user_posted_notes` / `get_user_faved_notes`（与 share_text 二选一）
   - `fetch_home_notes_app` / `fetch_user_info_app` / `fetch_user_info` / `fetch_user_notes`（必填）
+  - PGY 域博主系端点（`pgy_get_blogger_core_data` / `pgy_get_blogger_data_summary` / `pgy_get_blogger_detail` / `pgy_get_blogger_fans_history` / `pgy_get_blogger_fans_profile` / `pgy_get_blogger_fans_summary` / `pgy_get_blogger_notes` / `pgy_get_blogger_notes_rate`）的 `user_id`（POST 必填；必须是蒲公英注册博主，普通用户可能不在 PGY 库中）
+
+### `brand_user_id` — 品牌账户 ID（PGY 域专用）
+- **可从这些端点产出（OUT）**：
+  - `pgy_get_blogger_detail` → `$.data.brand_user_id`（PGY 域博主关联品牌账户 ID）
+- **可作为输入（IN）**：
+  - `pgy_get_blogger_list`（PGY 域必填，POST；用于品牌方选号拉候选博主列表）
 
 ### `comment_id` / `root_comment_id` — 评论 ID
 - **产出**：
@@ -288,7 +315,8 @@ Skill: `maxhub-xiaohongshu` · Base URL: `https://www.aconfig.cn` · Version: `3
    - string 是否被错传成了 number？数组是否被传成 JSON 字符串？
    - 是否符合 `pattern` / `enum` / `min` / `max` 等 Constraints？
 4. **传参方式正确**
-   - GET 端点：参数应放在 query string，不应放在 request body
+   - GET 端点（非 PGY 域 33 个）：参数应放在 query string，不应放在 request body
+   - POST 端点（PGY 域 10 个）：参数应放在 request body（JSON），不应放在 query string
    - 是否使用了不被该端点支持的 header / cookie？
    - Authorization 头格式是否为 `Bearer $MAXHUB_API_KEY`？
 5. **没有臆造参数**
@@ -331,7 +359,7 @@ Skill: `maxhub-xiaohongshu` · Base URL: `https://www.aconfig.cn` · Version: `3
 > **强约束**：
 > - 替换前必须**显式告知**用户："由于 X 失败，已切换到 Y，数据完整度可能下降"
 > - 替换次数 ≤ 1 次（禁止无限链式替换）
-> - 本 skill 全部为只读端点，无写入操作
+> - 非 PGY 域 33 个端点为 GET 只读；PGY 域 10 个端点为 POST 写入式查询（仅查询蒲公英侧数据，不写入用户账户/发布内容）
 
 | 首选端点 | 替代端点 | 替代条件 | 数据差异 |
 |---------|---------|---------|---------|
@@ -349,7 +377,13 @@ Skill: `maxhub-xiaohongshu` · Base URL: `https://www.aconfig.cn` · Version: `3
 | search_notes | fetch_search_notes（Web V3） | 有 keyword | Web V3 参数更少（无 time_filter/ai_mode 等） |
 | search_users | fetch_search_users（Web V3） | 有 keyword | Web V3 参数更少 |
 | fetch_note_detail | get_image_note_detail / get_video_note_detail（App V2） | 有 note_id 或 share_text | App V2 不需要 xsec_token；需区分图文/视频 |
+| fetch_hot_list | web_v3_fetch_hot_list（Web V3） | 无参数 | V3 版本热榜，字段结构可能略有差异；首选仍为 V2 |
 | fetch_hot_list | fetch_trending（Web V3） | 无参数 | trending 是热搜词，hot_list 是热榜，语义不同 |
+| pgy_get_blogger_core_data | pgy_get_blogger_data_summary（PGY 域内） | 有 user_id | 概览字段较少，无 CPE/CPM 等核心商业化指标 |
+| pgy_get_blogger_notes | get_user_posted_notes（App V2，跨域降级） | 有 user_id 或 share_text | 取小红书原站笔记列表，无 PGY 商业化字段（如广告标记/转化率） |
+| pgy_get_note_detail | get_image_note_detail / get_video_note_detail（App V2，跨域降级） | 有 note_id 或 share_text | 取原站笔记详情，无 PGY 商业化数据（如合作品牌/广告标记） |
+| pgy_get_note_detail | fetch_note_detail（Web V3，跨域降级） | 有 note_id + xsec_token | 取原站笔记详情，需 xsec_token；无 PGY 商业化数据 |
+| pgy_get_blogger_detail | get_user_info（App V2，跨域降级） | 有 user_id 或 share_text | 取原站用户资料，无 PGY 商业化资料（如标签/报价/合作历史） |
 
 ---
 
@@ -360,7 +394,7 @@ Skill: `maxhub-xiaohongshu` · Base URL: `https://www.aconfig.cn` · Version: `3
 
 ---
 
-## 6. SKILL 更新机制（版本检查 + SkillHub / ClawHub 更新）
+## 6. SKILL 更新机制（版本检查 + SkillHub 更新）
 
 > 完整流程见 [`update.md`](./update.md)。本节给出关键索引：
 
@@ -375,11 +409,9 @@ Skill: `maxhub-xiaohongshu` · Base URL: `https://www.aconfig.cn` · Version: `3
 - ❌ 收到 401（鉴权错）、402（余额）、403（权限）、网络/DNS 错——这些**不是** SKILL 版本问题
 - ❌ §3.1(A) 自检**失败**——这是 Agent 臆造路径，不是 SKILL 过时
 
-### 更新通道（按优先级）
-1. **国内首选 ⭐⭐⭐**：`skillhub upgrade maxhub-xiaohongshu`（腾讯云 CDN 加速 + 安全审计）
-   - Web 入口：https://skillhub.cn/skills/maxhub-xiaohongshu
-2. **国际主源 ⭐⭐⭐**：`clawhub upgrade maxhub-xiaohongshu`
-3. **降级方案**：`git pull` 仓库 https://github.com/XieWxx/maxhub-api-skills
+### 更新通道
+1. `skillhub upgrade xiaohongshu-pro`
+   - Web 入口：https://skillhub.cn/skills/xiaohongshu-pro
 
 ### 当前版本
 - 读取 [`../_meta.json`](../_meta.json) 中的 `version` 字段（当前：`3.7.2`）

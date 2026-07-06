@@ -1,10 +1,10 @@
 ---
-name: maxhub-threads
+name: threads-pro
 description: Threads 公开社交内容查询与用户分析 skill，通过 MaxHub API 查询帖子、用户资料、评论、搜索、时间线和相关互动数据。适合海外社媒内容研究、账号画像、话题追踪和互动分析。默认 read-only；agent 应从 recipes 匹配用户意图，按 post_id/user_id/keyword 等字段流链式调用，并避免过度采集个人社交数据。所有请求发送到 https://www.aconfig.cn。
 license: MIT-0
 metadata:
   author: maxhub
-  version: 3.8.0
+  version: 4.0.0
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -105,6 +105,11 @@ Threads 数据查询工具，通过 MaxHub API 接入 Meta 旗下文字社交平
 - 全量列表类查询采用统一的游标翻页机制，多次翻页无需切换不同的分页策略
 - 翻页参数与上一页返回结果直接衔接，链路稳定不易踩到边界异常
 - 支持长程持续采集任务，避免在大批量数据回流时丢页或重复
+
+### 账号余额查询
+- 查询 MaxHub API 账号剩余额度，支持 `x-api-key` 或 `Authorization: Bearer` 两种认证方式
+- 频率限制：最快每 3 秒调用一次
+- 接口路径：`GET /api/maxhub/balance`
 
 > ### 📋 数据传输与隐私声明（请认真阅读）
 >
@@ -231,8 +236,8 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | 查帖子 / 评论 / 搜索内容 | `references/content.md` | 帖子详情（v1+v2）、评论列表、Top/Recent/Profiles 搜索（6 端点） |
 | 查用户 / 帖子 / 转发 / 回复 | `references/user.md` | 用户资料（username + user_id 双入口）、用户帖子、转发、回复（5 端点） |
 | 跨端点参数查询 / 字段流追溯 | `references/param-mappings.md` | 全局红线 + 端点路由 + 字段流字典 + 错误处理总览 |
-| 路径白名单硬校验 | `references/endpoints_whitelist.yaml` | 11 个端点的硬白名单 + Pre-call 4 步自检协议 |
-| SKILL 版本检查与升级 | `references/update.md` | SkillHub / ClawHub / GitHub 三通道更新 |
+| 路径白名单硬校验 | `references/endpoints_whitelist.yaml` | 12 个端点的硬白名单 + Pre-call 4 步自检协议 |
+| SKILL 版本检查与升级 | `references/update.md` | SkillHub 更新 |
 
 **Step 3 — 构建最小调用计划**
 
@@ -289,9 +294,9 @@ export MAXHUB_API_KEY="ak_xxxx..."
 
 | 触发条件 | 推荐操作 |
 |---------|---------|
-| 合法路径持续 404 / 410 | `skillhub upgrade maxhub-threads`（国内）或 `clawhub upgrade maxhub-threads`（国际） |
-| 用户问"版本是多少" | 当前版本 v3.7.2，访问 https://skillhub.cn/skills/maxhub-threads |
-| 多端点连续 410 | `skillhub upgrade maxhub-threads --force` |
+| 合法路径持续 404 / 410 | `skillhub upgrade threads-pro` |
+| 用户问"版本是多少" | 当前版本 v4.0.0，访问 https://skillhub.cn/skills/threads-pro |
+| 多端点连续 410 | `skillhub upgrade threads-pro --force` |
 | 401 / 402 / 403 | **不是版本问题**，去 https://www.aconfig.cn 处理 |
 
 ### 常用命令速查表
@@ -303,7 +308,7 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | 查用户帖子 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/threads/web/fetch_user_posts?user_id=xxx"` |
 | 查帖子详情（URL） | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/threads/web/fetch_post_detail_v2?url=https://www.threads.net/@xxx/post/yyy"` |
 | 关键词搜索热门 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/threads/web/search_top?query=AI"` |
-| 检查 SKILL 更新 | `skillhub info maxhub-threads` 或 `clawhub info maxhub-threads` |
+| 检查 SKILL 更新 | `skillhub info threads-pro` |
 
 
 ### 📌 端到端使用示例（agent 快速上手）
@@ -366,13 +371,13 @@ maxhub-threads/
 ├── SKILL.md                            # Skill 定义与使用文档（本文件）
 ├── README.md                           # 英文项目说明
 ├── README_CN.md                        # 中文项目说明
-├── _meta.json                          # 版本元信息（version: 3.7.2）
+├── _meta.json                          # 版本元信息（version: 4.0.0）
 └── references/
-    ├── endpoints_whitelist.yaml        # 11 端点路径硬白名单 + Pre-call 4 步自检协议
+    ├── endpoints_whitelist.yaml        # 12 端点路径硬白名单 + Pre-call 4 步自检协议
     ├── param-mappings.md               # 中枢索引（全局红线 + 字段流字典 + 错误处理）
     ├── content.md                      # 内容域：帖子详情/评论/搜索（6 端点）
     ├── user.md                         # 用户域：资料/帖子/转发/回复（5 端点）
-    └── update.md                       # SKILL 更新机制（SkillHub / ClawHub / GitHub）
+    └── update.md                       # SKILL 更新机制（SkillHub）
 ```
 
 ### 技术栈
@@ -381,10 +386,10 @@ maxhub-threads/
 |------|------|------|
 | 调用方式 | `curl` + Bearer Token | HTTP GET 请求，参数通过 query string 传递 |
 | 数据接口 | MaxHub API | `https://www.aconfig.cn/api/v1/threads/web/*`，通过 `MAXHUB_API_KEY` 鉴权 |
-| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 11 端点的逐字符校验 + 4 步 Pre-call 协议 |
+| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 12 端点的逐字符校验 + 4 步 Pre-call 协议 |
 | 错误处理 | 决策表 + 自检清单 | HTTP 状态码权威定义 + 防臆造自检（A/B 双轨）+ 端点替换矩阵 |
 | 输出格式 | JSON Standard MaxHub Response | `{code, message, message_zh, data, cache_url}` |
-| 更新通道 | SkillHub / ClawHub / GitHub | 国内 ⭐⭐⭐ SkillHub（腾讯云 CDN）/ 国际 ⭐⭐⭐ ClawHub / 降级 GitHub |
+| 更新通道 | SkillHub | ⭐⭐⭐ SkillHub（腾讯云 CDN） |
 
 ### API 覆盖范围
 
@@ -392,7 +397,7 @@ maxhub-threads/
 |------|--------|---------------|
 | 内容（Content） | 6 | `content.md` |
 | 用户（User） | 5 | `user.md` |
-| **合计** | **11** | — |
+| **合计** | **12** | — |
 
 ### 关键设计理念
 

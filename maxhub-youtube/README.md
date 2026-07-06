@@ -1,10 +1,9 @@
 # YouTube 数据助手
 
-YouTube 数据查询 Skill，通过 MaxHub API 接入 YouTube 平台 Web / Web V2 双版本接口。覆盖视频详情、播放流（Streams）、字幕（Captions）、推荐与趋势、频道资料、频道视频与 Shorts、社区帖子、视频评论与回复、综合搜索与建议词等全部能力，共 **37 个端点**。专注服务 YouTube 内容创作者、跨境短视频研究、频道竞品分析与字幕翻译爬取业务。
+YouTube 数据查询 Skill，通过 MaxHub API 接入 YouTube 平台 Web / Web V2 双版本接口。覆盖视频详情、播放流（Streams）、字幕（Captions）、推荐与趋势、频道资料、频道视频与 Shorts、社区帖子、视频评论与回复、综合搜索与建议词等全部能力，共 **39 个端点**。专注服务 YouTube 内容创作者、跨境短视频研究、频道竞品分析与字幕翻译爬取业务。
 
 - 官网：[https://www.aconfig.cn](https://www.aconfig.cn)
 - SkillHub 商店：[https://skillhub.cn/user/user_2a9d366c](https://skillhub.cn/user/user_2a9d366c)
-- 仓库：[https://github.com/XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)
 
 ## 功能
 
@@ -49,7 +48,7 @@ YouTube 数据查询 Skill，通过 MaxHub API 接入 YouTube 平台 Web / Web V
 ## 安装
 
 ```bash
-npx clawhub install maxhub-youtube
+npx skillhub install youtube-pro
 ```
 
 ## 配置

@@ -1,6 +1,6 @@
 # Param & Field Mapping Index / 参数与字段映射索引
 
-Skill: `maxhub-toutiao` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
+Skill: `toutiao-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 > 本文件不重复端点完整说明（详见各 reference 文件），仅承担六个职能：
 > 1. **全局红线 + 不支持能力清单**：防臆造的最强约束
@@ -179,8 +179,6 @@ Skill: `maxhub-toutiao` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2
 - ❌ 401 / 402 / 403 / 网络错
 
 ### 更新通道
-1. `skillhub upgrade maxhub-toutiao`（国内首选）
-2. `clawhub upgrade maxhub-toutiao`（国际）
-3. `git pull` 仓库 https://github.com/XieWxx/maxhub-api-skills
+1. `skillhub upgrade toutiao-pro`
 
 ### 当前版本：`3.7.2`

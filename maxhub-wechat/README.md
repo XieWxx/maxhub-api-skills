@@ -1,10 +1,9 @@
 # 微信数据助手
 
-微信生态数据查询 Skill，通过 MaxHub API 接入微信公众号（mp.weixin.qq.com）、视频号（Channels）与搜一搜（Search）三端。覆盖文章详情/统计/评论/回复/广告/相关推荐、公众号资料/文章列表/服务、视频号信息/视频详情/评论/分享/直播/合集、跨端搜一搜等全部能力，共 **22 个端点**。专注服务于公众号文章爬取、视频号内容研究、微信生态搜索、账号矩阵分析等场景。
+微信生态数据查询 Skill，通过 MaxHub API 接入微信公众号（mp.weixin.qq.com）、视频号（Channels）与搜一搜（Search）三端。覆盖文章详情/统计/评论/回复/广告/相关推荐、公众号资料/文章列表/服务、视频号信息/视频详情/评论/分享/直播/合集、跨端搜一搜（含视频号视频筛选搜索）等全部能力，共 **24 个端点**。专注服务于公众号文章爬取、视频号内容研究、微信生态搜索、账号矩阵分析等场景。
 
 - 官网：[https://www.aconfig.cn](https://www.aconfig.cn)
 - SkillHub 商店：[https://skillhub.cn/user/user_2a9d366c](https://skillhub.cn/user/user_2a9d366c)
-- 仓库：[https://github.com/XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)
 
 ## 功能
 
@@ -40,14 +39,15 @@
 - 拉取某个视频号账号的历史直播列表，识别直播节奏与开播规律
 - 查询某场直播的完整详情：直播标题、开播时间、回放链接、互动数据
 
-### 微信搜一搜（1 端点）
+### 微信搜一搜（2 端点）
 - 通过搜一搜入口在微信生态内统一检索内容，支持公众号文章与视频号视频两种业务类型切换
 - 一次搜索即可定位候选公众号、候选视频号、候选文章/视频，作为后续画像采集的入口
+- 专用视频号视频搜索端点，支持按时长 / 排序 / 发布时间细粒度筛选，适合精确过滤视频号内容
 
 ## 安装
 
 ```bash
-npx clawhub install maxhub-wechat
+npx skillhub install wechat-pro
 ```
 
 ## 配置

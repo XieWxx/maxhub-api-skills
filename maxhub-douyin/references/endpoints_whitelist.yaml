@@ -7,7 +7,7 @@
 
 
 # ╔══════════════════════════════════════════════════════════════════╗
-# ║  📍 LOADING MAP — 2260 lines total. Agent: load by section.  ║
+# ║  📍 LOADING MAP — 2404 lines total. Agent: load by section.  ║
 # ║  Use:  sed -n '<from>,<to>p' references/endpoints_whitelist.yaml  ║
 # ╠══════════════════════════════════════════════════════════════════╣
 # ║     29–335    App V3 API (video.md / user.md / comments.md / trending.md / tools.md)  ( 39 endpoints)
@@ -19,10 +19,12 @@
 # ║   1570–1942   Index API (content.md)                    ( 44 endpoints)
 # ║   1943–2097   Xingtu API (xingtu.md)                    ( 22 endpoints)
 # ║   2098–2251   Xingtu V2 API (xingtu.md)                 ( 21 endpoints)
-# ║   2252–2259   Pre-call verification protocol            (  0 endpoints)
+# ║   2252–2395   Douplus API (douplus.md)                  ( 16 endpoints)
+# ║   2396–2402   MaxHub Meta API                           (  1 endpoint)
+# ║   2403–2411   Pre-call verification protocol            (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
-skill: maxhub-douyin
-version: "3.7.2"
+skill: douyin-pro
+version: "4.0.0"
 base_url: https://www.aconfig.cn
 
 endpoints:
@@ -416,7 +418,7 @@ endpoints:
     risk: high
     requires_user_confirmation: true
     write_operation: true
-    required: []
+    required: [sec_user_id]
     optional: []
 
   - id: web_fetch_user_collection_videos
@@ -425,7 +427,7 @@ endpoints:
     risk: high
     requires_user_confirmation: true
     write_operation: true
-    required: []
+    required: [cookie]
     optional: []
 
   - id: web_fetch_user_collects
@@ -434,7 +436,7 @@ endpoints:
     risk: high
     requires_user_confirmation: true
     write_operation: true
-    required: []
+    required: [cookie]
     optional: []
 
   - id: web_fetch_user_collects_videos
@@ -755,7 +757,7 @@ endpoints:
     risk: high
     requires_user_confirmation: true
     write_operation: true
-    required: []
+    required: [url, user_agent]
     optional: []
 
   - id: web_generate_a_bogus
@@ -771,7 +773,7 @@ endpoints:
     risk: high
     requires_user_confirmation: true
     write_operation: true
-    required: []
+    required: [url, data, user_agent]
     optional: []
 
   - id: web_get_sec_user_id
@@ -994,7 +996,7 @@ endpoints:
     risk: high
     requires_user_confirmation: true
     write_operation: true
-    required: []
+    required: [keyword]
     optional: []
 
   - id: search_fetch_live_search_v1
@@ -1075,7 +1077,7 @@ endpoints:
     risk: high
     requires_user_confirmation: true
     write_operation: true
-    required: []
+    required: [image_uri]
     optional: []
 
   # ========== Billboard API (trending.md) ==========
@@ -1447,7 +1449,7 @@ endpoints:
     risk: high
     requires_user_confirmation: true
     write_operation: true
-    required: []
+    required: [cookie, ids]
     optional: []
 
   - id: creator_v2_fetch_item_play_source
@@ -1456,7 +1458,7 @@ endpoints:
     risk: high
     requires_user_confirmation: true
     write_operation: true
-    required: []
+    required: [cookie, item_id]
     optional: []
 
   - id: creator_v2_fetch_item_search_keyword
@@ -1465,7 +1467,7 @@ endpoints:
     risk: high
     requires_user_confirmation: true
     write_operation: true
-    required: []
+    required: [cookie, item_id]
     optional: []
 
   - id: creator_v2_fetch_item_watch_trend
@@ -1474,7 +1476,7 @@ endpoints:
     risk: high
     requires_user_confirmation: true
     write_operation: true
-    required: []
+    required: [cookie, item_id]
     optional: []
 
   - id: creator_v2_fetch_item_danmaku_analysis
@@ -1483,7 +1485,7 @@ endpoints:
     risk: high
     requires_user_confirmation: true
     write_operation: true
-    required: []
+    required: [cookie, item_id]
     optional: []
 
   - id: creator_v2_fetch_item_audience_portrait
@@ -1492,7 +1494,7 @@ endpoints:
     risk: high
     requires_user_confirmation: true
     write_operation: true
-    required: []
+    required: [cookie, item_id]
     optional: []
 
   - id: creator_v2_fetch_item_audience_others
@@ -1501,7 +1503,7 @@ endpoints:
     risk: high
     requires_user_confirmation: true
     write_operation: true
-    required: []
+    required: [cookie, item_id]
     optional: []
 
   - id: creator_v2_fetch_item_analysis_involved_vertical
@@ -1510,7 +1512,7 @@ endpoints:
     risk: high
     requires_user_confirmation: true
     write_operation: true
-    required: []
+    required: [cookie, start_date, end_date]
     optional: []
 
   - id: creator_v2_fetch_item_analysis_overview
@@ -1519,7 +1521,7 @@ endpoints:
     risk: high
     requires_user_confirmation: true
     write_operation: true
-    required: []
+    required: [cookie, start_date, end_date, primary_verticals]
     optional: []
 
   - id: creator_v2_fetch_item_analysis_item_performance
@@ -1528,7 +1530,7 @@ endpoints:
     risk: high
     requires_user_confirmation: true
     write_operation: true
-    required: []
+    required: [cookie, start_date, end_date, primary_verticals]
     optional: []
 
   - id: creator_v2_fetch_item_list
@@ -1537,7 +1539,7 @@ endpoints:
     risk: high
     requires_user_confirmation: true
     write_operation: true
-    required: []
+    required: [cookie, start_time, end_time]
     optional: []
 
   - id: creator_v2_fetch_item_list_download
@@ -1546,7 +1548,7 @@ endpoints:
     risk: high
     requires_user_confirmation: true
     write_operation: true
-    required: []
+    required: [cookie, min_cursor, max_cursor]
     optional: []
 
   - id: creator_v2_fetch_live_room_history_list
@@ -1555,7 +1557,7 @@ endpoints:
     risk: high
     requires_user_confirmation: true
     write_operation: true
-    required: []
+    required: [cookie, start_date, end_date]
     optional: []
 
   - id: creator_v2_fetch_author_diagnosis
@@ -1564,7 +1566,7 @@ endpoints:
     risk: high
     requires_user_confirmation: true
     write_operation: true
-    required: []
+    required: [cookie]
     optional: []
 
   # ========== Index API (content.md) ==========
@@ -2181,7 +2183,7 @@ endpoints:
     risk: high
     requires_user_confirmation: true
     write_operation: true
-    required: []
+    required: [author_ids]
     optional: []
 
   - id: xingtu_v2_get_excellent_case_category_list
@@ -2225,7 +2227,7 @@ endpoints:
     risk: high
     requires_user_confirmation: true
     write_operation: true
-    required: []
+    required: [query_start_time, query_end_time]
     optional: []
 
   - id: xingtu_v2_get_ip_activity_detail
@@ -2248,6 +2250,159 @@ endpoints:
     risk: low
     required: []
     optional: [mcn_name, page, limit, order_by]
+
+  # ========== Douplus API (douplus.md) ==========
+  - id: douplus_calculate_cost
+    method: POST
+    path: /api/v1/douyin/douplus/calculate_cost
+    risk: high
+    requires_user_confirmation: true
+    write_operation: true
+    required: [cookie, sec_uid, item_ids]
+    optional: [target_id]
+
+  - id: douplus_fetch_analyse_detail
+    method: POST
+    path: /api/v1/douyin/douplus/fetch_analyse_detail
+    risk: high
+    requires_user_confirmation: true
+    write_operation: true
+    required: [cookie, query]
+    optional: []
+
+  - id: douplus_fetch_analyse_graph
+    method: POST
+    path: /api/v1/douyin/douplus/fetch_analyse_graph
+    risk: high
+    requires_user_confirmation: true
+    write_operation: true
+    required: [cookie, query]
+    optional: []
+
+  - id: douplus_fetch_analyse_overview
+    method: POST
+    path: /api/v1/douyin/douplus/fetch_analyse_overview
+    risk: high
+    requires_user_confirmation: true
+    write_operation: true
+    required: [cookie, query]
+    optional: []
+
+  - id: douplus_fetch_promotable_item_list
+    method: POST
+    path: /api/v1/douyin/douplus/fetch_promotable_item_list
+    risk: high
+    requires_user_confirmation: true
+    write_operation: true
+    required: [sec_uid]
+    optional: [count, target_id, aim_ids]
+
+  - id: douplus_fetch_promoted_accounts
+    method: POST
+    path: /api/v1/douyin/douplus/fetch_promoted_accounts
+    risk: high
+    requires_user_confirmation: true
+    write_operation: true
+    required: [cookie]
+    optional: [limit, cursor]
+
+  - id: douplus_fetch_sec_token
+    method: POST
+    path: /api/v1/douyin/douplus/fetch_sec_token
+    risk: high
+    requires_user_confirmation: true
+    write_operation: true
+    required: [cookie]
+    optional: []
+
+  - id: douplus_fetch_talent_categories
+    method: POST
+    path: /api/v1/douyin/douplus/fetch_talent_categories
+    risk: high
+    requires_user_confirmation: true
+    write_operation: true
+    required: []
+    optional: [cookie]
+
+  - id: douplus_fetch_talents_by_category
+    method: POST
+    path: /api/v1/douyin/douplus/fetch_talents_by_category
+    risk: high
+    requires_user_confirmation: true
+    write_operation: true
+    required: []
+    optional: [cookie, name, page, limit]
+
+  - id: douplus_fetch_user_posts
+    method: POST
+    path: /api/v1/douyin/douplus/fetch_user_posts
+    risk: high
+    requires_user_confirmation: true
+    write_operation: true
+    required: [sec_uid]
+    optional: [cookie, cursor, count]
+
+  - id: douplus_fetch_video_detail
+    method: POST
+    path: /api/v1/douyin/douplus/fetch_video_detail
+    risk: high
+    requires_user_confirmation: true
+    write_operation: true
+    required: [video]
+    optional: [cookie]
+
+  - id: douplus_fetch_video_ranking
+    method: POST
+    path: /api/v1/douyin/douplus/fetch_video_ranking
+    risk: high
+    requires_user_confirmation: true
+    write_operation: true
+    required: []
+    optional: [time_range, tag_id, dim_type, adv_id]
+
+  - id: douplus_search_live_room
+    method: POST
+    path: /api/v1/douyin/douplus/search_live_room
+    risk: high
+    requires_user_confirmation: true
+    write_operation: true
+    required: [keyword]
+    optional: [cookie, cursor, count]
+
+  - id: douplus_search_user
+    method: POST
+    path: /api/v1/douyin/douplus/search_user
+    risk: high
+    requires_user_confirmation: true
+    write_operation: true
+    required: [keyword]
+    optional: [count, cursor]
+
+  - id: douplus_search_user_v2
+    method: POST
+    path: /api/v1/douyin/douplus/search_user_v2
+    risk: high
+    requires_user_confirmation: true
+    write_operation: true
+    required: [keyword]
+    optional: [cookie, cursor, count, scope]
+
+  - id: douplus_search_video
+    method: POST
+    path: /api/v1/douyin/douplus/search_video
+    risk: high
+    requires_user_confirmation: true
+    write_operation: true
+    required: [keyword]
+    optional: [cookie, cursor, count]
+
+  # ========== MaxHub Meta API ==========
+  - id: maxhub_get_balance
+    method: GET
+    path: /api/maxhub/balance
+    risk: low
+    required: []
+    optional: []
 
 # ===== Pre-call verification protocol =====
 # Before EVERY API call, the assistant MUST silently verify:

@@ -16,8 +16,8 @@
 # ║    314–475    Search & Discovery / 搜索与发现 (search.md)    ( 23 endpoints)
 # ║    476–482    调用前校验协议                                   (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
-skill: maxhub-weibo
-version: "3.7.2"
+skill: weibo-pro
+version: "4.0.0"
 base_url: https://www.aconfig.cn
 
 endpoints:
@@ -472,6 +472,14 @@ endpoints:
     risk: low
     required: [query]
     optional: [page]
+
+  # ========== MaxHub Meta API ==========
+  - id: maxhub_get_balance
+    method: GET
+    path: /api/maxhub/balance
+    risk: low
+    required: []
+    optional: []
 
 # ===== 调用前校验协议 =====
 # 每次调用 API 前，Agent 必须静默完成以下校验：

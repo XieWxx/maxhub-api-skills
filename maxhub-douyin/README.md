@@ -1,10 +1,9 @@
 # 抖音数据助手
 
-抖音全场景数据查询 Skill，通过 MaxHub API 接入抖音平台全量公开数据。覆盖视频详情、用户画像、关键词搜索、热搜热榜、创作者后台、星图 KOL 分析、抖音指数、直播数据、评论弹幕等十大领域共 **273 个端点**。专注服务于抖音内容创作者、新媒体运营、星图投放分析师、直播数据团队与品牌竞品研究者。
+抖音全场景数据查询 Skill，通过 MaxHub API 接入抖音平台全量公开数据。覆盖视频详情、用户画像、关键词搜索、热搜热榜、创作者后台、星图 KOL 分析、抖音指数、直播数据、评论弹幕、DOU+ 推广数据分析等十一大领域共 **290 个端点**。专注服务于抖音内容创作者、新媒体运营、星图投放分析师、直播数据团队与品牌竞品研究者。
 
 - 官网：[https://www.aconfig.cn](https://www.aconfig.cn)
 - SkillHub 商店：[https://skillhub.cn/user/user_2a9d366c](https://skillhub.cn/user/user_2a9d366c)
-- 仓库：[https://github.com/XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)
 
 ## 功能
 
@@ -97,10 +96,20 @@
 - 生成抖音短链与视频分享二维码
 - 唤起抖音 App 直跳视频、用户主页、关键词搜索与私信会话
 
+### DOU+ 推广数据分析（16 端点）
+- 预估 DOU+ 投放成本，按目标受众与作品给出预估消耗、曝光、互动等指标
+- 拉取 DOU+ 投放数据概览、明细与趋势图，覆盖账号/视频/直播三类投放维度
+- 获取指定用户可推广的作品列表，含点赞、评论量等指标
+- 查询当前账号投放过的账号列表，构建投放关系图谱
+- 获取 DOU+ POST 请求所需的 sec_token，作为写入类接口的前置步骤
+- 浏览 DOU+ 达人分类，按分类搜索合适的达人
+- 获取用户主页作品、视频详情（支持 ID 或链接）与 DOU+ 视频排行榜
+- 搜索 DOU+ 用户（V1/V2）、视频与直播间，辅助投放选材与受众定位
+
 ## 安装
 
 ```bash
-npx clawhub install maxhub-douyin
+npx skillhub install douyin-pro
 ```
 
 ## 配置
@@ -124,6 +133,7 @@ npx clawhub install maxhub-douyin
 | 评论 | 帮我拉取这个视频的评论，分析情感倾向 |
 | 直播 | 帮我监控这个直播间的在线人数和送礼排行 |
 | 工具 | 帮我生成抖音游客 Cookie |
+| DOU+ 推广 | 帮我预估这条视频投 DOU+ 的成本和曝光 |
 
 ---
 

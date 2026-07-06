@@ -12,10 +12,11 @@
 # ╠══════════════════════════════════════════════════════════════════╣
 # ║     22–57     User (user.md)                            (  5 endpoints)
 # ║     58–135    Content (content.md)                      ( 11 endpoints)
-# ║    136–143    Pre-call verification protocol            (  0 endpoints)
+# ║    136–142    MaxHub Meta API                           (  1 endpoint)
+# ║    143–150    Pre-call verification protocol            (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
-skill: maxhub-lemon8
-version: "3.7.2"
+skill: lemon8
+version: "4.0.0"
 base_url: https://www.aconfig.cn
 
 endpoints:
@@ -131,6 +132,14 @@ endpoints:
     path: /api/v1/lemon8/app/get_item_ids
     risk: low
     required: [share_texts]
+    optional: []
+
+  # ========== MaxHub Meta API ==========
+  - id: maxhub_get_balance
+    method: GET
+    path: /api/maxhub/balance
+    risk: low
+    required: []
     optional: []
 
 # ===== Pre-call verification protocol =====

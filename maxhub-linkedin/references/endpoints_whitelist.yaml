@@ -7,21 +7,22 @@
 
 
 # ╔══════════════════════════════════════════════════════════════════╗
-# ║  📍 LOADING MAP — 639 lines total. Agent: load by section.  ║
+# ║  📍 LOADING MAP — 393 lines total. Agent: load by section.  ║
 # ║  Use:  sed -n '<from>,<to>p' references/endpoints_whitelist.yaml  ║
 # ╠══════════════════════════════════════════════════════════════════╣
 # ║     28–182    Web API — User (user.md)                  ( 22 endpoints)
 # ║    183–239    Web API — Company (company.md)            (  8 endpoints)
 # ║    240–310    Web API — Content (content.md)            ( 10 endpoints)
 # ║    311–325    Web API — Jobs (jobs.md)                  (  2 endpoints)
-# ║    326–487    Web V2 API — User (user.md)               ( 23 endpoints)
-# ║    488–572    Web V2 API — Company (company.md)         ( 12 endpoints)
-# ║    573–615    Web V2 API — Content (content.md)         (  6 endpoints)
-# ║    616–630    Web V2 API — Jobs (jobs.md)               (  2 endpoints)
-# ║    631–638    Pre-call verification protocol            (  0 endpoints)
+# ║    326–340    Web V2 API — User (user.md)               (  2 endpoints)
+# ║    341–355    Web V2 API — Company (company.md)         (  2 endpoints)
+# ║    356–363    Web V2 API — Content (content.md)         (  1 endpoints)
+# ║    364–385    Web V2 API — Jobs (jobs.md)               (  3 endpoints)
+# ║    386–392    MaxHub Meta API                           (  1 endpoint)
+# ║    393–400    Pre-call verification protocol            (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
-skill: maxhub-linkedin
-version: "3.7.2"
+skill: linkedin-pro
+version: "4.0.0"
 base_url: https://www.aconfig.cn
 
 endpoints:
@@ -328,297 +329,45 @@ endpoints:
     method: GET
     path: /api/v1/linkedin/web_v2/get_user_profile
     risk: low
-    required: [username]
-    optional: [include_follower_and_connection, include_experiences, include_skills, include_certifications, include_publications, include_educations, include_volunteers, include_honors, include_interests, include_bio]
+    required: [url]
+    optional: []
 
   - id: v2_get_user_posts
     method: GET
     path: /api/v1/linkedin/web_v2/get_user_posts
     risk: low
-    required: [username]
-    optional: [start, count]
-
-  - id: v2_get_user_comments
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_user_comments
-    risk: low
-    required: [username]
-    optional: [start, count]
-
-  - id: v2_get_user_contact_info
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_user_contact_info
-    risk: low
-    required: [username]
+    required: [url]
     optional: []
-
-  - id: v2_get_user_recommendations
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_user_recommendations
-    risk: low
-    required: [username]
-    optional: [direction]
-
-  - id: v2_get_user_videos
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_user_videos
-    risk: low
-    required: [username]
-    optional: [start, count]
-
-  - id: v2_get_user_images
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_user_images
-    risk: low
-    required: [username]
-    optional: [start, count]
-
-  - id: v2_get_user_bio
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_user_bio
-    risk: low
-    required: [username]
-    optional: []
-
-  - id: v2_get_user_follower_and_connection_count
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_user_follower_and_connection_count
-    risk: low
-    required: [username]
-    optional: []
-
-  - id: v2_get_user_profile_cards
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_user_profile_cards
-    risk: low
-    required: [username]
-    optional: []
-
-  - id: v2_get_user_experiences
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_user_experiences
-    risk: low
-    required: [username]
-    optional: []
-
-  - id: v2_get_user_skills
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_user_skills
-    risk: low
-    required: [username]
-    optional: []
-
-  - id: v2_get_user_educations
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_user_educations
-    risk: low
-    required: [username]
-    optional: []
-
-  - id: v2_get_user_publications
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_user_publications
-    risk: low
-    required: [username]
-    optional: []
-
-  - id: v2_get_user_certifications
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_user_certifications
-    risk: low
-    required: [username]
-    optional: []
-
-  - id: v2_get_user_honors
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_user_honors
-    risk: low
-    required: [username]
-    optional: []
-
-  - id: v2_get_user_interested_groups
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_user_interested_groups
-    risk: low
-    required: [username]
-    optional: [start, count]
-
-  - id: v2_get_user_interested_companies
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_user_interested_companies
-    risk: low
-    required: [username]
-    optional: [start, count]
-
-  - id: v2_get_user_top_card
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_user_top_card
-    risk: low
-    required: [username]
-    optional: []
-
-  - id: v2_get_user_top_card_supplementary
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_user_top_card_supplementary
-    risk: low
-    required: [username]
-    optional: []
-
-  - id: v2_get_user_recent_activity
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_user_recent_activity
-    risk: low
-    required: [username]
-    optional: []
-
-  - id: v2_get_discovery_relevant_to_user
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_discovery_relevant_to_user
-    risk: low
-    required: [username]
-    optional: [count, start, pagination_token]
-
-  - id: v2_search_users
-    method: GET
-    path: /api/v1/linkedin/web_v2/search_users
-    risk: low
-    required: [keywords]
-    optional: [start, count, geo_urn, industry_urn, current_company_urn]
 
   # ========== Web V2 API — Company (company.md) ==========
   - id: v2_get_company_profile
     method: GET
     path: /api/v1/linkedin/web_v2/get_company_profile
     risk: low
-    required: [universal_name]
+    required: [url]
     optional: []
-
-  - id: v2_get_company_employees
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_company_employees
-    risk: low
-    required: [universal_name]
-    optional: [start, count]
 
   - id: v2_get_company_posts
     method: GET
     path: /api/v1/linkedin/web_v2/get_company_posts
     risk: low
-    required: [universal_name]
-    optional: [start, count]
-
-  - id: v2_get_company_jobs
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_company_jobs
-    risk: low
-    required: [universal_name]
-    optional: [start, count]
-
-  - id: v2_get_company_job_count
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_company_job_count
-    risk: low
-    required: [universal_name]
+    required: [url]
     optional: []
-
-  - id: v2_get_company_similar_companies
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_company_similar_companies
-    risk: low
-    required: [universal_name]
-    optional: []
-
-  - id: v2_get_company_competitors
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_company_competitors
-    risk: low
-    required: [universal_name]
-    optional: []
-
-  - id: v2_get_company_stock_quote
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_company_stock_quote
-    risk: low
-    required: [universal_name]
-    optional: []
-
-  - id: v2_get_company_call_to_actions
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_company_call_to_actions
-    risk: low
-    required: [universal_name]
-    optional: []
-
-  - id: v2_get_company_employee_count_ranges
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_company_employee_count_ranges
-    risk: low
-    required: [universal_name]
-    optional: []
-
-  - id: v2_get_company_grouped_locations
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_company_grouped_locations
-    risk: low
-    required: [universal_name]
-    optional: []
-
-  - id: v2_get_discovery_relevant_to_company
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_discovery_relevant_to_company
-    risk: low
-    required: [universal_name]
-    optional: [count, start, pagination_token]
 
   # ========== Web V2 API — Content (content.md) ==========
   - id: v2_get_post_detail
     method: GET
     path: /api/v1/linkedin/web_v2/get_post_detail
     risk: low
-    required: [post_urn]
+    required: [url]
     optional: []
-
-  - id: v2_get_post_detail_by_slug
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_post_detail_by_slug
-    risk: low
-    required: [slug]
-    optional: []
-
-  - id: v2_get_post_comments
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_post_comments
-    risk: low
-    required: [post_urn]
-    optional: [start, count, sort_order]
-
-  - id: v2_get_comment_replies
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_comment_replies
-    risk: low
-    required: [comment_urn]
-    optional: [post_urn, count, pagination_token]
-
-  - id: v2_get_post_reactions
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_post_reactions
-    risk: low
-    required: [post_urn]
-    optional: [reaction_type, start, count]
-
-  - id: v2_get_hashtag_feed
-    method: GET
-    path: /api/v1/linkedin/web_v2/get_hashtag_feed
-    risk: low
-    required: [hashtag]
-    optional: [start, count]
 
   # ========== Web V2 API — Jobs (jobs.md) ==========
   - id: v2_get_job_detail
     method: GET
     path: /api/v1/linkedin/web_v2/get_job_detail
     risk: low
-    required: [job_id]
+    required: [url]
     optional: []
 
   - id: v2_search_jobs
@@ -627,6 +376,21 @@ endpoints:
     risk: low
     required: [keywords]
     optional: [location, start, count]
+
+  - id: v2_search_jobs_by_url
+    method: GET
+    path: /api/v1/linkedin/web_v2/search_jobs_by_url
+    risk: low
+    required: [url]
+    optional: [count]
+
+  # ========== MaxHub Meta API ==========
+  - id: maxhub_get_balance
+    method: GET
+    path: /api/maxhub/balance
+    risk: low
+    required: []
+    optional: []
 
 # ===== Pre-call verification protocol =====
 # Before EVERY API call, the assistant MUST silently verify:

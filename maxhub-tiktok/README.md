@@ -1,10 +1,9 @@
 # TikTok 数据助手
 
-TikTok 海外短视频数据查询与分析 Skill，通过 MaxHub API 接入 TikTok 全平台公开数据。覆盖视频详情、用户画像、搜索趋势、评论直播、广告分析、创作者后台、TikTok Shop 电商、虚假流量分析、签名加密工具等九大领域共 **174 个端点**。专注服务 TikTok 出海创作者、跨境电商运营、海外营销广告优化师与数据分析团队。
+TikTok 海外短视频数据查询与分析 Skill，通过 MaxHub API 接入 TikTok 全平台公开数据。覆盖视频详情、用户画像、搜索趋势、评论直播、广告分析、创作者后台、TikTok Shop 电商、虚假流量分析、签名加密工具等九大领域共 **175 个端点**。专注服务 TikTok 出海创作者、跨境电商运营、海外营销广告优化师与数据分析团队。
 
 - 官网：[https://www.aconfig.cn](https://www.aconfig.cn)
 - SkillHub 商店：[https://skillhub.cn/user/user_2a9d366c](https://skillhub.cn/user/user_2a9d366c)
-- 仓库：[https://github.com/XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)
 
 ## 功能
 
@@ -73,7 +72,7 @@ TikTok 海外短视频数据查询与分析 Skill，通过 MaxHub API 接入 Tik
 ## 安装
 
 ```bash
-npx clawhub install maxhub-tiktok
+npx skillhub install tiktok-pro
 ```
 
 ## 配置

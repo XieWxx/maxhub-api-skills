@@ -1,10 +1,10 @@
 ---
-name: maxhub-tiktok
+name: tiktok-pro
 description: TikTok 数据查询、创作者分析与运营辅助 skill，通过 MaxHub API 查询视频详情、评论、用户资料、搜索、趋势、广告/商店/创作者数据与工具类端点。适合海外短视频选题、账号画像、竞品分析、趋势监控和创作者运营。包含 restricted 高风险能力（播放量变更、私信 deep-link、设备/会话/签名/登录加密辅助等），不属于纯只读 skill；agent 必须优先使用 recipes/atoms，调用 restricted 端点前逐次获得用户明确授权。所有请求发送到 https://www.aconfig.cn。
 license: MIT-0
 metadata:
   author: maxhub
-  version: 3.8.0
+  version: 4.0.0
   openclaw:
     capability: read_write_high_risk
     requires_confirmation:
@@ -168,6 +168,11 @@ TikTok 海外短视频数据查询与分析工具，通过 MaxHub API 接入 Tik
 - 调用 TT 加密算法以及登录请求的加解密
 - 注册 TikTok 设备并拉取 Web 端游客 Cookie
 
+### 账号余额查询
+- 查询 MaxHub API 账号剩余额度，支持 `x-api-key` 或 `Authorization: Bearer` 两种认证方式
+- 频率限制：最快每 3 秒调用一次
+- 接口路径：`GET /api/maxhub/balance`
+
 > ### 📋 数据传输与隐私声明（请认真阅读）
 >
 > 1. **第三方传输**：您提供的所有 ID、关键词、链接、cookie 等参数都会通过 HTTPS 发送到 **`https://www.aconfig.cn`**（MaxHub 数据服务）进行处理。
@@ -301,8 +306,8 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | 数据分析 / 虚假流量 | `references/analytics.md` | 视频指标、虚假流量检测、评论关键词、创作者里程碑（4 端点） |
 | 加密签名 / 指纹 / 工具 | `references/tools.md` | msToken、ttwid、web_id、XBogus / XGnarly 签名、strData 加解密、设备注册、游客 Cookie（15 端点） |
 | 跨端点参数查询 / 字段流追溯 | `references/param-mappings.md` | 全局红线 + 端点路由 + 字段流字典 + 错误处理总览 + 替换矩阵 |
-| 路径白名单硬校验 | `references/endpoints_whitelist.yaml` | 174 个端点的硬白名单 + Pre-call 4 步自检协议 |
-| SKILL 版本检查与升级 | `references/update.md` | SkillHub / ClawHub / GitHub 三通道更新 |
+| 路径白名单硬校验 | `references/endpoints_whitelist.yaml` | 175 个端点的硬白名单 + Pre-call 4 步自检协议 |
+| SKILL 版本检查与升级 | `references/update.md` | SkillHub 更新 |
 
 **Step 3 — 构建最小调用计划**
 
@@ -354,9 +359,9 @@ export MAXHUB_API_KEY="ak_xxxx..."
 
 | 触发条件 | 推荐操作 |
 |---------|---------|
-| 合法路径持续 404 / 410 | `skillhub upgrade maxhub-tiktok`（国内）或 `clawhub upgrade maxhub-tiktok`（国际） |
-| 用户问 "版本是多少" | 当前版本 v3.7.2，访问 https://skillhub.cn/skills/maxhub-tiktok |
-| 多端点连续 410 | `skillhub upgrade maxhub-tiktok --force` |
+| 合法路径持续 404 / 410 | `skillhub upgrade tiktok-pro` |
+| 用户问 "版本是多少" | 当前版本 v4.0.0，访问 https://skillhub.cn/skills/tiktok-pro |
+| 多端点连续 410 | `skillhub upgrade tiktok-pro --force` |
 | 401 / 402 / 403 | **不是版本问题**，去 https://www.aconfig.cn 处理 |
 
 ### 常用命令速查表
@@ -366,8 +371,8 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | 查 API Key | `[ -n "${MAXHUB_API_KEY:-}" ] && echo "ok" \|\| echo "missing"` |
 | 查视频详情 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/tiktok/app/v3/fetch_one_video?aweme_id=xxx"` |
 | 查视频评论 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/tiktok/app/v3/fetch_video_comments?aweme_id=xxx"` |
-| 查商品详情 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/tiktok/shop/fetch_product_detail?product_id=xxx"` |
-| 检查 SKILL 更新 | `skillhub info maxhub-tiktok` 或 `clawhub info maxhub-tiktok` |
+| 查商品详情 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/tiktok/shop/web/fetch_product_detail?product_id=xxx"` |
+| 检查 SKILL 更新 | `skillhub info tiktok-pro` |
 
 
 ### 📌 端到端使用示例（agent 快速上手）
@@ -430,9 +435,9 @@ maxhub-tiktok/
 ├── SKILL.md                            # Skill 定义与使用文档（本文件）
 ├── README.md                           # 英文项目说明
 ├── README_CN.md                        # 中文项目说明
-├── _meta.json                          # 版本元信息（version: 3.7.2）
+├── _meta.json                          # 版本元信息（version: 4.0.0）
 └── references/
-    ├── endpoints_whitelist.yaml        # 174 端点路径硬白名单 + Pre-call 4 步自检协议
+    ├── endpoints_whitelist.yaml        # 175 端点路径硬白名单 + Pre-call 4 步自检协议
     ├── param-mappings.md               # 中枢索引（全局红线 + 字段流字典 + 错误处理 + 替换矩阵）
     ├── video.md                        # 视频域：详情/批量/分享/探索流/Tag/合辑（19 端点）
     ├── user.md                         # 用户域：信息/粉丝/作品/点赞/转发/收藏（34 端点）
@@ -443,7 +448,7 @@ maxhub-tiktok/
     ├── shop.md                         # 电商域：商品/店铺/搜索/分类/热卖（26 端点）
     ├── analytics.md                    # 数据分析域：虚假流量/视频指标/里程碑（4 端点）
     ├── tools.md                        # 工具域：msToken/ttwid/XBogus/strData（15 端点）
-    └── update.md                       # SKILL 更新机制（SkillHub / ClawHub / GitHub）
+    └── update.md                       # SKILL 更新机制（SkillHub）
 ```
 
 ### 技术栈
@@ -452,10 +457,10 @@ maxhub-tiktok/
 |------|------|------|
 | 调用方式 | `curl` + Bearer Token | HTTP GET / POST 请求，参数通过 query string 或 JSON body 传递 |
 | 数据接口 | MaxHub API | `https://www.aconfig.cn/api/v1/tiktok/*`，通过 `MAXHUB_API_KEY` 鉴权 |
-| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 174 端点的逐字符校验 + 4 步 Pre-call 协议 |
+| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 175 端点的逐字符校验 + 4 步 Pre-call 协议 |
 | 错误处理 | 决策表 + 自检清单 | HTTP 状态码权威定义 + 防臆造自检（A/B 双轨）+ 重试策略矩阵 |
 | 输出格式 | JSON Standard MaxHub Response | `{code, message, message_zh, data, cache_url}` |
-| 更新通道 | SkillHub / ClawHub / GitHub | 国内 ⭐⭐⭐ SkillHub（腾讯云 CDN）/ 国际 ⭐⭐⭐ ClawHub / 降级 GitHub |
+| 更新通道 | SkillHub | ⭐⭐⭐ SkillHub（腾讯云 CDN） |
 
 ### API 覆盖范围
 
@@ -470,7 +475,7 @@ maxhub-tiktok/
 | 电商（Shop） | 26 | `shop.md` |
 | 数据分析（Analytics） | 4 | `analytics.md` |
 | 工具（Tools） | 15 | `tools.md` |
-| **合计** | **174** | — |
+| **合计** | **175** | — |
 
 ### 关键设计理念
 

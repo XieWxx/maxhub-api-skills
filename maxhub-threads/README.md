@@ -1,10 +1,9 @@
 # Threads 数据助手
 
-Threads 数据查询 Skill，通过 MaxHub API 接入 Meta 旗下文字社交平台 Threads。覆盖帖子详情、评论、用户资料、用户帖子/转发/回复列表、Top/Recent 搜索、个人主页搜索等核心能力，共 **11 个端点**。专注服务 Threads 内容研究、Meta 社交监控、海外内容创作与跨平台舆情场景。
+Threads 数据查询 Skill，通过 MaxHub API 接入 Meta 旗下文字社交平台 Threads。覆盖帖子详情、评论、用户资料、用户帖子/转发/回复列表、Top/Recent 搜索、个人主页搜索等核心能力，共 **12 个端点**。专注服务 Threads 内容研究、Meta 社交监控、海外内容创作与跨平台舆情场景。
 
 - 官网：[https://www.aconfig.cn](https://www.aconfig.cn)
 - SkillHub 商店：[https://skillhub.cn/user/user_2a9d366c](https://skillhub.cn/user/user_2a9d366c)
-- 仓库：[https://github.com/XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)
 
 ## 功能
 
@@ -31,7 +30,7 @@ Threads 数据查询 Skill，通过 MaxHub API 接入 Meta 旗下文字社交平
 ## 安装
 
 ```bash
-npx clawhub install maxhub-threads
+npx skillhub install threads-pro
 ```
 
 ## 配置

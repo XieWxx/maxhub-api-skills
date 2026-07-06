@@ -4,7 +4,7 @@ description: 皮皮虾（Pipixia）内容数据查询与轻量运营分析 skill
 license: MIT-0
 metadata:
   author: maxhub
-  version: 3.8.0
+  version: 4.0.0
   openclaw:
     capability: read_write_high_risk
     requires_confirmation:
@@ -124,6 +124,11 @@ metadata:
 - 提供单一标记为写入操作的浏览量上报接口，与所有只读查询严格隔离
 - 调用前强制要求用户对参数进行明确确认，杜绝误触发的副作用
 - 对该接口约束更严格的失败重试规则，避免重复写入造成的异常增长
+
+### 账号余额查询
+- 查询 MaxHub API 账号剩余额度，支持 `x-api-key` 或 `Authorization: Bearer` 两种认证方式
+- 频率限制：最快每 3 秒调用一次
+- 接口路径：`GET /api/maxhub/balance`
 
 > ### 📋 数据传输与隐私声明（请认真阅读）
 >
@@ -247,11 +252,11 @@ export MAXHUB_API_KEY="ak_xxxx..."
 
 | 用户目标 | 加载文件 | 覆盖范围 |
 |---------|---------|---------|
-| 查帖子 / 评论 / Feed / 搜索 / Hashtag / 短链 | `references/post.md` | 帖子详情、统计、评论、Home Feed、短剧 Feed、搜索、热搜词、热搜榜、Hashtag、短链、view_count 写入（13 端点） |
+| 查帖子 / 评论 / Feed / 搜索 / Hashtag / 短链 | `references/post.md` | 帖子详情、统计、评论、Home Feed、短剧 Feed、搜索、热搜词、热搜榜、Hashtag、短链、view_count 写入（12 端点） |
 | 查用户 / 作品 / 粉丝 / 关注 | `references/user.md` | 用户资料、作品列表、粉丝、关注（4 端点） |
 | 跨端点参数查询 / 字段流追溯 | `references/param-mappings.md` | 全局红线 + 端点路由 + 字段流字典 + 错误处理总览 |
-| 路径白名单硬校验 | `references/endpoints_whitelist.yaml` | 17 个端点的硬白名单 + Pre-call 4 步自检协议 |
-| SKILL 版本检查与升级 | `references/update.md` | SkillHub / ClawHub / GitHub 三通道更新 |
+| 路径白名单硬校验 | `references/endpoints_whitelist.yaml` | 18 个端点的硬白名单 + Pre-call 4 步自检协议 |
+| SKILL 版本检查与升级 | `references/update.md` | SkillHub 更新 |
 
 **Step 3 — 构建最小调用计划**
 
@@ -300,17 +305,20 @@ export MAXHUB_API_KEY="ak_xxxx..."
 
 #### 写入端点最佳实践（仅适用 fetch_increase_post_view_count）
 
-- **风险等级**：`risk: medium` / `write_operation: true`
-- **调用前**：必须把 `cell_id` 与 `cell_type` 明确告知用户并获得确认
+> 🚨 **RESTRICTED — metric_manipulation**：platform metric fraud — violates platform ToS。默认禁用，仅在用户当次明确授权后调用，且必须告知合规风险。
+
+- **风险等级**：`risk: critical` / `restricted: true` / `write_operation: true` / `risk_category: metric_manipulation`
+- **调用前**：必须把 `cell_id` 与 `cell_type` 明确告知用户，并提示 "此操作可能违反平台 ToS"，获得用户明确确认后才可调用
 - **重试规则**：5xx 失败重试 ≤ 1 次，避免重复增长 view_count 引起异常
+- **禁止场景**：批量 / 自动化遍历 `cell_id` 列表刷量、未获得用户明确确认
 
 #### SKILL 版本更新
 
 | 触发条件 | 推荐操作 |
 |---------|---------|
-| 合法路径持续 404 / 410 | `skillhub upgrade maxhub-pipixia`（国内）或 `clawhub upgrade maxhub-pipixia`（国际） |
-| 用户问"版本是多少" | 当前版本 v3.7.2，访问 https://skillhub.cn/skills/maxhub-pipixia |
-| 多端点连续 410 | `skillhub upgrade maxhub-pipixia --force` |
+| 合法路径持续 404 / 410 | `skillhub upgrade pipixia-pro` |
+| 用户问"版本是多少" | 当前版本 v4.0.0，访问 https://skillhub.cn/skills/pipixia-pro |
+| 多端点连续 410 | `skillhub upgrade pipixia-pro --force` |
 | 401 / 402 / 403 | **不是版本问题**，去 https://www.aconfig.cn 处理 |
 
 ### 常用命令速查表
@@ -322,7 +330,7 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | 查 Home Feed | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/pipixia/app/fetch_home_feed"` |
 | 查热搜榜列表 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/pipixia/app/fetch_hot_search_board_list"` |
 | 查用户作品 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/pipixia/app/fetch_user_post_list?user_id=xxx"` |
-| 检查 SKILL 更新 | `skillhub info maxhub-pipixia` 或 `clawhub info maxhub-pipixia` |
+| 检查 SKILL 更新 | `skillhub info pipixia-pro` |
 
 
 ### 📌 端到端使用示例（agent 快速上手）
@@ -385,13 +393,13 @@ maxhub-pipixia/
 ├── SKILL.md                            # Skill 定义与使用文档（本文件）
 ├── README.md                           # 英文项目说明
 ├── README_CN.md                        # 中文项目说明
-├── _meta.json                          # 版本元信息（version: 3.7.2）
+├── _meta.json                          # 版本元信息（version: 4.0.0）
 └── references/
-    ├── endpoints_whitelist.yaml        # 17 端点路径硬白名单 + Pre-call 4 步自检协议
+    ├── endpoints_whitelist.yaml        # 18 端点路径硬白名单 + Pre-call 4 步自检协议
     ├── param-mappings.md               # 中枢索引（全局红线 + 字段流字典 + 错误处理）
-    ├── post.md                         # 帖子域：详情/统计/评论/Feed/搜索/Hashtag/短链/写入（13 端点）
+    ├── post.md                         # 帖子域：详情/统计/评论/Feed/搜索/Hashtag/短链/写入（12 端点）
     ├── user.md                         # 用户域：资料/作品/粉丝/关注（4 端点）
-    └── update.md                       # SKILL 更新机制（SkillHub / ClawHub / GitHub）
+    └── update.md                       # SKILL 更新机制（SkillHub）
 ```
 
 ### 技术栈
@@ -400,10 +408,10 @@ maxhub-pipixia/
 |------|------|------|
 | 调用方式 | `curl` + Bearer Token | HTTP GET 请求，参数通过 query string 传递 |
 | 数据接口 | MaxHub API | `https://www.aconfig.cn/api/v1/pipixia/app/*`，通过 `MAXHUB_API_KEY` 鉴权 |
-| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 17 端点的逐字符校验 + 4 步 Pre-call 协议 |
+| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 18 端点的逐字符校验 + 4 步 Pre-call 协议 |
 | 错误处理 | 决策表 + 自检清单 | HTTP 状态码权威定义 + 防臆造自检（A/B 双轨）+ 写入端点重试规则 |
 | 输出格式 | JSON Standard MaxHub Response | `{code, message, message_zh, data, cache_url}` |
-| 更新通道 | SkillHub / ClawHub / GitHub | 国内 ⭐⭐⭐ SkillHub（腾讯云 CDN）/ 国际 ⭐⭐⭐ ClawHub / 降级 GitHub |
+| 更新通道 | SkillHub | ⭐⭐⭐ SkillHub（腾讯云 CDN） |
 
 ### API 覆盖范围
 
@@ -411,7 +419,7 @@ maxhub-pipixia/
 |------|--------|---------------|
 | 帖子（Post） | 13 | `post.md` |
 | 用户（User） | 4 | `user.md` |
-| **合计** | **17** | — |
+| **合计** | **18** | — |
 
 ### 关键设计理念
 

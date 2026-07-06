@@ -3,7 +3,7 @@
 Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_KEY`
 
 ## 本文件覆盖
-用户资料、用户推文、用户回复、用户媒体、关注、粉丝、高光推文 —— 围绕"用户"的全部读取入口。**screen_name / rest_id 多在本文件首步产出**（fetch_user_profile 是已知用户名时的链式入口）。
+用户资料、用户推文、用户回复、用户媒体、关注、粉丝 —— 围绕"用户"的全部读取入口。**screen_name / rest_id 多在本文件首步产出**（fetch_user_profile 是已知用户名时的链式入口）。
 
 ## 端点索引 (Endpoint Index)
 | ID | 推荐度 | 一句话用途 | Method | Path | Risk |
@@ -14,7 +14,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | fetch_user_media | 条件 | 用 screen_name 取用户媒体（用户明确要"图片/视频"时用） | GET | /api/v1/twitter/web/fetch_user_media | low |
 | fetch_user_followings | 条件 | 用 screen_name 取关注列表（用户明确要"关注的人"时用） | GET | /api/v1/twitter/web/fetch_user_followings | low |
 | fetch_user_followers | 条件 | 用 screen_name 取粉丝列表（用户明确要"粉丝"时用） | GET | /api/v1/twitter/web/fetch_user_followers | low |
-| fetch_user_highlights_tweets | 条件 | 用 userId 取用户高光推文（用户明确要"高光/精选"时用） | GET | /api/v1/twitter/web/fetch_user_highlights_tweets | low |
 
 ## 链式调用图谱 (Chain Recipes · 本文件内 + 跨文件)
 
@@ -24,7 +23,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | 看用户资料 + 媒体 | fetch_user_profile → fetch_user_media | `$.data.screen_name` → `screen_name` | 第 2 步空数据：返回资料 + "暂无媒体" |
 | 看用户资料 + 回复 | fetch_user_profile → fetch_user_tweet_replies | `$.data.screen_name` → `screen_name` | 第 2 步空数据：返回资料 + "暂无回复" |
 | 看用户社交圈 | fetch_user_profile → fetch_user_followers + fetch_user_followings（可并行） | `$.data.screen_name` → `screen_name` | 任一失败：返回另一份 + 告知缺失 |
-| 看用户高光推文 | fetch_user_profile → fetch_user_highlights_tweets | `$.data.rest_id` → `userId` | 第 2 步空：返回资料 + "无高光推文" |
 | 用户推文 → 推文详情 | fetch_user_post_tweet → 跳到 `content.md` 的 fetch_tweet_detail | `$.data.tweets[].tweet_id` → `tweet_id` | 跨文件链路 |
 | 搜索用户 → 用户主页 | fetch_search_timeline（search_type=People）→ fetch_user_profile | `$.data.users[].screen_name` → `screen_name` | 第 1 步空：STOP，告知用户名未命中 |
 
@@ -33,7 +31,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 - **流入本文件**：`content.md` 的 `fetch_search_timeline`（search_type=People）输出 `$.data.users[].screen_name` → 本文件
 - **流入本文件**：`content.md` 的 `fetch_retweet_user_list` 输出 `$.data.users[].screen_name` → 本文件
 - **流出本文件**：`fetch_user_post_tweet` 的 `$.data.tweets[].tweet_id` → `content.md` 多端点
-- **流出本文件**：`fetch_user_highlights_tweets` 的 `$.data.tweets[].tweet_id` → `content.md` 多端点
 
 ## 错误处理契约 (Error Contract · 本文件全端点共享)
 
@@ -102,7 +99,7 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | 字段 | json_path | 语义 | 下游端点 |
 |------|-----------|------|---------|
 | screen_name | `$.data.screen_name` | 用户名（回显） | 复用于本文件全部 screen_name 系端点 |
-| rest_id | `$.data.rest_id` | 用户数字 ID | fetch_user_highlights_tweets 的 userId 参数 |
+| rest_id | `$.data.rest_id` | 用户数字 ID | 复用于本文件全部 rest_id 系端点 |
 
 #### 错误处理 (ERR · 端点特化)
 | code | 含义 | 行动 | 重试 | 降级/替换 |
@@ -123,7 +120,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 - 已知 screen_name 或 rest_id，想看其推文
 - 链式产出 tweet_id 给 `content.md`
 - 想看用户资料本身 → fetch_user_profile
-- 想看用户高光推文 → fetch_user_highlights_tweets
 
 #### 输入 (IN)
 | name | type | required | constraints | 说明 |
@@ -279,39 +275,3 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 |------|------|------|------|----------|
 | 业务 code≠0 | 隐私设置不可见 | 告知用户该列表不可查看 | 0 | — |
 | 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 无替代 |
-
----
-
-### fetch_user_highlights_tweets — 获取用户高光推文
-
-**Full path:** `/api/v1/twitter/web/fetch_user_highlights_tweets`
-**Method:** GET · **Risk:** low
-
-#### 用途
-获取指定用户的高光推文（精选推文）列表（含分页 cursor）。
-
-#### 何时使用 / 不使用
-- 用户明确要"高光推文"或"精选推文"
-- 想看用户全部推文 → fetch_user_post_tweet
-- 注意：本端点使用 `userId`（即 rest_id，string 类型），不是 screen_name
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| userId | string | yes | — | 用户 ID（即 rest_id 的字符串形式），如 `"44196397"` |
-| count | integer | no | 默认 20 | 返回数量 |
-| cursor | string | no | — | 分页游标，首次请求留空；翻页 cursor 的 JSONPath 为 `$.data.data.user.result.timeline_v2.timeline.instructions.[1].entries.[-1].content.value` |
-
-> **userId 获取方式**：先调用 `fetch_user_profile` 取 `$.data.rest_id`，转为字符串后传入。
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| tweets[].tweet_id | `$.data.tweets[].tweet_id` | 高光推文 ID | content.md 多端点 |
-| cursor | `$.data.cursor` | 下一页游标 | 同端点翻页 |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 404 | 用户不存在 | STOP | 0 | — |
-| 空数据 | 该用户暂无高光推文 | 返回"无高光推文" | 0 | 降级到 `fetch_user_post_tweet`（非精选） |

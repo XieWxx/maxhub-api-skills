@@ -1,6 +1,6 @@
 # Param & Field Mapping Index / 参数与字段映射索引
 
-Skill: `maxhub-twitter` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
+Skill: `x-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 > 本文件不重复端点完整说明（详见各 reference 文件），仅承担六个职能：
 > 1. **全局红线 + 不支持能力清单**：防臆造的最强约束
@@ -8,7 +8,7 @@ Skill: `maxhub-twitter` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2
 > 3. **字段流字典**：跨端点链式调用的字段索引
 > 4. **错误处理总览 + 端点替换矩阵**：全 skill 共享的错误策略
 > 5. **路径合法性硬校验**：以 `endpoints_whitelist.yaml` 为唯一可信源
-> 6. **SKILL 更新机制**：版本检查 + ClawHub / SkillHub 更新，详见 [`update.md`](./update.md)
+> 6. **SKILL 更新机制**：版本检查 + SkillHub 更新，详见 [`update.md`](./update.md)
 
 ---
 
@@ -31,7 +31,7 @@ Skill: `maxhub-twitter` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2
 
 ## 0.1 本 skill 不支持的能力 (Out of Scope)
 
-> 用户请求以下功能时，**直接告知不支持并 STOP**。**禁止**用现有 13 个端点"拼凑"或"模拟"以下能力：
+> 用户请求以下功能时，**直接告知不支持并 STOP**。**禁止**用现有 12 个端点"拼凑"或"模拟"以下能力：
 
 | 不支持的能力 | 说明 |
 |------------|------|
@@ -74,7 +74,7 @@ Skill: `maxhub-twitter` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2
 | 域 (Domain) | 端点数 | 行号区间 | 加载命令 |
 |------------|-------|---------|---------|
 | `推文内容 (content.md)` | 6 | 21–63 | `sed -n '21,63p' references/endpoints_whitelist.yaml` |
-| `用户 (user.md)` | 7 | 64–113 | `sed -n '64,113p' references/endpoints_whitelist.yaml` |
+| `用户 (user.md)` | 6 | 64–113 | `sed -n '64,113p' references/endpoints_whitelist.yaml` |
 | `调用前验证协议` | 0 | 114–120 | `sed -n '114,120p' references/endpoints_whitelist.yaml` |
 
 ## 1. 端点路由索引 (Endpoint Routing Index)
@@ -93,7 +93,6 @@ Skill: `maxhub-twitter` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2
 | fetch_user_media | 用 screen_name 取用户媒体 | user.md | GET | low |
 | fetch_user_followings | 用 screen_name 取关注列表 | user.md | GET | low |
 | fetch_user_followers | 用 screen_name 取粉丝列表 | user.md | GET | low |
-| fetch_user_highlights_tweets | 用 userId 取用户高光推文 | user.md | GET | low |
 
 ---
 
@@ -106,7 +105,6 @@ Skill: `maxhub-twitter` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2
   - `fetch_tweet_detail` → `$.data.tweet_id`（回显）
   - `fetch_search_timeline` → `$.data.tweets[].tweet_id`
   - `fetch_user_post_tweet` → `$.data.tweets[].tweet_id`
-  - `fetch_user_highlights_tweets` → `$.data.tweets[].tweet_id`
 - **可作为输入（IN）**：
   - `fetch_tweet_detail`
   - `fetch_post_comments`
@@ -141,7 +139,6 @@ Skill: `maxhub-twitter` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2
   - `fetch_user_profile`（与 screen_name 二选一，优先级高于 screen_name）
   - `fetch_user_post_tweet`（与 screen_name 二选一）
   - `fetch_user_media`（可选，与 screen_name 配合使用）
-  - `fetch_user_highlights_tweets`（参数名为 `userId`）
 
 ### `cursor` — 分页游标（通用）
 - **产出/输入**：所有支持分页的端点（同端点的下一次调用使用上次响应中的 cursor 值）
@@ -211,7 +208,7 @@ Skill: `maxhub-twitter` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2
    - 实际请求的所有 query/body 键名是否都在该端点的 `required` ∪ `optional` 中？
    - 是否有 Agent 自己加的"看起来合理但清单没列"的参数？→ STOP
 4. **资源 ID 来源溯源**
-   - 请求中的 `tweet_id` / `screen_name` / `rest_id` / `userId` 等是否真实来自之前某个端点的**响应字段**（json_path 可追溯）？
+   - 请求中的 `tweet_id` / `screen_name` / `rest_id` 等是否真实来自之前某个端点的**响应字段**（json_path 可追溯）？
    - 如果是 Agent 自己生成 / 编造的字符串 → STOP，告知用户资源不存在
 5. **若以上全通过** → 才可以判定"上游资源真的不存在"，向用户报告"资源已删除或不存在"，**STOP**（禁止改路径重试）
 
@@ -221,12 +218,12 @@ Skill: `maxhub-twitter` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2
 
 1. **参数名严格比对**
    - 实际请求的所有键名是否**逐字符**等于该端点 IN 表中的 `name`？
-   - 是否有大小写错（`tweetId` vs `tweet_id`）、缩写错（`uid` vs `userId`）、名称错（`user_id` vs `rest_id`）？
+   - 是否有大小写错（`tweetId` vs `tweet_id`）、名称错（`user_id` vs `rest_id`）？
 2. **必填项齐全**
    - 该端点 IN 表中所有标 `yes` 的参数是否都已传？
    - `oneOf(screen_name, rest_id)` 类型是否做到"至少传一个"？
 3. **类型与格式严格匹配**
-   - string 是否被错传成了 number？`rest_id` 是 integer 类型但 `userId` 是 string 类型
+   - string 是否被错传成了 number？如 `rest_id` 是 integer 类型
    - 是否符合 `enum` 约束（如 search_type 只能是 Top/Latest/Media/People/Lists）？
 4. **传参方式正确**
    - GET 端点：参数应放在 query string，不应放在 request body
@@ -278,7 +275,6 @@ Skill: `maxhub-twitter` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2
 | fetch_user_post_tweet | fetch_user_media（仅含媒体推文） | 用户只需要含图片/视频的推文 | 仅返回含媒体的推文 |
 | fetch_user_followings | 无替代 | — | 多数因隐私限制不可见 |
 | fetch_user_followers | 无替代 | — | 同上 |
-| fetch_user_highlights_tweets | fetch_user_post_tweet | 用户接受非高光推文 | 包含全部推文，非精选 |
 | fetch_search_timeline | 无替代 | — | 搜索无替代来源 |
 | fetch_trending | 无替代 | — | 趋势无替代来源 |
 | fetch_retweet_user_list | 无替代 | — | 转推列表无替代来源 |
@@ -293,7 +289,7 @@ Skill: `maxhub-twitter` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2
 
 ---
 
-## 6. SKILL 更新机制（版本检查 + ClawHub / SkillHub 更新）
+## 6. SKILL 更新机制（版本检查 + SkillHub 更新）
 
 > 完整流程见 [`update.md`](./update.md)。本节给出关键索引：
 
@@ -308,11 +304,9 @@ Skill: `maxhub-twitter` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2
 - 收到 401（鉴权错）、402（余额）、403（权限）、网络/DNS 错——这些**不是** SKILL 版本问题
 - §3.1(A) 自检**失败**——这是 Agent 臆造路径，不是 SKILL 过时
 
-### 更新通道（按优先级）
-1. **国内首选**：`skillhub upgrade maxhub-twitter`（腾讯云 CDN 加速 + 安全审计）
-   - Web 入口：https://skillhub.cn/skills/maxhub-twitter
-2. **国际主源**：`clawhub upgrade maxhub-twitter`
-3. **降级方案**：`git pull` 仓库 https://github.com/XieWxx/maxhub-api-skills
+### 更新通道
+1. `skillhub upgrade x-pro`
+   - Web 入口：https://skillhub.cn/skills/x-pro
 
 ### 当前版本
 - 读取 [`../_meta.json`](../_meta.json) 中的 `version` 字段（当前：`3.7.2`）

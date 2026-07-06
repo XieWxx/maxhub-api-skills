@@ -4,7 +4,7 @@ description: Reddit 公开社区数据查询与讨论分析 skill，通过 MaxHu
 license: MIT-0
 metadata:
   author: maxhub
-  version: 3.8.0
+  version: 4.0.0
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -125,6 +125,11 @@ Reddit 数据查询工具，通过 MaxHub API 接入 Reddit 社区平台，覆�
 - 提供 LLM 友好的精简评论数据接口，节省 token 消耗
 - 适合在摘要、问答、主题聚类等大模型场景中直接使用
 - 与全字段批量接口形成互补，用户可按是否做 LLM 处理择优
+
+### 账号余额查询
+- 查询 MaxHub API 账号剩余额度，支持 `x-api-key` 或 `Authorization: Bearer` 两种认证方式
+- 频率限制：最快每 3 秒调用一次
+- 接口路径：`GET /api/maxhub/balance`
 
 > ### 📋 数据传输与隐私声明（请认真阅读）
 >
@@ -254,7 +259,7 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | 查用户 / 帖子 / 评论 / 奖杯 / 活跃社区 | `references/user.md` | 用户资料、活跃 Subreddit、用户帖子、用户评论、奖杯（5 端点） |
 | 搜索 / 自动补全 / 社区亮点 / 热门搜索 | `references/search.md` | 搜索自动补全、动态搜索、社区亮点、热门搜索（4 端点） |
 | 跨端点参数查询 / 字段流追溯 | `references/param-mappings.md` | 全局红线 + 端点路由 + 字段流字典 + 错误处理总览 |
-| 路径白名单硬校验 | `references/endpoints_whitelist.yaml` | 28 端点的硬白名单 + Pre-call 4 步自检协议 |
+| 路径白名单硬校验 | `references/endpoints_whitelist.yaml` | 29 端点的硬白名单 + Pre-call 4 步自检协议 |
 
 **Step 3 — 构建最小调用计划**
 
@@ -314,9 +319,9 @@ export MAXHUB_API_KEY="ak_xxxx..."
 
 | 触发条件 | 推荐操作 |
 |---------|---------|
-| 合法路径持续 404 / 410 | `skillhub upgrade maxhub-reddit`（国内）或 `clawhub upgrade maxhub-reddit`（国际） |
-| 用户问"版本是多少" | 当前版本 v3.7.2，访问 https://skillhub.cn/skills/maxhub-reddit |
-| 多端点连续 410 | `skillhub upgrade maxhub-reddit --force` |
+| 合法路径持续 404 / 410 | `skillhub upgrade reddit-pro` |
+| 用户问"版本是多少" | 当前版本 v4.0.0，访问 https://skillhub.cn/skills/reddit-pro |
+| 多端点连续 410 | `skillhub upgrade reddit-pro --force` |
 | 401 / 402 / 403 | **不是版本问题**，去 https://www.aconfig.cn 处理 |
 
 ### 常用命令速查表
@@ -328,7 +333,7 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | 查帖子评论 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/reddit/app/fetch_post_comments?post_id=xxx"` |
 | 查 Subreddit Feed | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/reddit/app/fetch_subreddit_feed?subreddit_name=AskReddit"` |
 | 查用户资料 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/reddit/app/fetch_user_profile?username=xxx"` |
-| 检查 SKILL 更新 | `skillhub info maxhub-reddit` 或 `clawhub info maxhub-reddit` |
+| 检查 SKILL 更新 | `skillhub info reddit-pro` |
 
 
 ### 📌 端到端使用示例（agent 快速上手）
@@ -391,9 +396,9 @@ maxhub-reddit/
 ├── SKILL.md                            # Skill 定义与使用文档（本文件）
 ├── README.md                           # 英文项目说明
 ├── README_CN.md                        # 中文项目说明
-├── _meta.json                          # 版本元信息（version: 3.7.2）
+├── _meta.json                          # 版本元信息（version: 4.0.0）
 └── references/
-    ├── endpoints_whitelist.yaml        # 28 端点路径硬白名单 + Pre-call 4 步自检协议
+    ├── endpoints_whitelist.yaml        # 29 端点路径硬白名单 + Pre-call 4 步自检协议
     ├── param-mappings.md               # 中枢索引（全局红线 + 字段流字典 + 错误处理）
     ├── content.md                      # 内容域：Feed/帖子/评论/回复/精简数据（13 端点）
     ├── subreddit.md                    # 版块域：信息/样式/设置/Feed/Channels/静音（6 端点）
@@ -407,10 +412,10 @@ maxhub-reddit/
 |------|------|------|
 | 调用方式 | `curl` + Bearer Token | HTTP GET 请求，参数通过 query string 传递 |
 | 数据接口 | MaxHub API | `https://www.aconfig.cn/api/v1/reddit/app/*`，通过 `MAXHUB_API_KEY` 鉴权 |
-| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 28 端点的逐字符校验 + 4 步 Pre-call 协议 |
+| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 29 端点的逐字符校验 + 4 步 Pre-call 协议 |
 | 错误处理 | 决策表 + 自检清单 | HTTP 状态码权威定义 + 防臆造自检（A/B 双轨）+ 端点替换矩阵 |
 | 输出格式 | JSON Standard MaxHub Response | `{code, message, message_zh, data, cache_url}` |
-| 更新通道 | SkillHub / ClawHub / GitHub | 国内 ⭐⭐⭐ SkillHub（腾讯云 CDN）/ 国际 ⭐⭐⭐ ClawHub / 降级 GitHub |
+| 更新通道 | SkillHub | ⭐⭐⭐ SkillHub（腾讯云 CDN） |
 
 ### API 覆盖范围
 
@@ -420,7 +425,7 @@ maxhub-reddit/
 | 版块（Subreddit） | 6 | `subreddit.md` |
 | 用户（User） | 5 | `user.md` |
 | 搜索（Search） | 4 | `search.md` |
-| **合计** | **28** | — |
+| **合计** | **29** | — |
 
 ### 关键设计理念
 

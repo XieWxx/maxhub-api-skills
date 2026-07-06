@@ -1,10 +1,10 @@
 ---
-name: maxhub-youtube
+name: youtube-pro
 description: YouTube 公开视频与频道数据分析 skill，通过 MaxHub API 查询视频详情、评论、字幕、播放/流信息、频道资料、频道视频/Shorts/帖子、搜索、趋势和相关视频。适合海外视频研究、频道画像、字幕语料、评论分析、内容选题和竞品监控。默认 read-only；播放/下载相关信息需遵守版权与平台规则，agent 应优先走 recipes 并按 video_id/channel_id/keyword 字段流链式调用。所有请求发送到 https://www.aconfig.cn。
 license: MIT-0
 metadata:
   author: maxhub
-  version: 3.8.0
+  version: 4.0.0
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -128,6 +128,11 @@ YouTube 数据查询工具，通过 MaxHub API 接入 YouTube 平台 Web / Web V
 - 不同版本字段丰富度各有侧重，可按场景择优
 - 主链路出现异常时支持自动降级到备用版本
 - 部分能力（如字幕、视频流）在两版本之间形成互补
+
+### 账号余额查询
+- 查询 MaxHub API 账号剩余额度，支持 `x-api-key` 或 `Authorization: Bearer` 两种认证方式
+- 频率限制：最快每 3 秒调用一次
+- 接口路径：`GET /api/maxhub/balance`
 
 > ### 📋 数据传输与隐私声明（请认真阅读）
 >
@@ -257,7 +262,7 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | 综合搜索 / Shorts 搜索 / 频道搜索 / 建议词 | `references/search.md` | 综合搜索、Shorts 搜索、频道搜索、搜索建议（7 端点） |
 | 查评论 / 回复 / 帖子详情 / 帖子评论 | `references/comments.md` | 视频评论、评论回复、社区帖子详情与评论回复（5 端点） |
 | 跨端点参数查询 / 字段流追溯 | `references/param-mappings.md` | 全局红线 + 端点路由 + Web/Web V2 字段流字典 + 错误处理总览 |
-| 路径白名单硬校验 | `references/endpoints_whitelist.yaml` | 37 端点的硬白名单 + Pre-call 4 步自检协议 |
+| 路径白名单硬校验 | `references/endpoints_whitelist.yaml` | 39 端点的硬白名单 + Pre-call 4 步自检协议 |
 
 **Step 3 — 构建最小调用计划**
 
@@ -319,9 +324,9 @@ export MAXHUB_API_KEY="ak_xxxx..."
 
 | 触发条件 | 推荐操作 |
 |---------|---------|
-| 合法路径持续 404 / 410 | `skillhub upgrade maxhub-youtube`（国内）或 `clawhub upgrade maxhub-youtube`（国际） |
-| 用户问"版本是多少" | 当前版本 v3.7.2，访问 https://skillhub.cn/skills/maxhub-youtube |
-| 多端点连续 410 | `skillhub upgrade maxhub-youtube --force` |
+| 合法路径持续 404 / 410 | `skillhub upgrade youtube-pro` |
+| 用户问"版本是多少" | 当前版本 v4.0.0，访问 https://skillhub.cn/skills/youtube-pro |
+| 多端点连续 410 | `skillhub upgrade youtube-pro --force` |
 | 401 / 402 / 403 | **不是版本问题**，去 https://www.aconfig.cn 处理 |
 
 ### 常用命令速查表
@@ -333,7 +338,7 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | 查视频字幕（V2） | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/youtube/web_v2/get_video_captions?video_id=xxx&language_code=en"` |
 | 查频道视频（V2） | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/youtube/web_v2/get_channel_videos?channel_id=UCxxx"` |
 | 综合搜索（V2） | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/youtube/web_v2/get_general_search_v2?keyword=xxx"` |
-| 检查 SKILL 更新 | `skillhub info maxhub-youtube` 或 `clawhub info maxhub-youtube` |
+| 检查 SKILL 更新 | `skillhub info youtube-pro` |
 
 
 ### 📌 端到端使用示例（agent 快速上手）
@@ -396,9 +401,9 @@ maxhub-youtube/
 ├── SKILL.md                            # Skill 定义与使用文档（本文件）
 ├── README.md                           # 英文项目说明
 ├── README_CN.md                        # 中文项目说明
-├── _meta.json                          # 版本元信息（version: 3.7.2）
+├── _meta.json                          # 版本元信息（version: 4.0.0）
 └── references/
-    ├── endpoints_whitelist.yaml        # 37 端点路径硬白名单 + Pre-call 4 步自检协议
+    ├── endpoints_whitelist.yaml        # 39 端点路径硬白名单 + Pre-call 4 步自检协议
     ├── param-mappings.md               # 中枢索引（全局红线 + 字段流字典 + 错误处理 + Web/V2 差异）
     ├── video.md                        # 视频域：详情/Streams/Captions/相关/趋势（13 端点）
     ├── channel.md                      # 频道域：信息/视频/Shorts/社区帖/ID互转（12 端点）
@@ -412,10 +417,10 @@ maxhub-youtube/
 |------|------|------|
 | 调用方式 | `curl` + Bearer Token | HTTP GET 请求，参数通过 query string 传递 |
 | 数据接口 | MaxHub API | `https://www.aconfig.cn/api/v1/youtube/{web,web_v2}/*`，通过 `MAXHUB_API_KEY` 鉴权 |
-| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 37 端点的逐字符校验 + 4 步 Pre-call 协议 |
+| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 39 端点的逐字符校验 + 4 步 Pre-call 协议 |
 | 错误处理 | 决策表 + 自检清单 | HTTP 状态码权威定义 + 防臆造自检（A/B 双轨）+ Web↔Web V2 替换矩阵 |
 | 输出格式 | JSON Standard MaxHub Response | `{code, message, message_zh, data, cache_url}` |
-| 更新通道 | SkillHub / ClawHub / GitHub | 国内 ⭐⭐⭐ SkillHub（腾讯云 CDN）/ 国际 ⭐⭐⭐ ClawHub / 降级 GitHub |
+| 更新通道 | SkillHub | ⭐⭐⭐ SkillHub（腾讯云 CDN） |
 
 ### API 覆盖范围
 
@@ -425,7 +430,7 @@ maxhub-youtube/
 | 频道（Channel / Shorts / Community） | 12 | `channel.md` |
 | 搜索（Search / Suggestions） | 7 | `search.md` |
 | 评论（Comments / Post Replies） | 5 | `comments.md` |
-| **合计** | **37** | — |
+| **合计** | **38** | — |
 
 ### 关键设计理念
 

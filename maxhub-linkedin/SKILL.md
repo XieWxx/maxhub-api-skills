@@ -4,7 +4,7 @@ description: LinkedIn 职业社交公开数据查询 skill，通过 MaxHub API �
 license: MIT-0
 metadata:
   author: maxhub
-  version: 3.8.0
+  version: 4.0.0
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -129,6 +129,11 @@ LinkedIn 数据查询工具，通过 MaxHub API 接入领英职业社交平台�
 - 新版接口以稳定的人类可读标识取代易变的内部 ID，降低长期采集中的失效风险
 - 当主推接口字段缺失或暂不可用时，可降级到旧接口兜底完成同等数据采集
 
+### 账号余额查询
+- 查询 MaxHub API 账号剩余额度，支持 `x-api-key` 或 `Authorization: Bearer` 两种认证方式
+- 频率限制：最快每 3 秒调用一次
+- 接口路径：`GET /api/maxhub/balance`
+
 > ### 📋 数据传输与隐私声明（请认真阅读）
 >
 > 1. **第三方传输**：您提供的所有 ID、关键词、链接、cookie 等参数都会通过 HTTPS 发送到 **`https://www.aconfig.cn`**（MaxHub 数据服务）进行处理。
@@ -182,9 +187,9 @@ export MAXHUB_API_KEY="ak_xxxx..."
 |------|-------|---------|-----------|
 | ① 永远先读 | 接到任何请求时 | `SKILL.md` §0.1（不支持清单）+ §4（本节） | ~1K |
 | ② 选择 recipe | 用户语义清晰时 | `references/recipes/_index.md`（仅索引） | ~1.5K |
-| ③ 加载 recipe 详情 | 匹配到具体 recipe 时 | `references/recipes/<domain>.md` 的对应段落 | ~500/段 |
+| ③ 加载 recipe 详情 | 匹配到具体 recipe 时 | `references/recipes/<domain>.md` 的对应段落 | ~510/段 |
 | ④ 加载端点详情 | 自定义链路或参数不明时 | `references/<domain>.md` 单文件 | ~3K |
-| ⑤ 路径白名单校验 | 调用前 | `grep '<endpoint_id>' references/endpoints_whitelist.yaml`（**禁止整体读**） | ~50 行 |
+| ⑤ 路径白名单校验 | 调用前 | `grep '<endpoint_id>' references/endpoints_whitelist.yaml`（**禁止整体读**） | ~51 行 |
 | ⑥ 跨端点字段路由 | 链式调用时 | `references/param-mappings.md` § 字段流字典 | ~1K |
 
 #### 2️⃣ Recipe 匹配规则（核心）
@@ -256,8 +261,8 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | 查帖子 / 评论 / 反馈 / Hashtag / 广告 | `references/content.md` | 帖子详情、评论、回复、Reactions、Reposts、群组帖子、Hashtag Feed、广告库（Web + V2 双版本） |
 | 查岗位 / 搜索职位 | `references/jobs.md` | 岗位详情、岗位搜索（Web + V2 双版本） |
 | 跨端点参数查询 / 字段流追溯 | `references/param-mappings.md` | 全局红线 + 端点路由 + 字段流字典 + 错误处理总览 + Web↔V2 替换矩阵 |
-| 路径白名单硬校验 | `references/endpoints_whitelist.yaml` | 85 个端点的硬白名单 + Pre-call 4 步自检协议 |
-| SKILL 版本检查与升级 | `references/update.md` | SkillHub / ClawHub / GitHub 三通道更新 |
+| 路径白名单硬校验 | `references/endpoints_whitelist.yaml` | 51 个端点的硬白名单 + Pre-call 4 步自检协议 |
+| SKILL 版本检查与升级 | `references/update.md` | SkillHub 更新 |
 
 **Step 3 — 构建最小调用计划**
 
@@ -269,7 +274,7 @@ export MAXHUB_API_KEY="ak_xxxx..."
 
 - 调用前比对 `endpoints_whitelist.yaml` 完成 4 步 Pre-call 自检（路径 → method → 必填 → 写入确认）
 - 收到 **404** → 必须先做防路径臆造自检（5 步），尤其确认 `web` vs `web_v2` 段是否写错
-- 收到 **400 / 422** → 必须先做防参数臆造自检（6 步），重点检查 `urn` / `username` / `universal_name` 是否混用
+- 收到 **400 / 422** → 必须先做防参数臆造自检（6 步），重点检查 V2 的 `url` 与 V1 的 `urn` / `username` 是否混用
 - 收到 **业务 code != 0** → 读 `message_zh` 报告用户，**不重试**
 
 ### 高级使用
@@ -278,13 +283,10 @@ export MAXHUB_API_KEY="ak_xxxx..."
 
 | 用户场景 | 链路 | 字段流 |
 |---------|------|-------|
-| 用户名 → 资料 → 帖子 | `v2_search_users` → `v2_get_user_profile` → `v2_get_user_posts` | `keywords` → `username` 接力 |
-| 用户主页 → 经历 → 技能 | `v2_get_user_profile` → `v2_get_user_experiences` → `v2_get_user_skills` | `username` 复用 |
-| 公司 → 员工 → 岗位 | `v2_get_company_profile` → `v2_get_company_employees` → `v2_get_company_jobs` | `universal_name` 复用 |
-| 公司 → 竞品 → 相似公司 | `v2_get_company_profile` → `v2_get_company_competitors` → `v2_get_company_similar_companies` | `universal_name` 复用 |
-| 岗位搜索 → 详情 → 公司 | `v2_search_jobs` → `v2_get_job_detail` → `v2_get_company_profile` | `keywords` → `job_id` → `universal_name` |
-| 帖子 → 评论 → 回复 | `v2_get_post_detail` → `v2_get_post_comments` → `v2_get_comment_replies` | `post_urn` → `comment_urn` 接力 |
-| Hashtag → Feed → 帖子详情 | `v2_get_hashtag_feed` → `v2_get_post_detail` | `hashtag` → `post_urn` |
+| 用户主页 → 用户帖子 | `v2_get_user_profile` → `v2_get_user_posts` | `url` 复用 |
+| 公司主页 → 公司帖子 | `v2_get_company_profile` → `v2_get_company_posts` | `url` 复用 |
+| 岗位搜索 → 详情 → 公司 | `v2_search_jobs` → `v2_get_job_detail` → `v2_get_company_profile` | `keywords` → `url` → `url` |
+| 按 URL 抓岗位 | `v2_search_jobs_by_url` | `url` |
 | 广告库 → 广告详情 | `web_search_ads` → `web_get_ad_detail` | `keyword` → `ad_id` |
 
 #### 防臆造自检清单（强制前置步骤）
@@ -298,7 +300,7 @@ export MAXHUB_API_KEY="ak_xxxx..."
 6. 全通过才判定"上游资源不存在"
 
 **收到 400 / 422 时（B）**：
-1. 参数名严格比对（`urn` / `username` / `universal_name` / `post_urn` / `comment_urn` 不可混用）
+1. 参数名严格比对（V1 用 `urn` / `username` / `company_id` / `post_id` / `job_id`；V2 统一用 `url` / `keywords`，不可混用）
 2. 必填项齐全
 3. 类型与格式严格匹配（pattern / enum）
 4. 传参方式正确（query vs body / POST vs GET）
@@ -309,18 +311,18 @@ export MAXHUB_API_KEY="ak_xxxx..."
 
 | Web 接口（旧） | V2 接口（推荐） | 关键差异 |
 |---|---|---|
-| `web_get_user_profile`（urn） | `v2_get_user_profile`（username） | V2 主键改为 username，更稳定 |
-| `web_get_company_profile` | `v2_get_company_profile`（universal_name） | V2 必传 universal_name |
-| `web_get_post_detail`（post_id） | `v2_get_post_detail`（post_urn） | V2 主键 urn 化 |
+| `web_get_user_profile`（urn） | `v2_get_user_profile`（url） | V2 主键改为 url，传完整主页链接 |
+| `web_get_company_profile` | `v2_get_company_profile`（url） | V2 必传 url，传完整公司主页链接 |
+| `web_get_post_detail`（post_id） | `v2_get_post_detail`（url） | V2 主键改为 url，传完整帖子链接 |
 | `web_search_jobs` | `v2_search_jobs` | V2 参数 `keywords` 取代 `keyword` |
 
 #### SKILL 版本更新
 
 | 触发条件 | 推荐操作 |
 |---------|---------|
-| 合法路径持续 404 / 410 | `skillhub upgrade maxhub-linkedin`（国内）或 `clawhub upgrade maxhub-linkedin`（国际） |
-| 用户问"版本是多少" | 当前版本 v3.7.2，访问 https://skillhub.cn/skills/maxhub-linkedin |
-| 多端点连续 410 | `skillhub upgrade maxhub-linkedin --force` |
+| 合法路径持续 404 / 410 | `skillhub upgrade linkedin-pro` |
+| 用户问"版本是多少" | 当前版本 v4.0.0，访问 https://skillhub.cn/skills/linkedin-pro |
+| 多端点连续 410 | `skillhub upgrade linkedin-pro --force` |
 | 401 / 402 / 403 | **不是版本问题**，去 https://www.aconfig.cn 处理 |
 
 ### 常用命令速查表
@@ -328,11 +330,11 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | 场景 | 命令 |
 |---|---|
 | 查 API Key | `[ -n "${MAXHUB_API_KEY:-}" ] && echo "ok" \|\| echo "missing"` |
-| 查用户资料（V2） | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/linkedin/web_v2/get_user_profile?username=xxx"` |
-| 查公司主页（V2） | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/linkedin/web_v2/get_company_profile?universal_name=xxx"` |
+| 查用户资料（V2） | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/linkedin/web_v2/get_user_profile?url=xxx"` |
+| 查公司主页（V2） | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/linkedin/web_v2/get_company_profile?url=xxx"` |
 | 搜索岗位（V2） | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/linkedin/web_v2/search_jobs?keywords=engineer&location=Beijing"` |
-| 查帖子评论（V2） | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/linkedin/web_v2/get_post_comments?post_urn=urn:li:activity:xxx"` |
-| 检查 SKILL 更新 | `skillhub info maxhub-linkedin` 或 `clawhub info maxhub-linkedin` |
+| 查帖子详情（V2） | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/linkedin/web_v2/get_post_detail?url=xxx"` |
+| 检查 SKILL 更新 | `skillhub info linkedin-pro` |
 
 
 ### 📌 端到端使用示例（agent 快速上手）
@@ -362,28 +364,28 @@ export MAXHUB_API_KEY="ak_xxxx..."
 
 - **角色**：B2B SaaS 销售
 - **需求**：按行业 + 职位 + 地区批量挖掘目标公司的决策层联系信息
-- **使用方式**：`v2_search_users`（按 title + industry + geo_urn）→ 取 `username` → 链式调 `v2_get_user_profile` + `v2_get_user_top_card` 提取头衔与联系方式线索
+- **使用方式**：`web_search_people`（按 title + industry + geocode_location）→ 取 `username`/`urn` → 链式调 `web_get_user_profile` 提取头衔与联系方式线索
 - **预期收益**：批量构建精准客户名单，替代 Sales Navigator 高昂订阅，营销线索成本下降 60%+
 
 ### 场景二：招聘市场分析师追踪行业岗位需求
 
 - **角色**：HRBP / 招聘市场研究员
 - **需求**：监控竞争对手公司近期发布的岗位、JD 关键词与薪资范围
-- **使用方式**：`v2_get_company_profile` 锁定公司 → `v2_get_company_jobs` 拉取岗位列表 → 链式调 `v2_get_job_detail` 提取 JD 与技能要求
+- **使用方式**：`web_get_company_profile`（company）锁定公司 → 取 `company_id` → `web_get_company_jobs` 拉取岗位列表 → 链式调 `v2_get_job_detail`（url）提取 JD 与技能要求
 - **预期收益**：竞品招聘动态可日级追踪，识别人才争夺热点与组织扩张方向
 
 ### 场景三：海外人才画像与背景调查
 
 - **角色**：跨境招聘 / 人才合伙人
 - **需求**：根据候选人 LinkedIn URL 完整还原其经历、技能、推荐与人脉网络
-- **使用方式**：`v2_get_user_profile` → `v2_get_user_experiences` + `v2_get_user_educations` + `v2_get_user_skills` + `v2_get_user_recommendations` 全维度并行采集
+- **使用方式**：`web_get_user_profile`（username）→ 取 `urn` → `web_get_user_experience` + `web_get_user_educations` + `web_get_user_skills` + `web_get_user_recommendations`（urn）全维度并行采集
 - **预期收益**：候选人画像构建效率提升 5 倍，人脉网络可视化辅助内推决策
 
 ### 场景四：企业竞调与情报采集
 
 - **角色**：战略分析师 / 投研
 - **需求**：跟踪某海外标的公司的员工增长、岗位动向、内容传播与竞品图谱
-- **使用方式**：`v2_get_company_profile` → `v2_get_company_employee_count_ranges` → `v2_get_company_competitors` → `v2_get_company_posts` → `web_search_ads`（advertiser_name）补齐广告投放数据
+- **使用方式**：`v2_get_company_profile`（url）→ `v2_get_company_posts`（url）→ `web_search_ads`（advertiser_name）补齐广告投放数据
 - **预期收益**：完整的公司经营画像 + 竞品图谱 + 广告策略一站式输出，为投研决策提供高质量原始数据
 
 ## 6. 项目架构
@@ -395,15 +397,15 @@ maxhub-linkedin/
 ├── SKILL.md                            # Skill 定义与使用文档（本文件）
 ├── README.md                           # 英文项目说明
 ├── README_CN.md                        # 中文项目说明
-├── _meta.json                          # 版本元信息（version: 3.7.2）
+├── _meta.json                          # 版本元信息（version: 4.0.0）
 └── references/
-    ├── endpoints_whitelist.yaml        # 85 端点路径硬白名单 + Pre-call 4 步自检协议
+    ├── endpoints_whitelist.yaml        # 51 端点路径硬白名单 + Pre-call 4 步自检协议
     ├── param-mappings.md               # 中枢索引（全局红线 + 字段流字典 + 错误处理 + Web↔V2 替换矩阵）
     ├── user.md                         # 用户域：资料/经历/技能/教育/关系/搜索（Web + V2）
     ├── company.md                      # 公司域：主页/员工/岗位/竞品/股价（Web + V2）
     ├── content.md                      # 内容域：帖子/评论/回复/反馈/广告/群组（Web + V2）
     ├── jobs.md                         # 职位域：岗位详情/岗位搜索（Web + V2）
-    └── update.md                       # SKILL 更新机制（SkillHub / ClawHub / GitHub）
+    └── update.md                       # SKILL 更新机制（SkillHub）
 ```
 
 ### 技术栈
@@ -412,24 +414,24 @@ maxhub-linkedin/
 |------|------|------|
 | 调用方式 | `curl` + Bearer Token | HTTP GET / POST 请求，参数通过 query string 或 body 传递 |
 | 数据接口 | MaxHub API | `https://www.aconfig.cn/api/v1/linkedin/web/*` 与 `web_v2/*`，通过 `MAXHUB_API_KEY` 鉴权 |
-| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 85 端点的逐字符校验 + 4 步 Pre-call 协议 |
+| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 51 端点的逐字符校验 + 4 步 Pre-call 协议 |
 | 错误处理 | 决策表 + 自检清单 | HTTP 状态码权威定义 + 防臆造自检（A/B 双轨）+ Web↔V2 替换矩阵 |
 | 输出格式 | JSON Standard MaxHub Response | `{code, message, message_zh, data, cache_url}` |
-| 更新通道 | SkillHub / ClawHub / GitHub | 国内 ⭐⭐⭐ SkillHub（腾讯云 CDN）/ 国际 ⭐⭐⭐ ClawHub / 降级 GitHub |
+| 更新通道 | SkillHub | ⭐⭐⭐ SkillHub（腾讯云 CDN） |
 
 ### API 覆盖范围
 
 | 领域 | 端点数 | Reference 文件 |
 |------|--------|---------------|
-| 用户（User） | 43 | `user.md` |
-| 公司（Company） | 20 | `company.md` |
-| 内容（Content） | 16 | `content.md` |
-| 职位（Jobs） | 4 | `jobs.md` |
-| **合计** | **85** | — |
+| 用户（User） | 24 | `user.md` |
+| 公司（Company） | 10 | `company.md` |
+| 内容（Content） | 11 | `content.md` |
+| 职位（Jobs） | 5 | `jobs.md` |
+| **合计** | **51** | — |
 
 ### 关键设计理念
 
 - **防臆造四道闸**：白名单（endpoints_whitelist.yaml）→ 强标记（Full path）→ 禁止规则（Forbidden）→ 错误反馈（STOP）
 - **Web / V2 双版本契约**：V2 优先策略 + 替换矩阵兜底，规避单接口字段空洞或 410 失效风险
-- **链式调用图谱**：字段流字典（`username` / `urn` / `universal_name` / `post_urn` / `comment_urn`）+ Chain Recipes + 跨 reference 链路三层联动
+- **链式调用图谱**：字段流字典（V2：`url` / `keywords`；V1：`urn` / `username` / `company_id` / `post_id` / `job_id`）+ Chain Recipes + 跨 reference 链路三层联动
 - **错误处理契约**：HTTP 状态码权威定义 + 防臆造自检清单（A: 5 步 / B: 6 步）+ Web↔V2 替换矩阵

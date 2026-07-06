@@ -1,6 +1,6 @@
 # Param & Field Mapping Index / 参数与字段映射索引
 
-Skill: `maxhub-douyin` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
+Skill: `douyin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 > 本文件不重复端点完整说明（详见各 reference 文件），仅承担六个职能：
 > 1. **全局红线 + 不支持能力清单**：防臆造的最强约束
@@ -8,7 +8,7 @@ Skill: `maxhub-douyin` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 > 3. **字段流字典**：跨端点链式调用的字段索引
 > 4. **错误处理总览 + 端点替换矩阵**：全 skill 共享的错误策略
 > 5. **路径合法性硬校验**：以 `endpoints_whitelist.yaml` 为唯一可信源
-> 6. **SKILL 更新机制**：版本检查 + ClawHub / SkillHub 更新，详见 [`update.md`](./update.md)
+> 6. **SKILL 更新机制**：版本检查 + SkillHub 更新，详见 [`update.md`](./update.md)
 
 ---
 
@@ -80,7 +80,7 @@ Skill: `maxhub-douyin` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 ## 0.4 📍 endpoints_whitelist.yaml 域内导航 (Loading Map)
 
-> 此 yaml 共 **2260 行**。**禁止全文加载**——按下表用 `sed -n` 精确加载所需 domain 段。
+> 此 yaml 共 **2404 行**。**禁止全文加载**——按下表用 `sed -n` 精确加载所需 domain 段。
 > Agent 调用前用 `grep '<endpoint_id>' references/endpoints_whitelist.yaml` 一次确认 id 存在即可，无需读完整文件。
 
 | 域 (Domain) | 端点数 | 行号区间 | 加载命令 |
@@ -94,11 +94,12 @@ Skill: `maxhub-douyin` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | `Index API (content.md)` | 44 | 1570–1942 | `sed -n '1570,1942p' references/endpoints_whitelist.yaml` |
 | `Xingtu API (xingtu.md)` | 22 | 1943–2097 | `sed -n '1943,2097p' references/endpoints_whitelist.yaml` |
 | `Xingtu V2 API (xingtu.md)` | 21 | 2098–2251 | `sed -n '2098,2251p' references/endpoints_whitelist.yaml` |
-| `Pre-call verification protocol` | 0 | 2252–2259 | `sed -n '2252,2259p' references/endpoints_whitelist.yaml` |
+| `Douplus API (douplus.md)` | 16 | 2252–2395 | `sed -n '2252,2395p' references/endpoints_whitelist.yaml` |
+| `Pre-call verification protocol` | 0 | 2397–2404 | `sed -n '2397,2404p' references/endpoints_whitelist.yaml` |
 
 ## 1. 端点路由索引 (Endpoint Routing Index)
 
-> 共 9 个 API 子模块，150+ 端点。按 reference 文件分组。
+> 共 10 个 API 子模块，289 个端点。按 reference 文件分组。
 
 ### video/_index.md — 视频相关（含子文件 detail.md / batch-stats.md / feed-collection.md）
 
@@ -423,6 +424,27 @@ Skill: `maxhub-douyin` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | xingtu_v2_get_resource_list | 取资源列表 | xingtu/_index.md | GET | low |
 | xingtu_v2_get_demander_mcn_list | 取需求方 MCN 列表 | xingtu/_index.md | GET | low |
 
+### douplus.md — DOU+ 推广
+
+| ID | 一句话用途 | Reference File | Method | Risk |
+|----|----------|---------------|--------|------|
+| douplus_calculate_cost | DOU+ 成本预估 | douplus.md | POST | **high** |
+| douplus_fetch_analyse_detail | 投放数据明细 | douplus.md | POST | **high** |
+| douplus_fetch_analyse_graph | 投放数据趋势图 | douplus.md | POST | **high** |
+| douplus_fetch_analyse_overview | 投放数据概览（账号/视频/直播） | douplus.md | POST | **high** |
+| douplus_fetch_promotable_item_list | 取可推广作品列表 | douplus.md | POST | **high** |
+| douplus_fetch_promoted_accounts | 取投放过的账号 | douplus.md | POST | **high** |
+| douplus_fetch_sec_token | 取 DOU+ POST 所需 sec_token | douplus.md | POST | **high** |
+| douplus_fetch_talent_categories | 取达人分类 | douplus.md | POST | **high** |
+| douplus_fetch_talents_by_category | 按分类搜索达人 | douplus.md | POST | **high** |
+| douplus_fetch_user_posts | 取用户主页作品 | douplus.md | POST | **high** |
+| douplus_fetch_video_detail | 取视频详情（ID 或链接） | douplus.md | POST | **high** |
+| douplus_fetch_video_ranking | 取 DOU+ 视频排行榜 | douplus.md | POST | **high** |
+| douplus_search_live_room | 搜索直播间 | douplus.md | POST | **high** |
+| douplus_search_user | 搜索 DOU+ 用户 | douplus.md | POST | **high** |
+| douplus_search_user_v2 | 搜索用户 V2 | douplus.md | POST | **high** |
+| douplus_search_video | 搜索视频（按标题） | douplus.md | POST | **high** |
+
 ---
 
 ## 2. 字段流字典 (Field Flow Dictionary)
@@ -681,7 +703,7 @@ Skill: `maxhub-douyin` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 ---
 
-## 6. SKILL 更新机制（版本检查 + ClawHub / SkillHub 更新）
+## 6. SKILL 更新机制（版本检查 + SkillHub 更新）
 
 > 完整流程见 [`update.md`](./update.md)。本节给出关键索引：
 
@@ -697,10 +719,8 @@ Skill: `maxhub-douyin` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 - §3.1(A) 自检**失败**——这是 Agent 臆造路径，不是 SKILL 过时
 
 ### 更新通道（按优先级）
-1. **国内首选**：`skillhub upgrade maxhub-douyin`（腾讯云 CDN 加速 + 安全审计）
-   - Web 入口：https://skillhub.cn/skills/maxhub-douyin
-2. **国际主源**：`clawhub upgrade maxhub-douyin`
-3. **降级方案**：`git pull` 仓库 https://github.com/XieWxx/maxhub-api-skills
+1. **国内首选**：`skillhub upgrade douyin-pro`（腾讯云 CDN 加速 + 安全审计）
+   - Web 入口：https://skillhub.cn/skills/douyin-pro
 
 ### 当前版本
 - 读取 [`../_meta.json`](../_meta.json) 中的 `version` 字段（当前：`3.7.2`）

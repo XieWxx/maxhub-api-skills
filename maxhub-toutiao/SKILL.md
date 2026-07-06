@@ -1,10 +1,10 @@
 ---
-name: maxhub-toutiao
+name: toutiao-pro
 description: 今日头条（Toutiao）内容数据查询与资讯分析 skill，通过 MaxHub API 查询文章/视频详情、评论、用户/媒体号、搜索、热榜和推荐内容。适合资讯选题、舆情监控、内容互动分析、媒体号画像和热点跟踪。默认 read-only；agent 应按 recipes 匹配文章、评论、搜索、热榜等意图，并用字段流字典传递 item_id/group_id/user_id 等参数。所有请求发送到 https://www.aconfig.cn。
 license: MIT-0
 metadata:
   author: maxhub
-  version: 3.8.0
+  version: 4.0.0
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -102,6 +102,11 @@ metadata:
 - 同时支持 App 端与 Web 端两种数据入口，按场景灵活选择
 - App 端与 Web 端可双向校对同一篇内容的元数据，提升采集可靠性
 - 跨端字段互补，规避单端数据缺失或字段空洞的风险
+
+### 账号余额查询
+- 查询 MaxHub API 账号剩余额度，支持 `x-api-key` 或 `Authorization: Bearer` 两种认证方式
+- 频率限制：最快每 3 秒调用一次
+- 接口路径：`GET /api/maxhub/balance`
 
 > ### 📋 数据传输与隐私声明（请认真阅读）
 >
@@ -228,8 +233,8 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | 查文章 / 视频 / 评论 | `references/post.md` | App 端文章 / 视频 / 评论 + Web 端文章 / 视频（5 端点） |
 | 查用户 / 解析 user_id | `references/user.md` | App 端用户资料、用户主页 URL → user_id 解析（2 端点） |
 | 跨端点参数查询 / 字段流追溯 | `references/param-mappings.md` | 全局红线 + 端点路由 + 字段流字典 + 错误处理总览 |
-| 路径白名单硬校验 | `references/endpoints_whitelist.yaml` | 7 个端点的硬白名单 + Pre-call 4 步自检协议 |
-| SKILL 版本检查与升级 | `references/update.md` | SkillHub / ClawHub / GitHub 三通道更新 |
+| 路径白名单硬校验 | `references/endpoints_whitelist.yaml` | 8 个端点的硬白名单 + Pre-call 4 步自检协议 |
+| SKILL 版本检查与升级 | `references/update.md` | SkillHub 更新 |
 
 **Step 3 — 构建最小调用计划**
 
@@ -285,9 +290,9 @@ export MAXHUB_API_KEY="ak_xxxx..."
 
 | 触发条件 | 推荐操作 |
 |---------|---------|
-| 合法路径持续 404 / 410 | `skillhub upgrade maxhub-toutiao`（国内）或 `clawhub upgrade maxhub-toutiao`（国际） |
-| 用户问"版本是多少" | 当前版本 v3.7.2，访问 https://skillhub.cn/skills/maxhub-toutiao |
-| 多端点连续 410 | `skillhub upgrade maxhub-toutiao --force` |
+| 合法路径持续 404 / 410 | `skillhub upgrade toutiao-pro` |
+| 用户问"版本是多少" | 当前版本 v4.0.0，访问 https://skillhub.cn/skills/toutiao-pro |
+| 多端点连续 410 | `skillhub upgrade toutiao-pro --force` |
 | 401 / 402 / 403 | **不是版本问题**，去 https://www.aconfig.cn 处理 |
 
 ### 常用命令速查表
@@ -300,7 +305,7 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | App 端查评论 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/toutiao/app/get_comments?group_id=xxx&offset=0"` |
 | 主页 URL → user_id | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/toutiao/app/get_user_id?user_profile_url=..."` |
 | Web 端查文章 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/toutiao/web/get_article_info?aweme_id=xxx"` |
-| 检查 SKILL 更新 | `skillhub info maxhub-toutiao` 或 `clawhub info maxhub-toutiao` |
+| 检查 SKILL 更新 | `skillhub info toutiao-pro` |
 
 
 ### 📌 端到端使用示例（agent 快速上手）
@@ -363,13 +368,13 @@ maxhub-toutiao/
 ├── SKILL.md                            # Skill 定义与使用文档（本文件）
 ├── README.md                           # 英文项目说明
 ├── README_CN.md                        # 中文项目说明
-├── _meta.json                          # 版本元信息（version: 3.7.2）
+├── _meta.json                          # 版本元信息（version: 4.0.0）
 └── references/
-    ├── endpoints_whitelist.yaml        # 7 端点路径硬白名单 + Pre-call 4 步自检协议
+    ├── endpoints_whitelist.yaml        # 8 端点路径硬白名单 + Pre-call 4 步自检协议
     ├── param-mappings.md               # 中枢索引（全局红线 + 字段流字典 + 错误处理）
     ├── post.md                         # 内容域：App 文章/视频/评论 + Web 文章/视频（5 端点）
     ├── user.md                         # 用户域：用户资料 + 主页 URL 解析（2 端点）
-    └── update.md                       # SKILL 更新机制（SkillHub / ClawHub / GitHub）
+    └── update.md                       # SKILL 更新机制（SkillHub）
 ```
 
 ### 技术栈
@@ -378,10 +383,10 @@ maxhub-toutiao/
 |------|------|------|
 | 调用方式 | `curl` + Bearer Token | HTTP GET 请求，参数通过 query string 传递 |
 | 数据接口 | MaxHub API | `https://www.aconfig.cn/api/v1/toutiao/app/*` 与 `web/*`，通过 `MAXHUB_API_KEY` 鉴权 |
-| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 7 端点的逐字符校验 + 4 步 Pre-call 协议 |
+| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 8 端点的逐字符校验 + 4 步 Pre-call 协议 |
 | 错误处理 | 决策表 + 自检清单 | HTTP 状态码权威定义 + 防臆造自检（A/B 双轨）+ App↔Web 替换矩阵 |
 | 输出格式 | JSON Standard MaxHub Response | `{code, message, message_zh, data, cache_url}` |
-| 更新通道 | SkillHub / ClawHub / GitHub | 国内 ⭐⭐⭐ SkillHub（腾讯云 CDN）/ 国际 ⭐⭐⭐ ClawHub / 降级 GitHub |
+| 更新通道 | SkillHub | ⭐⭐⭐ SkillHub（腾讯云 CDN） |
 
 ### API 覆盖范围
 
@@ -389,7 +394,7 @@ maxhub-toutiao/
 |------|--------|---------------|
 | 内容（Post） | 5 | `post.md` |
 | 用户（User） | 2 | `user.md` |
-| **合计** | **7** | — |
+| **合计** | **8** | — |
 
 ### 关键设计理念
 

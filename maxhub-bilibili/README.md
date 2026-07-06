@@ -1,10 +1,9 @@
 # B站数据助手
 
-B 站（Bilibili）数据查询与分析 Skill，通过 MaxHub API 接入 B 站全平台公开数据。覆盖视频详情、UP 主画像、关键词搜索、评论弹幕、直播间数据、收藏夹等六大领域共 **41 个端点**。专注服务 B 站 UP 主、二次元内容创作者、番剧追踪者、字幕弹幕研究者与直播数据团队。
+B 站（Bilibili）数据查询与分析 Skill，通过 MaxHub API 接入 B 站全平台公开数据。覆盖视频详情、UP 主画像、关键词搜索、评论弹幕、直播间数据、收藏夹等六大领域共 **42 个端点**。专注服务 B 站 UP 主、二次元内容创作者、番剧追踪者、字幕弹幕研究者与直播数据团队。
 
 - 官网：[https://www.aconfig.cn](https://www.aconfig.cn)
 - SkillHub 商店：[https://skillhub.cn/user/user_2a9d366c](https://skillhub.cn/user/user_2a9d366c)
-- 仓库：[https://github.com/XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)
 
 ## 功能
 
@@ -46,7 +45,7 @@ B 站（Bilibili）数据查询与分析 Skill，通过 MaxHub API 接入 B 站�
 ## 安装
 
 ```bash
-npx clawhub install maxhub-bilibili
+npx skillhub install bilibili-pro
 ```
 
 ## 配置

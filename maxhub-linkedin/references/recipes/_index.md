@@ -16,11 +16,10 @@
 | user_top_card | 用户顶部卡片 | "用户概览" "用户简介" "快速了解" | 1 | 1 | recipes/user.md |
 | post_with_comments | 帖子+评论 | "帖子评论" "看看评论" | 2 | 2 | recipes/content.md |
 | search_posts_to_detail | 搜索帖子→详情 | "搜索帖子" "找帖子" "领英文章" | 2 | 2 | recipes/content.md |
-| hashtag_to_posts | 话题→帖子 | "话题动态" "hashtag" "标签帖子" | 2 | 2 | recipes/content.md |
+| hashtag_to_posts | 话题→帖子 | "话题动态" "hashtag" "标签帖子" | 1 | 1 | recipes/content.md |
 | company_with_employees | 公司+员工 | "公司员工" "谁在这家公司" | 2 | 2 | recipes/company.md |
 | company_with_posts | 公司+帖子 | "公司帖子" "公司动态" | 2 | 2 | recipes/company.md |
 | company_with_jobs | 公司+职位 | "公司职位" "公司招聘" | 2 | 2 | recipes/company.md |
-| company_competitor_analysis | 公司竞品分析 | "竞品" "竞争对手" "类似公司" | 2 | 2 | recipes/company.md |
 | search_jobs_to_detail | 搜索职位→详情 | "搜索职位" "找工作" "领英职位" | 2 | 2 | recipes/jobs.md |
 
 
@@ -32,19 +31,13 @@
 
 | 已完成 Recipe | 输出字段 | 可继续 Recipe (按相关性排序) | 接力字段 |
 |--------------|---------|----------------------------|---------|
-| `company_competitor_analysis` (公司竞品分析) | `cid`, `company_id`, `id` | `company_with_employees` (公司+员工) | `cid`, `company_id`, `id` |
-| `company_competitor_analysis` (公司竞品分析) | `cid`, `company_id`, `id` | `company_with_posts` (公司+帖子) | `cid`, `company_id`, `id` |
-| `company_competitor_analysis` (公司竞品分析) | `cid`, `company_id`, `id` | `company_with_jobs` (公司+职位) | `cid`, `company_id`, `id` |
 | `company_with_employees` (公司+员工) | `cid`, `company_id`, `id` | `company_with_posts` (公司+帖子) | `cid`, `company_id`, `id` |
 | `company_with_employees` (公司+员工) | `cid`, `company_id`, `id` | `company_with_jobs` (公司+职位) | `cid`, `company_id`, `id` |
-| `company_with_employees` (公司+员工) | `cid`, `company_id`, `id` | `company_competitor_analysis` (公司竞品分析) | `cid`, `company_id`, `id` |
 | `company_with_jobs` (公司+职位) | `cid`, `company_id`, `id` | `company_with_employees` (公司+员工) | `cid`, `company_id`, `id` |
 | `company_with_jobs` (公司+职位) | `cid`, `company_id`, `id` | `company_with_posts` (公司+帖子) | `cid`, `company_id`, `id` |
-| `company_with_jobs` (公司+职位) | `cid`, `company_id`, `id` | `company_competitor_analysis` (公司竞品分析) | `cid`, `company_id`, `id` |
 | `company_with_posts` (公司+帖子) | `cid`, `company_id`, `id` | `company_with_employees` (公司+员工) | `cid`, `company_id`, `id` |
 | `company_with_posts` (公司+帖子) | `cid`, `company_id`, `id` | `company_with_jobs` (公司+职位) | `cid`, `company_id`, `id` |
-| `company_with_posts` (公司+帖子) | `cid`, `company_id`, `id` | `company_competitor_analysis` (公司竞品分析) | `cid`, `company_id`, `id` |
-| `post_with_comments` (帖子+评论) | `purn`, `urn` | `search_posts_to_detail` (搜索帖子→详情) | `purn`, `urn` |
+| `post_with_comments` (帖子+评论) | `pid`, `post_id` | `search_posts_to_detail` (搜索帖子→详情) | `pid`, `post_id` |
 | `search_jobs_to_detail` (搜索职位→详情) | `keyword` | 🔀 `search_people_to_profile` (搜索人→资料) | `keyword` |
 | `search_jobs_to_detail` (搜索职位→详情) | `keyword` | 🔀 `search_posts_to_detail` (搜索帖子→详情) | `keyword` |
 | `search_people_to_profile` (搜索人→资料) | `keyword` | 🔀 `search_posts_to_detail` (搜索帖子→详情) | `keyword` |
@@ -53,7 +46,7 @@
 | `search_people_to_profile` (搜索人→资料) | `username` | `user_top_card` (用户顶部卡片) | `username` |
 | `search_posts_to_detail` (搜索帖子→详情) | `keyword` | 🔀 `search_people_to_profile` (搜索人→资料) | `keyword` |
 | `search_posts_to_detail` (搜索帖子→详情) | `keyword` | 🔀 `search_jobs_to_detail` (搜索职位→详情) | `keyword` |
-| `search_posts_to_detail` (搜索帖子→详情) | `post_urn`, `purn`, `urn` | `post_with_comments` (帖子+评论) | `post_urn`, `purn`, `urn` |
+| `search_posts_to_detail` (搜索帖子→详情) | `pid`, `post_id` | `post_with_comments` (帖子+评论) | `pid`, `post_id` |
 | `user_profile_with_posts` (用户资料+帖子) | `uname` | `search_people_to_profile` (搜索人→资料) | `uname` |
 | `user_profile_with_posts` (用户资料+帖子) | `username` | `user_top_card` (用户顶部卡片) | `username` |
 | `user_top_card` (用户顶部卡片) | `username` | `user_profile_with_posts` (用户资料+帖子) | `username` |
@@ -64,4 +57,3 @@
 1. 用户语义 → 在 `_index.md` trigger_keywords 列匹配第 1 个 recipe
 2. 执行第 1 个 recipe，得到 Output 字段
 3. 在本表查 "已完成 Recipe" 列 → 选合适的下游 → 用 "接力字段" 直接传参，无需问用户重复输入
-

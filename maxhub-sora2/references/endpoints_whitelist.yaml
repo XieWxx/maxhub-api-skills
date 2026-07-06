@@ -13,10 +13,11 @@
 # ║     23–65     Posts (post.md)                           (  6 endpoints)
 # ║     66–108    Users (user.md)                           (  6 endpoints)
 # ║    109–148    Tools & Cameo (tools.md)                  (  5 endpoints)
-# ║    149–156    Pre-call verification protocol            (  0 endpoints)
+# ║    149–155    MaxHub Meta API                           (  1 endpoint)
+# ║    156–163    Pre-call verification protocol            (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
-skill: maxhub-sora2
-version: "3.7.2"
+skill: sora2
+version: "4.0.0"
 base_url: https://www.aconfig.cn
 
 endpoints:
@@ -108,7 +109,7 @@ endpoints:
 
   # ========== Tools & Cameo (tools.md) ==========
   - id: upload_image
-    method: GET
+    method: POST
     path: /api/v1/sora2/upload_image
     risk: high
     requires_user_confirmation: true
@@ -117,7 +118,7 @@ endpoints:
     optional: []
 
   - id: create_video
-    method: GET
+    method: POST
     path: /api/v1/sora2/create_video
     risk: high
     requires_user_confirmation: true
@@ -145,6 +146,14 @@ endpoints:
     risk: low
     required: []
     optional: [cursor]
+
+  # ========== MaxHub Meta API ==========
+  - id: maxhub_get_balance
+    method: GET
+    path: /api/maxhub/balance
+    risk: low
+    required: []
+    optional: []
 
 # ===== Pre-call verification protocol =====
 # Before EVERY API call, the assistant MUST silently verify:

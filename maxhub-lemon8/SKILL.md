@@ -4,7 +4,7 @@ description: Lemon8 内容与用户公开数据分析 skill，通过 MaxHub API 
 license: MIT-0
 metadata:
   author: maxhub
-  version: 3.8.0
+  version: 4.0.0
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -113,6 +113,11 @@ Lemon8 数据查询工具，通过 MaxHub API 接入字节跳动旗下海外种�
 - 单条解析分享文本中的用户身份，将站外分享口令一键还原为可查询的标识
 - 单条解析分享文本中的笔记身份，把分享链接打通到笔记详情查询链路
 - 提供批量解析接口，支持单次提交多条分享文本一次性回收解析结果，提升大批量任务效率
+
+### 账号余额查询
+- 查询 MaxHub API 账号剩余额度，支持 `x-api-key` 或 `Authorization: Bearer` 两种认证方式
+- 频率限制：最快每 3 秒调用一次
+- 接口路径：`GET /api/maxhub/balance`
 
 > ### 📋 数据传输与隐私声明（请认真阅读）
 >
@@ -239,8 +244,8 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | 查笔记 / 评论 / Discover / 搜索 / 话题 / 解析 item | `references/content.md` | 笔记详情、评论、Discover、热搜、话题、综合搜索、share_text 解析 item_id（11 端点） |
 | 查用户 / 粉丝 / 关注 / 解析 user | `references/user.md` | 用户资料、粉丝、关注、share_text 解析 user_id（5 端点） |
 | 跨端点参数查询 / 字段流追溯 | `references/param-mappings.md` | 全局红线 + 端点路由 + 字段流字典 + 错误处理总览 |
-| 路径白名单硬校验 | `references/endpoints_whitelist.yaml` | 16 个端点的硬白名单 + Pre-call 4 步自检协议 |
-| SKILL 版本检查与升级 | `references/update.md` | SkillHub / ClawHub / GitHub 三通道更新 |
+| 路径白名单硬校验 | `references/endpoints_whitelist.yaml` | 17 个端点的硬白名单 + Pre-call 4 步自检协议 |
+| SKILL 版本检查与升级 | `references/update.md` | SkillHub 更新 |
 
 **Step 3 — 构建最小调用计划**
 
@@ -298,9 +303,9 @@ export MAXHUB_API_KEY="ak_xxxx..."
 
 | 触发条件 | 推荐操作 |
 |---------|---------|
-| 合法路径持续 404 / 410 | `skillhub upgrade maxhub-lemon8`（国内）或 `clawhub upgrade maxhub-lemon8`（国际） |
-| 用户问"版本是多少" | 当前版本 v3.7.2，访问 https://skillhub.cn/skills/maxhub-lemon8 |
-| 多端点连续 410 | `skillhub upgrade maxhub-lemon8 --force` |
+| 合法路径持续 404 / 410 | `skillhub upgrade lemon8` |
+| 用户问"版本是多少" | 当前版本 v4.0.0，访问 https://skillhub.cn/skills/lemon8 |
+| 多端点连续 410 | `skillhub upgrade lemon8 --force` |
 | 401 / 402 / 403 | **不是版本问题**，去 https://www.aconfig.cn 处理 |
 
 ### 常用命令速查表
@@ -312,7 +317,7 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | 查笔记详情 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/lemon8/app/fetch_post_detail?item_id=xxx"` |
 | 查用户资料 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/lemon8/app/fetch_user_profile?user_id=xxx"` |
 | 综合搜索 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/lemon8/app/fetch_search?query=skincare"` |
-| 检查 SKILL 更新 | `skillhub info maxhub-lemon8` 或 `clawhub info maxhub-lemon8` |
+| 检查 SKILL 更新 | `skillhub info lemon8` |
 
 
 ### 📌 端到端使用示例（agent 快速上手）
@@ -375,13 +380,13 @@ maxhub-lemon8/
 ├── SKILL.md                            # Skill 定义与使用文档（本文件）
 ├── README.md                           # 英文项目说明
 ├── README_CN.md                        # 中文项目说明
-├── _meta.json                          # 版本元信息（version: 3.7.2）
+├── _meta.json                          # 版本元信息（version: 4.0.0）
 └── references/
-    ├── endpoints_whitelist.yaml        # 16 端点路径硬白名单 + Pre-call 4 步自检协议
+    ├── endpoints_whitelist.yaml        # 17 端点路径硬白名单 + Pre-call 4 步自检协议
     ├── param-mappings.md               # 中枢索引（全局红线 + 字段流字典 + 错误处理）
     ├── content.md                      # 内容域：笔记/评论/Discover/搜索/话题/share_text 解析（11 端点）
     ├── user.md                         # 用户域：资料/粉丝/关注/share_text 解析（5 端点）
-    └── update.md                       # SKILL 更新机制（SkillHub / ClawHub / GitHub）
+    └── update.md                       # SKILL 更新机制（SkillHub）
 ```
 
 ### 技术栈
@@ -390,10 +395,10 @@ maxhub-lemon8/
 |------|------|------|
 | 调用方式 | `curl` + Bearer Token | HTTP GET / POST 请求，参数通过 query string 或 body 传递 |
 | 数据接口 | MaxHub API | `https://www.aconfig.cn/api/v1/lemon8/app/*`，通过 `MAXHUB_API_KEY` 鉴权 |
-| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 16 端点的逐字符校验 + 4 步 Pre-call 协议 |
+| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 17 端点的逐字符校验 + 4 步 Pre-call 协议 |
 | 错误处理 | 决策表 + 自检清单 | HTTP 状态码权威定义 + 防臆造自检（A/B 双轨）+ 端点替换矩阵 |
 | 输出格式 | JSON Standard MaxHub Response | `{code, message, message_zh, data, cache_url}` |
-| 更新通道 | SkillHub / ClawHub / GitHub | 国内 ⭐⭐⭐ SkillHub（腾讯云 CDN）/ 国际 ⭐⭐⭐ ClawHub / 降级 GitHub |
+| 更新通道 | SkillHub | ⭐⭐⭐ SkillHub（腾讯云 CDN） |
 
 ### API 覆盖范围
 
@@ -401,7 +406,7 @@ maxhub-lemon8/
 |------|--------|---------------|
 | 内容（Content） | 11 | `content.md` |
 | 用户（User） | 5 | `user.md` |
-| **合计** | **16** | — |
+| **合计** | **17** | — |
 
 ### 关键设计理念
 

@@ -28,7 +28,7 @@
 | 🧠 **AI 原生** | 遵循 [Agent Skills](https://agentskills.io) 标准，渐进式加载，语义路由 |
 | 📡 **995+ 端点** | 覆盖视频、用户、搜索、直播、评论、创作者等全场景 |
 | 🌍 **全球覆盖** | 国内（抖音/B站/小红书）+ 海外（TikTok/YouTube/Instagram）一网打尽 |
-| 🔒 **安全合规** | 每个引用文件附带安全声明，ClawHub 三层扫描通过 |
+| 🔒 **安全合规** | 每个引用文件附带安全声明，SkillHub 安全审计通过 |
 
 ---
 
@@ -89,6 +89,33 @@ Agent 会自动激活 `maxhub-douyin` Skill 并调用对应 API。
 |-------|------|:---:|----------|
 | 💼 [maxhub-linkedin](./maxhub-linkedin/) | LinkedIn | 85 | 用户、公司、职位、内容 |
 | 📧 [maxhub-temp-mail](./maxhub-temp-mail/) | 临时邮箱 | 3 | 临时邮箱生成与收件 |
+
+### 🛒 SkillHub 安装链接（一一对应）
+
+> 严格使用 SkillHub 进行更新安装：[https://skillhub.cn/user/user_2a9d366c](https://skillhub.cn/user/user_2a9d366c)
+
+| 本地技能目录 | SkillHub 安装地址 |
+|---|---|
+| maxhub-bilibili | [https://skillhub.cn/skills/bilibili-pro](https://skillhub.cn/skills/bilibili-pro) |
+| maxhub-douyin | [https://skillhub.cn/skills/douyin-pro](https://skillhub.cn/skills/douyin-pro) |
+| maxhub-instagram | [https://skillhub.cn/skills/instagram-pro](https://skillhub.cn/skills/instagram-pro) |
+| maxhub-kuaishou | [https://skillhub.cn/skills/kuaishou-pro](https://skillhub.cn/skills/kuaishou-pro) |
+| maxhub-lemon8 | [https://skillhub.cn/skills/lemon8](https://skillhub.cn/skills/lemon8) |
+| maxhub-linkedin | [https://skillhub.cn/skills/linkedin-pro](https://skillhub.cn/skills/linkedin-pro) |
+| maxhub-pipixia | [https://skillhub.cn/skills/pipixia-pro](https://skillhub.cn/skills/pipixia-pro) |
+| maxhub-reddit | [https://skillhub.cn/skills/reddit-pro](https://skillhub.cn/skills/reddit-pro) |
+| maxhub-sora2 | [https://skillhub.cn/skills/sora2](https://skillhub.cn/skills/sora2) |
+| maxhub-temp-mail | [https://skillhub.cn/skills/temp-mail](https://skillhub.cn/skills/temp-mail) |
+| maxhub-threads | [https://skillhub.cn/skills/threads-pro](https://skillhub.cn/skills/threads-pro) |
+| maxhub-tiktok | [https://skillhub.cn/skills/tiktok-pro](https://skillhub.cn/skills/tiktok-pro) |
+| maxhub-toutiao | [https://skillhub.cn/skills/toutiao-pro](https://skillhub.cn/skills/toutiao-pro) |
+| maxhub-twitter | [https://skillhub.cn/skills/x-pro](https://skillhub.cn/skills/x-pro) |
+| maxhub-wechat | [https://skillhub.cn/skills/wechat-pro](https://skillhub.cn/skills/wechat-pro) |
+| maxhub-weibo | [https://skillhub.cn/skills/weibo-pro](https://skillhub.cn/skills/weibo-pro) |
+| maxhub-xiaohongshu | [https://skillhub.cn/skills/xiaohongshu-pro](https://skillhub.cn/skills/xiaohongshu-pro) |
+| maxhub-xigua | [https://skillhub.cn/skills/xigua-pro](https://skillhub.cn/skills/xigua-pro) |
+| maxhub-youtube | [https://skillhub.cn/skills/youtube-pro](https://skillhub.cn/skills/youtube-pro) |
+| maxhub-zhihu | [https://skillhub.cn/skills/zhihu-pro](https://skillhub.cn/skills/zhihu-pro) |
 
 ---
 
@@ -157,7 +184,6 @@ cp -r _template maxhub-new-platform
 
 欢迎提交 Issue 和 Pull Request。
 
-- 🐛 报告问题：[GitHub Issues](https://github.com/XieWxx/maxhub-api-skills/issues)
 - 📖 贡献指南：遵循现有 Skill 目录结构，确保 `SKILL.md` frontmatter 完整
 
 ---
@@ -169,5 +195,5 @@ cp -r _template maxhub-new-platform
 ---
 
 <p align="center">
-  <sub>Made with ❤️ by <a href="https://github.com/XieWxx">MaxHub Team</a> · Powered by <a href="https://www.aconfig.cn">aconfig.cn</a></sub>
+  <sub>Made with ❤️ by MaxHub Team · Powered by <a href="https://www.aconfig.cn">aconfig.cn</a></sub>
 </p>

@@ -31,8 +31,6 @@
 | fetch_user_search_v3 | fetch_user_search_v3 | search.md | 搜索 | low | ✓ | ✗ | starter |
 | fetch_topic_search_v3 | fetch_topic_search_v3 | search.md | 搜索 | low | ✓ | ✗ | standalone |
 | fetch_scholar_search_v3 | fetch_scholar_search_v3 | search.md | 搜索 | low | ✓ | ✗ | standalone |
-| fetch_ai_search | fetch_ai_search | search.md | 搜索 | low | ✓ | ✗ | starter |
-| fetch_ai_search_result | fetch_ai_search_result | search.md | 搜索 | low | ✓ | ✗ | terminal |
 | fetch_video_search_v3 | fetch_video_search_v3 | search.md | 搜索 | low | ✓ | ✗ | standalone |
 | fetch_column_search_v3 | fetch_column_search_v3 | search.md | 搜索 | low | ✓ | ✗ | starter |
 | fetch_salt_search_v3 | fetch_salt_search_v3 | search.md | 搜索 | low | ✓ | ✗ | standalone |

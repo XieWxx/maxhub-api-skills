@@ -3,7 +3,7 @@
 Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_KEY`
 
 ## 本文件覆盖
-用户资料、帖子、评论、联系信息、推荐信、工作经历、技能、教育背景、出版物、认证、荣誉、兴趣、点赞反应、志愿者经历、粉丝/连接统计、人脉搜索、近期动态、顶部卡片、发现推荐。含 Web 和 Web V2 双版本。**username 与 urn 多在本文件首步产出**，是其他链式调用的常见起点。
+用户资料、帖子、评论、联系信息、推荐信、工作经历、技能、教育背景、出版物、认证、荣誉、兴趣、点赞反应、志愿者经历、粉丝/连接统计、人脉搜索。含 Web 和 Web V2 双版本。**username 与 urn 多在本文件首步产出**，是其他链式调用的常见起点。
 
 ## 端点索引 (Endpoint Index)
 
@@ -38,46 +38,23 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 
 | ID | 推荐度 | 一句话用途 | Method | Path | Risk |
 |----|-------|----------|--------|------|------|
-| v2_get_user_profile | ⭐⭐⭐ 首选 | 用 username 取用户主页（V2，**推荐**） | GET | /api/v1/linkedin/web_v2/get_user_profile | low |
-| v2_get_user_posts | ⭐⭐⭐ 首选 | 用 username 取用户帖子（V2） | GET | /api/v1/linkedin/web_v2/get_user_posts | low |
-| v2_get_user_comments | ⭐⭐ 条件 | 用 username 取用户评论（V2） | GET | /api/v1/linkedin/web_v2/get_user_comments | low |
-| v2_get_user_contact_info | ⭐⭐ 条件 | 用 username 取联系信息（V2） | GET | /api/v1/linkedin/web_v2/get_user_contact_info | low |
-| v2_get_user_recommendations | ⭐⭐ 条件 | 用 username 取推荐信（V2） | GET | /api/v1/linkedin/web_v2/get_user_recommendations | low |
-| v2_get_user_videos | ⭐ 条件 | 用 username 取视频帖子（V2） | GET | /api/v1/linkedin/web_v2/get_user_videos | low |
-| v2_get_user_images | ⭐ 条件 | 用 username 取图片帖子（V2） | GET | /api/v1/linkedin/web_v2/get_user_images | low |
-| v2_get_user_bio | ⭐⭐ 条件 | 用 username 取简介摘要（V2，轻量） | GET | /api/v1/linkedin/web_v2/get_user_bio | low |
-| v2_get_user_follower_and_connection_count | ⭐⭐ 条件 | 用 username 取粉丝/连接数（V2） | GET | /api/v1/linkedin/web_v2/get_user_follower_and_connection_count | low |
-| v2_get_user_profile_cards | ⭐ 条件 | 用 username 取全部卡片（V2，批量） | GET | /api/v1/linkedin/web_v2/get_user_profile_cards | low |
-| v2_get_user_experiences | ⭐⭐ 条件 | 用 username 取工作经历（V2） | GET | /api/v1/linkedin/web_v2/get_user_experiences | low |
-| v2_get_user_skills | ⭐⭐ 条件 | 用 username 取技能（V2） | GET | /api/v1/linkedin/web_v2/get_user_skills | low |
-| v2_get_user_educations | ⭐⭐ 条件 | 用 username 取教育背景（V2） | GET | /api/v1/linkedin/web_v2/get_user_educations | low |
-| v2_get_user_publications | ⭐ 条件 | 用 username 取出版物（V2） | GET | /api/v1/linkedin/web_v2/get_user_publications | low |
-| v2_get_user_certifications | ⭐ 条件 | 用 username 取认证（V2） | GET | /api/v1/linkedin/web_v2/get_user_certifications | low |
-| v2_get_user_honors | ⭐ 条件 | 用 username 取荣誉奖项（V2） | GET | /api/v1/linkedin/web_v2/get_user_honors | low |
-| v2_get_user_interested_groups | ⭐ 条件 | 用 username 取关注的群组（V2） | GET | /api/v1/linkedin/web_v2/get_user_interested_groups | low |
-| v2_get_user_interested_companies | ⭐ 条件 | 用 username 取关注的公司（V2） | GET | /api/v1/linkedin/web_v2/get_user_interested_companies | low |
-| v2_get_user_top_card | ⭐⭐⭐ 首选 | 用 username 取顶部卡片（V2，全面） | GET | /api/v1/linkedin/web_v2/get_user_top_card | low |
-| v2_get_user_top_card_supplementary | ⭐ 条件 | 用 username 取顶部卡片补充（V2） | GET | /api/v1/linkedin/web_v2/get_user_top_card_supplementary | low |
-| v2_get_user_recent_activity | ⭐⭐ 条件 | 用 username 取近期动态聚合（V2） | GET | /api/v1/linkedin/web_v2/get_user_recent_activity | low |
-| v2_get_discovery_relevant_to_user | ⭐ 条件 | 用 username 取相关推荐（V2） | GET | /api/v1/linkedin/web_v2/get_discovery_relevant_to_user | low |
-| v2_search_users | ⭐⭐⭐ 首选 | 用 keywords 搜索用户（V2） | GET | /api/v1/linkedin/web_v2/search_users | low |
+| v2_get_user_profile | ⭐⭐⭐ 首选 | 用 url 取用户主页（V2，**推荐**） | GET | /api/v1/linkedin/web_v2/get_user_profile | low |
+| v2_get_user_posts | ⭐⭐⭐ 首选 | 用 url 取用户帖子（V2） | GET | /api/v1/linkedin/web_v2/get_user_posts | low |
 
 ## 链式调用图谱 (Chain Recipes)
 
 | 用户目标 | 链路 | 字段流 | 中间步失败时的容错 |
 |---------|------|-------|-------------------|
 | 用户名→完整资料 | web_get_user_profile → 各子节端点 | `$.data.urn` → `urn` | 第 1 步失败：STOP |
-| 用户名→帖子 | v2_get_user_posts（直接用 username） | username 复用 | 失败：降级 web_get_user_posts（需先取 urn） |
+| 用户名→帖子 | v2_get_user_posts（直接用 url） | url 复用 | 失败：降级 web_get_user_posts（需先取 urn） |
 | 搜索人→资料 | web_search_people → web_get_user_profile | `$.data.people[].public_identifier` → `username` | 第 1 步空：STOP |
-| 用户名→工作经历 | v2_get_user_experiences | username 复用 | 失败：降级 web_get_user_experience（需 urn） |
-| 用户名→顶部卡片 | v2_get_user_top_card | username 复用 | 失败：降级 v2_get_user_bio |
 | 搜索位置→搜索职位 | web_search_location → web_search_jobs | `$.data.locations[].geocode` → `geocode` | 第 1 步失败：用户可手动提供位置 |
 | 用户帖子→帖子详情 | web_get_user_posts → content.md 的 web_get_post_detail | `$.data.posts[].post_id` → `post_id` | 跨文件链路 |
 
 ## 跨 reference 链路 (In-Chain)
 - **流入本文件**：`content.md` 的 `web_get_post_detail` 输出 `$.data.author.username` → 本文件 user 系端点
 - **流入本文件**：`company.md` 的 `web_get_company_people` 输出用户 username → 本文件
-- **流出本文件**：`web_get_user_posts` / `v2_get_user_posts` 输出 `post_id` / `post_urn` → `content.md`
+- **流出本文件**：`web_get_user_posts` / `v2_get_user_posts` 输出 `post_id` → `content.md`
 - **流出本文件**：`web_get_user_interests_groups` 输出 `group_id` → `content.md` 的 `web_get_group_info`
 - **流出本文件**：`web_get_user_interests_companies` 输出公司信息 → `company.md`
 
@@ -92,7 +69,7 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 
 ### 参数错误（400 / 422）
 - 必须先做防臆造自检（详见 [`param-mappings.md` § 3.1 (B)](./param-mappings.md#b-收到-400--422-时的自检清单-️-防参数臆造)）
-- **特别注意**：Web 版用 `urn`，V2 版用 `username`，不可混用
+- **特别注意**：Web 版用 `urn` / `username`，V2 版用 `url`，不可混用
 - 自检通过后修正参数重试 ≤ 1 次
 
 ### 鉴权 / 余额 / 权限 / 限流 / 上游故障 / 网络超时 / 业务错误
@@ -115,7 +92,7 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 - ✅ 链式起点：username → urn
 - ❌ 只需粉丝数 → 用 `web_get_user_follower_and_connection`（更轻量）
 - ❌ 已知 urn 且只需子节 → 直接调子节端点
-- ❌ 推荐用 V2 版 `v2_get_user_profile`（字段更丰富，直接用 username）
+- ❌ 推荐用 V2 版 `v2_get_user_profile`（字段更丰富，用 url）
 
 #### 输入 (IN)
 | name | type | required | constraints | 说明 |
@@ -194,17 +171,17 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 **Method:** GET · **Risk:** low
 
 #### 用途
-用 username 获取 LinkedIn 用户主页资料（V2 版本，**推荐优先使用**）。支持 include 参数一次性附带多个子节。
+用 url 获取 LinkedIn 用户主页资料（V2 版本，**推荐优先使用**）。支持 include 参数一次性附带多个子节。
 
 #### 何时使用 / 不使用
-- ✅ 已知 username，需取完整资料（**推荐**）
+- ✅ 已知用户 URL，需取完整资料（**推荐**）
 - ✅ 需要一次性获取多个子节（通过 include 参数）
-- ❌ 只需单个子节 → 用专用端点（如 v2_get_user_experiences）
+- ❌ 只需单个子节 → 用 Web 版专用端点（如 web_get_user_experience）
 
 #### 输入 (IN)
 | name | type | required | constraints | 说明 |
 |------|------|----------|-------------|------|
-| username | string | yes | — | LinkedIn 用户名 |
+| url | string | yes | — | LinkedIn 用户主页 URL |
 | include_follower_and_connection | string | no | — | 附带粉丝/连接数（+1 请求） |
 | include_experiences | string | no | — | 附带工作经历 |
 | include_skills | string | no | — | 附带技能 |
@@ -230,64 +207,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 
 ---
 
-### v2_get_user_top_card — 获取用户顶部卡片 (V2)
-
-**Full path:** `/api/v1/linkedin/web_v2/get_user_top_card`
-**Method:** GET · **Risk:** low
-
-#### 用途
-用 username 获取用户主页顶部卡片信息（头像、封面、姓名、头衔、当前职位、教育、位置、粉丝/连接数等）。**比 v2_get_user_bio 更全面**。
-
-#### 何时使用 / 不使用
-- ✅ 需要用户主页概览信息（**推荐首选**）
-- ✅ 链式验证用户是否存在
-- ❌ 需要完整资料 → v2_get_user_profile
-- ❌ 只需简介 → v2_get_user_bio（更轻量）
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| username | string | yes | — | LinkedIn 用户名 |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| full_name | `$.data.full_name` | 全名 | 仅展示 |
-| headline | `$.data.headline` | 头衔 | 仅展示 |
-| follower_count | `$.data.follower_count` | 粉丝数 | 仅展示 |
-
----
-
-### v2_search_users — 搜索用户 (V2)
-
-**Full path:** `/api/v1/linkedin/web_v2/search_users`
-**Method:** GET · **Risk:** low
-
-#### 用途
-用关键词搜索 LinkedIn 用户（V2 版本）。支持按地理位置、行业、公司过滤。
-
-#### 何时使用 / 不使用
-- ✅ 按关键词搜索用户（**推荐**）
-- ✅ 链式起点：搜索 → username → profile
-- ❌ 已知 username → 直接 v2_get_user_profile
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| keywords | string | yes | — | 搜索关键词 |
-| start | integer | no | — | 分页起始偏移（默认 0） |
-| count | integer | no | — | 每页数量（默认 10） |
-| geo_urn | string | no | — | 地理位置URN |
-| industry_urn | string | no | — | 行业URN |
-| current_company_urn | string | no | — | 当前公司URN |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| elements[].public_identifier | `$.data.elements[].public_identifier` | 用户名 | V2 全部 user 系端点 |
-
----
-
 ### 其他 Web 版子节端点（简要）
 
 以下端点均用 `urn`（从 `web_get_user_profile` 获取）作为必填参数，`page` 为可选分页参数：
@@ -310,33 +229,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | web_get_user_interests_companies | /api/v1/linkedin/web/get_user_interests_companies | 用 urn 取感兴趣的公司 |
 | web_get_user_reactions | /api/v1/linkedin/web/get_user_reactions | 用 urn 取点赞反应 |
 | web_get_user_volunteers | /api/v1/linkedin/web/get_user_volunteers | 用 urn 取志愿者经历 |
-
-### 其他 V2 版子节端点（简要）
-
-以下端点均用 `username` 作为必填参数：
-
-| 端点 ID | 路径 | 用途 |
-|---------|------|------|
-| v2_get_user_posts | /api/v1/linkedin/web_v2/get_user_posts | 用 username 取帖子（可选 start/count） |
-| v2_get_user_comments | /api/v1/linkedin/web_v2/get_user_comments | 用 username 取评论 |
-| v2_get_user_contact_info | /api/v1/linkedin/web_v2/get_user_contact_info | 用 username 取联系信息（含 PII） |
-| v2_get_user_recommendations | /api/v1/linkedin/web_v2/get_user_recommendations | 用 username 取推荐信（可选 direction） |
-| v2_get_user_videos | /api/v1/linkedin/web_v2/get_user_videos | 用 username 取视频帖子 |
-| v2_get_user_images | /api/v1/linkedin/web_v2/get_user_images | 用 username 取图片帖子 |
-| v2_get_user_bio | /api/v1/linkedin/web_v2/get_user_bio | 用 username 取简介摘要 |
-| v2_get_user_follower_and_connection_count | /api/v1/linkedin/web_v2/get_user_follower_and_connection_count | 用 username 取粉丝/连接数 |
-| v2_get_user_profile_cards | /api/v1/linkedin/web_v2/get_user_profile_cards | 用 username 取全部卡片 |
-| v2_get_user_experiences | /api/v1/linkedin/web_v2/get_user_experiences | 用 username 取工作经历 |
-| v2_get_user_skills | /api/v1/linkedin/web_v2/get_user_skills | 用 username 取技能 |
-| v2_get_user_educations | /api/v1/linkedin/web_v2/get_user_educations | 用 username 取教育背景 |
-| v2_get_user_publications | /api/v1/linkedin/web_v2/get_user_publications | 用 username 取出版物 |
-| v2_get_user_certifications | /api/v1/linkedin/web_v2/get_user_certifications | 用 username 取认证 |
-| v2_get_user_honors | /api/v1/linkedin/web_v2/get_user_honors | 用 username 取荣誉奖项 |
-| v2_get_user_interested_groups | /api/v1/linkedin/web_v2/get_user_interested_groups | 用 username 取关注的群组 |
-| v2_get_user_interested_companies | /api/v1/linkedin/web_v2/get_user_interested_companies | 用 username 取关注的公司 |
-| v2_get_user_top_card_supplementary | /api/v1/linkedin/web_v2/get_user_top_card_supplementary | 用 username 取顶部卡片补充 |
-| v2_get_user_recent_activity | /api/v1/linkedin/web_v2/get_user_recent_activity | 用 username 取近期动态聚合 |
-| v2_get_discovery_relevant_to_user | /api/v1/linkedin/web_v2/get_discovery_relevant_to_user | 用 username 取相关推荐 |
 
 ### 辅助搜索端点
 

@@ -14,6 +14,7 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | search_products | ⭐⭐ 条件 | 用 keyword 搜索商品（App V2，**keyword→sku_id 入口**） | GET | /api/v1/xiaohongshu/app_v2/search_products | low |
 | search_groups | ⭐ 条件 | 用 keyword 搜索群聊（App V2） | GET | /api/v1/xiaohongshu/app_v2/search_groups | low |
 | fetch_hot_list | ⭐⭐⭐ 首选 | 取小红书热榜（Web V2，无参数） | GET | /api/v1/xiaohongshu/web_v2/fetch_hot_list | low |
+| web_v3_fetch_hot_list | ⭐⭐ 降级 | 取小红书热榜（Web V3，无参数） | GET | /api/v1/xiaohongshu/web_v3/fetch_hot_list | low |
 | fetch_search_notes | ⭐⭐ 降级 | 用 keyword 搜索笔记（Web V3，参数较少） | GET | /api/v1/xiaohongshu/web_v3/fetch_search_notes | low |
 | fetch_search_users | ⭐⭐ 降级 | 用 keyword 搜索用户（Web V3，参数较少） | GET | /api/v1/xiaohongshu/web_v3/fetch_search_users | low |
 | fetch_trending | ⭐⭐⭐ 首选 | 取热搜词（Web V3，无参数） | GET | /api/v1/xiaohongshu/web_v3/fetch_trending | low |
@@ -248,6 +249,35 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 
 #### 何时使用 / 不使用
 - ✅ 用户问"小红书热榜/热门话题"
+- ❌ 想看热搜词 → fetch_trending
+
+#### 输入 (IN)
+无参数。
+
+#### 输出可链式字段 (OUT)
+| 字段 | json_path | 语义 | 下游端点 |
+|------|-----------|------|---------|
+| items[].note_id | `$.data.items[].note_id` | 热榜笔记 ID | note.md |
+
+#### 错误处理 (ERR)
+| code | 含义 | 行动 | 重试 | 降级/替换 |
+|------|------|------|------|----------|
+| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 降级到 fetch_trending（热搜词，语义不同） |
+
+---
+
+### web_v3_fetch_hot_list — 获取小红书热榜（Web V3）
+
+**Full path:** `/api/v1/xiaohongshu/web_v3/fetch_hot_list`
+**Method:** GET · **Risk:** low
+
+#### 用途
+通过 Web V3 接口获取小红书热榜数据。无参数。**与 Web V2 的 fetch_hot_list 并存，作为 V2 故障时的降级方案**。
+
+#### 何时使用 / 不使用
+- ✅ Web V2 的 fetch_hot_list 5xx 时的降级选择
+- ✅ 用户明确要求 V3 版本
+- ❌ 首选应使用 Web V2 的 fetch_hot_list（语义权威，字段结构更稳定）
 - ❌ 想看热搜词 → fetch_trending
 
 #### 输入 (IN)

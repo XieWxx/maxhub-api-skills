@@ -10,11 +10,11 @@
 # ║  Use:  sed -n '<from>,<to>p' references/endpoints_whitelist.yaml  ║
 # ╠══════════════════════════════════════════════════════════════════╣
 # ║     21–63     推文内容 (content.md)                         (  6 endpoints)
-# ║     64–113    用户 (user.md)                              (  7 endpoints)
+# ║     64–113    用户 (user.md)                              (  6 endpoints)
 # ║    114–120    调用前验证协议                                   (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
-skill: maxhub-twitter
-version: "3.7.2"
+skill: x-pro
+version: "4.0.0"
 base_url: https://www.aconfig.cn
 
 endpoints:
@@ -104,12 +104,13 @@ endpoints:
     required: [screen_name]
     optional: [cursor]
 
-  - id: fetch_user_highlights_tweets
+  # ========== MaxHub Meta API ==========
+  - id: maxhub_get_balance
     method: GET
-    path: /api/v1/twitter/web/fetch_user_highlights_tweets
+    path: /api/maxhub/balance
     risk: low
-    required: [userId]
-    optional: [count, cursor]
+    required: []
+    optional: []
 
 # ===== 调用前验证协议 =====
 # 每次 API 调用前，Agent 必须静默验证：

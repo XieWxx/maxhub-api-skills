@@ -107,31 +107,6 @@ s2/s3 任一失败 → 返回另一份 + 告知缺失
 
 ---
 
-## Recipe: profile_with_highlights · 用户资料+高光推文
-
-> ✋ 用户语义命中：「高光推文」「精选推文」「高光」
-> 估算：2 次调用 · ~2K token · 中间步可降级
-
-### Inputs
-| name | required | type | constraint |
-|------|---------|------|------------|
-| screen_name | ✓ | string | 用户名，如 `elonmusk` |
-
-### Atomic Steps
-| step | atom | in_map | extract (json_path → var) | on_err |
-|------|------|--------|---------------------------|--------|
-| s1 | get_profile | `screen_name=$inputs.screen_name` | `$.data.rest_id → rest_id` | STOP |
-| s2 | get_highlights | `userId=$s1.rest_id` | `→ highlights` | SKIP |
-
-### Output
-- profile（必有）
-- highlights（可选；空=无高光推文）
-
-### Fallback
-s2 空数据 → 返回资料 + "无高光推文"
-
----
-
 ## Recipe: user_tweets_to_detail · 用户推文→推文详情
 
 > ✋ 用户语义命中：「看某条推文详情」「推文详情」

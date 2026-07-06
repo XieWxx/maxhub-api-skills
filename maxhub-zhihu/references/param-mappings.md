@@ -1,6 +1,6 @@
 # Param & Field Mapping Index / 参数与字段映射索引
 
-Skill: `maxhub-zhihu` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
+Skill: `zhihu-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 > 本文件不重复端点完整说明（详见各 reference 文件），仅承担六个职能：
 > 1. **全局红线 + 不支持能力清单**：防臆造的最强约束
@@ -8,7 +8,7 @@ Skill: `maxhub-zhihu` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 > 3. **字段流字典**：跨端点链式调用的字段索引
 > 4. **错误处理总览 + 端点替换矩阵**：全 skill 共享的错误策略
 > 5. **路径合法性硬校验**：以 `endpoints_whitelist.yaml` 为唯一可信源
-> 6. **SKILL 更新机制**：版本检查 + ClawHub / SkillHub 更新，详见 [`update.md`](./update.md)
+> 6. **SKILL 更新机制**：版本检查 + SkillHub 更新，详见 [`update.md`](./update.md)
 
 ---
 
@@ -70,15 +70,16 @@ Skill: `maxhub-zhihu` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 ## 0.4 📍 endpoints_whitelist.yaml 域内导航 (Loading Map)
 
-> 此 yaml 共 **270 行**。**禁止全文加载**——按下表用 `sed -n` 精确加载所需 domain 段。
+> 此 yaml 共 **313 行**。**禁止全文加载**——按下表用 `sed -n` 精确加载所需 domain 段。
 > Agent 调用前用 `grep '<endpoint_id>' references/endpoints_whitelist.yaml` 一次确认 id 存在即可，无需读完整文件。
 
 | 域 (Domain) | 端点数 | 行号区间 | 加载命令 |
 |------------|-------|---------|---------|
-| `Posts / Content (post.md)` | 11 | 22–99 | `sed -n '22,99p' references/endpoints_whitelist.yaml` |
-| `Search (search.md)` | 13 | 100–191 | `sed -n '100,191p' references/endpoints_whitelist.yaml` |
-| `Users (user.md)` | 10 | 192–262 | `sed -n '192,262p' references/endpoints_whitelist.yaml` |
-| `调用前验证协议` | 0 | 263–269 | `sed -n '263,269p' references/endpoints_whitelist.yaml` |
+| `Posts / Content (post.md)` | 11 | 22–98 | `sed -n '22,98p' references/endpoints_whitelist.yaml` |
+| `Search (search.md)` | 11 | 100–176 | `sed -n '100,176p' references/endpoints_whitelist.yaml` |
+| `Users (user.md)` | 10 | 178–247 | `sed -n '178,247p' references/endpoints_whitelist.yaml` |
+| `Web API Additional (ai/pin/post/user)` | 8 | 250–305 | `sed -n '250,305p' references/endpoints_whitelist.yaml` |
+| `调用前验证协议` | 0 | 307–313 | `sed -n '307,313p' references/endpoints_whitelist.yaml` |
 
 ## 1. 端点路由索引 (Endpoint Routing Index)
 
@@ -99,8 +100,6 @@ Skill: `maxhub-zhihu` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | fetch_user_search_v3 | 按关键词搜索用户 | search.md | GET | low |
 | fetch_topic_search_v3 | 按关键词搜索话题 | search.md | GET | low |
 | fetch_scholar_search_v3 | 按关键词搜索论文 | search.md | POST | low |
-| fetch_ai_search | 发起 AI 搜索 | search.md | GET | low |
-| fetch_ai_search_result | 用 message_id 取 AI 搜索结果 | search.md | GET | low |
 | fetch_video_search_v3 | 按关键词搜索视频 | search.md | GET | low |
 | fetch_column_search_v3 | 按关键词搜索专栏 | search.md | GET | low |
 | fetch_salt_search_v3 | 按关键词搜索盐选内容 | search.md | GET | low |
@@ -118,6 +117,14 @@ Skill: `maxhub-zhihu` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | fetch_user_follow_collections | 用 user_url_token 取关注收藏 | user.md | GET | low |
 | fetch_user_follow_topics | 用 user_url_token 取关注话题 | user.md | GET | low |
 | fetch_recommend_followees | 取推荐关注列表 | user.md | GET | low |
+| web_fetch_ai_search_stream | 获取知乎 AI 搜索（新版流式） | ai.md | GET | low |
+| web_fetch_pin_comments | 用 pin_id 取想法评论区 | pin.md | GET | low |
+| web_fetch_pin_detail | 用 pin_id 取想法详情 | pin.md | GET | low |
+| web_fetch_question_detail | 用 question_id 取问题详情 | post.md | GET | low |
+| web_fetch_user_answers | 用 user_url_token 取用户回答列表 | user.md | GET | low |
+| web_fetch_user_collections | 用 user_url_token 取用户创建的收藏夹 | user.md | GET | low |
+| web_fetch_user_pins | 用 user_url_token 取用户想法列表 | user.md | GET | low |
+| web_fetch_user_segments | 用 user_url_token 取用户划线列表 | user.md | GET | low |
 
 ---
 
@@ -129,6 +136,7 @@ Skill: `maxhub-zhihu` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 ### `answer_id` — 回答 ID
 - **产出**：`fetch_question_answers` → `$.data.data[].id`
+- **产出**：`web_fetch_user_answers` → `$.data.data[].id`（用户回答列表中的回答）
 - **输入**：`fetch_comment_v5`
 
 ### `comment_id` — 评论 ID
@@ -137,11 +145,16 @@ Skill: `maxhub-zhihu` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 ### `question_id` — 问题 ID
 - **产出**：`fetch_hot_list` → `$.data.data[].target.id`（热榜中的问题）
-- **输入**：`fetch_question_answers`
+- **产出**：`web_fetch_user_answers` → `$.data.data[].question.id`（用户回答所属问题）
+- **输入**：`fetch_question_answers` / `web_fetch_question_detail`
 
 ### `column_id` — 专栏 ID
 - **产出**：`fetch_user_follow_columns` → `$.data.data[].id`
 - **输入**：`fetch_column_articles`
+
+### `pin_id` — 想法 ID
+- **产出**：`web_fetch_user_pins` → `$.data.data[].id`（用户想法列表）
+- **输入**：`web_fetch_pin_detail` / `web_fetch_pin_comments`
 
 ### `user_url_token` — 用户 URL Token（知乎用户标识）
 - **产出**：
@@ -150,11 +163,9 @@ Skill: `maxhub-zhihu` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
   - `fetch_question_answers` → `$.data.data[].author.url_token`
   - `fetch_user_followees` → `$.data.data[].url_token`
   - `fetch_user_followers` → `$.data.data[].url_token`
-- **输入**：user.md 全部 user 系端点
-
-### `message_id` — AI 搜索消息 ID
-- **产出**：`fetch_ai_search` → `$.data.message_id`
-- **输入**：`fetch_ai_search_result`
+  - `web_fetch_pin_comments` → `$.data.data[].author.url_token`（想法评论者）
+  - `web_fetch_pin_detail` → `$.data.author.url_token`（想法作者）
+- **输入**：user.md 全部 user 系端点（含 web_fetch_user_answers / web_fetch_user_collections / web_fetch_user_pins / web_fetch_user_segments）
 
 ### `search_hash_id` — 搜索哈希 ID（用于翻页）
 - **产出**：各搜索端点首次响应 → `$.data.search_hash_id`
@@ -235,7 +246,6 @@ Skill: `maxhub-zhihu` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | fetch_hot_list | fetch_hot_recommend | 用户接受推荐替代热榜 | 数据源不同 |
 | fetch_user_info | fetch_user_search_v3（已知用户名） | 须有用户名关键词 | 字段更少 |
 | fetch_user_articles | fetch_article_search_v3（用作者名搜索） | 须有作者名 | 可能混入他人文章 |
-| fetch_ai_search → fetch_ai_search_result | 无替代 | — | AI 搜索为异步链路，失败 STOP |
 | 各搜索端点 | 无替代 | — | — |
 
 ---
@@ -259,8 +269,6 @@ Skill: `maxhub-zhihu` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 - ❌ 401 / 402 / 403 / 网络错
 
 ### 更新通道
-1. `skillhub upgrade maxhub-zhihu`（国内首选）
-2. `clawhub upgrade maxhub-zhihu`（国际）
-3. `git pull` 仓库 https://github.com/XieWxx/maxhub-api-skills
+1. `skillhub upgrade zhihu-pro`
 
 ### 当前版本：`3.7.2`（读取 [`../_meta.json`](../_meta.json)）

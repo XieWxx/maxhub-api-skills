@@ -1,10 +1,10 @@
 ---
-name: maxhub-wechat
+name: wechat-pro
 description: 微信公众号（WeChat Official Accounts）公开内容查询与文章分析 skill，通过 MaxHub API 查询公众号文章、账号信息、评论、阅读互动、视频/媒体相关数据和搜索能力。适合公众号内容选题、舆情分析、账号画像、评论研究和媒体监控。默认 read-only，但部分媒体/评论数据具有隐私和版权敏感性；agent 应按 recipes 调用并遵守数据最小化与授权边界。所有请求发送到 https://www.aconfig.cn。
 license: MIT-0
 metadata:
   author: maxhub
-  version: 3.8.0
+  version: 4.0.0
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -115,6 +115,11 @@ metadata:
 - 通过搜一搜入口在微信生态内统一检索内容，支持公众号文章与视频号视频两种业务类型切换
 - 一次搜索即可定位候选公众号、候选视频号、候选文章/视频，作为后续画像采集的入口
 
+### 账号余额查询
+- 查询 MaxHub API 账号剩余额度，支持 `x-api-key` 或 `Authorization: Bearer` 两种认证方式
+- 频率限制：最快每 3 秒调用一次
+- 接口路径：`GET /api/maxhub/balance`
+
 > ### 📋 数据传输与隐私声明（请认真阅读）
 >
 > 1. **第三方传输**：您提供的所有 ID、关键词、链接、cookie 等参数都会通过 HTTPS 发送到 **`https://www.aconfig.cn`**（MaxHub 数据服务）进行处理。
@@ -216,7 +221,7 @@ export MAXHUB_API_KEY="ak_xxxx..."
 
 | 规则 | 说明 |
 |------|------|
-| ⚠️ POST 写入语义 | **22 个端点全部为 POST 方法 + `risk: high`**，参数走 JSON Body，**非 query string**，调用前必须用户确认参数 |
+| ⚠️ POST 写入语义 | **23 个端点全部为 POST 方法 + `risk: high`**，参数走 JSON Body，**非 query string**，调用前必须用户确认参数 |
 | 🔒 只读用途 | 虽然 HTTP 方法为 POST，但本技能仅用于数据查询，**不执行写入 / 账户 / 发文 / 评论操作** |
 | 🚫 禁止臆造路径 | 仅使用 `references/endpoints_whitelist.yaml` 中的端点，**不得自行拼接、改版本号（v2）、加路径段** |
 | 🚫 禁止重复调用 | POST 端点重复调用会重复扣配额，**5xx 重试上限 1 次**，业务错误 `code != 0` 不重试 |
@@ -241,9 +246,9 @@ export MAXHUB_API_KEY="ak_xxxx..."
 |---------|---------|---------|
 | 查公众号文章 / 评论 / 账号 | `references/mp.md` | 文章详情、统计、评论、回复、相关推荐、广告、账号资料、文章列表、服务（9 端点） |
 | 查视频号 / 视频 / 直播 / 合集 | `references/channels.md` | 视频号信息、ID 互转、用户视频、视频详情、评论、分享 URL、用户资料、合集、直播（12 端点） |
-| 搜一搜 / 跨端搜索 | `references/search.md` | 公众号 + 视频号统一搜索（1 端点） |
+| 搜一搜 / 跨端搜索 | `references/search.md` | 公众号 + 视频号统一搜索 + 视频号视频筛选搜索（2 端点） |
 | 跨端点参数查询 / 字段流追溯 | `references/param-mappings.md` | 全局红线 + 端点路由 + 字段流字典 + 错误处理总览 |
-| 路径白名单硬校验 | `references/endpoints_whitelist.yaml` | 22 个端点的硬白名单 + Pre-call 5 步自检协议（含 POST Body 校验） |
+| 路径白名单硬校验 | `references/endpoints_whitelist.yaml` | 24 个端点的硬白名单 + Pre-call 5 步自检协议（含 POST Body 校验） |
 
 **Step 3 — 构建最小调用计划**
 
@@ -302,9 +307,9 @@ export MAXHUB_API_KEY="ak_xxxx..."
 
 | 触发条件 | 推荐操作 |
 |---------|---------|
-| 合法路径持续 404 / 410 | `skillhub upgrade maxhub-wechat`（国内）或 `clawhub upgrade maxhub-wechat`（国际） |
-| 用户问"版本是多少" | 当前版本 v3.7.2，访问 https://skillhub.cn/skills/maxhub-wechat |
-| 多端点连续 410 | `skillhub upgrade maxhub-wechat --force` |
+| 合法路径持续 404 / 410 | `skillhub upgrade wechat-pro` |
+| 用户问"版本是多少" | 当前版本 v4.0.0，访问 https://skillhub.cn/skills/wechat-pro |
+| 多端点连续 410 | `skillhub upgrade wechat-pro --force` |
 | 401 / 402 / 403 | **不是版本问题**，去 https://www.aconfig.cn 处理 |
 
 ### 常用命令速查表
@@ -317,7 +322,7 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | 查公众号文章列表 | `curl -X POST -H "$maxhub_auth_header" -H "Content-Type: application/json" -d '{"username":"gh_xxx"}' "https://www.aconfig.cn/api/v1/wechat_mp/v2/fetch_account_articles"` |
 | 查视频号视频详情 | `curl -X POST -H "$maxhub_auth_header" -H "Content-Type: application/json" -d '{"object_id":"xxx"}' "https://www.aconfig.cn/api/v1/wechat_channels/v2/fetch_video_detail"` |
 | 搜一搜 | `curl -X POST -H "$maxhub_auth_header" -H "Content-Type: application/json" -d '{"keyword":"AI"}' "https://www.aconfig.cn/api/v1/wechat_search/v2/fetch_search"` |
-| 检查 SKILL 更新 | `skillhub info maxhub-wechat` 或 `clawhub info maxhub-wechat` |
+| 检查 SKILL 更新 | `skillhub info wechat-pro` |
 
 
 ### 📌 端到端使用示例（agent 快速上手）
@@ -380,13 +385,13 @@ maxhub-wechat/
 ├── SKILL.md                            # Skill 定义与使用文档（本文件）
 ├── README.md                           # 英文项目说明
 ├── README_CN.md                        # 中文项目说明
-├── _meta.json                          # 版本元信息（version: 3.7.2）
+├── _meta.json                          # 版本元信息（version: 4.0.0）
 └── references/
-    ├── endpoints_whitelist.yaml        # 22 端点路径硬白名单 + Pre-call 5 步自检协议（含 POST Body 校验）
+    ├── endpoints_whitelist.yaml        # 24 端点路径硬白名单 + Pre-call 5 步自检协议（含 POST Body 校验）
     ├── param-mappings.md               # 中枢索引（全局红线 + 字段流字典 + 错误处理）
     ├── mp.md                           # 公众号域：文章详情/统计/评论/回复/广告/账号（9 端点，全 POST）
     ├── channels.md                     # 视频号域：信息/视频/评论/分享/合集/直播（12 端点，全 POST）
-    └── search.md                       # 搜一搜域：跨端统一搜索（1 端点，POST）
+    └── search.md                       # 搜一搜域：跨端统一搜索 + 视频号视频筛选搜索（2 端点，POST）
 ```
 
 ### 技术栈
@@ -395,10 +400,10 @@ maxhub-wechat/
 |------|------|------|
 | 调用方式 | `curl` + Bearer Token + JSON Body | **HTTP POST 请求**，参数走 JSON Body，需带 `Content-Type: application/json` |
 | 数据接口 | MaxHub API | `https://www.aconfig.cn/api/v1/{wechat_mp\|wechat_channels\|wechat_search}/v2/*`，通过 `MAXHUB_API_KEY` 鉴权 |
-| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 22 端点的逐字符校验 + 5 步 Pre-call 协议（含 POST Body=JSON 校验） |
+| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 24 端点的逐字符校验 + 5 步 Pre-call 协议（含 POST Body=JSON 校验） |
 | 错误处理 | 决策表 + 自检清单 | HTTP 状态码权威定义 + 防臆造自检（A/B 双轨）+ POST 重试策略（5xx ≤ 1 次） |
 | 输出格式 | JSON Standard MaxHub Response | `{code, message, message_zh, data, cache_url}` |
-| 更新通道 | SkillHub / ClawHub / GitHub | 国内 ⭐⭐⭐ SkillHub（腾讯云 CDN）/ 国际 ⭐⭐⭐ ClawHub / 降级 GitHub |
+| 更新通道 | SkillHub | ⭐⭐⭐ SkillHub（腾讯云 CDN） |
 
 ### API 覆盖范围
 
@@ -406,12 +411,12 @@ maxhub-wechat/
 |------|--------|----------|----------|---------------|
 | 公众号（MP） | 9 | POST | high | `mp.md` |
 | 视频号（Channels） | 12 | POST | high | `channels.md` |
-| 搜一搜（Search） | 1 | POST | high | `search.md` |
-| **合计** | **22** | **全 POST** | **全 high** | — |
+| 搜一搜（Search） | 2 | POST | high | `search.md` |
+| **合计** | **24** | **全 POST** | **全 high** | — |
 
 ### 关键设计理念
 
-- **POST 写入语义全管控**：22 个端点全部 POST + risk:high，强制用户确认参数，5xx 重试 ≤ 1 次，杜绝重复扣配额
+- **POST 写入语义全管控**：23 个端点全部 POST + risk:high，强制用户确认参数，5xx 重试 ≤ 1 次，杜绝重复扣配额
 - **防臆造四道闸**：白名单（endpoints_whitelist.yaml）→ 强标记（Full path）→ 禁止规则（Forbidden）→ 错误反馈（STOP）
 - **三端段隔离**：`/wechat_mp/v2/` / `/wechat_channels/v2/` / `/wechat_search/v2/` 路径段不可混用
 - **Agent 友好 7 大原则**：结构胜于叙述、明确指令优于建议、单一来源、词法稳定性、低 token 密度、边界显式声明、错误处理是契约

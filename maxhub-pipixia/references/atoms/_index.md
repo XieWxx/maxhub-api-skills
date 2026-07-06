@@ -17,7 +17,7 @@
 
 | atom_id | endpoint_id | file | domain | risk | idempotent | write_op | chain_role |
 |---------|------------|------|--------|------|-----------|---------|------------|
-| 🚨 fetch_increase_post_view_count | fetch_increase_post_view_count | post.md | 内容 | medium | ✓ | ✓ | standalone |
+| 🚨 fetch_increase_post_view_count | fetch_increase_post_view_count | post.md | 内容 | critical | ✗ | ✓ | standalone |
 | fetch_post_detail | fetch_post_detail | post.md | 内容 | low | ✓ | ✗ | starter |
 | fetch_post_statistics | fetch_post_statistics | post.md | 内容 | low | ✓ | ✗ | relay |
 | fetch_post_comment_list | fetch_post_comment_list | post.md | 内容 | low | ✓ | ✗ | relay |

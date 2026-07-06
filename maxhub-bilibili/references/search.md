@@ -77,7 +77,7 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | name | type | required | constraints | 说明 |
 |------|------|----------|-------------|------|
 | keyword | string | yes | — | 搜索关键词，如 `原神` |
-| page | integer | no | ≥1 | 页码（default: 1） |
+| cursor | string | no | — | 上一页返回的游标（default: 空，即第一页） |
 | page_size | integer | no | ≥1 | 每页数量（default: 20） |
 | order | integer | no | enum=`0` | 排序（0=综合，default: 0） |
 
@@ -115,7 +115,7 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 |------|------|----------|-------------|------|
 | keyword | string | yes | — | 搜索关键词 |
 | search_type | string | no | enum=`video/bangumi/pgc/live/article/user` | 搜索类型（default: video） |
-| page | integer | no | ≥1 | 页码（default: 1） |
+| cursor | string | no | — | 上一页返回的游标（default: 空，即第一页） |
 | page_size | integer | no | ≥1 | 每页数量（default: 20） |
 | order | integer | no | enum=`0,1,2,3` | 排序：0=综合，1=最新，2=播放量，3=弹幕数（default: 0） |
 

@@ -1,10 +1,9 @@
 # Lemon8 数据助手
 
-Lemon8 数据查询 Skill，通过 MaxHub API 接入字节跳动旗下海外种草社区 Lemon8。覆盖笔记详情、评论、用户资料、关注/粉丝、Discover 发现、热搜词、话题、综合搜索、分享文本解析等核心能力，共 **16 个端点**。专注服务 Lemon8 种草研究、海外内容运营、话题趋势监测与跨境品牌投放场景。
+Lemon8 数据查询 Skill，通过 MaxHub API 接入字节跳动旗下海外种草社区 Lemon8。覆盖笔记详情、评论、用户资料、关注/粉丝、Discover 发现、热搜词、话题、综合搜索、分享文本解析等核心能力，共 **17 个端点**。专注服务 Lemon8 种草研究、海外内容运营、话题趋势监测与跨境品牌投放场景。
 
 - 官网：[https://www.aconfig.cn](https://www.aconfig.cn)
 - SkillHub 商店：[https://skillhub.cn/user/user_2a9d366c](https://skillhub.cn/user/user_2a9d366c)
-- 仓库：[https://github.com/XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)
 
 ## 功能
 
@@ -36,7 +35,7 @@ Lemon8 数据查询 Skill，通过 MaxHub API 接入字节跳动旗下海外种�
 ## 安装
 
 ```bash
-npx clawhub install maxhub-lemon8
+npx skillhub install lemon8
 ```
 
 ## 配置

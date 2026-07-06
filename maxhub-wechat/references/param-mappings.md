@@ -1,6 +1,6 @@
 # Param & Field Mapping Index / 参数与字段映射索引
 
-Skill: `maxhub-wechat` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
+Skill: `wechat-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 > 本文件不重复端点完整说明（详见各 reference 文件），仅承担六个职能：
 > 1. **全局红线 + 不支持能力清单**：防臆造的最强约束
@@ -8,7 +8,7 @@ Skill: `maxhub-wechat` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 > 3. **字段流字典**：跨端点链式调用的字段索引
 > 4. **错误处理总览 + 端点替换矩阵**：全 skill 共享的错误策略
 > 5. **路径合法性硬校验**：以 `endpoints_whitelist.yaml` 为唯一可信源
-> 6. **SKILL 更新机制**：版本检查 + ClawHub / SkillHub 更新，详见 [`update.md`](./update.md)
+> 6. **SKILL 更新机制**：版本检查 + SkillHub 更新，详见 [`update.md`](./update.md)
 
 ---
 
@@ -18,7 +18,7 @@ Skill: `maxhub-wechat` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 1. **路径禁止臆造**：所有路径必须逐字符匹配 [`endpoints_whitelist.yaml`](./endpoints_whitelist.yaml)；不在清单中 → **STOP**，禁止"换一个版本试试"、"改一改路径段试试"、"把 v1 改成 v2 试探"。
 2. **404 / 400 必须先做防臆造自检**：见 [§ 3.1](#-31-防臆造自检清单404--400-处理前置步骤)，绕过自检直接重试或改路径都属于违反防臆造红线。
-3. **所有端点均为 POST**：本 skill 全部 22 个端点均为 POST 方法，参数放 request body（JSON），**禁止**放 query string。
+3. **所有端点均为 POST**：本 skill 全部 23 个端点均为 POST 方法，参数放 request body（JSON），**禁止**放 query string。
 4. **所有端点 risk=high**：微信公众号/视频号/搜一搜接口均涉及付费调用，每次调用均消耗配额；**调用前应确认参数正确**，避免无效扣费。
 5. **找不到能力必须 STOP 并告知用户**：用户请求微信平台不支持的能力（见下方"不支持能力清单"）→ 直接告知该 skill 不支持，**禁止**用其他端点拼凑伪造结果。
 6. **替换/降级前必须显式告知用户**：例如"由于 X 失败，已切换到 Y，数据完整度可能下降"；禁止静默降级。
@@ -31,7 +31,7 @@ Skill: `maxhub-wechat` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 ## 0.1 本 skill 不支持的能力 (Out of Scope)
 
-> 用户请求以下功能时，**直接告知不支持并 STOP**。**禁止**用现有 22 个端点"拼凑"或"模拟"以下能力：
+> 用户请求以下功能时，**直接告知不支持并 STOP**。**禁止**用现有 23 个端点"拼凑"或"模拟"以下能力：
 
 | 不支持的能力 | 说明 |
 |------------|------|
@@ -116,6 +116,7 @@ Skill: `maxhub-wechat` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | ID | 一句话用途 | Reference File | Method | Risk |
 |----|----------|---------------|--------|------|
 | fetch_search | 用关键词综合搜索（公众号/文章/视频/直播等垂类） | search.md | POST | high |
+| wechat_search_v2_fetch_search_videos | 搜视频号视频（按时长/排序/时间筛选） | search.md | POST | high |
 
 ---
 
@@ -347,6 +348,7 @@ Skill: `maxhub-wechat` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | fetch_live_detail | 无替代 | — | 直播详情无替代来源 |
 | fetch_search_channel_videos | fetch_search (business_type=video) | 全局搜而非号内搜 | 结果不限于该号 |
 | fetch_search | 无替代（顶层入口） | — | 失败 STOP |
+| wechat_search_v2_fetch_search_videos | fetch_search (business_type=video) | 综合搜而非专用视频搜 | 无 duration/sort/publish_time 细粒度筛选 |
 
 ---
 
@@ -357,7 +359,7 @@ Skill: `maxhub-wechat` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 ---
 
-## 6. SKILL 更新机制（版本检查 + ClawHub / SkillHub 更新）
+## 6. SKILL 更新机制（版本检查 + SkillHub 更新）
 
 > 完整流程见 [`update.md`](./update.md)。本节给出关键索引：
 
@@ -372,11 +374,9 @@ Skill: `maxhub-wechat` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 - 收到 401（鉴权错）、402（余额）、403（权限）、网络/DNS 错
 - §3.1(A) 自检**失败**——这是 Agent 臆造路径，不是 SKILL 过时
 
-### 更新通道（按优先级）
-1. **国内首选**：`skillhub upgrade maxhub-wechat`（腾讯云 CDN 加速 + 安全审计）
-   - Web 入口：https://skillhub.cn/skills/maxhub-wechat
-2. **国际主源**：`clawhub upgrade maxhub-wechat`
-3. **降级方案**：`git pull` 仓库 https://github.com/XieWxx/maxhub-api-skills
+### 更新通道
+1. `skillhub upgrade wechat-pro`
+   - Web 入口：https://skillhub.cn/skills/wechat-pro
 
 ### 当前版本
 - 读取 [`../_meta.json`](../_meta.json) 中的 `version` 字段（当前：`3.7.2`）

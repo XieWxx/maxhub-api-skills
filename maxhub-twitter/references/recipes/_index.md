@@ -27,7 +27,6 @@
 | profile_with_media | 用户资料+媒体 | "用户图片" "ta的图片" "用户视频" | 2 | 2 | recipes/user.md |
 | profile_with_replies | 用户资料+回复 | "用户回复" "ta的回复" | 2 | 2 | recipes/user.md |
 | user_social_circle | 用户社交圈 | "关注粉丝" "社交关系" "社交圈" | 3 | 3 | recipes/user.md |
-| profile_with_highlights | 用户资料+高光推文 | "高光推文" "精选推文" "高光" | 2 | 2 | recipes/user.md |
 | user_tweets_to_detail | 用户推文→推文详情 | "看某条推文详情" "推文详情" | 2 | 2 | recipes/user.md |
 | search_user_to_profile | 搜索用户→用户主页 | "搜用户" "找用户" "搜索用户名" | 2 | 2 | recipes/user.md |
 
@@ -50,20 +49,16 @@
 |--------------|---------|----------------------------|---------|
 | `profile_with_media` (用户资料+媒体) | `screen_name` | 🔀 `search_to_author` (搜索→看作者) | `screen_name` |
 | `profile_with_media` (用户资料+媒体) | `screen_name` | 🔀 `tweet_with_author` (推文+作者主页) | `screen_name` |
-| `profile_with_media` (用户资料+媒体) | `screen_name` | `profile_with_highlights` (用户资料+高光推文) | `screen_name` |
 | `profile_with_media` (用户资料+媒体) | `screen_name` | `user_tweets_to_detail` (用户推文→推文详情) | `screen_name` |
 | `profile_with_media` (用户资料+媒体) | `screen_name` | `search_user_to_profile` (搜索用户→用户主页) | `screen_name` |
 | `profile_with_replies` (用户资料+回复) | `screen_name` | 🔀 `search_to_author` (搜索→看作者) | `screen_name` |
 | `profile_with_replies` (用户资料+回复) | `screen_name` | 🔀 `tweet_with_author` (推文+作者主页) | `screen_name` |
-| `profile_with_replies` (用户资料+回复) | `screen_name` | `profile_with_highlights` (用户资料+高光推文) | `screen_name` |
 | `profile_with_replies` (用户资料+回复) | `screen_name` | `user_tweets_to_detail` (用户推文→推文详情) | `screen_name` |
 | `profile_with_replies` (用户资料+回复) | `screen_name` | `search_user_to_profile` (搜索用户→用户主页) | `screen_name` |
 | `profile_with_tweets` (用户资料+推文) | `screen_name` | 🔀 `search_to_author` (搜索→看作者) | `screen_name` |
 | `profile_with_tweets` (用户资料+推文) | `screen_name` | 🔀 `tweet_with_author` (推文+作者主页) | `screen_name` |
-| `profile_with_tweets` (用户资料+推文) | `screen_name` | `profile_with_highlights` (用户资料+高光推文) | `screen_name` |
 | `profile_with_tweets` (用户资料+推文) | `screen_name` | `user_tweets_to_detail` (用户推文→推文详情) | `screen_name` |
 | `profile_with_tweets` (用户资料+推文) | `screen_name` | `search_user_to_profile` (搜索用户→用户主页) | `screen_name` |
-| `search_to_author` (搜索→看作者) | `screen_name` | 🔀 `profile_with_highlights` (用户资料+高光推文) | `screen_name` |
 | `search_to_author` (搜索→看作者) | `screen_name` | 🔀 `user_tweets_to_detail` (用户推文→推文详情) | `screen_name` |
 | `search_to_author` (搜索→看作者) | `screen_name` | 🔀 `profile_with_tweets` (用户资料+推文) | `screen_name` |
 | `search_to_author` (搜索→看作者) | `screen_name` | 🔀 `profile_with_media` (用户资料+媒体) | `screen_name` |
@@ -75,10 +70,8 @@
 | `search_to_tweet` (搜索→推文详情) | `tweet_id` | `tweet_with_retweeters` (推文+转推用户) | `tweet_id` |
 | `search_user_to_profile` (搜索用户→用户主页) | `screen_name` | 🔀 `tweet_with_author` (推文+作者主页) | `screen_name` |
 | `search_user_to_profile` (搜索用户→用户主页) | `screen_name` | 🔀 `search_to_author` (搜索→看作者) | `screen_name` |
-| `search_user_to_profile` (搜索用户→用户主页) | `screen_name` | `profile_with_highlights` (用户资料+高光推文) | `screen_name` |
 | `search_user_to_profile` (搜索用户→用户主页) | `screen_name` | `user_tweets_to_detail` (用户推文→推文详情) | `screen_name` |
 | `search_user_to_profile` (搜索用户→用户主页) | `screen_name` | `profile_with_tweets` (用户资料+推文) | `screen_name` |
-| `tweet_with_author` (推文+作者主页) | `screen_name` | 🔀 `profile_with_highlights` (用户资料+高光推文) | `screen_name` |
 | `tweet_with_author` (推文+作者主页) | `screen_name` | 🔀 `search_user_to_profile` (搜索用户→用户主页) | `screen_name` |
 | `tweet_with_author` (推文+作者主页) | `screen_name` | 🔀 `profile_with_tweets` (用户资料+推文) | `screen_name` |
 | `tweet_with_author` (推文+作者主页) | `screen_name` | 🔀 `profile_with_media` (用户资料+媒体) | `screen_name` |
@@ -100,7 +93,6 @@
 | `tweet_with_retweeters` (推文+转推用户) | `tweet_id` | `tweet_with_latest_comments` (推文+最新评论) | `tweet_id` |
 | `user_social_circle` (用户社交圈) | `screen_name` | 🔀 `search_to_author` (搜索→看作者) | `screen_name` |
 | `user_social_circle` (用户社交圈) | `screen_name` | 🔀 `tweet_with_author` (推文+作者主页) | `screen_name` |
-| `user_social_circle` (用户社交圈) | `screen_name` | `profile_with_highlights` (用户资料+高光推文) | `screen_name` |
 | `user_social_circle` (用户社交圈) | `screen_name` | `user_tweets_to_detail` (用户推文→推文详情) | `screen_name` |
 | `user_social_circle` (用户社交圈) | `screen_name` | `search_user_to_profile` (搜索用户→用户主页) | `screen_name` |
 | `user_tweets_to_detail` (用户推文→推文详情) | `tweet_id` | 🔀 `search_to_tweet` (搜索→推文详情) | `tweet_id` |
@@ -115,4 +107,3 @@
 1. 用户语义 → 在 `_index.md` trigger_keywords 列匹配第 1 个 recipe
 2. 执行第 1 个 recipe，得到 Output 字段
 3. 在本表查 "已完成 Recipe" 列 → 选合适的下游 → 用 "接力字段" 直接传参，无需问用户重复输入
-

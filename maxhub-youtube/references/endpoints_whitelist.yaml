@@ -19,8 +19,8 @@
 # ║    257–299    Search - Web V2 (search.md)               (  6 endpoints)
 # ║    300–307    Pre-call verification protocol            (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
-skill: maxhub-youtube
-version: "3.7.2"
+skill: youtube-pro
+version: "4.0.0"
 base_url: https://www.aconfig.cn
 
 endpoints:
@@ -290,12 +290,20 @@ endpoints:
     required: [keyword]
     optional: [language, region]
 
-  - id: web_v2_search_channels
+  - id: search_channels
     method: GET
     path: /api/v1/youtube/web_v2/search_channels
     risk: low
     required: [keyword]
     optional: [continuation_token, need_format]
+
+  # ========== MaxHub Meta API ==========
+  - id: maxhub_get_balance
+    method: GET
+    path: /api/maxhub/balance
+    risk: low
+    required: []
+    optional: []
 
 # ===== Pre-call verification protocol =====
 # Before EVERY API call, the assistant MUST silently verify:

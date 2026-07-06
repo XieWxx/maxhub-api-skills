@@ -10,8 +10,8 @@
 ### Atomic Steps
 | step | atom | in_map | extract (json_path → var) | on_err |
 |------|------|--------|--------------------------|--------|
-| 1 | v2_get_user_profile | username → username | $.data.username → uname | STOP |
-| 2 | v2_get_user_posts | uname → username | — | 返回资料+"帖子暂不可取" |
+| 1 | v2_get_user_profile | username → url | $.data.username → uname | STOP |
+| 2 | v2_get_user_posts | uname → url | — | 返回资料+"帖子暂不可取" |
 
 ### Output
 - 用户资料（必有）
@@ -34,8 +34,8 @@
 ### Atomic Steps
 | step | atom | in_map | extract (json_path → var) | on_err |
 |------|------|--------|--------------------------|--------|
-| 1 | v2_search_users | keyword → keyword | $.data.elements[].public_identifier → uname | STOP |
-| 2 | v2_get_user_profile | uname → username | — | 返回搜索列表+"资料暂不可取" |
+| 1 | web_search_people | keyword → name | $.data.people[].public_identifier → uname | STOP |
+| 2 | v2_get_user_profile | uname → url | — | 返回搜索列表+"资料暂不可取" |
 
 ### Output
 - 搜索结果列表（必有）
@@ -58,10 +58,10 @@
 ### Atomic Steps
 | step | atom | in_map | extract (json_path → var) | on_err |
 |------|------|--------|--------------------------|--------|
-| 1 | v2_get_user_top_card | username → username | — | STOP |
+| 1 | v2_get_user_profile | username → url | — | STOP |
 
 ### Output
-- 用户概览卡片（必有）
+- 用户概览资料（必有）
 
 ### Fallback
 失败 → STOP

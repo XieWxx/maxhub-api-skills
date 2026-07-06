@@ -1,10 +1,9 @@
 # 今日头条数据助手
 
-今日头条数据查询 Skill，通过 MaxHub API 接入字节跳动旗下资讯聚合平台今日头条。覆盖 App 端文章详情/视频详情/评论列表/用户资料/用户 ID 解析，以及 Web 端文章详情/视频详情两类入口，共 **7 个端点**。专注服务于头条内容采集、用户画像研究、文章/视频爬取与跨端数据对齐场景。
+今日头条数据查询 Skill，通过 MaxHub API 接入字节跳动旗下资讯聚合平台今日头条。覆盖 App 端文章详情/视频详情/评论列表/用户资料/用户 ID 解析，以及 Web 端文章详情/视频详情两类入口，共 **8 个端点**。专注服务于头条内容采集、用户画像研究、文章/视频爬取与跨端数据对齐场景。
 
 - 官网：[https://www.aconfig.cn](https://www.aconfig.cn)
 - SkillHub 商店：[https://skillhub.cn/user/user_2a9d366c](https://skillhub.cn/user/user_2a9d366c)
-- 仓库：[https://github.com/XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)
 
 ## 功能
 
@@ -34,7 +33,7 @@
 ## 安装
 
 ```bash
-npx clawhub install maxhub-toutiao
+npx skillhub install toutiao-pro
 ```
 
 ## 配置

@@ -4,7 +4,7 @@ description: Sora2 内容创作与作品分析 skill，通过 MaxHub API 查询�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 3.8.0
+  version: 4.0.0
   openclaw:
     capability: read_write
     requires_confirmation:
@@ -109,6 +109,11 @@ Sora2 数据查询与视频生成工具，通过 MaxHub API 接入 OpenAI Sora2�
 
 ### 平台热榜
 - 拉取 Sora2 全平台 Cameo 出镜热度榜单，识别平台明星用户与高频出镜内容
+
+### 账号余额查询
+- 查询 MaxHub API 账号剩余额度，支持 `x-api-key` 或 `Authorization: Bearer` 两种认证方式
+- 频率限制：最快每 3 秒调用一次
+- 接口路径：`GET /api/maxhub/balance`
 
 > ### 📋 数据传输与隐私声明（请认真阅读）
 >
@@ -291,8 +296,8 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | `references/user.md` | 6 | 同上 |
 | `references/tools.md` | 5 | 同上（含写入端点的 requires_user_confirmation 标记）|
 | `references/param-mappings.md` | — | 中枢索引（全局红线 + 字段流字典 + 错误处理 + 替换矩阵）|
-| `references/endpoints_whitelist.yaml` | 17 | 路径硬白名单 + Pre-call 4 步自检协议 |
-| `references/update.md` | — | SkillHub / ClawHub / GitHub 三通道更新 |
+| `references/endpoints_whitelist.yaml` | 18 | 路径硬白名单 + Pre-call 4 步自检协议 |
+| `references/update.md` | — | SkillHub 更新 |
 
 **Step 5 — 执行并验证**
 
@@ -343,9 +348,9 @@ export MAXHUB_API_KEY="ak_xxxx..."
 
 | 触发条件 | 推荐操作 |
 |---------|---------|
-| 合法路径持续 404 / 410 | `skillhub upgrade maxhub-sora2`（国内）或 `clawhub upgrade maxhub-sora2`（国际） |
-| 用户问"版本是多少" | 当前版本 v3.7.2，访问 https://skillhub.cn/skills/maxhub-sora2 |
-| 多端点连续 410 | `skillhub upgrade maxhub-sora2 --force` |
+| 合法路径持续 404 / 410 | `skillhub upgrade sora2` |
+| 用户问"版本是多少" | 当前版本 v4.0.0，访问 https://skillhub.cn/skills/sora2 |
+| 多端点连续 410 | `skillhub upgrade sora2 --force` |
 | 401 / 402 / 403 | **不是版本问题**，去 https://www.aconfig.cn 处理 |
 
 ### 常用命令速查表
@@ -356,7 +361,7 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | 查作品详情 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/sora2/get_post_detail?post_id=s_xxx"` |
 | 查作品评论 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/sora2/get_post_comments?post_id=s_xxx"` |
 | 查任务状态（轮询） | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/sora2/get_task_status?task_id=xxx"` |
-| 检查 SKILL 更新 | `skillhub info maxhub-sora2` 或 `clawhub info maxhub-sora2` |
+| 检查 SKILL 更新 | `skillhub info sora2` |
 
 
 ### 📌 端到端使用示例（agent 快速上手）
@@ -419,10 +424,10 @@ maxhub-sora2/
 ├── SKILL.md                            # Skill 定义与使用文档（本文件）
 ├── README.md                           # 英文项目说明
 ├── README_CN.md                        # 中文项目说明
-├── _meta.json                          # 版本元信息（version: 3.7.2）
+├── _meta.json                          # 版本元信息（version: 4.0.0）
 └── references/
     ├── atoms/                          # ⚛️ 原子层（标准化端点封装）
-    │   └── _index.md                   #   17 端点 × 业务别名映射表（atom_id / chain_role / idempotent / write_op）
+    │   └── _index.md                   #   18 端点 × 业务别名映射表（atom_id / chain_role / idempotent / write_op）
     ├── recipes/                        # 📜 编排层（多步业务场景脚本）
     │   ├── _index.md                   #   全部 Recipe 索引（trigger_keywords + 文件路径）
     │   ├── post.md                     #   作品域 Recipes（详情/评论/Remix/下载等）
@@ -432,22 +437,22 @@ maxhub-sora2/
     ├── user.md                         # 📖 Reference 详情：用户域 6 端点
     ├── tools.md                        # 📖 Reference 详情：工具域 5 端点（含写入）
     ├── param-mappings.md               # 🔗 中枢索引（全局红线 + 字段流字典 + 错误处理 + 替换矩阵）
-    ├── endpoints_whitelist.yaml        # 🛡️ 17 端点路径硬白名单 + Pre-call 4 步自检协议
-    └── update.md                       # 🔄 SKILL 更新机制（SkillHub / ClawHub / GitHub）
+    ├── endpoints_whitelist.yaml        # 🛡️ 18 端点路径硬白名单 + Pre-call 4 步自检协议
+    └── update.md                       # 🔄 SKILL 更新机制（SkillHub）
 ```
 
 ### 技术栈
 
 | 组件 | 技术 | 说明 |
 |------|------|------|
-| 调用方式 | `curl` + Bearer Token | HTTP GET 请求，参数通过 query string 传递 |
+| 调用方式 | `curl` + Bearer Token | 查询用 HTTP GET（参数走 query string）；写操作（upload_image / create_video）用 POST |
 | 数据接口 | MaxHub API | `https://www.aconfig.cn/api/v1/sora2/*`，通过 `MAXHUB_API_KEY` 鉴权 |
 | 原子层 | atoms/_index.md | 端点封装为 atom，含业务别名 + 链路角色 + 幂等性 + 写入标记 |
 | 编排层 | recipes/*.md | 多步业务脚本，含 trigger_keywords + Atomic Steps + 字段流绑定 + on_err |
-| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 17 端点的逐字符校验 + 4 步 Pre-call 协议 |
+| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 18 端点的逐字符校验 + 4 步 Pre-call 协议 |
 | 错误处理 | 决策表 + 自检清单 | HTTP 状态码权威定义 + 防臆造自检（A/B 双轨）+ 重试策略矩阵 |
 | 输出格式 | JSON Standard MaxHub Response | `{code, message, message_zh, data, cache_url}` |
-| 更新通道 | SkillHub / ClawHub / GitHub | 国内 ⭐⭐⭐ SkillHub（腾讯云 CDN）/ 国际 ⭐⭐⭐ ClawHub / 降级 GitHub |
+| 更新通道 | SkillHub | ⭐⭐⭐ SkillHub（腾讯云 CDN） |
 
 ### API 覆盖范围
 
@@ -456,7 +461,7 @@ maxhub-sora2/
 | 作品（Posts） | 6 | 6 | 5+ | `post.md` |
 | 用户（Users） | 6 | 6 | 4+ | `user.md` |
 | 工具与 Cameo（Tools） | 5 | 5 | 5+ | `tools.md` |
-| **合计** | **17** | **17** | **14** | — |
+| **合计** | **18** | **18** | **14** | — |
 
 ### 关键设计理念
 

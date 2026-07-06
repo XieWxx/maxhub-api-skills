@@ -10,8 +10,8 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 ## 端点索引 (Endpoint Index)
 | ID | 推荐度 | 一句话用途 | Method | Path | Risk |
 |----|-------|----------|--------|------|------|
-| upload_image | ⚠️ 写入·条件 | 上传图片获 image_id（图生视频前置步） | GET | /api/v1/sora2/upload_image | **high ⚠️** |
-| create_video | ⚠️ 写入·条件 | 创建视频生成任务（文生视频 / 图生视频） | GET | /api/v1/sora2/create_video | **high ⚠️** |
+| upload_image | ⚠️ 写入·条件 | 上传图片获 image_id（图生视频前置步） | POST | /api/v1/sora2/upload_image | **high ⚠️** |
+| create_video | ⚠️ 写入·条件 | 创建视频生成任务（文生视频 / 图生视频） | POST | /api/v1/sora2/create_video | **high ⚠️** |
 | get_task_status | ⭐⭐⭐ 轮询 | 用 task_id 查任务状态（轮询用） | GET | /api/v1/sora2/get_task_status | low |
 | get_task_detail | ⭐⭐⭐ 首选 | 用 task_id 查任务详情（含最终视频 URL） | GET | /api/v1/sora2/get_task_detail | low |
 | get_cameo_leaderboard | ⭐⭐ 条件 | 取 Cameo 全平台热榜（用户查"热榜/谁最火"时用） | GET | /api/v1/sora2/get_cameo_leaderboard | low |
@@ -89,7 +89,7 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 ### upload_image — 上传图片 ⚠️ 写入操作
 
 **Full path:** `/api/v1/sora2/upload_image`
-**Method:** GET · **Risk:** high · **requires_user_confirmation:** true
+**Method:** POST · **Risk:** high · **requires_user_confirmation:** true
 
 #### 用途
 上传外部图片到 Sora2，获取 `image_id`，作为图生视频时 `create_video` 的入参。**调用前必须由用户明确确认图片来源 URL**。
@@ -123,7 +123,7 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 ### create_video — 创建视频生成任务 ⚠️ 写入操作
 
 **Full path:** `/api/v1/sora2/create_video`
-**Method:** GET · **Risk:** high · **requires_user_confirmation:** true
+**Method:** POST · **Risk:** high · **requires_user_confirmation:** true
 
 #### 用途
 创建视频生成任务（文生视频或图生视频）。返回 `task_id`，需通过 `get_task_status` 轮询、`get_task_detail` 取最终视频。**调用前必须由用户明确确认所有参数**。

@@ -20,7 +20,6 @@
 | get_user_media | fetch_user_media | user.md | 用户 | low | ✓ | ✗ | relay |
 | get_followings | fetch_user_followings | user.md | 用户 | low | ✓ | ✗ | relay |
 | get_followers | fetch_user_followers | user.md | 用户 | low | ✓ | ✗ | relay |
-| get_highlights | fetch_user_highlights_tweets | user.md | 用户 | low | ✓ | ✗ | relay |
 
 ### 字段说明
 - **atom_id**：业务化别名，Agent 易记易用

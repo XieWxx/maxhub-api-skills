@@ -4,7 +4,7 @@ description: 抖音（Douyin）数据查询、内容分析与运营辅助 skill�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 3.8.0
+  version: 4.0.0
   openclaw:
     capability: read_write_high_risk
     requires_confirmation:
@@ -83,7 +83,7 @@ metadata:
 
 ## 1. 简介
 
-抖音数据查询与分析工具，通过 MaxHub API 接入抖音平台全量公开数据，覆盖视频详情、用户画像、关键词搜索、热搜热榜、创作者后台、星图 KOL 分析、抖音指数、直播数据、评论弹幕等十大领域共 273 个端点。专注服务于抖音内容创作者、新媒体运营、星图投放分析师、直播数据团队与品牌竞品研究者，帮助用户快速采集抖音全平台数据、提炼爆款规律、辅助选题与投放决策。
+抖音数据查询与分析工具，通过 MaxHub API 接入抖音平台全量公开数据，覆盖视频详情、用户画像、关键词搜索、热搜热榜、创作者后台、星图 KOL 分析、抖音指数、直播数据、评论弹幕、DOU+ 推广数据分析等十一大领域共 290 个端点。专注服务于抖音内容创作者、新媒体运营、星图投放分析师、直播数据团队与品牌竞品研究者，帮助用户快速采集抖音全平台数据、提炼爆款规律、辅助选题与投放决策。
 
 ## 2. 详细功能
 
@@ -143,6 +143,16 @@ metadata:
 - 拉取作品列表、作品深度分析与可下载报表
 - 查询直播间历史回顾与账号诊断报告
 
+### DOU+ 推广数据分析
+- 预估 DOU+ 投放成本，按目标受众与作品给出预估消耗、曝光、互动等指标
+- 拉取 DOU+ 投放数据概览、明细与趋势图，覆盖账号/视频/直播三类投放维度
+- 获取指定用户可推广的作品列表，含点赞、评论量等指标
+- 查询当前账号投放过的账号列表，构建投放关系图谱
+- 获取 DOU+ POST 请求所需的 sec_token，作为写入类接口的前置步骤
+- 浏览 DOU+ 达人分类，按分类搜索合适的达人
+- 获取用户主页作品、视频详情（支持 ID 或链接）与 DOU+ 视频排行榜
+- 搜索 DOU+ 用户（V1/V2）、视频与直播间，辅助投放选材与受众定位
+
 ### 星图 KOL 分析
 - 通过抖音用户标识（UID、加密 ID、抖音号）反查星图达人 ID
 - 拉取 KOL 基本信息、达人画像、粉丝画像与服务报价
@@ -179,6 +189,11 @@ metadata:
 - 生成抖音短链与视频分享二维码
 - 唤起抖音 App 直跳视频、用户主页、关键词搜索与私信会话
 - 通过分享码反查分享内容信息
+
+### 账号余额查询
+- 查询 MaxHub API 账号剩余额度，支持 `x-api-key` 或 `Authorization: Bearer` 两种认证方式
+- 频率限制：最快每 3 秒调用一次
+- 接口路径：`GET /api/maxhub/balance`
 
 > ### 📋 数据传输与隐私声明（请认真阅读）
 >
@@ -313,9 +328,10 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | 查抖音指数 / 品牌 / 达人 | `references/content.md` | 关键词趋势、关联词、人群画像、达人分析、视频搜索、品牌指数、话题搜索、创作指南、趋势报告（44 端点） |
 | 查直播 / 直播间 / 商品 | `references/live.md` | 直播流、弹幕、送礼排行、直播间商品、商品详情 / 评价、直播间 ID 转换（14 端点） |
 | 生成 Cookie / Token / 签名 | `references/tools.md` | 设备注册、APP 跳转、游客 Cookie、msToken / ttwid / verify_fp / s_v_web_id、X-Bogus / A-Bogus / 弹幕 xb 签名（13 端点） |
+| 查 DOU+ 推广 / 投放分析 | `references/douplus.md` | DOU+ 成本预估、投放概览/明细/趋势图、可推广作品、投放账号、sec_token、达人分类/搜索、用户作品、视频详情、视频排行榜、用户/直播/视频搜索（16 端点） |
 | 跨端点参数查询 / 字段流追溯 | `references/param-mappings.md` | 全局红线 + 端点路由 + 字段流字典 + 错误处理总览 + 替换矩阵 |
-| 路径白名单硬校验 | `references/endpoints_whitelist.yaml` | 273 个端点的硬白名单 + Pre-call 4 步自检协议 |
-| SKILL 版本检查与升级 | `references/update.md` | SkillHub / ClawHub / GitHub 三通道更新 |
+| 路径白名单硬校验 | `references/endpoints_whitelist.yaml` | 290 个端点的硬白名单 + Pre-call 4 步自检协议 |
+| SKILL 版本检查与升级 | `references/update.md` | SkillHub 更新 |
 
 **Step 3 — 构建最小调用计划**
 
@@ -367,9 +383,9 @@ export MAXHUB_API_KEY="ak_xxxx..."
 
 | 触发条件 | 推荐操作 |
 |---------|---------|
-| 合法路径持续 404 / 410 | `skillhub upgrade maxhub-douyin`（国内）或 `clawhub upgrade maxhub-douyin`（国际） |
-| 用户问 "版本是多少" | 当前版本 v3.7.2，访问 https://skillhub.cn/skills/maxhub-douyin |
-| 多端点连续 410 | `skillhub upgrade maxhub-douyin --force` |
+| 合法路径持续 404 / 410 | `skillhub upgrade douyin-pro` |
+| 用户问 "版本是多少" | 当前版本 v4.0.0，访问 https://skillhub.cn/skills/douyin-pro |
+| 多端点连续 410 | `skillhub upgrade douyin-pro --force` |
 | 401 / 402 / 403 | **不是版本问题**，去 https://www.aconfig.cn 处理 |
 
 ### 常用命令速查表
@@ -380,7 +396,7 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | 查视频详情 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/douyin/app/v3/fetch_one_video?aweme_id=xxx"` |
 | 查视频评论 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/douyin/app/v3/fetch_video_comments?aweme_id=xxx"` |
 | 分享 URL 解析 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/douyin/app/v3/fetch_one_video_by_share_url?share_url=xxx"` |
-| 检查 SKILL 更新 | `skillhub info maxhub-douyin` 或 `clawhub info maxhub-douyin` |
+| 检查 SKILL 更新 | `skillhub info douyin-pro` |
 
 
 ### 📌 端到端使用示例（agent 快速上手）
@@ -443,9 +459,9 @@ maxhub-douyin/
 ├── SKILL.md                            # Skill 定义与使用文档（本文件）
 ├── README.md                           # 英文项目说明
 ├── README_CN.md                        # 中文项目说明
-├── _meta.json                          # 版本元信息（version: 3.7.2）
+├── _meta.json                          # 版本元信息（version: 4.0.0）
 └── references/
-    ├── endpoints_whitelist.yaml        # 273 端点路径硬白名单 + Pre-call 4 步自检协议
+    ├── endpoints_whitelist.yaml        # 290 端点路径硬白名单 + Pre-call 4 步自检协议
     ├── param-mappings.md               # 中枢索引（全局红线 + 字段流字典 + 错误处理 + 替换矩阵）
     ├── video.md                        # 视频域：详情/播放/下载/统计/合集/音乐/话题（42 端点）
     ├── user.md                         # 用户域：资料/粉丝/作品/喜欢/收藏夹/合辑/搜索（24 端点）
@@ -457,7 +473,8 @@ maxhub-douyin/
     ├── content.md                      # 抖音指数域：关键词/品牌/人群/趋势报告（44 端点）
     ├── live.md                         # 直播域：直播流/弹幕/礼物/商品/转换（14 端点）
     ├── tools.md                        # 工具域：Cookie/Token/签名/设备注册（13 端点）
-    └── update.md                       # SKILL 更新机制（SkillHub / ClawHub / GitHub）
+    ├── douplus.md                      # DOU+ 推广域：成本预估/投放分析/达人搜索/视频搜索（16 端点）
+    └── update.md                       # SKILL 更新机制（SkillHub）
 ```
 
 ### 技术栈
@@ -466,10 +483,10 @@ maxhub-douyin/
 |------|------|------|
 | 调用方式 | `curl` + Bearer Token | HTTP GET / POST 请求，参数通过 query string 或 JSON body 传递 |
 | 数据接口 | MaxHub API | `https://www.aconfig.cn/api/v1/douyin/*`，通过 `MAXHUB_API_KEY` 鉴权 |
-| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 273 端点的逐字符校验 + 4 步 Pre-call 协议 |
+| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 290 端点的逐字符校验 + 4 步 Pre-call 协议 |
 | 错误处理 | 决策表 + 自检清单 | HTTP 状态码权威定义 + 防臆造自检（A/B 双轨）+ 重试策略矩阵 |
 | 输出格式 | JSON Standard MaxHub Response | `{code, message, message_zh, data, cache_url}` |
-| 更新通道 | SkillHub / ClawHub / GitHub | 国内 ⭐⭐⭐ SkillHub（腾讯云 CDN）/ 国际 ⭐⭐⭐ ClawHub / 降级 GitHub |
+| 更新通道 | SkillHub | ⭐⭐⭐ SkillHub（腾讯云 CDN） |
 
 ### API 覆盖范围
 
@@ -485,7 +502,8 @@ maxhub-douyin/
 | 抖音指数（Content） | 44 | `content.md` |
 | 直播（Live） | 14 | `live.md` |
 | 工具（Tools） | 13 | `tools.md` |
-| **合计** | **273** | — |
+| DOU+ 推广（Douplus） | 16 | `douplus.md` |
+| **合计** | **290** | — |
 
 ### 关键设计理念
 

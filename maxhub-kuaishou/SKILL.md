@@ -4,7 +4,7 @@ description: 快手（Kuaishou）公开数据查询与短视频分析 skill，�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 3.8.0
+  version: 4.0.0
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -130,6 +130,11 @@ metadata:
 - 业务覆盖 App 端与 Web 端两条独立链路
 - 两端接口字段互补，单端不可用时可降级切换
 - 不同端的入口能力各有侧重，可按业务场景择优组合
+
+### 账号余额查询
+- 查询 MaxHub API 账号剩余额度，支持 `x-api-key` 或 `Authorization: Bearer` 两种认证方式
+- 频率限制：最快每 3 秒调用一次
+- 接口路径：`GET /api/maxhub/balance`
 
 > ### 📋 数据传输与隐私声明（请认真阅读）
 >
@@ -260,7 +265,7 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | 查评论 / 二级回复 | `references/comments.md` | 视频一级评论、二级回复（4 端点） |
 | 查直播 / 榜单 / 回放 | `references/live.md` | 直播信息、直播榜、购物榜、品牌榜、音乐榜、直播回放（6 端点） |
 | 跨端点参数查询 / 字段流追溯 | `references/param-mappings.md` | 全局红线 + 端点路由 + App/Web 字段流字典 + 错误处理总览 |
-| 路径白名单硬校验 | `references/endpoints_whitelist.yaml` | 38 端点的硬白名单 + Pre-call 4 步自检协议 |
+| 路径白名单硬校验 | `references/endpoints_whitelist.yaml` | 39 端点的硬白名单 + Pre-call 4 步自检协议 |
 
 **Step 3 — 构建最小调用计划**
 
@@ -319,9 +324,9 @@ export MAXHUB_API_KEY="ak_xxxx..."
 
 | 触发条件 | 推荐操作 |
 |---------|---------|
-| 合法路径持续 404 / 410 | `skillhub upgrade maxhub-kuaishou`（国内）或 `clawhub upgrade maxhub-kuaishou`（国际） |
-| 用户问"版本是多少" | 当前版本 v3.7.2，访问 https://skillhub.cn/skills/maxhub-kuaishou |
-| 多端点连续 410 | `skillhub upgrade maxhub-kuaishou --force` |
+| 合法路径持续 404 / 410 | `skillhub upgrade kuaishou-pro` |
+| 用户问"版本是多少" | 当前版本 v4.0.0，访问 https://skillhub.cn/skills/kuaishou-pro |
+| 多端点连续 410 | `skillhub upgrade kuaishou-pro --force` |
 | 401 / 402 / 403 | **不是版本问题**，去 https://www.aconfig.cn 处理 |
 
 ### 常用命令速查表
@@ -333,7 +338,7 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | 查视频评论 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/kuaishou/app/fetch_video_comment?photo_id=xxx"` |
 | 综合搜索 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/kuaishou/app/search_comprehensive?keyword=xxx"` |
 | 查直播榜 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/kuaishou/app/fetch_live_top_list"` |
-| 检查 SKILL 更新 | `skillhub info maxhub-kuaishou` 或 `clawhub info maxhub-kuaishou` |
+| 检查 SKILL 更新 | `skillhub info kuaishou-pro` |
 
 
 ### 📌 端到端使用示例（agent 快速上手）
@@ -396,9 +401,9 @@ maxhub-kuaishou/
 ├── SKILL.md                            # Skill 定义与使用文档（本文件）
 ├── README.md                           # 英文项目说明
 ├── README_CN.md                        # 中文项目说明
-├── _meta.json                          # 版本元信息（version: 3.7.2）
+├── _meta.json                          # 版本元信息（version: 4.0.0）
 └── references/
-    ├── endpoints_whitelist.yaml        # 38 端点路径硬白名单 + Pre-call 4 步自检协议
+    ├── endpoints_whitelist.yaml        # 39 端点路径硬白名单 + Pre-call 4 步自检协议
     ├── param-mappings.md               # 中枢索引（全局红线 + 字段流字典 + 错误处理 + App/Web 差异）
     ├── video.md                        # 视频域：详情/批量/链接解析/短链生成（8 端点）
     ├── user.md                         # 用户域：资料/投稿/热门/收藏/反查（6 端点）
@@ -413,10 +418,10 @@ maxhub-kuaishou/
 |------|------|------|
 | 调用方式 | `curl` + Bearer Token | HTTP GET 请求，参数通过 query string 传递 |
 | 数据接口 | MaxHub API | `https://www.aconfig.cn/api/v1/kuaishou/{app,web}/*`，通过 `MAXHUB_API_KEY` 鉴权 |
-| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 38 端点的逐字符校验 + 4 步 Pre-call 协议 |
+| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 39 端点的逐字符校验 + 4 步 Pre-call 协议 |
 | 错误处理 | 决策表 + 自检清单 | HTTP 状态码权威定义 + 防臆造自检（A/B 双轨）+ App↔Web 替换矩阵 |
 | 输出格式 | JSON Standard MaxHub Response | `{code, message, message_zh, data, cache_url}` |
-| 更新通道 | SkillHub / ClawHub / GitHub | 国内 ⭐⭐⭐ SkillHub（腾讯云 CDN）/ 国际 ⭐⭐⭐ ClawHub / 降级 GitHub |
+| 更新通道 | SkillHub | ⭐⭐⭐ SkillHub（腾讯云 CDN） |
 
 ### API 覆盖范围
 
@@ -427,7 +432,7 @@ maxhub-kuaishou/
 | 搜索 / 热榜（Search） | 14 | `search.md` |
 | 评论（Comments） | 4 | `comments.md` |
 | 直播（Live） | 6 | `live.md` |
-| **合计** | **38** | — |
+| **合计** | **39** | — |
 
 ### 关键设计理念
 

@@ -11,6 +11,7 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | ID | 推荐度 | 一句话用途 | Method | Path | Risk |
 |----|-------|----------|--------|------|------|
 | fetch_search | 首选 | 用关键词综合搜索（公众号/文章/视频/直播等垂类） | POST | /api/v1/wechat_search/v2/fetch_search | high |
+| wechat_search_v2_fetch_search_videos | 条件 | 搜视频号视频（按时长/排序/时间筛选） | POST | /api/v1/wechat_search/v2/fetch_search_videos | high |
 
 ## 链式调用图谱 (Chain Recipes)
 
@@ -76,7 +77,10 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 |------|------|----------|-------------|------|
 | keyword | string | yes | length=1-100（去空白后） | 搜索关键词 |
 | business_type | string | no | enum=`all`/`account`/`article`/`video`/`live_stream`/`moments`/`news`/`book`/`listen`/`image`/`encyclopedia`/`weixin_index` | 垂类字符串键，默认 `all`；**传其他值将直接报错（422）** |
+| sort | string | no | — | 排序方式 |
+| publish_time | string | no | — | 发布时间筛选 |
 | offset | integer | no | default=0, >=0 | 翻页游标；首页传 0；翻页传上一页响应的 `$.data.offset` |
+| cursor | string | no | — | 翻页游标（与 offset 二选一，部分垂类使用） |
 | raw | boolean | no | default=true | True=原始搜索响应；False=精简解析（推荐） |
 
 #### business_type 垂类说明
@@ -131,3 +135,48 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | 422 | business_type 不合法 | 修正为合法枚举值后重试 | ≤1 次 | — |
 | 空结果 | 关键词无命中 | 告知用户"未搜到结果"，建议换关键词或换垂类 | 0 | — |
 | 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 无替代（搜索是顶层入口） |
+
+---
+
+### wechat_search_v2_fetch_search_videos — 搜视频号视频（时长/排序/时间筛选）
+
+**Full path:** `/api/v1/wechat_search/v2/fetch_search_videos`
+**Method:** POST · **Risk:** high · **requires_user_confirmation:** true · **write_operation:** true
+
+#### 用途
+微信"搜一搜"专用的视频号视频搜索端点，支持按时长、排序、发布时间筛选。**与 `fetch_search`（business_type=video）的区别**：本端点专注于视频号视频垂类，并提供更细粒度的筛选条件（duration / sort / publish_time），适合需要精确过滤视频号内容的场景。POST 写入语义端点，调用前必须让用户确认 Body 参数。
+
+#### 何时使用 / 不使用
+- ✅ 用户明确要"搜视频号视频"，且需要按时长 / 排序 / 发布时间筛选
+- ✅ 链式起点：搜索结果产出 `exportId` / `jumpInfo.userName` 给 channels.md 下游
+- ❌ 想综合搜索（公众号/文章/直播等多垂类）→ 用 `fetch_search`（business_type 切换）
+- ❌ 已知具体视频 `object_id` → 直接用 `channels.md` 的 `fetch_video_detail`
+- ❌ 仅搜公众号 / 文章 → 用 `fetch_search`（business_type=account/article）
+
+#### 输入 (IN)
+| name | type | required | in | constraints | 说明 |
+|------|------|----------|----|------------|------|
+| keyword | string | yes | body | length=1-100（去空白后） | 搜索关键词 |
+| duration | string | no | body | — | 视频时长筛选（如短视频/中视频/长视频，具体枚举以平台返回为准） |
+| sort | string | no | body | — | 排序方式（如综合/最新/最热，具体枚举以平台返回为准） |
+| publish_time | string | no | body | — | 发布时间筛选（如一天内/一周内/一月内，具体枚举以平台返回为准） |
+| offset | integer | no | body | default=0, >=0 | 翻页游标；首页传 0；翻页传上一页响应的 `$.data.offset` |
+| cursor | string | no | body | — | 翻页游标（与 offset 二选一，部分场景使用） |
+| raw | boolean | no | body | default=true | True=原始搜索响应；False=精简解析（推荐） |
+
+#### 输出可链式字段 (OUT)
+| 字段 | json_path | 语义 | 下游端点 |
+|------|-----------|------|---------|
+| items[N].exportId | `$.data.items[N].exportId` | 视频号视频 exportId | channels.md fetch_video_detail（传 `export_id`） |
+| items[N].jumpInfo.userName | `$.data.items[N].jumpInfo.userName` | 视频号账号 username（`v2_...@finder`） | channels.md finder username 系端点 |
+| items[N].jumpInfo.extInfo.feedNonceId | `$.data.items[N].jumpInfo.extInfo.feedNonceId` | 视频 feedNonceId | channels.md fetch_video_detail 的 `object_nonce_id` |
+| offset | `$.data.offset` | 下一页游标 | 同端点翻页 |
+| continue_flag | `$.data.continue_flag` | 是否还有下一页 | 翻页终止条件 |
+
+#### 错误处理 (ERR)
+| code | 含义 | 行动 | 重试 | 降级/替换 |
+|------|------|------|------|----------|
+| 422 | 筛选参数不合法（duration/sort/publish_time 枚举错） | 按 `message_zh` 修正后重试 | ≤1 次 | 退化为不传筛选参数 |
+| 空结果 | 关键词无命中 | 告知用户"未搜到视频号视频"，建议换关键词或放宽筛选 | 0 | — |
+| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 降级：改用 `fetch_search`（business_type=video） |
+| 业务 code != 0 | 平台业务错误 | 读 `message_zh` 报告用户 | 0 | 不重试（避免重复扣配额） |

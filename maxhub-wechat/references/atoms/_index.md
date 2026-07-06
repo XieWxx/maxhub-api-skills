@@ -30,6 +30,7 @@
 | get_live_detail | fetch_live_detail | channels.md | 视频号 | high | ✓ | ✗ | relay |
 | search_channel | fetch_search_channel_videos | channels.md | 视频号 | high | ✓ | ✗ | starter |
 | search_wechat | fetch_search | search.md | 搜一搜 | high | ✓ | ✗ | starter |
+| search_wechat_videos | wechat_search_v2_fetch_search_videos | search.md | 搜一搜 | high | ✓ | ✗ | starter |
 
 ### 字段说明
 - **atom_id**：业务化别名，Agent 易记易用

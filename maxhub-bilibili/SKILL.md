@@ -4,7 +4,7 @@ description: Bilibili（B 站）公开数据查询与内容分析 skill，通过
 license: MIT-0
 metadata:
   author: maxhub
-  version: 3.8.0
+  version: 4.0.0
   openclaw:
     capability: read_write_authenticated
     requires_confirmation:
@@ -80,7 +80,7 @@ metadata:
 
 ## 1. 简介
 
-B 站（Bilibili）数据查询与分析工具，通过 MaxHub API 接入 B 站全平台公开数据，覆盖视频详情、UP 主画像、关键词搜索、评论弹幕、直播间数据、收藏夹等六大领域共 41 个端点（含番剧 / BV-AV 转换 / 字幕 / 分 P 等 B 站特色能力）。专注服务于 B 站 UP 主、二次元内容创作者、番剧追踪者、字幕弹幕研究者与直播数据团队，帮助用户高效采集 B 站数据、辅助选题与互动分析。
+B 站（Bilibili）数据查询与分析工具，通过 MaxHub API 接入 B 站全平台公开数据，覆盖视频详情、UP 主画像、关键词搜索、评论弹幕、直播间数据、收藏夹等六大领域共 42 个端点（含番剧 / BV-AV 转换 / 字幕 / 分 P 等 B 站特色能力）。专注服务于 B 站 UP 主、二次元内容创作者、番剧追踪者、字幕弹幕研究者与直播数据团队，帮助用户高效采集 B 站数据、辅助选题与互动分析。
 
 ## 2. 详细功能
 
@@ -123,6 +123,11 @@ B 站（Bilibili）数据查询与分析工具，通过 MaxHub API 接入 B 站�
 ### 收藏夹
 - 拉取指定用户公开的收藏夹列表
 - 拉取单个收藏夹内的全部视频明细
+
+### 账号余额查询
+- 查询 MaxHub API 账号剩余额度，支持 `x-api-key` 或 `Authorization: Bearer` 两种认证方式
+- 频率限制：最快每 3 秒调用一次
+- 接口路径：`GET /api/maxhub/balance`
 
 > ### 📋 数据传输与隐私声明（请认真阅读）
 >
@@ -255,7 +260,7 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | 查收藏夹 | `references/collections.md` | 用户收藏夹、收藏夹内视频（2 端点） |
 | 跨端点参数查询 / 字段流追溯 | `references/param-mappings.md` | 全局红线 + 端点路由 + 字段流字典 + 错误处理总览 + 替换矩阵 |
 | 路径白名单硬校验 | `references/endpoints_whitelist.yaml` | 41 个端点的硬白名单 + Pre-call 4 步自检协议 |
-| SKILL 版本检查与升级 | `references/update.md` | SkillHub / ClawHub / GitHub 三通道更新 |
+| SKILL 版本检查与升级 | `references/update.md` | SkillHub 更新 |
 
 **Step 3 — 构建最小调用计划**
 
@@ -306,9 +311,9 @@ export MAXHUB_API_KEY="ak_xxxx..."
 
 | 触发条件 | 推荐操作 |
 |---------|---------|
-| 合法路径持续 404 / 410 | `skillhub upgrade maxhub-bilibili`（国内）或 `clawhub upgrade maxhub-bilibili`（国际） |
-| 用户问 "版本是多少" | 当前版本 v3.7.2，访问 https://skillhub.cn/skills/maxhub-bilibili |
-| 多端点连续 410 | `skillhub upgrade maxhub-bilibili --force` |
+| 合法路径持续 404 / 410 | `skillhub upgrade bilibili-pro` |
+| 用户问 "版本是多少" | 当前版本 v4.0.0，访问 https://skillhub.cn/skills/bilibili-pro |
+| 多端点连续 410 | `skillhub upgrade bilibili-pro --force` |
 | 401 / 402 / 403 | **不是版本问题**，去 https://www.aconfig.cn 处理 |
 
 ### 常用命令速查表
@@ -318,8 +323,8 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | 查 API Key | `[ -n "${MAXHUB_API_KEY:-}" ] && echo "ok" \|\| echo "missing"` |
 | 查视频详情 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/bilibili/web/fetch_video_detail?bv_id=BVxxx"` |
 | 查视频评论 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/bilibili/web/fetch_video_comments?bv_id=BVxxx"` |
-| 查 UP 主投稿 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/bilibili/web/fetch_user_videos?mid=xxx"` |
-| 检查 SKILL 更新 | `skillhub info maxhub-bilibili` 或 `clawhub info maxhub-bilibili` |
+| 查 UP 主投稿 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/bilibili/app/fetch_user_videos?user_id=xxx"` |
+| 检查 SKILL 更新 | `skillhub info bilibili-pro` |
 
 
 ### 📌 端到端使用示例（agent 快速上手）
@@ -382,9 +387,9 @@ maxhub-bilibili/
 ├── SKILL.md                            # Skill 定义与使用文档（本文件）
 ├── README.md                           # 英文项目说明
 ├── README_CN.md                        # 中文项目说明
-├── _meta.json                          # 版本元信息（version: 3.7.2）
+├── _meta.json                          # 版本元信息（version: 4.0.0）
 └── references/
-    ├── endpoints_whitelist.yaml        # 41 端点路径硬白名单 + Pre-call 4 步自检协议
+    ├── endpoints_whitelist.yaml        # 42 端点路径硬白名单 + Pre-call 4 步自检协议
     ├── param-mappings.md               # 中枢索引（全局红线 + 字段流字典 + 错误处理 + 替换矩阵）
     ├── video.md                        # 视频域：详情/播放/字幕/分 P/BV-AV 转换（11 端点）
     ├── user.md                         # 用户域：UP 主信息/粉丝/投稿/动态（10 端点）
@@ -392,7 +397,7 @@ maxhub-bilibili/
     ├── comments.md                     # 评论域：评论/二级回复/弹幕（5 端点）
     ├── live.md                         # 直播域：直播间/直播流/分区主播（4 端点）
     ├── collections.md                  # 收藏夹域：用户收藏夹/夹内视频（2 端点）
-    └── update.md                       # SKILL 更新机制（SkillHub / ClawHub / GitHub）
+    └── update.md                       # SKILL 更新机制（SkillHub）
 ```
 
 ### 技术栈
@@ -401,10 +406,10 @@ maxhub-bilibili/
 |------|------|------|
 | 调用方式 | `curl` + Bearer Token | HTTP GET / POST 请求，参数通过 query string 或 JSON body 传递 |
 | 数据接口 | MaxHub API | `https://www.aconfig.cn/api/v1/bilibili/*`，通过 `MAXHUB_API_KEY` 鉴权 |
-| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 41 端点的逐字符校验 + 4 步 Pre-call 协议 |
+| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 42 端点的逐字符校验 + 4 步 Pre-call 协议 |
 | 错误处理 | 决策表 + 自检清单 | HTTP 状态码权威定义 + 防臆造自检（A/B 双轨）+ 重试策略矩阵 |
 | 输出格式 | JSON Standard MaxHub Response | `{code, message, message_zh, data, cache_url}` |
-| 更新通道 | SkillHub / ClawHub / GitHub | 国内 ⭐⭐⭐ SkillHub（腾讯云 CDN）/ 国际 ⭐⭐⭐ ClawHub / 降级 GitHub |
+| 更新通道 | SkillHub | ⭐⭐⭐ SkillHub（腾讯云 CDN） |
 
 ### API 覆盖范围
 
@@ -416,7 +421,7 @@ maxhub-bilibili/
 | 评论（Comments） | 5 | `comments.md` |
 | 直播（Live） | 4 | `live.md` |
 | 收藏夹（Collections） | 2 | `collections.md` |
-| **合计** | **41** | — |
+| **合计** | **42** | — |
 
 ### 关键设计理念
 

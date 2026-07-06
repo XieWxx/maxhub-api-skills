@@ -15,8 +15,8 @@
 # ║    172–179    微信搜一搜 / WeChat Search (search.md)         (  1 endpoints)
 # ║    180–188    Pre-call verification protocol            (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
-skill: maxhub-wechat
-version: "3.7.2"
+skill: wechat-pro
+version: "4.0.0"
 base_url: https://www.aconfig.cn
 
 endpoints:
@@ -75,7 +75,7 @@ endpoints:
     path: /api/v1/wechat_mp/v2/fetch_account_articles
     risk: high
     required: [username]
-    optional: [page_size, max_pages, offset, raw]
+    optional: [page_size, offset, item_show_type, raw]
 
   - id: fetch_account_services
     method: POST
@@ -175,7 +175,24 @@ endpoints:
     path: /api/v1/wechat_search/v2/fetch_search
     risk: high
     required: [keyword]
-    optional: [business_type, offset, raw]
+    optional: [business_type, sort, publish_time, offset, cursor, raw]
+
+  - id: wechat_search_v2_fetch_search_videos
+    method: POST
+    path: /api/v1/wechat_search/v2/fetch_search_videos
+    risk: high
+    requires_user_confirmation: true
+    write_operation: true
+    required: [keyword]
+    optional: [duration, sort, publish_time, offset, cursor, raw]
+
+  # ========== MaxHub Meta API ==========
+  - id: maxhub_get_balance
+    method: GET
+    path: /api/maxhub/balance
+    risk: low
+    required: []
+    optional: []
 
 # ===== Pre-call verification protocol =====
 # Before EVERY API call, the assistant MUST silently verify:

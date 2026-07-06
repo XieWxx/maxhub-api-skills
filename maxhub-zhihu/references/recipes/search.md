@@ -43,26 +43,3 @@
 
 ### Fallback
 全部失败 → STOP
-
----
-
-## Recipe: ai_search_full · AI搜索完整流程
-
-> ✋ 用户语义命中：「AI搜索」「智能搜索」
-
-### Inputs
-| name | required | type | constraint |
-|------|----------|------|-----------|
-| message_content | yes | string | — |
-
-### Atomic Steps
-| step | atom | in_map | extract (json_path → var) | on_err |
-|------|------|--------|--------------------------|--------|
-| 1 | fetch_ai_search | message_content → message_content | $.data.message_id → mid | STOP |
-| 2 | fetch_ai_search_result | mid → message_id | — | 返回 message_id+"结果暂不可取" |
-
-### Output
-- AI 搜索结果（必有）
-
-### Fallback
-全部失败 → STOP

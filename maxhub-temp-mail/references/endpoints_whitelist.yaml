@@ -1,8 +1,8 @@
 # 路径合法性硬白名单
 # Agent 在调用 API 前必须逐字符核对本文件，不在清单中的路径禁止调用。
 
-skill: maxhub-temp-mail
-version: "3.7.2"
+skill: temp-mail
+version: "4.0.0"
 base_url: https://www.aconfig.cn
 
 endpoints:
@@ -26,6 +26,14 @@ endpoints:
     path: /api/v1/temp_mail/v1/get_email_by_id
     risk: low
     required: [token, message_id]
+    optional: []
+
+  # ========== MaxHub Meta API ==========
+  - id: maxhub_get_balance
+    method: GET
+    path: /api/maxhub/balance
+    risk: low
+    required: []
     optional: []
 
 # ===== 调用前验证协议 =====

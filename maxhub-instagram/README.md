@@ -1,10 +1,9 @@
 # Instagram 数据助手
 
-Instagram 数据查询 Skill，通过 MaxHub API 接入 Instagram 平台，覆盖 V1/V2/V3 三大版本接口。全面支持帖子（Post）、Reels、Stories、Highlights、用户资料、粉丝/关注、Hashtag、Location、评论与回复、综合搜索等数据采集场景，共 **87 个端点**。专注服务海外网红营销、跨境品牌监控、社媒数据爬取、用户增长分析与内容选题等业务。
+Instagram 数据查询 Skill，通过 MaxHub API 接入 Instagram 平台，覆盖 V1/V2/V3 三大版本接口。全面支持帖子（Post）、Reels、Stories、Highlights、用户资料、粉丝/关注、Hashtag、Location、评论与回复、综合搜索等数据采集场景，共 **88 个端点**。专注服务海外网红营销、跨境品牌监控、社媒数据爬取、用户增长分析与内容选题等业务。
 
 - 官网：[https://www.aconfig.cn](https://www.aconfig.cn)
 - SkillHub 商店：[https://skillhub.cn/user/user_2a9d366c](https://skillhub.cn/user/user_2a9d366c)
-- 仓库：[https://github.com/XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)
 
 ## 功能
 
@@ -49,7 +48,7 @@ Instagram 数据查询 Skill，通过 MaxHub API 接入 Instagram 平台，覆�
 ## 安装
 
 ```bash
-npx clawhub install maxhub-instagram
+npx skillhub install instagram-pro
 ```
 
 ## 配置

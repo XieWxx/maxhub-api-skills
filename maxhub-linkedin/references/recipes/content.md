@@ -5,13 +5,13 @@
 ### Inputs
 | name | required | type | constraint |
 |------|----------|------|-----------|
-| post_urn | yes | string | — |
+| post_id | yes | string | — |
 
 ### Atomic Steps
 | step | atom | in_map | extract (json_path → var) | on_err |
 |------|------|--------|--------------------------|--------|
-| 1 | v2_get_post_detail | post_urn → post_urn | $.data.urn → purn | STOP |
-| 2 | v2_get_post_comments | purn → post_urn | — | 返回详情+"评论暂不可取" |
+| 1 | web_get_post_detail | post_id → post_id | $.data.post_id → pid | STOP |
+| 2 | web_get_post_comments | pid → post_id | — | 返回详情+"评论暂不可取" |
 
 ### Output
 - 帖子详情（必有）
@@ -34,8 +34,8 @@
 ### Atomic Steps
 | step | atom | in_map | extract (json_path → var) | on_err |
 |------|------|--------|--------------------------|--------|
-| 1 | web_search_posts | keyword → keyword | $.data.elements[].urn → purn | STOP |
-| 2 | v2_get_post_detail | purn → post_urn | — | 返回搜索列表+"详情暂不可取" |
+| 1 | web_search_posts | keyword → keyword | $.data.posts[].post_id → pid | STOP |
+| 2 | web_get_post_detail | pid → post_id | — | 返回搜索列表+"详情暂不可取" |
 
 ### Output
 - 搜索结果列表（必有）
@@ -58,7 +58,7 @@
 ### Atomic Steps
 | step | atom | in_map | extract (json_path → var) | on_err |
 |------|------|--------|--------------------------|--------|
-| 1 | v2_get_hashtag_feed | hashtag → hashtag | — | STOP |
+| 1 | web_search_posts | hashtag → keyword | — | STOP |
 
 ### Output
 - 话题帖子列表（必有）

@@ -1,10 +1,9 @@
 # Sora2 数据助手
 
-Sora2 数据查询与视频生成 Skill，通过 MaxHub API 接入 OpenAI Sora2（sora.chatgpt.com）平台。覆盖作品详情、评论回复、Remix 衍生、视频下载、用户资料、社交关系、Cameo 出镜、首页推荐、用户搜索及视频生成任务等全部能力，共 **17 个端点**。专注服务 Sora2 内容创作者、AI 视频研究者、社媒分析师与自动化工作流场景。
+Sora2 数据查询与视频生成 Skill，通过 MaxHub API 接入 OpenAI Sora2（sora.chatgpt.com）平台。覆盖作品详情、评论回复、Remix 衍生、视频下载、用户资料、社交关系、Cameo 出镜、首页推荐、用户搜索及视频生成任务等全部能力，共 **18 个端点**。专注服务 Sora2 内容创作者、AI 视频研究者、社媒分析师与自动化工作流场景。
 
 - 官网：[https://www.aconfig.cn](https://www.aconfig.cn)
 - SkillHub 商店：[https://skillhub.cn/user/user_2a9d366c](https://skillhub.cn/user/user_2a9d366c)
-- 仓库：[https://github.com/XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)
 
 ## 功能
 
@@ -36,7 +35,7 @@ Sora2 数据查询与视频生成 Skill，通过 MaxHub API 接入 OpenAI Sora2�
 ## 安装
 
 ```bash
-npx clawhub install maxhub-sora2
+npx skillhub install sora2
 ```
 
 ## 配置

@@ -29,7 +29,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 
 ## 跨 reference 链路 (In-Chain)
 - **流入本文件**：`user.md` 的 `fetch_user_post_tweet` 输出 `$.data.tweets[].tweet_id` → 本文件多个端点的 `tweet_id`
-- **流入本文件**：`user.md` 的 `fetch_user_highlights_tweets` 输出 `$.data.tweets[].tweet_id` → 本文件多个端点的 `tweet_id`
 - **流出本文件**：`$.data.author.screen_name` / `$.data.author.rest_id` → `user.md` 全部 user 系端点
 - **流出本文件**：`fetch_search_timeline`（search_type=People）输出 `$.data.users[].screen_name` → `user.md`
 
