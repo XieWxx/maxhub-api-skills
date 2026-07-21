@@ -22,7 +22,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | douplus_fetch_analyse_overview | ⭐⭐⭐ 首选 | 投放数据概览（账号/视频/直播） | POST | /api/v1/douyin/douplus/fetch_analyse_overview | **high** |
 | douplus_fetch_promotable_item_list | ⭐⭐ 条件 | 获取可推广作品列表（含点赞评论量） | POST | /api/v1/douyin/douplus/fetch_promotable_item_list | **high** |
 | douplus_fetch_promoted_accounts | ⭐⭐ 条件 | 获取投放过的账号 | POST | /api/v1/douyin/douplus/fetch_promoted_accounts | **high** |
-| douplus_fetch_sec_token | ⭐⭐ 条件 | 获取 DOU+ POST 请求所需的 sec_token | POST | /api/v1/douyin/douplus/fetch_sec_token | **high** |
 | douplus_fetch_talent_categories | ⭐ 条件 | 获取达人分类 | POST | /api/v1/douyin/douplus/fetch_talent_categories | **high** |
 | douplus_fetch_talents_by_category | ⭐⭐ 条件 | 按分类搜索达人 | POST | /api/v1/douyin/douplus/fetch_talents_by_category | **high** |
 | douplus_fetch_user_posts | ⭐⭐ 条件 | 获取用户主页作品 | POST | /api/v1/douyin/douplus/fetch_user_posts | **high** |
@@ -41,7 +40,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 |---------|------|-------|-------------------|
 | 投放概览 + 明细 | douplus_fetch_analyse_overview → douplus_fetch_analyse_detail | `query` 复用 | 第 1 步失败：STOP |
 | 投放概览 + 趋势图 | douplus_fetch_analyse_overview → douplus_fetch_analyse_graph | `query` 复用 | 第 2 步失败：返回概览 + "趋势图暂不可取" |
-| 投放前成本预估 | douplus_fetch_sec_token → douplus_calculate_cost | `$.data.sec_token` → 内部使用 | 第 1 步失败：STOP |
 | 选可推广作品 → 成本预估 | douplus_fetch_promotable_item_list → douplus_calculate_cost | `$.data.item_list[].item_id` → `item_ids` | 第 1 步失败：STOP |
 | 达人分类 → 按类搜索 | douplus_fetch_talent_categories → douplus_fetch_talents_by_category | `$.data.categories[].id` → `name`/`page` | 第 1 步失败：STOP |
 | DOU+ 用户搜索 → 主页作品 | douplus_search_user_v2 → douplus_fetch_user_posts | `$.data.users[].sec_uid` → `sec_uid` | 第 1 步失败：STOP |
@@ -81,7 +79,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 - 本文件中标注 `cookie` 为必填或可选的端点均使用**用户抖音 DOU+ 后台 Cookie**
 - **必须在用户明确授权后才可传递**
 - 禁止 Agent 自行构造或缓存 cookie
-- cookie 获取方式：调用 `tools.md` 的 `web_generate_ttwid` 或 `web_fetch_douyin_web_guest_cookie`（仅适用于不需要登录态的场景；DOU+ 数据通常需用户登录态 cookie）
 
 ### query 参数特化规则（仅 analyse 三端点）
 - `douplus_fetch_analyse_detail` / `douplus_fetch_analyse_graph` / `douplus_fetch_analyse_overview` 的 `query` 参数为 **object 类型**，包含投放分析查询条件（如时间范围、投放目标、维度等）
@@ -110,7 +107,7 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 **Method:** POST · **Risk:** **high**
 
 #### 用途
-预估 DOU+ 投放成本，按目标受众与作品给出预估消耗、曝光、互动等指标。**链式起点**，常与 `douplus_fetch_sec_token`、`douplus_fetch_promotable_item_list` 组合使用。
+预估 DOU+ 投放成本，按目标受众与作品给出预估消耗、曝光、互动等指标。**链式起点**，常与 `douplus_fetch_promotable_item_list` 组合使用。
 
 #### 输入 (IN)
 | name | type | required | constraints | 说明 |
@@ -237,31 +234,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 |------|-----------|------|---------|
 | accounts[].sec_uid | `$.data.accounts[].sec_uid` | 用户加密 ID | douplus_fetch_user_posts |
 | cursor | `$.data.cursor` | 下一页游标 | 同端点翻页 |
-
----
-
-### douplus_fetch_sec_token — 获取 DOU+ sec_token
-
-**Full path:** `/api/v1/douyin/douplus/fetch_sec_token`
-**Method:** POST · **Risk:** **high**
-
-#### 用途
-获取 DOU+ POST 请求所需的 sec_token，调用其他 DOU+ 写入类接口前的前置步骤。
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| cookie | string | yes | — | 抖音 DOU+ 后台 Cookie（**需用户授权**） |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| sec_token | `$.data.sec_token` | DOU+ 接口令牌 | 其他 DOU+ POST 端点（内部使用） |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 401 | cookie 无效/过期 | STOP，提示用户更新 cookie | 0 | — |
 
 ---
 

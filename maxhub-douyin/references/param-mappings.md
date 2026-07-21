@@ -39,7 +39,6 @@ Skill: `douyin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | 点赞 / 取消点赞 | 无社交互动写入端点 |
 | 评论 / 删评论 | 仅支持读评论，无写入端点 |
 | 关注 / 取消关注 | 仅支持读关注/粉丝列表 |
-| 发送私信 | `open_douyin_app_to_send_private_message` 仅打开 App 跳转，非 API 发送 |
 | 修改用户资料 / 头像 | 无修改端点 |
 | 充值 / 计费查询 / 配额查询 | 在 https://www.aconfig.cn 控制台查询 |
 | OAuth 用户授权操作 | 本 skill 仅支持 API Key 模式 |
@@ -72,10 +71,6 @@ Skill: `douyin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | `cursor` / `max_cursor` | 分页游标（通用） | 见下方 §2 各字段段 OUT 列表 | 见下方 §2 各字段段 IN 列表 |
 | `room_id` / `webcast_id` | 直播间 ID | 见下方 §2 各字段段 OUT 列表 | 见下方 §2 各字段段 IN 列表 |
 | `tag_id` / `category_id` | 垂类/分类 ID | 见下方 §2 各字段段 OUT 列表 | 见下方 §2 各字段段 IN 列表 |
-
-
-
-
 
 
 ## 0.4 📍 endpoints_whitelist.yaml 域内导航 (Loading Map)
@@ -116,7 +111,6 @@ Skill: `douyin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | app_v3_fetch_multi_video_high_quality_play_url | 批量取高清播放链接（App V3） | video/_index.md | POST | **high** |
 | app_v3_fetch_video_statistics | 取视频统计数据 | video/_index.md | GET | low |
 | app_v3_fetch_multi_video_statistics | 批量取视频统计数据 | video/_index.md | GET | low |
-| app_v3_add_video_play_count | 增加视频播放量（副作用写入） | video/_index.md | GET | **high** |
 | web_fetch_one_video | 用 aweme_id 取单个视频详情（Web） | video/_index.md | GET | low |
 | web_fetch_one_video_v2 | 用 aweme_id 取单个视频详情 V2（Web） | video/_index.md | GET | low |
 | web_fetch_one_video_by_share_url | 用分享链接取视频详情（Web） | video/_index.md | GET | low |
@@ -160,7 +154,6 @@ Skill: `douyin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | web_handler_user_profile_v4 | 用 sec_user_id 取用户信息 V4 | user.md | GET | low |
 | web_fetch_user_profile_by_uid | 用 uid 取用户资料 | user.md | GET | low |
 | web_fetch_user_profile_by_short_id | 用 short_id 取用户资料 | user.md | GET | low |
-| web_encrypt_uid_to_sec_user_id | uid 加密为 sec_user_id | user.md | GET | low |
 | web_fetch_batch_user_profile_v1 | 批量取用户资料 V1 | user.md | GET | low |
 | web_fetch_batch_user_profile_v2 | 批量取用户资料 V2 | user.md | GET | low |
 | web_fetch_user_fans_list | 取用户粉丝列表（Web） | user.md | GET | low |
@@ -285,10 +278,6 @@ Skill: `douyin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | billboard_fetch_hot_account_search_list | 搜索热门账号 | trending/_index.md | GET | low |
 | billboard_fetch_hot_account_trends_list | 取热门账号趋势 | trending/_index.md | GET | low |
 | billboard_fetch_hot_account_item_analysis_list | 取热门账号作品分析 | trending/_index.md | GET | low |
-| billboard_fetch_hot_account_fans_portrait_list | 取热门账号粉丝画像 | trending/_index.md | GET | low |
-| billboard_fetch_hot_account_fans_interest_account_list | 取粉丝兴趣账号 | trending/_index.md | GET | low |
-| billboard_fetch_hot_account_fans_interest_topic_list | 取粉丝兴趣话题 | trending/_index.md | GET | low |
-| billboard_fetch_hot_account_fans_interest_search_list | 取粉丝兴趣搜索 | trending/_index.md | GET | low |
 | billboard_fetch_hot_total_video_list | 取视频榜 | trending/_index.md | POST | **high** |
 | billboard_fetch_hot_total_low_fan_list | 取低粉爆款榜 | trending/_index.md | POST | **high** |
 | billboard_fetch_hot_total_high_play_list | 取高播放榜 | trending/_index.md | POST | **high** |
@@ -305,27 +294,13 @@ Skill: `douyin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 | ID | 一句话用途 | Reference File | Method | Risk |
 |----|----------|---------------|--------|------|
-| app_v3_register_device | 注册设备 | tools.md | GET | **high** |
 | app_v3_open_douyin_app_to_video_detail | 打开 App 跳转视频 | tools.md | GET | low |
 | app_v3_open_douyin_app_to_user_profile | 打开 App 跳转用户 | tools.md | GET | low |
 | app_v3_open_douyin_app_to_keyword_search | 打开 App 跳转搜索 | tools.md | GET | low |
-| app_v3_open_douyin_app_to_send_private_message | 打开 App 跳转私信 | tools.md | GET | **high** |
-| web_fetch_douyin_web_guest_cookie | 获取 Web 访客 Cookie | tools.md | GET | low |
-| web_generate_real_msToken | 生成 msToken | tools.md | GET | low |
-| web_generate_ttwid | 生成 ttwid | tools.md | GET | low |
-| web_generate_verify_fp | 生成 verify_fp | tools.md | GET | low |
-| web_generate_s_v_web_id | 生成 s_v_web_id | tools.md | GET | low |
-| web_generate_wss_xb_signature | 生成弹幕 WSS 签名 | tools.md | GET | low |
-| web_generate_x_bogus | 生成 X-Bogus 签名 | tools.md | POST | **high** |
-| web_generate_a_bogus | 生成 A-Bogus 签名 | tools.md | POST | **high** |
 | web_get_sec_user_id | 从 URL 提取 sec_user_id | tools.md | GET | low |
-| web_get_all_sec_user_id | 批量提取 sec_user_id | tools.md | POST | **high** |
 | web_get_aweme_id | 从 URL 提取 aweme_id | tools.md | GET | low |
-| web_get_all_aweme_id | 批量提取 aweme_id | tools.md | POST | **high** |
 | web_get_webcast_id | 从 URL 提取 webcast_id | tools.md | GET | low |
-| web_get_all_webcast_id | 批量提取 webcast_id | tools.md | POST | **high** |
 | web_handler_shorten_url | 短链接转换 | tools.md | GET | low |
-| web_fetch_query_user | 查询用户信息（POST） | tools.md | POST | **high** |
 
 ### content/_index.md — 抖音指数（含子文件 tools.md / keyword.md / daren.md / brand-topic.md / creative-insight.md）
 
@@ -342,7 +317,6 @@ Skill: `douyin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | index_fetch_relation_word | 取关联词 | content/_index.md | POST | **high** |
 | index_fetch_portrait | 取人群画像 | content/_index.md | POST | **high** |
 | index_fetch_get_user_sub_word | 取用户订阅词 | content/_index.md | POST | **high** |
-| index_fetch_encrypt_user_id | 加密用户 ID | content/_index.md | GET | low |
 | index_fetch_daren_sug_great_user_list | 取达人推荐列表 | content/_index.md | POST | **high** |
 | index_fetch_daren_compare_users_stable | 取达人对比数据 | content/_index.md | POST | **high** |
 | index_fetch_daren_similar_users | 取相似达人 | content/_index.md | POST | **high** |
@@ -434,7 +408,6 @@ Skill: `douyin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | douplus_fetch_analyse_overview | 投放数据概览（账号/视频/直播） | douplus.md | POST | **high** |
 | douplus_fetch_promotable_item_list | 取可推广作品列表 | douplus.md | POST | **high** |
 | douplus_fetch_promoted_accounts | 取投放过的账号 | douplus.md | POST | **high** |
-| douplus_fetch_sec_token | 取 DOU+ POST 所需 sec_token | douplus.md | POST | **high** |
 | douplus_fetch_talent_categories | 取达人分类 | douplus.md | POST | **high** |
 | douplus_fetch_talents_by_category | 按分类搜索达人 | douplus.md | POST | **high** |
 | douplus_fetch_user_posts | 取用户主页作品 | douplus.md | POST | **high** |
@@ -471,7 +444,6 @@ Skill: `douyin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
   - `web_fetch_video_high_quality_play_url`（与 share_url 二选一）
   - `app_v3_fetch_video_statistics` / `app_v3_fetch_multi_video_statistics`（逗号分隔多个）
   - `app_v3_fetch_video_comments` / `web_fetch_video_comments`
-  - `app_v3_add_video_play_count`（作为 item_id）
   - `app_v3_generate_douyin_video_share_qrcode`（作为 object_id）
   - `app_v3_open_douyin_app_to_video_detail`
 
@@ -481,7 +453,6 @@ Skill: `douyin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
   - `web_handler_user_profile` → `$.data.user.sec_uid`
   - `web_handler_user_profile_v4` → `$.data.user.sec_uid`
   - `web_fetch_user_profile_by_uid` → `$.data.user.sec_uid`
-  - `web_encrypt_uid_to_sec_user_id` → `$.data.sec_user_id`
   - `web_get_sec_user_id` → `$.data.sec_user_id`（从 URL 提取）
   - `search_fetch_user_search` / `search_fetch_user_search_v2` → `$.data.data[].sec_uid`
   - `creator_fetch_user_search` → `$.data.sec_uid`
@@ -502,15 +473,11 @@ Skill: `douyin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 - **可从这些端点产出（OUT）**：
   - `app_v3_handler_user_profile` → `$.data.user.uid`
   - `web_fetch_user_profile_by_uid` → `$.data.user.uid`
-  - `index_fetch_encrypt_user_id` → `$.data.encrypt_user_id`（加密后的 uid）
-  - `web_encrypt_uid_to_sec_user_id` → 输入 uid 输出 sec_user_id
 - **可作为输入（IN）**：
   - `web_fetch_user_profile_by_uid`
   - `web_handler_user_profile_v3`（uid 即 short_id）
-  - `web_encrypt_uid_to_sec_user_id`
   - `web_fetch_user_live_info_by_uid`
   - `app_v3_open_douyin_app_to_user_profile`（uid + sec_uid 同时需要）
-  - `index_fetch_encrypt_user_id`
   - `xingtu_get_xingtu_kolid_by_uid`
 
 ### `unique_id` — 抖音号

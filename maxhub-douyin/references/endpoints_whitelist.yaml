@@ -4,8 +4,6 @@
 # Do NOT mutate version segments, append paths, or invent new endpoints from patterns.
 
 
-
-
 # ╔══════════════════════════════════════════════════════════════════╗
 # ║  📍 LOADING MAP — 2404 lines total. Agent: load by section.  ║
 # ║  Use:  sed -n '<from>,<to>p' references/endpoints_whitelist.yaml  ║
@@ -111,23 +109,6 @@ endpoints:
     risk: low
     required: [aweme_ids]
     optional: []
-
-  - id: app_v3_add_video_play_count
-    # 🚨 RESTRICTED — metric_manipulation: platform metric fraud — violates platform ToS
-    restricted: true
-    risk: critical
-    risk_category: metric_manipulation
-    requires_explicit_user_consent: true
-    requires_one_time_confirmation: true
-    tos_compliance_warning: "may violate platform Terms of Service"
-    method: GET
-    path: /api/v1/douyin/app/v3/add_video_play_count
-    risk: high
-    requires_user_confirmation: true
-    write_operation: true
-    required: [aweme_type, item_id]
-    optional: [cookie]
-
   - id: app_v3_handler_user_profile
     method: GET
     path: /api/v1/douyin/app/v3/handler_user_profile
@@ -281,23 +262,6 @@ endpoints:
     risk: low
     required: [object_id]
     optional: []
-
-  - id: app_v3_register_device
-    # 🚨 RESTRICTED — session_bootstrap: fake-client device registration
-    restricted: true
-    risk: critical
-    risk_category: session_bootstrap
-    requires_explicit_user_consent: true
-    requires_one_time_confirmation: true
-    tos_compliance_warning: "may violate platform Terms of Service"
-    method: GET
-    path: /api/v1/douyin/app/v3/register_device
-    risk: high
-    requires_user_confirmation: true
-    write_operation: true
-    required: []
-    optional: [proxy]
-
   - id: app_v3_open_douyin_app_to_video_detail
     method: GET
     path: /api/v1/douyin/app/v3/open_douyin_app_to_video_detail
@@ -318,24 +282,6 @@ endpoints:
     risk: low
     required: [keyword]
     optional: []
-
-  - id: app_v3_open_douyin_app_to_send_private_message
-    # 🚨 RESTRICTED — private_messaging: private-message deep-link
-    restricted: true
-    risk: critical
-    risk_category: private_messaging
-    requires_explicit_user_consent: true
-    requires_one_time_confirmation: true
-    tos_compliance_warning: "may violate platform Terms of Service"
-    method: GET
-    path: /api/v1/douyin/app/v3/open_douyin_app_to_send_private_message
-    risk: high
-    requires_user_confirmation: true
-    write_operation: true
-    required: [uid, sec_uid]
-    optional: []
-
-  # ========== Web API (video.md / user.md / comments.md / live.md / trending.md / tools.md) ==========
   - id: web_fetch_one_video
     method: GET
     path: /api/v1/douyin/web/fetch_one_video
@@ -411,6 +357,7 @@ endpoints:
     risk: low
     required: [sec_user_id]
     optional: [max_cursor, count, filter_type, cookie]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
 
   - id: web_fetch_user_like_videos
     method: POST
@@ -428,6 +375,7 @@ endpoints:
     requires_user_confirmation: true
     write_operation: true
     required: [cookie]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
     optional: []
 
   - id: web_fetch_user_collects
@@ -437,6 +385,7 @@ endpoints:
     requires_user_confirmation: true
     write_operation: true
     required: [cookie]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
     optional: []
 
   - id: web_fetch_user_collects_videos
@@ -572,13 +521,6 @@ endpoints:
     required: [unique_id]
     optional: []
 
-  - id: web_encrypt_uid_to_sec_user_id
-    method: GET
-    path: /api/v1/douyin/web/encrypt_uid_to_sec_user_id
-    risk: low
-    required: [uid]
-    optional: []
-
   - id: web_handler_user_profile_v3
     method: GET
     path: /api/v1/douyin/web/handler_user_profile_v3
@@ -643,208 +585,24 @@ endpoints:
     risk: low
     required: [tag_id]
     optional: [count, refresh_index]
-
-  - id: web_fetch_douyin_web_guest_cookie
-    # 🚨 RESTRICTED — session_bootstrap: guest cookie acquisition
-    restricted: true
-    risk: critical
-    risk_category: session_bootstrap
-    requires_explicit_user_consent: true
-    requires_one_time_confirmation: true
-    tos_compliance_warning: "may violate platform Terms of Service"
-    method: GET
-    path: /api/v1/douyin/web/fetch_douyin_web_guest_cookie
-    risk: low
-    required: [user_agent]
-    optional: []
-
-  - id: web_generate_real_msToken
-    # 🚨 RESTRICTED — session_bootstrap: msToken generator
-    restricted: true
-    risk: critical
-    risk_category: session_bootstrap
-    requires_explicit_user_consent: true
-    requires_one_time_confirmation: true
-    tos_compliance_warning: "may violate platform Terms of Service"
-    method: GET
-    path: /api/v1/douyin/web/generate_real_msToken
-    risk: low
-    required: []
-    optional: []
-
-  - id: web_generate_ttwid
-    # 🚨 RESTRICTED — session_bootstrap: ttwid generator
-    restricted: true
-    risk: critical
-    risk_category: session_bootstrap
-    requires_explicit_user_consent: true
-    requires_one_time_confirmation: true
-    tos_compliance_warning: "may violate platform Terms of Service"
-    method: GET
-    path: /api/v1/douyin/web/generate_ttwid
-    risk: low
-    required: []
-    optional: [user_agent]
-
-  - id: web_fetch_query_user
-    # 🚨 RESTRICTED — query_helper: high-risk write_op marked user-search helper
-    restricted: true
-    risk: critical
-    risk_category: query_helper
-    requires_explicit_user_consent: true
-    requires_one_time_confirmation: true
-    tos_compliance_warning: "may violate platform Terms of Service"
-    method: POST
-    path: /api/v1/douyin/web/fetch_query_user
-    risk: high
-    requires_user_confirmation: true
-    write_operation: true
-    required: []
-    optional: []
-
-  - id: web_generate_verify_fp
-    # 🚨 RESTRICTED — session_bootstrap: verify_fp generator
-    restricted: true
-    risk: critical
-    risk_category: session_bootstrap
-    requires_explicit_user_consent: true
-    requires_one_time_confirmation: true
-    tos_compliance_warning: "may violate platform Terms of Service"
-    method: GET
-    path: /api/v1/douyin/web/generate_verify_fp
-    risk: low
-    required: []
-    optional: []
-
-  - id: web_generate_s_v_web_id
-    # 🚨 RESTRICTED — session_bootstrap: s_v_web_id generator
-    restricted: true
-    risk: critical
-    risk_category: session_bootstrap
-    requires_explicit_user_consent: true
-    requires_one_time_confirmation: true
-    tos_compliance_warning: "may violate platform Terms of Service"
-    method: GET
-    path: /api/v1/douyin/web/generate_s_v_web_id
-    risk: low
-    required: []
-    optional: []
-
-  - id: web_generate_wss_xb_signature
-    # 🚨 RESTRICTED — anti_bot_bypass: WSS signature generator
-    restricted: true
-    risk: critical
-    risk_category: anti_bot_bypass
-    requires_explicit_user_consent: true
-    requires_one_time_confirmation: true
-    tos_compliance_warning: "may violate platform Terms of Service"
-    method: GET
-    path: /api/v1/douyin/web/generate_wss_xb_signature
-    risk: low
-    required: [user_agent, room_id, user_unique_id]
-    optional: []
-
-  - id: web_generate_x_bogus
-    # 🚨 RESTRICTED — anti_bot_bypass: X-Bogus signature generator
-    restricted: true
-    risk: critical
-    risk_category: anti_bot_bypass
-    requires_explicit_user_consent: true
-    requires_one_time_confirmation: true
-    tos_compliance_warning: "may violate platform Terms of Service"
-    method: POST
-    path: /api/v1/douyin/web/generate_x_bogus
-    risk: high
-    requires_user_confirmation: true
-    write_operation: true
-    required: [url, user_agent]
-    optional: []
-
-  - id: web_generate_a_bogus
-    # 🚨 RESTRICTED — anti_bot_bypass: A-Bogus signature generator
-    restricted: true
-    risk: critical
-    risk_category: anti_bot_bypass
-    requires_explicit_user_consent: true
-    requires_one_time_confirmation: true
-    tos_compliance_warning: "may violate platform Terms of Service"
-    method: POST
-    path: /api/v1/douyin/web/generate_a_bogus
-    risk: high
-    requires_user_confirmation: true
-    write_operation: true
-    required: [url, data, user_agent]
-    optional: []
-
   - id: web_get_sec_user_id
     method: GET
     path: /api/v1/douyin/web/get_sec_user_id
     risk: low
     required: [url]
     optional: []
-
-  - id: web_get_all_sec_user_id
-    # 🚨 RESTRICTED — bulk_extraction: bulk identifier extractor
-    restricted: true
-    risk: critical
-    risk_category: bulk_extraction
-    requires_explicit_user_consent: true
-    requires_one_time_confirmation: true
-    tos_compliance_warning: "may violate platform Terms of Service"
-    method: POST
-    path: /api/v1/douyin/web/get_all_sec_user_id
-    risk: high
-    requires_user_confirmation: true
-    write_operation: true
-    required: []
-    optional: []
-
   - id: web_get_aweme_id
     method: GET
     path: /api/v1/douyin/web/get_aweme_id
     risk: low
     required: [url]
     optional: []
-
-  - id: web_get_all_aweme_id
-    # 🚨 RESTRICTED — bulk_extraction: bulk identifier extractor
-    restricted: true
-    risk: critical
-    risk_category: bulk_extraction
-    requires_explicit_user_consent: true
-    requires_one_time_confirmation: true
-    tos_compliance_warning: "may violate platform Terms of Service"
-    method: POST
-    path: /api/v1/douyin/web/get_all_aweme_id
-    risk: high
-    requires_user_confirmation: true
-    write_operation: true
-    required: []
-    optional: []
-
   - id: web_get_webcast_id
     method: GET
     path: /api/v1/douyin/web/get_webcast_id
     risk: low
     required: [url]
     optional: []
-
-  - id: web_get_all_webcast_id
-    # 🚨 RESTRICTED — bulk_extraction: bulk identifier extractor
-    restricted: true
-    risk: critical
-    risk_category: bulk_extraction
-    requires_explicit_user_consent: true
-    requires_one_time_confirmation: true
-    tos_compliance_warning: "may violate platform Terms of Service"
-    method: POST
-    path: /api/v1/douyin/web/get_all_webcast_id
-    risk: high
-    requires_user_confirmation: true
-    write_operation: true
-    required: []
-    optional: []
-
   - id: web_webcast_id_2_room_id
     method: GET
     path: /api/v1/douyin/web/webcast_id_2_room_id
@@ -872,6 +630,7 @@ endpoints:
     risk: low
     required: [offset, count, content_type]
     optional: [cookie]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
 
   - id: web_fetch_knowledge_aweme
     method: GET
@@ -879,6 +638,7 @@ endpoints:
     risk: low
     required: [count]
     optional: [refresh_index, cookie]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
 
   - id: web_fetch_game_aweme
     method: GET
@@ -886,6 +646,7 @@ endpoints:
     risk: low
     required: [count]
     optional: [refresh_index, cookie]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
 
   - id: web_fetch_cartoon_aweme
     method: GET
@@ -893,6 +654,7 @@ endpoints:
     risk: low
     required: [count]
     optional: [refresh_index, cookie]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
 
   - id: web_fetch_music_aweme
     method: GET
@@ -900,6 +662,7 @@ endpoints:
     risk: low
     required: [count]
     optional: [refresh_index, cookie]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
 
   - id: web_fetch_food_aweme
     method: GET
@@ -907,6 +670,7 @@ endpoints:
     risk: low
     required: [count]
     optional: [refresh_index, cookie]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
 
   # ========== Search API (search.md) ==========
   - id: search_fetch_general_search_v1
@@ -1197,34 +961,6 @@ endpoints:
     required: [sec_uid]
     optional: []
 
-  - id: billboard_fetch_hot_account_fans_portrait_list
-    method: GET
-    path: /api/v1/douyin/billboard/fetch_hot_account_fans_portrait_list
-    risk: low
-    required: [sec_uid]
-    optional: [option]
-
-  - id: billboard_fetch_hot_account_fans_interest_account_list
-    method: GET
-    path: /api/v1/douyin/billboard/fetch_hot_account_fans_interest_account_list
-    risk: low
-    required: [sec_uid]
-    optional: []
-
-  - id: billboard_fetch_hot_account_fans_interest_topic_list
-    method: GET
-    path: /api/v1/douyin/billboard/fetch_hot_account_fans_interest_topic_list
-    risk: low
-    required: [sec_uid]
-    optional: []
-
-  - id: billboard_fetch_hot_account_fans_interest_search_list
-    method: GET
-    path: /api/v1/douyin/billboard/fetch_hot_account_fans_interest_search_list
-    risk: low
-    required: [sec_uid]
-    optional: []
-
   - id: billboard_fetch_hot_total_video_list
     method: POST
     path: /api/v1/douyin/billboard/fetch_hot_total_video_list
@@ -1450,6 +1186,7 @@ endpoints:
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, ids]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
     optional: []
 
   - id: creator_v2_fetch_item_play_source
@@ -1459,6 +1196,7 @@ endpoints:
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, item_id]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
     optional: []
 
   - id: creator_v2_fetch_item_search_keyword
@@ -1468,6 +1206,7 @@ endpoints:
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, item_id]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
     optional: []
 
   - id: creator_v2_fetch_item_watch_trend
@@ -1477,6 +1216,7 @@ endpoints:
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, item_id]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
     optional: []
 
   - id: creator_v2_fetch_item_danmaku_analysis
@@ -1486,6 +1226,7 @@ endpoints:
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, item_id]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
     optional: []
 
   - id: creator_v2_fetch_item_audience_portrait
@@ -1495,6 +1236,7 @@ endpoints:
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, item_id]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
     optional: []
 
   - id: creator_v2_fetch_item_audience_others
@@ -1504,6 +1246,7 @@ endpoints:
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, item_id]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
     optional: []
 
   - id: creator_v2_fetch_item_analysis_involved_vertical
@@ -1513,6 +1256,7 @@ endpoints:
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, start_date, end_date]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
     optional: []
 
   - id: creator_v2_fetch_item_analysis_overview
@@ -1522,6 +1266,7 @@ endpoints:
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, start_date, end_date, primary_verticals]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
     optional: []
 
   - id: creator_v2_fetch_item_analysis_item_performance
@@ -1531,6 +1276,7 @@ endpoints:
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, start_date, end_date, primary_verticals]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
     optional: []
 
   - id: creator_v2_fetch_item_list
@@ -1540,6 +1286,7 @@ endpoints:
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, start_time, end_time]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
     optional: []
 
   - id: creator_v2_fetch_item_list_download
@@ -1549,6 +1296,7 @@ endpoints:
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, min_cursor, max_cursor]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
     optional: []
 
   - id: creator_v2_fetch_live_room_history_list
@@ -1558,6 +1306,7 @@ endpoints:
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, start_date, end_date]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
     optional: []
 
   - id: creator_v2_fetch_author_diagnosis
@@ -1567,6 +1316,7 @@ endpoints:
     requires_user_confirmation: true
     write_operation: true
     required: [cookie]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
     optional: []
 
   # ========== Index API (content.md) ==========
@@ -1657,13 +1407,6 @@ endpoints:
     requires_user_confirmation: true
     write_operation: true
     required: []
-    optional: []
-
-  - id: index_fetch_encrypt_user_id
-    method: GET
-    path: /api/v1/douyin/index/fetch_encrypt_user_id
-    risk: low
-    required: [uid]
     optional: []
 
   - id: index_fetch_daren_sug_great_user_list
@@ -2259,6 +2002,7 @@ endpoints:
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, sec_uid, item_ids]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
     optional: [target_id]
 
   - id: douplus_fetch_analyse_detail
@@ -2268,6 +2012,7 @@ endpoints:
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, query]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
     optional: []
 
   - id: douplus_fetch_analyse_graph
@@ -2277,6 +2022,7 @@ endpoints:
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, query]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
     optional: []
 
   - id: douplus_fetch_analyse_overview
@@ -2286,6 +2032,7 @@ endpoints:
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, query]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
     optional: []
 
   - id: douplus_fetch_promotable_item_list
@@ -2304,16 +2051,8 @@ endpoints:
     requires_user_confirmation: true
     write_operation: true
     required: [cookie]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
     optional: [limit, cursor]
-
-  - id: douplus_fetch_sec_token
-    method: POST
-    path: /api/v1/douyin/douplus/fetch_sec_token
-    risk: high
-    requires_user_confirmation: true
-    write_operation: true
-    required: [cookie]
-    optional: []
 
   - id: douplus_fetch_talent_categories
     method: POST
@@ -2323,6 +2062,7 @@ endpoints:
     write_operation: true
     required: []
     optional: [cookie]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
 
   - id: douplus_fetch_talents_by_category
     method: POST
@@ -2332,6 +2072,7 @@ endpoints:
     write_operation: true
     required: []
     optional: [cookie, name, page, limit]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
 
   - id: douplus_fetch_user_posts
     method: POST
@@ -2341,6 +2082,7 @@ endpoints:
     write_operation: true
     required: [sec_uid]
     optional: [cookie, cursor, count]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
 
   - id: douplus_fetch_video_detail
     method: POST
@@ -2350,6 +2092,7 @@ endpoints:
     write_operation: true
     required: [video]
     optional: [cookie]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
 
   - id: douplus_fetch_video_ranking
     method: POST
@@ -2368,6 +2111,7 @@ endpoints:
     write_operation: true
     required: [keyword]
     optional: [cookie, cursor, count]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
 
   - id: douplus_search_user
     method: POST
@@ -2386,6 +2130,7 @@ endpoints:
     write_operation: true
     required: [keyword]
     optional: [cookie, cursor, count, scope]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
 
   - id: douplus_search_video
     method: POST
@@ -2395,6 +2140,7 @@ endpoints:
     write_operation: true
     required: [keyword]
     optional: [cookie, cursor, count]
+    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
 
   # ========== MaxHub Meta API ==========
   - id: maxhub_get_balance
@@ -2406,9 +2152,9 @@ endpoints:
 
 # ===== Pre-call verification protocol =====
 # Before EVERY API call, the assistant MUST silently verify:
-# 1. Does the exact path string equal one of `endpoints[].path`? If NO → STOP.
-# 2. Does the HTTP method match the matching entry's `method`? If NO → STOP.
-# 3. Are all `required` params present? If NO → STOP, ask user / reread reference.
-# 4. If `risk: high` or `requires_user_confirmation: true`, has user explicitly
+# 2. Does the exact path string equal one of 'endpoints[].path'? If NO → STOP.
+# 3. Does the HTTP method match the matching entry's 'method'? If NO → STOP.
+# 4. Are all 'required' params present? If NO → STOP, ask user / reread reference.
+# 5. If 'risk: high' or 'requires_user_confirmation: true', has user explicitly
 #    confirmed all params? If NO → STOP, ask user to confirm.
-# Only proceed when ALL 4 checks pass.
+# Only proceed when ALL 5 checks pass.

@@ -154,44 +154,6 @@ Web 版批量获取视频详情，最多支持 50 个。
 
 ---
 
-### app_v3_add_video_play_count — 增加视频播放量
-
-> 🚨 **RESTRICTED — metric_manipulation**：platform metric fraud — violates platform ToS
->
-> 此端点**默认禁用**。仅在用户当次明确授权后调用，且必须告知合规风险。详见 SKILL.md 「高风险能力清单」章节。
-
-
-**Full path:** `/api/v1/douyin/app/v3/add_video_play_count`
-**Method:** GET · **Risk:** high · **requires_user_confirmation:** true · **write_operation:** true
-
-#### 用途
-增加视频播放量。单一作品每次调用增加 1 次播放数，请求约 1000 次后会被抖音限制。**副作用写入操作，必须获得用户明确确认**。
-
-#### 何时使用 / 不使用
-- ✅ 用户明确要求增加某视频播放量（需确认）
-- ❌ 仅查看播放量 → 用 `app_v3_fetch_video_statistics`
-- ❌ 未获得用户确认 → **禁止调用**
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| aweme_type | integer | yes | 0=视频, 1=图文 | 作品类型 |
-| item_id | string | yes | 纯数字字符串 | 作品 ID |
-| cookie | string | no | — | 敏感登录凭据；仅在用户明确授权时使用 |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| — | — | 仅返回时间戳和状态码 | 无链式下游 |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 429 | 被抖音限制 | STOP，告知用户 | 0 | 无替代 |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 无替代 |
-
----
-
 ### app_v3_fetch_share_info_by_share_code — 用分享口令取分享信息
 
 **Full path:** `/api/v1/douyin/app/v3/fetch_share_info_by_share_code`

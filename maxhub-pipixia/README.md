@@ -1,6 +1,6 @@
 # 皮皮虾数据助手
 
-皮皮虾数据查询 Skill，通过 MaxHub API 接入字节跳动旗下搞笑短视频与段子社区皮皮虾。覆盖帖子详情、统计、评论、Home Feed、短剧 Feed、综合搜索、热搜词、热搜榜、Hashtag、短链、用户资料、用户作品/粉丝/关注等核心能力，共 **18 个端点**（含 1 个 RESTRICTED 写入端点 `fetch_increase_post_view_count`，需用户明确授权）。专注服务段子创作、短视频选题、搞笑内容研究与用户画像场景。
+皮皮虾数据查询 Skill，通过 MaxHub API 接入字节跳动旗下搞笑短视频与段子社区皮皮虾。覆盖帖子详情、统计、评论、Home Feed、短剧 Feed、综合搜索、热搜词、热搜榜、Hashtag、短链、用户资料、用户作品/粉丝/关注等核心能力，共 **17 个端点**。专注服务段子创作、短视频选题、搞笑内容研究与用户画像场景。
 
 - 官网：[https://www.aconfig.cn](https://www.aconfig.cn)
 - SkillHub 商店：[https://skillhub.cn/user/user_2a9d366c](https://skillhub.cn/user/user_2a9d366c)

@@ -3,7 +3,6 @@
 Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_KEY`
 
 ## 本文件覆盖
-帖子详情、评论、发现页（Banner/主体/Editor's Picks）、热搜关键词、话题信息与帖子列表、搜索、帖子 ID 提取（单个/批量）。**item_id 多通过 `get_item_id` / `get_item_ids` 从分享链接提取**，是链式调用的入口。
 
 ## 端点索引 (Endpoint Index)
 
@@ -19,7 +18,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | fetch_topic_info | ⭐⭐ 条件 | 用 forum_id 取话题信息 | GET | /api/v1/lemon8/app/fetch_topic_info | low |
 | fetch_topic_post_list | ⭐⭐ 条件 | 用话题参数取帖子列表（需先取话题信息） | GET | /api/v1/lemon8/app/fetch_topic_post_list | low |
 | get_item_id | ⭐⭐⭐ 首选 | 用分享链接取 item_id（**链式入口**） | GET | /api/v1/lemon8/app/get_item_id | low |
-| get_item_ids | ⭐⭐ 条件 | 用分享链接批量取 item_id（最多 10 个） | POST | /api/v1/lemon8/app/get_item_ids | low |
 
 ## 链式调用图谱 (Chain Recipes · 本文件内 + 跨文件)
 
@@ -58,7 +56,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
   - `fetch_search` 的 `search_tab` 可选值：`main`(Top) / `user`(Accounts) / `hashtag`(Hashtags) / `article`(Posts)
   - `fetch_search` 的 `filter_type` 可选值：空字符串(All) / `video` / `posts`
   - `fetch_search` 的 `order_by` 可选值：空字符串(Relevance) / `popular` / `recent`
-  - POST 端点 `get_item_ids` 的 body 参数 `share_texts` 必须使用 JSON 序列化
 - **第 2 步：自检通过后**才能修正参数重试 → 最多重试 1 次 → 仍失败 STOP
 
 ### 鉴权 / 余额 / 权限 / 限流 / 上游故障 / 网络超时 / 业务错误
@@ -257,7 +254,6 @@ Lemon8 综合搜索接口。**内容冷启动入口**——支持搜索帖子、
 - ✅ 用户提供 Lemon8 帖子分享链接
 - ✅ 链式起点：分享链接 → item_id
 - ❌ 已有 item_id → 直接 fetch_post_detail
-- ❌ 批量链接 → 用 get_item_ids
 
 #### 输入 (IN)
 | name | type | required | constraints | 说明 |
@@ -274,38 +270,6 @@ Lemon8 综合搜索接口。**内容冷启动入口**——支持搜索帖子、
 |------|------|------|------|----------|
 | 404 | 链接无效/已过期 | STOP | 0 | — |
 | 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 无替代 |
-
----
-
-### get_item_ids — 通过分享链接批量获取帖子 ID
-
-**Full path:** `/api/v1/lemon8/app/get_item_ids`
-**Method:** POST · **Risk:** low
-
-#### 用途
-通过多个 Lemon8 分享链接批量提取 item_id（一次最多 10 个）。
-
-#### 何时使用 / 不使用
-- ✅ 用户同时提供多个帖子分享链接
-- ❌ 只有一个链接 → 用 get_item_id（更简单）
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| share_texts | array | yes | maxItems=10 | 分享链接列表，JSON 序列化 |
-
-> **POST body 格式**：必须使用语言原生 JSON 序列化库，禁止手拼 JSON 字符串。
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| item_ids | `$.data.item_ids[]` | 帖子 ID 列表 | fetch_post_detail × N |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 400 | share_texts 格式错/超 10 个 | 修正后重试 | ≤1 次 | — |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 降级 get_item_id 逐个调用 |
 
 ---
 

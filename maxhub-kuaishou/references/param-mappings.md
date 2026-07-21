@@ -71,10 +71,6 @@ Skill: `kuaishou-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | `boardType` / `boardId` | 热榜分类 | 见下方 §2 各字段段 OUT 列表 | 见下方 §2 各字段段 IN 列表 |
 
 
-
-
-
-
 ## 0.4 📍 endpoints_whitelist.yaml 域内导航 (Loading Map)
 
 > 此 yaml 共 **304 行**。**禁止全文加载**——按下表用 `sed -n` 精确加载所需 domain 段。
@@ -96,7 +92,6 @@ Skill: `kuaishou-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | ID | 一句话用途 | Reference File | Method | Risk |
 |----|----------|---------------|--------|------|
 | app_fetch_one_video | 用 photo_id 取视频详情 V1（App 端） | video.md | GET | low |
-| app_fetch_videos_batch | 批量查询多个视频（最多 40 个） | video.md | GET | low |
 | app_fetch_one_video_by_url | 用分享链接取视频详情（App 端） | video.md | GET | low |
 | app_generate_kuaishou_share_link | 生成快手分享链接（App 端） | video.md | GET | low |
 | web_fetch_one_video | 用分享链接取视频详情 V1（Web 端） | video.md | GET | low |
@@ -174,7 +169,6 @@ Skill: `kuaishou-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
   - `app_fetch_selection_feed` → `$.data.feeds[].photo_id`
 - **可作为输入（IN）**：
   - `app_fetch_one_video`（photo_id）
-  - `app_fetch_videos_batch`（photo_ids，逗号分隔）
   - `web_fetch_one_video_v2`（photo_id）
   - `app_fetch_video_comment` / `web_fetch_one_video_comment`（photo_id）
   - `app_fetch_video_sub_comments` / `web_fetch_one_video_sub_comment`（photo_id）

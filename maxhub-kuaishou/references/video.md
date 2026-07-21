@@ -9,7 +9,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | ID | 推荐度 | 一句话用途 | Method | Path | Risk |
 |----|-------|----------|--------|------|------|
 | app_fetch_one_video | 首选 | 用 photo_id 取视频详情 V1（App 端） | GET | /api/v1/kuaishou/app/fetch_one_video | low |
-| app_fetch_videos_batch | 条件 | 批量查询多个视频（最多 40 个） | GET | /api/v1/kuaishou/app/fetch_videos_batch | low |
 | app_fetch_one_video_by_url | 首选 | 用分享链接取视频详情（App 端） | GET | /api/v1/kuaishou/app/fetch_one_video_by_url | low |
 | app_generate_kuaishou_share_link | 条件 | 生成快手分享链接（App 端） | GET | /api/v1/kuaishou/app/generate_kuaishou_share_link | low |
 | web_fetch_one_video | 条件 | 用分享链接取视频详情 V1（Web 端，不支持图文） | GET | /api/v1/kuaishou/web/fetch_one_video | low |
@@ -27,7 +26,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | 看视频 + 生成短链接（Web） | web_fetch_one_video_v2 → web_generate_share_short_url | `$.data.photo_id` → `photo_id` | 同上 |
 | 分享链接 → 视频详情 | app_fetch_one_video_by_url → comments.md | `$.data.photo_id` → `photo_id` | 第 1 步失败：STOP |
 | 看视频 + 作者主页 | app_fetch_one_video → user.md 的 app_fetch_one_user_v2 | `$.data.user_id` → `user_id` | 跨文件链路，详见 user.md |
-| 批量视频详情 | app_fetch_videos_batch → 逐个取评论 | `$.data.videos[].photo_id` → `photo_id` | 部分失败返回成功的 |
 
 ## 跨 reference 链路 (In-Chain)
 - **流入本文件**：`user.md` 的 `app_fetch_user_post_v2` 输出 `$.data.videos[].photo_id` → 本文件多个端点的 `photo_id`
@@ -98,7 +96,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 - ✅ 链式起点：取 photo_id 或 user_id
 - ❌ 用户提供分享链接 → 用 `app_fetch_one_video_by_url`
 - ❌ 想看评论 → 直接用 `comments.md` 的 `app_fetch_video_comment`
-- ❌ 想批量查询 → 用 `app_fetch_videos_batch`
 
 #### 输入 (IN)
 | name | type | required | constraints | 说明 |
@@ -116,39 +113,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 |------|------|------|------|----------|
 | 404 | 作品不存在/已删除 | STOP | 0 | 无替代 |
 | 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 仍失败 → web_fetch_one_video_v2（如有 photo_id） |
-
----
-
-### app_fetch_videos_batch — 批量视频查询
-
-**Full path:** `/api/v1/kuaishou/app/fetch_videos_batch`
-**Method:** GET · **Risk:** low
-
-#### 用途
-批量获取多个作品数据，单次请求最多支持 40 个视频 ID。
-
-#### 何时使用 / 不使用
-- ✅ 用户需要同时查看多个视频的详情
-- ✅ 从搜索/列表结果中批量取详情
-- ❌ 只需查单个视频 → 用 `app_fetch_one_video`
-- ❌ ID 数量超过 40 → 需分批调用
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| photo_ids | string | yes | 多个 ID 逗号分隔，最多 40 个 | 如 `5228960823332207296,5196309727975443273` |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| videos[].photo_id | `$.data.videos[].photo_id` | 作品 ID | comments.md / 分享链接端点 |
-| videos[].user_id | `$.data.videos[].user_id` | 作者用户 ID | user.md |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 400 | photo_ids 格式错或超量 | 修正后重试 | ≤1 次 | — |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 降级：逐个调用 app_fetch_one_video |
 
 ---
 

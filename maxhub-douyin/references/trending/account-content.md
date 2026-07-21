@@ -29,7 +29,7 @@
 #### 输出可链式字段 (OUT)
 | 字段 | json_path | 语义 | 下游端点 |
 |------|-----------|------|---------|
-| list[].sec_uid | `$.data.list[].sec_uid` | 用户加密 ID | billboard_fetch_hot_account_trends_list / billboard_fetch_hot_account_item_analysis_list / billboard_fetch_hot_account_fans_portrait_list / billboard_fetch_hot_account_fans_interest_* / user.md |
+| list[].sec_uid | `$.data.list[].sec_uid` | 用户加密 ID | billboard_fetch_hot_account_trends_list / billboard_fetch_hot_account_item_analysis_list / user.md |
 
 #### 错误处理 (ERR)
 | code | 含义 | 行动 | 重试 | 降级/替换 |
@@ -123,115 +123,6 @@
 | 字段 | json_path | 语义 | 下游端点 |
 |------|-----------|------|---------|
 | 作品分析数据 | `$.data` | 账号作品分析 | 仅展示用 |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 404 | sec_uid 不存在 | STOP | 0 | — |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | — |
-
----
-
-### billboard_fetch_hot_account_fans_portrait_list — 获取粉丝画像
-
-**Full path:** `/api/v1/douyin/billboard/fetch_hot_account_fans_portrait_list`
-**Method:** GET · **Risk:** low
-
-#### 用途
-获取账号粉丝画像，支持 8 个维度分析。
-
-#### 何时使用 / 不使用
-- ✅ 已有 sec_uid，想分析粉丝画像
-- ❌ 想看粉丝兴趣 → 用 `billboard_fetch_hot_account_fans_interest_*`
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| sec_uid | string | yes | Base64 格式 | 用户 sec_id |
-| option | integer | no | 枚举 1-8，默认 1 | 选项：1 = 手机价格，2 = 性别，3 = 年龄，4 = 地域-省份，5 = 地域-城市，6 = 城市等级，7 = 手机品牌，8 = 兴趣标签分析 |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| 画像数据 | `$.data` | 粉丝画像 | 仅展示用 |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 404 | sec_uid 不存在 | STOP | 0 | — |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | — |
-
----
-
-### billboard_fetch_hot_account_fans_interest_account_list — 获取粉丝兴趣作者
-
-**Full path:** `/api/v1/douyin/billboard/fetch_hot_account_fans_interest_account_list`
-**Method:** GET · **Risk:** low
-
-#### 用途
-获取粉丝兴趣作者列表（20 个用户）。
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| sec_uid | string | yes | Base64 格式 | 用户 sec_id |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| 兴趣作者列表 | `$.data` | 粉丝兴趣作者（20 个） | user.md 各端点 |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 404 | sec_uid 不存在 | STOP | 0 | — |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | — |
-
----
-
-### billboard_fetch_hot_account_fans_interest_topic_list — 获取粉丝近 3 天感兴趣话题
-
-**Full path:** `/api/v1/douyin/billboard/fetch_hot_account_fans_interest_topic_list`
-**Method:** GET · **Risk:** low
-
-#### 用途
-获取粉丝近 3 天感兴趣的话题（10 个话题）。
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| sec_uid | string | yes | Base64 格式 | 用户 sec_id |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| 兴趣话题列表 | `$.data` | 粉丝兴趣话题（10 个） | search.md 各端点 |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 404 | sec_uid 不存在 | STOP | 0 | — |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | — |
-
----
-
-### billboard_fetch_hot_account_fans_interest_search_list — 获取粉丝近 3 天搜索词
-
-**Full path:** `/api/v1/douyin/billboard/fetch_hot_account_fans_interest_search_list`
-**Method:** GET · **Risk:** low
-
-#### 用途
-获取粉丝近 3 天的搜索词（10 个搜索词）。
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| sec_uid | string | yes | Base64 格式 | 用户 sec_id |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| 搜索词列表 | `$.data` | 粉丝搜索词（10 个） | search.md 各端点 |
 
 #### 错误处理 (ERR)
 | code | 含义 | 行动 | 重试 | 降级/替换 |

@@ -18,7 +18,6 @@ Skill: `pipixia-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 1. **路径禁止臆造**：所有路径必须逐字符匹配 [`endpoints_whitelist.yaml`](./endpoints_whitelist.yaml)；不在清单中 → **STOP**，禁止"换一个版本试试"、"改一改路径段试试"。
 2. **404 / 400 必须先做防臆造自检**：见 [§ 3.1](#-31-防臆造自检清单404--400-处理前置步骤)，绕过自检直接重试或改路径都属于违反防臆造红线。
-3. **写入操作禁止替代**：`fetch_increase_post_view_count` 失败时，禁止用读端点"模拟"结果；必须 STOP 并让用户重新确认参数。
 4. **写入端点 5xx 重试 ≤ 1 次**：避免重复操作。读端点可重试 1 次。
 5. **找不到能力必须 STOP 并告知用户**：用户请求皮皮虾不支持的能力（见下方"不支持能力清单"）→ 直接告知该 skill 不支持，**禁止**用其他端点拼凑伪造结果。
 6. **替换/降级前必须显式告知用户**：例如"由于 X 失败，已切换到 Y，数据完整度可能下降"；禁止静默降级。
@@ -70,10 +69,6 @@ Skill: `pipixia-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | `cursor` / `offset` | 分页游标（通用） | 见下方 §2 各字段段 OUT 列表 | 见下方 §2 各字段段 IN 列表 |
 
 
-
-
-
-
 ## 0.4 📍 endpoints_whitelist.yaml 域内导航 (Loading Map)
 
 > 此 yaml 共 **151 行**。**禁止全文加载**——按下表用 `sed -n` 精确加载所需 domain 段。
@@ -94,7 +89,6 @@ Skill: `pipixia-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | ID | 一句话用途 | Reference File | Method | Risk |
 |----|----------|---------------|--------|------|
 | fetch_post_detail | 用 cell_id 取作品完整详情（链式起点） | post.md | GET | low |
-| fetch_increase_post_view_count | 增加作品浏览数（写入操作，RESTRICTED） | post.md | GET | **critical 🚨** |
 | fetch_post_statistics | 用 cell_id 取作品统计数据 | post.md | GET | low |
 | fetch_post_comment_list | 用 cell_id 取作品评论列表 | post.md | GET | low |
 | fetch_home_feed | 取首页推荐 Feed | post.md | GET | low |
@@ -125,7 +119,6 @@ Skill: `pipixia-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
   - `fetch_user_post_list` → `$.data.data[].cell_id`（用户作品）
 - **可作为输入（IN）**：
   - `fetch_post_detail`
-  - `fetch_increase_post_view_count`
   - `fetch_post_statistics`
   - `fetch_post_comment_list`
 
@@ -191,7 +184,6 @@ Skill: `pipixia-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | HTTP 码 | 子场景 | 行动 | 重试 | 修复链接 / 文档 |
 |--------|-------|------|------|---------------|
 | **400** | 参数错（读端点） | **先做 §3.1 防臆造自检 (B)** → 修正参数后重试 1 次；仍失败 STOP | ≤1 次 | 查端点 reference IN 表 |
-| **400** | 参数错（**写端点 ⚠️**） | **先做 §3.1 防臆造自检 (B)** → 让用户重新确认参数，**禁止静默重试** | 0 | 查 post.md fetch_increase_post_view_count IN 表 |
 | **401** | API 令牌无效 / 缺失 / 过期 | **STOP**，提示用户检查或更换 API Key | 0 | https://www.aconfig.cn |
 | **402** | 余额不足 | **STOP**，告知用户充值 | 0 | https://www.aconfig.cn |
 | **403** | 缺少路由访问权限 / 账户已禁用 | **STOP**，提示用户当前 Token 无该端点权限 | 0 | https://www.aconfig.cn |
@@ -273,7 +265,6 @@ Skill: `pipixia-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 > **强约束**：
 > - 替换前必须**显式告知**用户："由于 X 失败，已切换到 Y，数据完整度可能下降"
 > - 替换次数 ≤ 1 次（禁止无限链式替换）
-> - 写入端点（fetch_increase_post_view_count）**无替代**，失败必须 STOP
 
 | 首选端点 | 替代端点 | 替代条件 | 数据差异 |
 |---------|---------|---------|---------|

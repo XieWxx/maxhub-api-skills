@@ -201,29 +201,3 @@ s1 失败 → STOP
 
 ### Fallback
 s2 失败 → 返回详情 + "播放地址暂不可取"
-
----
-
-## Recipe: vip_video_play · 大会员视频播放
-
-> ✋ 用户语义命中：「大会员」「高清」「4K」
-> 估算：2 次调用 · ~2K token · 写入端点需确认
-
-### Inputs
-| name | required | type | constraint |
-|------|---------|------|------------|
-| bv_id | ✓ | string | 形如 `BV1xxxxxx` |
-| cookie | ✓ | string | 大会员 Cookie（敏感信息） |
-
-### Atomic Steps
-| step | atom | in_map | extract (json_path → var) | on_err |
-|------|------|--------|---------------------------|--------|
-| s1 | get_video_web | `bv_id=$inputs.bv_id` | `$.data.bvid → bv_id`, `$.data.cid → cid` | STOP |
-| s2 | get_vip_playurl | `bv_id=$s1.bv_id, cid=$s1.cid, cookie=$inputs.cookie` | `→ vip_play_url` | STOP |
-
-### Output
-- video_detail（必有）
-- vip_play_url（可选；失败可降级到普通清晰度）
-
-### Fallback
-s2 失败 → 降级到 get_playurl（普通清晰度），**必须显式告知用户**

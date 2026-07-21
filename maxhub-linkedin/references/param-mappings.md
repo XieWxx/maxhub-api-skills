@@ -72,8 +72,6 @@ Skill: `linkedin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | `comment_id` / `comment_urn` | 评论 ID / URN | 见下方 §2 各字段段 OUT 列表 | 见下方 §2 各字段段 IN 列表 |
 
 
-
-
 ## 0.4 📍 endpoints_whitelist.yaml 域内导航 (Loading Map)
 
 > 此 yaml 共 **393 行**。**禁止全文加载**——按下表用 `sed -n` 精确加载所需 domain 段。
@@ -100,7 +98,6 @@ Skill: `linkedin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | web_get_user_profile | 用 username 取用户资料（**链式起点**） | user.md | GET | low |
 | web_get_user_posts | 用 urn 取用户帖子 | user.md | GET | low |
 | web_get_user_comments | 用 urn 取用户评论 | user.md | GET | low |
-| web_get_user_contact | 用 username 取联系信息 | user.md | GET | low |
 | web_get_user_recommendations | 用 urn 取推荐信 | user.md | GET | low |
 | web_get_user_videos | 用 urn 取用户视频 | user.md | GET | low |
 | web_get_user_images | 用 urn 取用户图片 | user.md | GET | low |
@@ -161,7 +158,6 @@ Skill: `linkedin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 ### `username` — LinkedIn 用户名（URL slug）
 - **产出**：用户直接提供 / `web_search_people` → `$.data.people[].public_identifier`
-- **输入**：Web 版 `web_get_user_profile` / `web_get_user_contact` / `web_get_user_follower_and_connection`
 
 ### `urn` — 用户 URN（形如 `ACoA...`）
 - **产出**：`web_get_user_profile` → `$.data.urn`

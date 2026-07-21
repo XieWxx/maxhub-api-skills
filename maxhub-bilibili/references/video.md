@@ -3,9 +3,9 @@
 Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_KEY`
 
 ## 本文件覆盖
-视频详情、播放URL、字幕、分P信息、BV/AV转换 —— 围绕"视频"的全部读取入口 + 唯一写入端点（大会员视频流）。**bv_id、cid、aid 多在本文件首步产出**，是其他链式调用的常见起点。含 App 端和 Web 端双端。
+视频详情、播放URL、字幕、分P信息、BV/AV转换 —— 围绕"视频"的全部读取入口。**bv_id、cid、aid 多在本文件首步产出**，是其他链式调用的常见起点。含 App 端和 Web 端双端。
 
-> 🔒 **Security:** All requests transmit your `MAXHUB_API_KEY` and query data to `https://www.aconfig.cn`. Never expose API keys or cookies in logs, prompts, or client-side storage. For the VIP endpoint, treat the Bilibili cookie as a sensitive credential — use a separate low-risk account, never share or log it.
+> 🔒 **Security:** All requests transmit your `MAXHUB_API_KEY` and query data to `https://www.aconfig.cn`. Never expose API keys or cookies in logs, prompts, or client-side storage.
 
 ## 端点索引 (Endpoint Index)
 | ID | 推荐度 | 一句话用途 | Method | Path | Risk |
@@ -17,7 +17,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | fetch_video_detail | ⭐ 条件 | 用 aid 取视频详情（需先获取 aid） | GET | /api/v1/bilibili/web/fetch_video_detail | low |
 | fetch_video_play_info | ⭐⭐ 条件 | 用 URL 取视频播放信息（含多清晰度） | GET | /api/v1/bilibili/web/fetch_video_play_info | low |
 | fetch_video_playurl | ⭐⭐⭐ 首选 | 用 bv_id+cid 取视频流地址（**播放核心端点**） | GET | /api/v1/bilibili/web/fetch_video_playurl | low |
-| fetch_vip_video_playurl | ⚠️ 写入·条件 | 用 bv_id+cid+cookie 取大会员视频流 ⚠️ POST | POST | /api/v1/bilibili/web/fetch_vip_video_playurl | **high ⚠️** |
 | fetch_video_subtitle | ⭐⭐ 条件 | 用 a_id+c_id 取视频字幕 | GET | /api/v1/bilibili/web/fetch_video_subtitle | low |
 | fetch_video_parts | ⭐⭐ 条件 | 用 bv_id 取视频分P信息（多P视频必需） | GET | /api/v1/bilibili/web/fetch_video_parts | low |
 | bv_to_aid | ⭐⭐ 条件 | BV号转AV号（字段转换桥梁） | GET | /api/v1/bilibili/web/bv_to_aid | low |
@@ -36,7 +35,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | 看 BV 号视频 + 作者主页 | fetch_one_video_web → 跳转 `user.md` fetch_user_profile | `$.data.owner.mid` → `uid` | 跨文件链路 |
 | BV 转 AV 后取详情 | bv_to_aid → fetch_video_detail | `$.data.aid` → `aid` | 第 1 步失败：STOP |
 | URL 取视频 + 播放 | fetch_one_video_v3 → fetch_video_playurl | `$.data.bvid` → `bv_id`，`$.data.cid` → `cid` | 第 1 步失败：STOP |
-| 大会员视频播放 | fetch_one_video_web → fetch_vip_video_playurl ⚠️ | `$.data.bvid` → `bv_id`，`$.data.cid` → `cid` | 写入端点，必须用户确认 cookie |
 
 ## 跨 reference 链路 (In-Chain)
 - **流入本文件**：`search.md` 的 `fetch_search_all` / `fetch_general_search` 输出 `$.data.item[].bvid` / `$.data.result[].bvid` → 本文件多个端点的 `bv_id`
@@ -124,7 +122,7 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 |------|-----------|------|---------|
 | bvid | `$.data.bvid` | BV号（回显） | fetch_video_playurl / fetch_video_parts / comments.md 端点 |
 | aid | `$.data.aid` | AV号/作品aid | fetch_video_detail / fetch_video_subtitle(a_id) / fetch_one_video_v2(a_id) |
-| cid | `$.data.cid` | 分P ID | fetch_video_playurl / fetch_vip_video_playurl / fetch_video_subtitle(c_id) / fetch_video_danmaku |
+| cid | `$.data.cid` | 分P ID | fetch_video_playurl / fetch_video_subtitle(c_id) / fetch_video_danmaku |
 | owner.mid | `$.data.owner.mid` | 作者 uid | user.md 全部 uid 系端点 |
 | title | `$.data.title` | 视频标题 | 仅展示 |
 | stat.view | `$.data.stat.view` | 播放量 | 仅展示 |
@@ -314,7 +312,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 #### 何时使用 / 不使用
 - ✅ 已通过 fetch_one_video_web 取得 bv_id 和 cid
 - ✅ 链式中间步：取播放流地址
-- ❌ 需要大会员清晰度 → 用 fetch_vip_video_playurl ⚠️
 - ❌ 没有 cid → 先调 fetch_one_video_web 或 fetch_video_parts 获取
 
 #### 输入 (IN)
@@ -333,46 +330,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 |------|------|------|------|----------|
 | 404 | bv_id 或 cid 不存在 | STOP | 0 | — |
 | 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 降级：fetch_video_play_info（如有 URL） |
-
----
-
-### fetch_vip_video_playurl — 获取大会员视频流 ⚠️ 写入操作
-
-**Full path:** `/api/v1/bilibili/web/fetch_vip_video_playurl`
-**Method:** POST · **Risk:** high · **requires_user_confirmation:** true
-
-#### 用途
-用 bv_id + cid + cookie 获取大会员清晰度视频流地址。**本 skill 唯一的 POST 写入端点**。调用前必须由用户明确确认所有参数，特别是 Cookie。
-
-#### 何时使用 / 不使用
-- ✅ 用户明确需要大会员清晰度（1080P 高码率 / 4K 等）
-- ✅ 用户已提供有效的 Bilibili 大会员 Cookie
-- ❌ 用户未提供 Cookie → 先让用户提供
-- ❌ 只需普通清晰度 → 用 fetch_video_playurl
-- ❌ Cookie 可能过期 → 先让用户确认 Cookie 有效性
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| bv_id | string | yes | pattern=`^BV[a-zA-Z0-9]+$` | BV号（body 参数） |
-| cid | string | yes | 纯数字字符串 | 作品cid（body 参数） |
-| cookie | string | yes | — | 大会员 Cookie（body 参数，敏感信息） |
-
-> ⚠️ **写入操作前置确认**：调用前必须向用户确认 bv_id、cid、cookie 准确无误。Cookie 为敏感信息，禁止记录到日志或提示中。
-
-> ⚠️ **传参方式**：本端点为 POST，参数放在 request body（JSON），不是 query string。
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| — | — | 大会员清晰度视频流地址 | 直接交付用户 |
-
-#### 错误处理 (ERR · 端点特化)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 400/422 | 参数错（bv_id/cid/cookie 缺失或格式错） | **不要静默重试**，让用户确认参数 | 0 | — |
-| 业务 code≠0 | Cookie 无效/过期/非大会员 | 读 `message_zh` 告知用户更新 Cookie | 0 | 降级：fetch_video_playurl（普通清晰度），**必须显式告知用户** |
-| 5xx | 上游故障 | 等 3s 重试 | **≤1 次** | 仍失败 STOP（避免重复消耗配额） |
 
 ---
 

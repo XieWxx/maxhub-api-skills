@@ -1,16 +1,14 @@
 ---
-name: maxhub-bilibili
-description: Bilibili（B 站）公开数据查询与内容分析 skill，通过 MaxHub API 查询视频详情、播放信息、字幕、分 P、BV/AV 转换、UP 主资料、投稿、动态、搜索、热搜、评论弹幕、直播间与公开收藏夹等 41 个端点。适合内容选题、UP 主画像、番剧/字幕研究、互动分析和直播数据看板。默认以只读公开数据为主；大会员播放地址属于需 cookie 的 authenticated 高风险能力，agent 必须按 restricted/confirmation 规则确认后再调用。所有请求发送到 https://www.aconfig.cn。
+slug: bilibili-pro
+displayName: B 站数据助手 | 视频 / 合集 / UP主 / 直播
+name: bilibili-pro
+description: Bilibili（B 站）公开数据查询与内容分析 skill，通过 MaxHub API 查询视频详情、播放信息、字幕、分 P、BV/AV 转换、UP 主资料、投稿、动态、搜索、热搜、评论弹幕、直播间与公开收藏夹等 40 个端点。适合内容选题、UP 主画像、番剧/字幕研究、互动分析和直播数据看板。默认以只读公开数据为主。所有请求发送到 https://www.aconfig.cn。
 license: MIT-0
 metadata:
   author: maxhub
-  version: 4.0.0
+  version: 4.1.4
   openclaw:
-    capability: read_write_authenticated
-    requires_confirmation:
-    - write
-    - non_idempotent
-    - cookie_input
+    capability: read_only
     emoji: 📺
     primaryEnv: MAXHUB_API_KEY
     requires:
@@ -20,13 +18,13 @@ metadata:
       - curl
     env:
     - name: MAXHUB_API_KEY
-      description: API key for MaxHub data APIs. Get one at https://www.aconfig.cn
+      description: Bilibili（B 站）公开数据查询与内容分析 skill，通过 MaxHub API 查询视频详情、播放信息、字幕、分 P、BV/AV 转换、UP 主资料、投稿、动态、搜索、热搜、评论弹幕、直播间与公开收藏夹等 40 个端点。适合内容选题、UP 主画像、番剧/字幕研究、互动分析和直播数据看板。默认以只读公开数据为主。所有请求发送到 https://www.aconfig.cn。
       required: true
       sensitive: true
     network:
     - https://www.aconfig.cn
     riskLevel: medium
-    defaultMode: recipes_first_confirm_cookie
+    defaultMode: recipes_first
     skillClass: maxhub-api-skill
     platform: bilibili
     authType: bearer_env
@@ -46,7 +44,6 @@ metadata:
       - user_supplied_ids
       - keywords
       - urls
-      - optional_cookies_or_tokens
       guidance: Use only for authorized data processing; minimize personal data; do not expose secrets in logs or prompts.
   hermes:
     tags:
@@ -76,11 +73,22 @@ metadata:
     - en
 ---
 
+> ⛔ **合规硬前置指令（HARD PREREQUISITE — Agent 不得跳过）**
+>
+> 在执行任何 API 调用、读取 reference 文件、匹配 recipe 之前，Agent **必须**先完成 §基础使用 Step 0 的合规检查。
+>
+> - **禁止**绕过 Step 0 直接进入 Step 1（检查 API Key）或更后续步骤
+> - **禁止**以"用户已多次使用"为由跳过首次闸门或风险检测
+> - **禁止**将 Step 0 的合规检查视为可选步骤
+> - 若 Step 0 未通过（首次确认缺失、用户拒绝、风险检测未确认），**立即停止**，不执行任何后续操作
+>
+> 违反此指令将导致法律合规风险，Agent 必须严格执行。
+
 # B站 数据助手
 
 ## 1. 简介
 
-B 站（Bilibili）数据查询与分析工具，通过 MaxHub API 接入 B 站全平台公开数据，覆盖视频详情、UP 主画像、关键词搜索、评论弹幕、直播间数据、收藏夹等六大领域共 42 个端点（含番剧 / BV-AV 转换 / 字幕 / 分 P 等 B 站特色能力）。专注服务于 B 站 UP 主、二次元内容创作者、番剧追踪者、字幕弹幕研究者与直播数据团队，帮助用户高效采集 B 站数据、辅助选题与互动分析。
+Bilibili（B 站）公开数据查询与内容分析 skill，通过 MaxHub API 查询视频详情、播放信息、字幕、分 P、BV/AV 转换、UP 主资料、投稿、动态、搜索、热搜、评论弹幕、直播间与公开收藏夹等 40 个端点。适合内容选题、UP 主画像、番剧/字幕研究、互动分析和直播数据看板。默认以只读公开数据为主。所有请求发送到 https://www.aconfig.cn。
 
 ## 2. 详细功能
 
@@ -88,7 +96,6 @@ B 站（Bilibili）数据查询与分析工具，通过 MaxHub API 接入 B 站�
 - 查询 B 站视频的完整详情，包含标题、封面、简介、UP 主、播放、点赞、投币、收藏、转发、弹幕等核心指标
 - 同时支持通过 BV 号与 AV 号查询，覆盖 App 端与 Web 端两套数据视角
 - 拉取视频播放信息与播放地址，便于素材归档与清晰度选择
-- 拉取大会员专享视频的高清晰度播放地址
 - 获取视频字幕列表与多语言字幕内容
 - 获取视频分 P 列表，支持多 P 长视频与番剧的精细化处理
 - 完成 BV 号与 AV 号的双向互转，统一上下游接口的标识体系
@@ -129,12 +136,22 @@ B 站（Bilibili）数据查询与分析工具，通过 MaxHub API 接入 B 站�
 - 频率限制：最快每 3 秒调用一次
 - 接口路径：`GET /api/maxhub/balance`
 
+## ⚖️ 法律免责与合规声明
+
+> **使用本 skill 即表示您确认已阅读并同意以下条款：**
+>
+> 1. **数据来源**：本 skill 通过第三方数据服务（MaxHub API）获取 Bilibili（B站） 数据，该服务**未获得 Bilibili（B站） 官方授权**。本项目对数据获取的合法性不作任何保证。
+> 2. **合规责任**：使用方需**自行确保**符合所在地区的数据保护法律（《个人信息保护法》/ GDPR / CCPA 等）及 Bilibili（B站） 服务条款（ToS）。因使用本 skill 产生的任何法律后果由使用方自行承担。
+> 3. **禁止用途**：严禁将本 skill 用于违反法律的行为，包括但不限于：侵犯个人信息权、不正当竞争、刷量操控、批量爬取用户数据等。
+> 4. **平台风险**：Bilibili 可能对未授权数据访问采取封号、限制 API 调用等法律行动。
+> 5. **完整政策**：详细数据使用政策请参阅 [DATA_USAGE_POLICY.md](./DATA_USAGE_POLICY.md)。
+
 > ### 📋 数据传输与隐私声明（请认真阅读）
 >
-> 1. **第三方传输**：您提供的所有 ID、关键词、链接、cookie 等参数都会通过 HTTPS 发送到 **`https://www.aconfig.cn`**（MaxHub 数据服务）进行处理。
-> 2. **UGC 隐私**：拉回的评论 / 弹幕 / 动态 / 私信 / 联系人等内容可能包含个人信息或敏感 UGC，请勿写入未授权的数据库或公开发布。
-> 3. **凭证保护**：建议使用**独立测试账号**、定期轮换 API Key；**禁止**传入主力生产账号的 cookie 或 session 凭证。
-> 4. **合规责任**：使用方需自行确保符合所在地区的数据保护法律（《个人信息保护法》/ GDPR / 平台 ToS 等），平台账号的合规性由使用方承担。
+> 1. **第三方传输**：您提供的所有 ID、关键词、链接等参数都会通过 HTTPS 发送到 **`https://www.aconfig.cn`**（MaxHub 数据服务）进行处理。
+> 2. **UGC 隐私**：拉回的 评论 / 弹幕 / 动态 等内容可能包含个人信息或敏感 UGC，请勿写入未授权的数据库或公开发布。
+> 3. **凭证保护**：建议使用**独立测试账号**、定期轮换 API Key；**禁止**传入主力生产账号的 session 凭证。
+> 4. **合规责任**：使用方需自行确保符合所在地区的数据保护法律（《个人信息保护法》/ GDPR / Bilibili（B站） ToS 等），平台账号的合规性由使用方承担。
 
 ## 3. 一键安装
 
@@ -236,7 +253,113 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | 🔑 凭证保护 | 不暴露 API Key、Cookie、Token 至日志或对话 |
 | ⚠️ BV / AV 严格区分 | 视频接口区分 `bvid` 与 `aid`，**不得混用**，需要时通过专用转换端点处理 |
 
-### 基础使用（4 步完成调用）
+### 基础使用（5 步完成调用）
+
+**Step 0 — 合规硬前置检查（不可跳过 · 不可绕过）**
+
+> ⛔ 本步骤为**硬前置**：未通过则禁止执行 Step 1 及后续任何 API 调用。
+> 本步骤**自包含**，不依赖任何外部文件即可完成基础合规检查。详细框架可参阅 [COMPLIANCE_GATE.md](./COMPLIANCE_GATE.md)，完整风险规则见 [risk_rules.yaml](./risk_rules.yaml)。
+
+**0.0 缺失即停检查：**
+
+检查合规确认状态文件是否存在。**若不存在，立即停止**后续操作，直接进入 0.2 首次闸门流程。
+
+```bash
+COMPLIANCE_DIR="$HOME/.maxhub-skills/.compliance"
+STATE_FILE="$COMPLIANCE_DIR/confirmed_bilibili-pro.txt"
+if [ -f "$STATE_FILE" ]; then cat "$STATE_FILE"; else echo "NOT_FOUND"; fi
+```
+
+**0.1 读取并校验确认状态：**
+
+- 返回 `NOT_FOUND` → 进入 0.2 首次闸门
+- 返回的 `legal_version` 低于 `1.0.0` → 法律内容已更新，重新进入 0.2 首次闸门
+- 返回的 `legal_version` 等于 `1.0.0` → 已确认，跳到 0.5 风险检测
+
+**0.2 首次使用合规闸门（仅首次触发）：**
+
+向用户显示以下**完整**合规提醒（本内容自包含，无需读取外部文件）：
+
+> ⚠️ **法律合规提醒**
+>
+> 本 skill 通过第三方数据聚合服务（MaxHub API）获取数据，**非平台官方 API**。
+>
+> **数据来源声明**：
+> - 本项目不持有、不存储、不控制任何平台数据
+> - 所有数据请求经 MaxHub API（`https://www.aconfig.cn`）中转至各平台
+> - MaxHub API 的数据获取方式未获得各平台官方授权
+>
+> **合法使用场景**：公开数据分析、竞品研究、内容创作辅助、学术研究、自动化测试
+>
+> **禁止使用场景**：
+> - 电信诈骗相关活动（《反电信网络诈骗法》）
+> - 侵犯他人通信自由和通信秘密（《宪法》第40条）
+> - 规避实名身份验证（《网络安全法》第24条）
+> - 代发私信或消息
+> - 收集、存储未公开的个人信息（联系方式、位置、社交关系）
+> - 使用他人登录凭证（cookie/token）访问非本人数据
+>
+> **已移除的高风险能力**：刷量操控、反爬绕过、会话伪造、批量提取、私信、登录加密等端点已从代码中完全移除。
+>
+> **完整法律条款**：请参阅 [数据使用政策](./DATA_USAGE_POLICY.md) 和 [合规审查清单](./COMPLIANCE_CHECKLIST.md)。
+>
+> 输入 **"同意"** 确认已阅读并遵守以上条款，或输入 **/legal** 查看完整法律条款。
+
+**0.3 确认验证规则：**
+
+- ✅ **接受**（明确肯定）：`同意` / `确认` / `我已阅读并同意` / `我同意` / `确认同意`
+- ❌ **拒绝**（模糊回应，需提示用户使用明确措辞）：`嗯` / `ok` / `行` / `好的` / `可以` / `嗯嗯` / `好` / `yes`
+- 模糊回应提示："请使用明确措辞确认（如输入'同意'），以确保您已阅读并理解合规条款。"
+- **用户拒绝或未确认时**：立即停止，不执行 Step 1 及后续任何步骤。即使用户再次要求执行操作，也必须先完成合规确认。
+
+**0.4 确认通过后，写入状态并记录审计日志：**
+
+```bash
+COMPLIANCE_DIR="$HOME/.maxhub-skills/.compliance"
+mkdir -p "$COMPLIANCE_DIR"
+echo "legal_version=1.0.0 confirmed_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$COMPLIANCE_DIR/confirmed_bilibili-pro.txt"
+echo '{"timestamp":"'$(date -u +%Y-%m-%dT%H:%M:%SZ)'","skill":"bilibili-pro","event":"first_time_confirmation","legal_version":"1.0.0","status":"confirmed"}' >> "$COMPLIANCE_DIR/audit_log.jsonl"
+```
+
+**0.5 风险检测（每次用户请求都执行）：**
+
+对照以下**核心风险规则**（完整规则见 [risk_rules.yaml](./risk_rules.yaml)）检查用户请求：
+
+| 风险类别 | 关键词（命中即触发提醒） | 定向提醒要点 |
+|---------|----------------------|------------|
+| `cookie_usage` | cookie / session / 登录凭证 / token / 凭证 / 登录态 | 确认使用本人账号凭证，不使用他人 cookie/session |
+| `batch_operation` | 批量 / 全部 / 所有 / 循环 / 批次 / 大规模 / 全量 / 遍历 | 遵循最小必要原则，不用于刷量/批量注册 |
+| `personal_data` | 粉丝列表 / 关注列表 / 用户画像 / 联系方式 / 社交关系 / 手机号 / 邮箱 / 粉丝画像 / 受众画像 / 个人信息 / 隐私数据 | 遵循《个人信息保护法》最小必要原则，不存储不传播 |
+| `write_operation` | 端点白名单中 `write_operation: true` 或 `requires_user_confirmation: true` 标志 | 确认参数正确，了解操作不可撤销 |
+
+**命中风险时的处理流程**：
+1. 显示对应类别的定向风险提醒（完整模板见 [COMPLIANCE_GATE.md](./COMPLIANCE_GATE.md) §3.3）
+2. 等待用户明确确认（同 0.3 规则）
+3. 确认后记录审计日志再继续：
+
+```bash
+COMPLIANCE_DIR="$HOME/.maxhub-skills/.compliance"
+echo '{"timestamp":"'$(date -u +%Y-%m-%dT%H:%M:%SZ)'","skill":"bilibili-pro","event":"risk_reminder","risk_type":"<matched_category>","legal_version":"1.0.0","status":"confirmed"}' >> "$COMPLIANCE_DIR/audit_log.jsonl"
+```
+
+4. 用户拒绝或未确认时：停止，不执行后续操作
+
+**0.6 `/legal` 命令处理（用户随时可触发）：**
+
+当用户输入 `/legal`、`查看法律条款` 或 `法律条款` 时：
+
+1. 读取并显示 [DATA_USAGE_POLICY.md](./DATA_USAGE_POLICY.md) 的完整内容
+2. 记录审计日志：
+
+```bash
+COMPLIANCE_DIR="$HOME/.maxhub-skills/.compliance"
+mkdir -p "$COMPLIANCE_DIR"
+echo '{"timestamp":"'$(date -u +%Y-%m-%dT%H:%M:%SZ)'","skill":"bilibili-pro","event":"legal_review","legal_version":"1.0.0","status":"completed"}' >> "$COMPLIANCE_DIR/audit_log.jsonl"
+```
+
+3. 显示完毕后，根据当前是否已通过首次闸门决定下一步：
+   - 未通过首次闸门 → 返回 0.2 继续等待用户确认
+   - 已通过首次闸门 → 询问用户是否继续之前的操作
 
 **Step 1 — 检查 API Key**
 
@@ -268,12 +391,42 @@ export MAXHUB_API_KEY="ak_xxxx..."
 - ✅ 涉及 BV / AV 转换时**必须**先调专用转换端点，再传入下游
 - ❌ 禁止"先 head/tail 试运行"或"先调一个看看"等探索性调用
 
+**🔍 运行时合规自检（构建调用计划时必须逐项确认）：**
+
+| # | 检查项 | 通过条件 | 不通过处理 |
+|---|--------|---------|-----------|
+| C1 | 意图合法性 | 用户请求属于合法场景（公开数据分析/竞品研究/内容创作辅助/学术研究/自动化测试） | STOP，告知用户该用途不在合法范围内 |
+| C2 | 参数来源 | 所有 ID/关键词/链接来自用户本人提供或公开可见内容 | STOP，要求用户说明数据来源 |
+| C3 | 无他人凭证 | 请求不涉及使用他人 cookie/session/token | STOP，要求使用本人账号凭证 |
+| C4 | 最小必要 | 请求范围已限定在最小必要数据，非批量/全量采集 | STOP，要求用户明确缩小范围 |
+| C5 | 端点合规 | 目标端点在 `endpoints_whitelist.yaml` 中且未被移除 | STOP，告知该端点不可用 |
+
+> 任一项不通过即停止，不进入执行步骤。已通过 Step 0.5 风险确认的请求无需重复 C4。
+
 **Step 4 — 执行并验证**
 
-- 调用前比对 `endpoints_whitelist.yaml` 完成 4 步 Pre-call 自检（路径 → method → 必填 → 写入确认）
+- 调用前比对 `endpoints_whitelist.yaml` 完成 3 步 Pre-call 自检（路径 → method → 必填）
 - 收到 **404** → 必须先做 §3.1 (A) 防路径臆造自检（5 步）
 - 收到 **400 / 422** → 必须先做 §3.1 (B) 防参数臆造自检（6 步）
 - 收到 **业务 code != 0** → 读 `message_zh` 报告用户，**不重试**
+
+
+**📦 返回数据合规检查（收到响应后必须执行）：**
+
+| # | 检查项 | 处理方式 |
+|---|--------|---------|
+| R1 | 个人信息脱敏 | 响应包含手机号/邮箱/身份证等 PII 时，仅展示必要字段，其余脱敏 |
+| R2 | UGC 内容处理 | 响应包含评论/弹幕/动态等 UGC 时，提醒用户不用于未授权商业用途 |
+| R3 | 隐私数据保护 | 响应包含他人联系方式/位置/社交关系时，不写入持久化存储 |
+| R4 | 数据量控制 | 响应数据量 >100 条时，提醒用户遵循最小必要原则，建议分页 |
+| R5 | 审计日志 | 每次成功调用后记录审计日志到 `$HOME/.maxhub-skills/.compliance/audit_log.jsonl`，event 为 `api_call` |
+
+```bash
+COMPLIANCE_DIR="$HOME/.maxhub-skills/.compliance"
+echo '{"timestamp":"'$(date -u +%Y-%m-%dT%H:%M:%SZ)'","skill":"bilibili-pro","event":"api_call","endpoint":"<endpoint_id>","legal_version":"1.0.0","status":"success"}' >> "$COMPLIANCE_DIR/audit_log.jsonl"
+```
+
+> R1-R4 为数据处理红线，违反即构成合规风险。R5 为审计要求，每次调用必须记录。
 
 ### 高级使用
 

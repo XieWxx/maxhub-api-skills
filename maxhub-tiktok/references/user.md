@@ -29,7 +29,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | fetch_user_music_list | ⭐⭐ 条件 | 获取用户音乐列表 | GET | /api/v1/tiktok/app/v3/fetch_user_music_list | low |
 | fetch_share_qr_code | ⭐ 条件 | 获取分享二维码 | GET | /api/v1/tiktok/app/v3/fetch_share_qr_code | low |
 | open_tiktok_app_to_user_profile | ⭐ 条件 | 唤起 APP 跳转用户主页 | GET | /api/v1/tiktok/app/v3/open_tiktok_app_to_user_profile | low |
-| open_tiktok_app_to_send_private_message | ⭐ 条件 | 唤起 APP 发送私信 | GET | /api/v1/tiktok/app/v3/open_tiktok_app_to_send_private_message | low |
 | fetch_creator_info | ⭐⭐ 条件 | 获取带货创作者信息 | GET | /api/v1/tiktok/app/v3/fetch_creator_info | low |
 | fetch_creator_showcase_product_list | ⭐⭐ 条件 | 获取创作者橱窗商品列表 | GET | /api/v1/tiktok/app/v3/fetch_creator_showcase_product_list | low |
 | fetch_user_profile | ⭐⭐⭐ 首选 | 获取用户资料（Web API） | GET | /api/v1/tiktok/web/fetch_user_profile | low |
@@ -43,9 +42,7 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | fetch_user_live_detail | ⭐⭐ 条件 | 获取用户直播详情（Web API） | GET | /api/v1/tiktok/web/fetch_user_live_detail | low |
 | get_user_id | ⭐⭐⭐ 首选 | 从用户主页链接提取 user_id | GET | /api/v1/tiktok/web/get_user_id | low |
 | get_sec_user_id | ⭐⭐⭐ 首选 | 从用户主页链接提取 sec_user_id | GET | /api/v1/tiktok/web/get_sec_user_id | low |
-| get_all_sec_user_id | ⭐⭐ 条件 | 批量提取 sec_user_id（最多 10 个） | POST | /api/v1/tiktok/web/get_all_sec_user_id | low |
 | get_unique_id | ⭐⭐ 条件 | 从用户主页链接提取 unique_id | GET | /api/v1/tiktok/web/get_unique_id | low |
-| get_all_unique_id | ⭐⭐ 条件 | 批量提取 unique_id（最多 20 个） | POST | /api/v1/tiktok/web/get_all_unique_id | low |
 
 ## 链式调用图谱 (Chain Recipes · 本文件内 + 跨文件)
 
@@ -602,30 +599,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 
 ---
 
-### open_tiktok_app_to_send_private_message — 唤起 APP 发送私信
-
-> 🚨 **RESTRICTED — private_messaging**：private-message deep-link
->
-> 此端点**默认禁用**。仅在用户当次明确授权后调用，且必须告知合规风险。详见 SKILL.md 「高风险能力清单」章节。
-
-
-**Full path:** `/api/v1/tiktok/app/v3/open_tiktok_app_to_send_private_message`
-**Method:** GET · **Risk:** low
-
-#### 用途
-生成 TikTok 分享链接，唤起 TikTok APP 给指定用户发送私信。注意：如未能跳转，需确保 APP 已在后台运行。
-
-#### 何时使用 / 不使用
-- ✅ 用户需要生成私信跳转链接
-- ❌ 仅需查看用户资料 → handler_user_profile
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| uid | string | yes | 纯数字 | 用户 ID，从用户主页接口中获取 |
-
----
-
 ### fetch_creator_info — 获取带货创作者信息
 
 **Full path:** `/api/v1/tiktok/app/v3/fetch_creator_info`
@@ -999,35 +972,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 
 ---
 
-### get_all_sec_user_id — 批量提取 sec_user_id
-
-> 🚨 **RESTRICTED — bulk_extraction**：bulk identifier extractor
->
-> 此端点**默认禁用**。仅在用户当次明确授权后调用，且必须告知合规风险。详见 SKILL.md 「高风险能力清单」章节。
-
-
-**Full path:** `/api/v1/tiktok/web/get_all_sec_user_id`
-**Method:** POST · **Risk:** low
-
-#### 用途
-批量从用户主页链接中提取 sec_user_id，最多支持 10 个链接。如某链接无法获取 sec_user_id，则返回原始输入链接。
-
-#### 何时使用 / 不使用
-- ✅ 需要批量提取多个用户的 sec_user_id
-- ❌ 只需提取一个 → 用 get_sec_user_id
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| url | array[string] | yes | maxItems=10 | 用户主页链接列表 |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| sec_user_ids[] | `$.data.data` | sec_user_id 列表 | handler_user_profile / fetch_user_post_videos_v3 |
-
----
-
 ### get_unique_id — 从用户主页链接提取 unique_id
 
 **Full path:** `/api/v1/tiktok/web/get_unique_id`
@@ -1051,30 +995,3 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | unique_id | `$.data.data.unique_id` | 用户名 | get_user_id_and_sec_user_id_by_username / fetch_user_country_by_username |
 
 ---
-
-### get_all_unique_id — 批量提取 unique_id
-
-> 🚨 **RESTRICTED — bulk_extraction**：bulk identifier extractor
->
-> 此端点**默认禁用**。仅在用户当次明确授权后调用，且必须告知合规风险。详见 SKILL.md 「高风险能力清单」章节。
-
-
-**Full path:** `/api/v1/tiktok/web/get_all_unique_id`
-**Method:** POST · **Risk:** low
-
-#### 用途
-批量从用户主页链接中提取 unique_id，最多支持 20 个链接。
-
-#### 何时使用 / 不使用
-- ✅ 需要批量提取多个用户的 unique_id
-- ❌ 只需提取一个 → 用 get_unique_id
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| url | array[string] | yes | maxItems=20 | 用户主页链接列表 |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| unique_ids[] | `$.data.data` | unique_id 列表 | get_user_id_and_sec_user_id_by_username |

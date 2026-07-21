@@ -118,11 +118,10 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 
 #### 典型链路说明
 
-**搜视频 -> 下载视频**：
+**搜视频 -> 视频详情**：
 1. `fetch_search` (business_type=video) -> 视频结果项含 `exportId`（+ `jumpInfo.extInfo.feedNonceId`）
 2. 取 `exportId` -> 调 `channels.md` 的 `fetch_video_detail`（传 `export_id`）
 3. `fetch_video_detail` 返回 `media`（`url` / `url_token` / `decode_key`）和明文 `username`
-4. 用 `full_url` 下载 + `decode_key` 解密
 
 **搜公众号 -> 看文章列表**：
 1. `fetch_search` (business_type=account) -> 公众号结果项含 `jumpInfo.userName`（`gh_...`）

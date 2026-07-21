@@ -1,6 +1,6 @@
 # B站数据助手
 
-B 站（Bilibili）数据查询与分析 Skill，通过 MaxHub API 接入 B 站全平台公开数据。覆盖视频详情、UP 主画像、关键词搜索、评论弹幕、直播间数据、收藏夹等六大领域共 **42 个端点**。专注服务 B 站 UP 主、二次元内容创作者、番剧追踪者、字幕弹幕研究者与直播数据团队。
+B 站（Bilibili）数据查询与分析 Skill，通过 MaxHub API 接入 B 站全平台公开数据。覆盖视频详情、UP 主画像、关键词搜索、评论弹幕、直播间数据、收藏夹等六大领域共 **40 个端点**。专注服务 B 站 UP 主、二次元内容创作者、番剧追踪者、字幕弹幕研究者与直播数据团队。
 
 - 官网：[https://www.aconfig.cn](https://www.aconfig.cn)
 - SkillHub 商店：[https://skillhub.cn/user/user_2a9d366c](https://skillhub.cn/user/user_2a9d366c)
@@ -9,7 +9,7 @@ B 站（Bilibili）数据查询与分析 Skill，通过 MaxHub API 接入 B 站�
 
 ### 视频数据
 - 查询视频完整详情，支持 BV 号和 AV 号双入口
-- 获取视频播放地址，支持大会员高清播放
+- 获取视频播放地址
 - 获取字幕列表与多语言字幕
 - 获取分 P 列表，适配多集视频场景
 - BV 号与 AV 号双向互转

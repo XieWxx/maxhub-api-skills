@@ -3,8 +3,6 @@
 # 禁止臆造路径、修改版本段、拼接新路径。
 
 
-
-
 # ╔══════════════════════════════════════════════════════════════════╗
 # ║  📍 LOADING MAP — 151 lines total. Agent: load by section.  ║
 # ║  Use:  sed -n '<from>,<to>p' references/endpoints_whitelist.yaml  ║
@@ -141,22 +139,6 @@ endpoints:
     risk: low
     required: [user_id]
     optional: [cursor]
-
-  # ========== Tools / Write (post.md) ==========
-  - id: app_fetch_increase_post_view_count
-    # 🚨 RESTRICTED — metric_manipulation: platform metric fraud — violates platform ToS
-    restricted: true
-    risk: critical
-    risk_category: metric_manipulation
-    requires_explicit_user_consent: true
-    requires_one_time_confirmation: true
-    tos_compliance_warning: "may violate platform Terms of Service"
-    method: GET
-    path: /api/v1/pipixia/app/fetch_increase_post_view_count
-    requires_user_confirmation: true
-    write_operation: true
-    required: [cell_id]
-    optional: [cell_type]
 
   # ========== MaxHub Meta API ==========
   - id: maxhub_get_balance

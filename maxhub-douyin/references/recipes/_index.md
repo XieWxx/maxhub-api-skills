@@ -64,8 +64,6 @@
 | url_to_user | 从分享链接获取用户信息 | 工具→用户 | 2 | recipes/tools.md | "链接提取用户" "解析链接" |
 | url_to_video | 从分享链接获取视频详情 | 工具→视频 | 2 | recipes/tools.md | "链接提取视频" "解析链接" |
 | url_to_live | 从直播链接获取直播信息 | 工具→直播 | 2 | recipes/tools.md | "链接提取直播" "解析直播链接" |
-| guest_cookie | 获取游客Cookie后调用Web端点 | 工具→视频/用户 | 2 | recipes/tools.md | "游客Cookie" "获取Cookie" |
-| device_register | 注册设备获取App Cookie | 工具→视频/评论 | 2 | recipes/tools.md | "设备注册" "App Cookie" |
 | keyword_trend | 查关键词趋势 | 内容指数 | 2 | recipes/content.md | "关键词趋势" "热度趋势" |
 | keyword_trend_portrait | 查关键词趋势+画像 | 内容指数 | 2 | recipes/content.md | "关键词画像" "人群画像" |
 | keyword_relation | 查关键词关联词 | 内容指数 | 2 | recipes/content.md | "关联词" "相关词" |
@@ -177,28 +175,18 @@
 | `creator_list_overview` (投稿列表→作品详情) | `cookie` | 🔀 `collects_videos` (收藏夹列表+收藏夹视频) | `cookie` |
 | `creator_list_overview` (投稿列表→作品详情) | `item_id` | 🔀 `video_danmaku` (看视频+弹幕) | `item_id` |
 | `creator_list_overview` (投稿列表→作品详情) | `item_id` | 🔀 `video_detail_danmaku` (看视频+弹幕) | `item_id` |
-| `creator_list_overview` (投稿列表→作品详情) | `cookie` | 🔀 `guest_cookie` (获取游客Cookie后调用Web端点) | `cookie` |
-| `creator_list_overview` (投稿列表→作品详情) | `cookie` | 🔀 `device_register` (注册设备获取App Cookie) | `cookie` |
 | `creator_overview_audience` (看作品总览+观众画像) | `cookie` | 🔀 `collects_videos` (收藏夹列表+收藏夹视频) | `cookie` |
 | `creator_overview_audience` (看作品总览+观众画像) | `item_id` | 🔀 `video_danmaku` (看视频+弹幕) | `item_id` |
 | `creator_overview_audience` (看作品总览+观众画像) | `item_id` | 🔀 `video_detail_danmaku` (看视频+弹幕) | `item_id` |
-| `creator_overview_audience` (看作品总览+观众画像) | `cookie` | 🔀 `guest_cookie` (获取游客Cookie后调用Web端点) | `cookie` |
-| `creator_overview_audience` (看作品总览+观众画像) | `cookie` | 🔀 `device_register` (注册设备获取App Cookie) | `cookie` |
 | `creator_overview_keyword` (看作品总览+搜索关键词) | `cookie` | 🔀 `collects_videos` (收藏夹列表+收藏夹视频) | `cookie` |
 | `creator_overview_keyword` (看作品总览+搜索关键词) | `item_id` | 🔀 `video_danmaku` (看视频+弹幕) | `item_id` |
 | `creator_overview_keyword` (看作品总览+搜索关键词) | `item_id` | 🔀 `video_detail_danmaku` (看视频+弹幕) | `item_id` |
-| `creator_overview_keyword` (看作品总览+搜索关键词) | `cookie` | 🔀 `guest_cookie` (获取游客Cookie后调用Web端点) | `cookie` |
-| `creator_overview_keyword` (看作品总览+搜索关键词) | `cookie` | 🔀 `device_register` (注册设备获取App Cookie) | `cookie` |
 | `creator_overview_source` (看作品总览+流量来源) | `cookie` | 🔀 `collects_videos` (收藏夹列表+收藏夹视频) | `cookie` |
 | `creator_overview_source` (看作品总览+流量来源) | `item_id` | 🔀 `video_danmaku` (看视频+弹幕) | `item_id` |
 | `creator_overview_source` (看作品总览+流量来源) | `item_id` | 🔀 `video_detail_danmaku` (看视频+弹幕) | `item_id` |
-| `creator_overview_source` (看作品总览+流量来源) | `cookie` | 🔀 `guest_cookie` (获取游客Cookie后调用Web端点) | `cookie` |
-| `creator_overview_source` (看作品总览+流量来源) | `cookie` | 🔀 `device_register` (注册设备获取App Cookie) | `cookie` |
 | `creator_vertical_analysis` (垂类标签→投稿分析) | `cookie` | 🔀 `collects_videos` (收藏夹列表+收藏夹视频) | `cookie` |
 | `creator_vertical_analysis` (垂类标签→投稿分析) | `item_id` | 🔀 `video_danmaku` (看视频+弹幕) | `item_id` |
 | `creator_vertical_analysis` (垂类标签→投稿分析) | `item_id` | 🔀 `video_detail_danmaku` (看视频+弹幕) | `item_id` |
-| `creator_vertical_analysis` (垂类标签→投稿分析) | `cookie` | 🔀 `guest_cookie` (获取游客Cookie后调用Web端点) | `cookie` |
-| `creator_vertical_analysis` (垂类标签→投稿分析) | `cookie` | 🔀 `device_register` (注册设备获取App Cookie) | `cookie` |
 | `daren_compare` (达人对比) | `keyword` | 🔀 `search_video_detail` (搜索视频→看详情) | `keyword` |
 | `daren_compare` (达人对比) | `keyword` | 🔀 `search_user_profile` (搜索用户→看主页) | `keyword` |
 | `daren_compare` (达人对比) | `keyword` | 🔀 `search_challenge_videos` (搜索话题→看视频) | `keyword` |
@@ -224,11 +212,6 @@
 | `daren_search_video` (搜索达人→达人视频) | `keyword` | 🔀 `search_challenge_videos` (搜索话题→看视频) | `keyword` |
 | `daren_search_video` (搜索达人→达人视频) | `keyword` | 🔀 `search_live_detail` (搜索直播→看直播详情) | `keyword` |
 | `daren_search_video` (搜索达人→达人视频) | `keyword` | 🔀 `search_music_videos` (搜索音乐→看音乐视频) | `keyword` |
-| `device_register` (注册设备获取App Cookie) | `cookie` | 🔀 `collects_videos` (收藏夹列表+收藏夹视频) | `cookie` |
-| `device_register` (注册设备获取App Cookie) | `cookie` | 🔀 `creator_overview_source` (看作品总览+流量来源) | `cookie` |
-| `device_register` (注册设备获取App Cookie) | `cookie` | 🔀 `creator_overview_keyword` (看作品总览+搜索关键词) | `cookie` |
-| `device_register` (注册设备获取App Cookie) | `cookie` | 🔀 `creator_overview_audience` (看作品总览+观众画像) | `cookie` |
-| `device_register` (注册设备获取App Cookie) | `cookie` | 🔀 `creator_vertical_analysis` (垂类标签→投稿分析) | `cookie` |
 | `feed_to_video` (Feed→视频详情) | `aweme_id` | 🔀 `user_video_hd` (看用户+视频+高清链接) | `aweme_id` |
 | `feed_to_video` (Feed→视频详情) | `aweme_id` | 🔀 `comments_replies` (看评论+回复) | `aweme_id` |
 | `feed_to_video` (Feed→视频详情) | `aweme_id` | 🔀 `comment_user_profile` (看评论+评论者主页) | `aweme_id` |
@@ -239,11 +222,6 @@
 | `general_search_multi` (综合搜索→看视频+看用户) | `aweme_id`, `sec_user_id` | 🔀 `comment_user_profile` (看评论+评论者主页) | `aweme_id`, `sec_user_id` |
 | `general_search_multi` (综合搜索→看视频+看用户) | `aweme_id`, `sec_user_id` | 🔀 `video_author_profile` (看视频+作者主页) | `aweme_id`, `sec_user_id` |
 | `general_search_multi` (综合搜索→看视频+看用户) | `sec_user_id` | 🔀 `uid_to_profile` (uid→sec_user_id→用户信息) | `sec_user_id` |
-| `guest_cookie` (获取游客Cookie后调用Web端点) | `cookie` | 🔀 `collects_videos` (收藏夹列表+收藏夹视频) | `cookie` |
-| `guest_cookie` (获取游客Cookie后调用Web端点) | `cookie` | 🔀 `creator_overview_source` (看作品总览+流量来源) | `cookie` |
-| `guest_cookie` (获取游客Cookie后调用Web端点) | `cookie` | 🔀 `creator_overview_keyword` (看作品总览+搜索关键词) | `cookie` |
-| `guest_cookie` (获取游客Cookie后调用Web端点) | `cookie` | 🔀 `creator_overview_audience` (看作品总览+观众画像) | `cookie` |
-| `guest_cookie` (获取游客Cookie后调用Web端点) | `cookie` | 🔀 `creator_vertical_analysis` (垂类标签→投稿分析) | `cookie` |
 | `hashtag_detail_videos` (话题详情+视频列表) | `ch_id` | 🔀 `search_challenge_videos` (搜索话题→看视频) | `ch_id` |
 | `hot_account_fans` (热门账号→粉丝画像) | `query_tag`, `sec_uid` | `hot_account_interest` (热门账号→粉丝兴趣) | `query_tag`, `sec_uid` |
 | `hot_account_fans` (热门账号→粉丝画像) | `query_tag`, `sec_uid` | `hot_account_trends` (热门账号→账号趋势) | `query_tag`, `sec_uid` |

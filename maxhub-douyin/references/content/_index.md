@@ -37,7 +37,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | ID | 推荐度 | 一句话用途 | Method | Path | Risk |
 |----|-------|----------|--------|------|------|
 | index_fetch_get_user_sub_word | ⭐ 条件 | 获取用户已订阅的关键词列表（**POST, risk:high**） | POST | /api/v1/douyin/index/fetch_get_user_sub_word | **high** |
-| index_fetch_encrypt_user_id | ⭐⭐ 条件 | 抖音 uid 转加密 user_id | GET | /api/v1/douyin/index/fetch_encrypt_user_id | low |
 
 ### 达人分析
 
@@ -143,7 +142,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 
 ## 跨 reference 链路 (In-Chain)
 
-- **流入本文件**：`user.md` 的 `web_handler_user_profile_v4` 输出 `$.data.user.uid` → 本文件 `index_fetch_encrypt_user_id` 的 `uid`
 - **流入本文件**：`tools.md` 的 `web_get_sec_user_id` 输出 `$.data.sec_user_id` → `user.md` → 本文件达人端点的 `user_id`（需先加密）
 - **流出本文件**：`index_fetch_daren_sug_great_user_list` 输出 `$.data.user_list[].uid` → `user.md` 的 `web_fetch_user_profile_by_uid` 的 `uid`
 - **流出本文件**：`index_fetch_daren_great_user_top_video` 输出 `$.data.video_list[].aweme_id` → `video.md` 全部 video 系端点的 `aweme_id`

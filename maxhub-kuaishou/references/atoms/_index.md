@@ -7,7 +7,6 @@
 | atom_id | endpoint_id | file | domain | risk | idempotent | write_op | chain_role |
 |---------|------------|------|--------|------|-----------|---------|------------|
 | app_fetch_one_video | app_fetch_one_video | video.md | 视频 | low | ✓ | ✗ | starter |
-| app_fetch_videos_batch | app_fetch_videos_batch | video.md | 视频 | low | ✓ | ✗ | starter |
 | app_fetch_one_video_by_url | app_fetch_one_video_by_url | video.md | 视频 | low | ✓ | ✗ | starter |
 | app_generate_kuaishou_share_link | app_generate_kuaishou_share_link | video.md | 分享 | low | ✓ | ✗ | terminal |
 | web_fetch_one_video | web_fetch_one_video | video.md | 视频 | low | ✓ | ✗ | starter |

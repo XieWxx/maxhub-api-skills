@@ -18,7 +18,6 @@ Skill: `tiktok-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 1. **路径禁止臆造**：所有路径必须逐字符匹配 [`endpoints_whitelist.yaml`](./endpoints_whitelist.yaml)；不在清单中 → **STOP**，禁止"换一个版本试试"、"改一改路径段试试"、"把 v1 改成 v2 试探"。
 2. **404 / 400 必须先做防臆造自检**：见 [§ 3.1](#-31-防臆造自检清单404--400-处理前置步骤)，绕过自检直接重试或改路径都属于违反防臆造红线。
-3. **写入操作禁止替代**：`add_video_play_count` 失败时，禁止用 `fetch_one_video` 等读端点"模拟"或"伪造"结果；必须 STOP 并让用户重新确认参数。
 4. **写入端点 5xx 重试 ≤ 1 次**：避免重复扣配额。读端点可重试 1 次。
 5. **找不到能力必须 STOP 并告知用户**：用户请求 TikTok 不支持的能力（见下方"不支持能力清单"）→ 直接告知该 skill 不支持，**禁止**用其他端点拼凑伪造结果。
 6. **替换/降级前必须显式告知用户**：例如"由于 X 失败，已切换到 Y，数据完整度可能下降"；禁止静默降级。
@@ -76,10 +75,6 @@ Skill: `tiktok-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | `cursor` / `max_cursor` / `offset` / `page_token` | 分页游标（通用） | 见下方 §2 各字段段 OUT 列表 | 见下方 §2 各字段段 IN 列表 |
 
 
-
-
-
-
 ## 0.4 📍 endpoints_whitelist.yaml 域内导航 (Loading Map)
 
 > 此 yaml 共 **1350 行**。**禁止全文加载**——按下表用 `sed -n` 精确加载所需 domain 段。
@@ -122,7 +117,6 @@ Skill: `tiktok-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | fetch_one_video_by_share_url_v2 | 用分享链接取视频详情 V2 | video.md | GET | low |
 | fetch_creator_search_insights_videos | 取创作者搜索洞察相关视频 | video.md | GET | low |
 | fetch_home_feed_app_v3 | 取主页视频推荐（App V3） | video.md | POST | low |
-| add_video_play_count | 增加视频播放数 ⚠️ 写入 | video.md | GET | **high ⚠️** |
 | open_tiktok_app_to_video_detail | 唤起 APP 跳转视频详情 | video.md | GET | low |
 | fetch_post_detail | 用 itemId 取视频详情（Web API，需 tt_chain_token） | video.md | GET | low |
 | fetch_post_detail_v2 | 用 itemId 取视频详情 V2（Web API） | video.md | GET | low |
@@ -131,7 +125,6 @@ Skill: `tiktok-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | fetch_tag_post | 用 challengeID 取 Tag 作品 | video.md | GET | low |
 | fetch_user_mix | 用 mixId 取用户合辑 | video.md | GET | low |
 | get_aweme_id | 从视频链接提取 aweme_id | video.md | GET | low |
-| get_all_aweme_id | 批量提取 aweme_id | video.md | POST | low |
 
 ### User (user.md)
 
@@ -154,7 +147,6 @@ Skill: `tiktok-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | fetch_user_music_list | 获取用户音乐列表 | user.md | GET | low |
 | fetch_share_qr_code | 获取分享二维码 | user.md | GET | low |
 | open_tiktok_app_to_user_profile | 唤起 APP 跳转用户主页 | user.md | GET | low |
-| open_tiktok_app_to_send_private_message | 唤起 APP 发送私信 | user.md | GET | low |
 | fetch_creator_info | 获取带货创作者信息 | user.md | GET | low |
 | fetch_creator_showcase_product_list | 获取创作者橱窗商品 | user.md | GET | low |
 | fetch_user_profile | 获取用户资料（Web API） | user.md | GET | low |
@@ -168,9 +160,7 @@ Skill: `tiktok-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | fetch_user_live_detail | 获取用户直播详情（Web API） | user.md | GET | low |
 | get_user_id | 从用户主页链接提取 user_id | user.md | GET | low |
 | get_sec_user_id | 从用户主页链接提取 sec_user_id | user.md | GET | low |
-| get_all_sec_user_id | 批量提取 sec_user_id | user.md | POST | low |
 | get_unique_id | 从用户主页链接提取 unique_id | user.md | GET | low |
-| get_all_unique_id | 批量提取 unique_id | user.md | POST | low |
 
 ### Comments & Live (comments.md)
 
@@ -192,7 +182,6 @@ Skill: `tiktok-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | fetch_live_daily_rank | 获取直播每日榜单 | comments.md | GET | low |
 | tiktok_live_room | 获取直播间弹幕 | comments.md | GET | low |
 | fetch_live_im_fetch | 获取直播间 IM 消息 | comments.md | GET | low |
-| generate_wss_xb_signature | 生成 WSS 签名 | comments.md | GET | low |
 | get_live_room_id | 从直播链接提取 room_id | comments.md | GET | low |
 | fetch_live_gift_list | 获取直播礼物列表 | comments.md | GET | low |
 | fetch_gift_name_by_id | 用 ID 查礼物名称 | comments.md | POST | low |
@@ -312,21 +301,6 @@ Skill: `tiktok-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 | ID | 一句话用途 | Reference File | Method | Risk |
 |----|----------|---------------|--------|------|
-| generate_real_msToken | 生成 msToken | tools.md | GET | low |
-| encrypt_strData | 加密 strData | tools.md | GET | low |
-| decrypt_strData | 解密 strData | tools.md | GET | low |
-| generate_fingerprint | 生成浏览器指纹 | tools.md | GET | low |
-| generate_webid | 生成 web_id | tools.md | GET | low |
-| generate_ttwid | 生成 ttwid | tools.md | GET | low |
-| generate_xbogus | 生成 XBogus | tools.md | POST | low |
-| generate_xgnarly | 生成 XGnarly | tools.md | POST | low |
-| generate_xgnarly_and_xbogus | 同时生成 XGnarly 和 XBogus | tools.md | POST | low |
-| generate_x_mssdk_info | 生成 X-Mssdk-Info | tools.md | POST | low |
-| generate_hashed_id | 生成哈希 ID | tools.md | GET | low |
-| fetch_tiktok_web_guest_cookie | 获取游客 Cookie | tools.md | GET | low |
-| device_register | 设备注册 | tools.md | GET | low |
-| TTencrypt_algorithm | TT 加密算法 | tools.md | POST | low |
-| encrypt_decrypt_login_request | 登录请求加密 | tools.md | POST | low |
 
 ---
 
@@ -346,7 +320,6 @@ Skill: `tiktok-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 - **可作为输入（IN）**：
   - `fetch_one_video` / `fetch_one_video_v2` / `fetch_one_video_v3`
   - `fetch_video_comments` / `fetch_video_comment_replies`（作为 item_id）
-  - `add_video_play_count`（作为 item_id）
   - `open_tiktok_app_to_video_detail`
   - `fetch_video_metrics` / `detect_fake_views` / `fetch_comment_keywords`（作为 item_id）
 
@@ -379,7 +352,6 @@ Skill: `tiktok-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
   - `fetch_user_repost_videos`
   - `fetch_user_follower_list` / `fetch_user_following_list`
   - `search_follower_list` / `search_following_list`
-  - `open_tiktok_app_to_user_profile` / `open_tiktok_app_to_send_private_message`（作为 uid）
   - `fetch_creator_info`（作为 creator_uid）
   - `fetch_creator_info_and_milestones`
 
@@ -574,7 +546,6 @@ Skill: `tiktok-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 > **强约束**：
 > - 替换前必须**显式告知**用户
 > - 替换次数 ≤ 1 次
-> - 写入端点（add_video_play_count）**无替代**，失败必须 STOP
 
 | 首选端点 | 替代端点 | 替代条件 | 数据差异 |
 |---------|---------|---------|---------|
@@ -592,7 +563,6 @@ Skill: `tiktok-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | fetch_product_detail_shop_web | fetch_product_detail_app_v3 | Shop Web 失败时 | App V3 无 seller_id/region |
 | fetch_shop_product_list_v2 | fetch_shop_product_list | V2 失败时 | V1 字段更少 |
 | handler_user_profile | fetch_user_profile（Web API） | App V3 失败时 | 参数名不同 |
-| add_video_play_count | **无替代** ⚠️ | — | 写入操作，失败 STOP |
 
 ---
 

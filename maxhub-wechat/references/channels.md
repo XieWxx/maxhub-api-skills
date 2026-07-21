@@ -46,16 +46,16 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 - **流出本文件**：`fetch_video_detail` / `fetch_user_videos` 输出 `$.data.username` -> 本文件 finder username 系端点
 - **流出本文件**：`fetch_video_detail` / `fetch_user_videos` / `fetch_collection_videos` 输出 `$.data.videos[N].id` -> 本文件 `fetch_video_detail` / `fetch_video_comments` / `fetch_video_share_url`
 
-## 视频下载与解密说明
+## 媒体字段说明
 
-> 视频号视频文件为加密 MP4，以下规则适用于所有返回 `media` 字段的端点：
+> 视频号视频返回的 `media` 字段包含视频地址信息，以下为字段说明：
 
-1. **防盗链**：直接访问 `url` 可能打不开，需用 `full_url`（已拼 Token）下载
-2. **加密文件**：下载的 MP4 若无法播放即为加密，需用 `decode_key` 解密
-3. **密钥时效**：微信每次请求返回新的 `decode_key`，必须确保 `decode_key` 与下载文件来自**同一次 API 响应**
-4. **推荐 raw=false**：`raw=false` 时 `media` 为单个对象，路径更干净
-5. **在线解密工具**：https://evil0ctal.github.io/WeChat-Channels-Video-File-Decryption/
-6. **自部署解密 API**：https://github.com/Evil0ctal/WeChat-Channels-Video-File-Decryption
+- `url`：视频原始地址（可能有防盗链）
+- `full_url`：已拼 Token 的完整地址
+- `decode_key`：视频解密密钥（与同次响应的下载文件配对使用）
+- `raw=false` 时 `media` 为单个对象，路径更干净
+
+> ⚠️ **法律提示**：视频解密涉及著作权保护技术措施，请确保仅在合法授权范围内使用。
 
 ## 错误处理契约 (Error Contract)
 

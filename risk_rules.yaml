@@ -1,0 +1,139 @@
+# 风险检测规则（参考模板）
+# 本文件为参考模板，各 skill 有独立的 risk_rules.yaml（位于各自目录下）
+# 修改某个 skill 的风险规则时，请编辑对应 skill 目录下的 risk_rules.yaml
+
+version: 1.0.0
+
+# 风险类别定义
+risk_categories:
+
+  # Cookie/Session/Token 凭证使用
+  cookie_usage:
+    description: "用户请求涉及 cookie 或 session 凭证"
+    # 用户请求中的关键词匹配（不区分大小写）
+    keywords:
+      - cookie
+      - session
+      - 登录凭证
+      - token
+      - 凭证
+      - 登录态
+    # 端点白名单中的标志字段匹配
+    endpoint_flags:
+      - cookie_warning
+      - cookie_required
+    # 定向提醒内容
+    reminder: |
+      ⚠️ 风险提醒：Cookie/凭证使用
+      此操作需要使用 cookie 或登录凭证。请确认：
+      - 使用的是您本人的账号凭证
+      - 不使用他人账号的 cookie 或 session
+      - 了解凭证可能被滥用的风险
+      输入"同意"继续。
+
+  # 批量操作
+  batch_operation:
+    description: "用户请求涉及批量数据采集"
+    keywords:
+      - 批量
+      - 全部
+      - 所有
+      - 循环
+      - 批次
+      - 大规模
+      - 批量提取
+      - 全量
+      - 遍历
+    endpoint_flags: []
+    reminder: |
+      ⚠️ 风险提醒：批量操作
+      此请求涉及批量数据采集。请确认：
+      - 遵循最小必要原则，不采集超出使用目的的数据
+      - 不用于批量注册、刷量等违规场景
+      - 已评估平台服务条款的限制
+      输入"同意"继续。
+
+  # 个人信息查询
+  personal_data:
+    description: "用户请求涉及个人信息（粉丝/关注/画像/联系方式等）"
+    keywords:
+      - 粉丝列表
+      - 关注列表
+      - 用户画像
+      - 联系方式
+      - 社交关系
+      - 手机号
+      - 邮箱
+      - 通信录
+      - 粉丝画像
+      - 受众画像
+      - 个人信息
+      - 隐私数据
+    endpoint_flags: []
+    reminder: |
+      ⚠️ 风险提醒：个人信息查询
+      此请求涉及个人信息（粉丝/关注/画像/联系方式等）。请确认：
+      - 遵循《个人信息保护法》最小必要原则
+      - 不存储、不传播查询到的个人信息
+      - 尊重数据主体的被遗忘权
+      输入"同意"继续。
+
+  # 写入操作
+  write_operation:
+    description: "端点为写入/非幂等操作"
+    keywords: []
+    endpoint_flags:
+      - write_operation: true
+      - requires_user_confirmation: true
+    reminder: |
+      ⚠️ 风险提醒：写入操作
+      此操作为写入/非幂等操作，可能产生副作用。请确认：
+      - 已确认操作参数正确
+      - 了解操作不可撤销
+      - 操作符合平台服务条款
+      输入"同意"继续。
+
+  # 跨境数据访问（国外平台）
+  cross_border:
+    description: "涉及境外平台数据访问"
+    # 按平台 slug 匹配
+    platforms:
+      - instagram-pro
+      - tiktok-pro
+      - linkedin-pro
+      - x-pro
+      - reddit-pro
+      - youtube-pro
+      - threads-pro
+      - lemon8
+    keywords: []
+    endpoint_flags: []
+    reminder: |
+      ⚠️ 风险提醒：跨境数据访问
+      此 skill 涉及境外平台数据访问。请确认：
+      - 遵守《数据安全法》第31条和《个人信息保护法》第38条
+      - 如需向境外提供个人信息，已通过国家网信部门安全评估
+      - 了解目标平台所在国数据保护法律（如 GDPR、CCPA）
+      输入"同意"继续。
+
+# 确认措辞规则
+confirmation:
+  # 接受的明确确认措辞
+  accepted:
+    - 同意
+    - 确认
+    - 我已阅读并同意
+    - 我同意
+    - 确认同意
+  # 拒绝的模糊回应（需提示用户使用明确措辞）
+  rejected:
+    - 嗯
+    - ok
+    - 行
+    - 好的
+    - 可以
+    - 嗯嗯
+    - 好
+    - yes
+  # 模糊回应的提示语
+  ambiguous_prompt: "请使用明确措辞确认（如输入'同意'），以确保您已阅读并理解合规条款。"

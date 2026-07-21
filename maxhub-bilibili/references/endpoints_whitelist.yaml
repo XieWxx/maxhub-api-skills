@@ -74,15 +74,6 @@ endpoints:
     required: [bv_id, cid]
     optional: []
 
-  - id: fetch_vip_video_playurl
-    method: POST
-    path: /api/v1/bilibili/web/fetch_vip_video_playurl
-    risk: high
-    requires_user_confirmation: true
-    write_operation: true
-    required: [bv_id, cid, cookie]
-    optional: []
-
   - id: fetch_video_subtitle
     method: GET
     path: /api/v1/bilibili/web/fetch_video_subtitle

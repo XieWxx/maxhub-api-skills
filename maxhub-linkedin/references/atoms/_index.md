@@ -9,7 +9,6 @@
 | web_get_user_profile | web_get_user_profile | user.md | 用户 | low | ✓ | ✗ | starter |
 | web_get_user_posts | web_get_user_posts | user.md | 用户 | low | ✓ | ✗ | relay |
 | web_get_user_comments | web_get_user_comments | user.md | 用户 | low | ✓ | ✗ | standalone |
-| web_get_user_contact | web_get_user_contact | user.md | 用户 | low | ✓ | ✗ | terminal |
 | web_get_user_recommendations | web_get_user_recommendations | user.md | 用户 | low | ✓ | ✗ | standalone |
 | web_get_user_videos | web_get_user_videos | user.md | 用户 | low | ✓ | ✗ | standalone |
 | web_get_user_images | web_get_user_images | user.md | 用户 | low | ✓ | ✗ | standalone |

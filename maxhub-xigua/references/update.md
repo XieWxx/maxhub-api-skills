@@ -1,6 +1,6 @@
 # SKILL 更新机制 / Update Mechanism
 
-Skill: `xigua-pro` · Current version: `4.0.0` · Owner: `maxhub-skills`
+Skill: `xigua-pro` · Current version: `4.1.4` · Owner: `maxhub-skills`
 
 > 本文件定义本 SKILL 的版本检查与更新流程。
 

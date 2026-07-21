@@ -1,6 +1,6 @@
 # SKILL 更新机制 / Update Mechanism
 
-Skill: `youtube-pro` · Current version: `4.0.0` · Owner: `maxhub-skills`
+Skill: `youtube-pro` · Current version: `4.1.4` · Owner: `maxhub-skills`
 
 > 本文件定义本 SKILL 的版本检查与更新流程。**Agent 在判断到 SKILL 可能过时**（如频繁 404、字段语义不符、用户主动询问"有没有新版"）时，应引导用户走更新流程。
 

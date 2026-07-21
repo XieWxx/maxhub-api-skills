@@ -1,4 +1,4 @@
-MIT License
+MIT No Attribution
 
 Copyright (c) 2026 MaxHub API
 
@@ -7,10 +7,7 @@ of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
 to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+furnished to do so.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
@@ -19,3 +16,17 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+## Additional Disclaimer for Data-Related Skills
+
+This software provides interfaces to third-party data services. The authors
+and copyright holders make no representations regarding the legality of data
+obtained through such services. Users are solely responsible for ensuring
+compliance with all applicable laws, including but not limited to data
+protection laws (PIPL, GDPR, CCPA), platform Terms of Service, and
+intellectual property laws.
+
+This software does not constitute legal advice. Consult a qualified attorney
+for legal guidance specific to your use case.

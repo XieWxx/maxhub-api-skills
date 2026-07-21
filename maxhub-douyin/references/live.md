@@ -120,7 +120,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 
 ### 直播特有：弹幕端点说明
 - `web_douyin_live_room`：返回弹幕数据的 WebSocket 连接信息，**此接口不直接返回弹幕数据**，需使用 WebSocket 连接获取
-- `web_fetch_live_im_fetch`：返回弹幕参数数据，需配合 `web_generate_wss_xb_signature`（tools.md）使用
 - 本 skill **不支持**实时直播推流 / WebSocket 长连接（详见 [`param-mappings.md` § 0.1](./param-mappings.md#01-本-skill-不支持的能力-out-of-scope)）
 
 ### 直播特有：商品评价翻页
@@ -319,7 +318,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 
 #### 何时使用 / 不使用
 - ✅ 需要获取直播间弹幕连接信息
-- ✅ 配合 `web_fetch_live_im_fetch` 和 `web_generate_wss_xb_signature`（tools.md）使用
 - ❌ 想直接获取弹幕文本 → 本 skill 不支持实时弹幕流（见 param-mappings.md § 0.1）
 - ❌ 想获取视频弹幕 → 用 `comments.md` 的 `web_fetch_one_video_danmaku`
 
@@ -372,7 +370,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 **Method:** GET · **Risk:** low
 
 #### 用途
-获取直播间 IM 弹幕参数数据。配合 `web_generate_wss_xb_signature`（tools.md）使用，用于建立弹幕 WebSocket 连接。
 
 #### 何时使用 / 不使用
 - ✅ 需要获取弹幕连接的 IM 参数
@@ -389,7 +386,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 #### 输出可链式字段 (OUT)
 | 字段 | json_path | 语义 | 下游端点 |
 |------|-----------|------|---------|
-| IM 参数 | 响应数据 | 弹幕连接参数 | 配合 tools.md `web_generate_wss_xb_signature` 使用 |
 
 #### 错误处理 (ERR)
 | code | 含义 | 行动 | 重试 | 降级/替换 |

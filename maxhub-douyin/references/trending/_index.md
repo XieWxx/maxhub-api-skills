@@ -69,10 +69,6 @@ App V3 热搜榜（热点/直播/音乐/品牌）、Web 热搜结果与视频频
 | billboard_fetch_hot_account_search_list | ⭐⭐ 条件 | 搜索用户名或抖音号 | GET | /api/v1/douyin/billboard/fetch_hot_account_search_list | low |
 | billboard_fetch_hot_account_trends_list | ⭐⭐ 条件 | 取账号数据趋势（新增点赞/作品/评论/分享） | GET | /api/v1/douyin/billboard/fetch_hot_account_trends_list | low |
 | billboard_fetch_hot_account_item_analysis_list | ⭐⭐ 条件 | 取账号作品分析（默认 7 天） | GET | /api/v1/douyin/billboard/fetch_hot_account_item_analysis_list | low |
-| billboard_fetch_hot_account_fans_portrait_list | ⭐⭐ 条件 | 取粉丝画像（手机/性别/年龄/地域等） | GET | /api/v1/douyin/billboard/fetch_hot_account_fans_portrait_list | low |
-| billboard_fetch_hot_account_fans_interest_account_list | ⭐⭐ 条件 | 取粉丝兴趣作者（20 个） | GET | /api/v1/douyin/billboard/fetch_hot_account_fans_interest_account_list | low |
-| billboard_fetch_hot_account_fans_interest_topic_list | ⭐⭐ 条件 | 取粉丝近 3 天感兴趣话题（10 个） | GET | /api/v1/douyin/billboard/fetch_hot_account_fans_interest_topic_list | low |
-| billboard_fetch_hot_account_fans_interest_search_list | ⭐⭐ 条件 | 取粉丝近 3 天搜索词（10 个） | GET | /api/v1/douyin/billboard/fetch_hot_account_fans_interest_search_list | low |
 
 ### Billboard 视频/话题/搜索/热词榜
 
@@ -98,7 +94,7 @@ App V3 热搜榜（热点/直播/音乐/品牌）、Web 热搜结果与视频频
 |--------|------|--------|----------|
 | App V3 + Web 热搜+频道+城市/标签基础 | [./hot-search.md](./hot-search.md) | 9 | "看抖音热搜" / "看品牌热榜" / "查城市编码" |
 | Billboard 热点榜单+活动日历+作品分析 | [./billboard-events.md](./billboard-events.md) | 10 | "看上升热点" / "看活动日历" / "看作品画像" |
-| 热门账号+视频/话题/搜索/热词榜 | [./account-content.md](./account-content.md) | 19 | "看热门账号" / "看视频榜" / "看话题榜" / "看热词" |
+| 热门账号+视频/话题/搜索/热词榜 | [./account-content.md](./account-content.md) | 15 | "看热门账号" / "看视频榜" / "看话题榜" / "看热词" |
 
 ---
 
@@ -115,8 +111,6 @@ App V3 热搜榜（热点/直播/音乐/品牌）、Web 热搜结果与视频频
 | 城市列表 → 同城热点 | billboard_fetch_city_list → billboard_fetch_hot_city_list | `$.data[].city_code` → `city_code` | 第 1 步失败：用空 city_code 查全部 |
 | 内容标签 → 热门账号 | billboard_fetch_content_tag → billboard_fetch_hot_account_list | `$.data[].tag` → `query_tag` | 第 1 步失败：用空 query_tag 查全部 |
 | 品牌分类 → 品牌详情 | app_v3_fetch_brand_hot_search_list → app_v3_fetch_brand_hot_search_list_detail | `$.data.category_list[].category_id` → `category_id` | 第 1 步失败：STOP |
-| 热门账号 → 粉丝画像 | billboard_fetch_hot_account_list → billboard_fetch_hot_account_fans_portrait_list | `$.data.list[].sec_uid` → `sec_uid` | 第 2 步失败：返回账号列表 + "画像暂不可取" |
-| 热门账号 → 粉丝兴趣 | billboard_fetch_hot_account_list → billboard_fetch_hot_account_fans_interest_* | `$.data.list[].sec_uid` → `sec_uid` | 第 2 步失败：返回账号列表 |
 | 热门账号 → 账号趋势 | billboard_fetch_hot_account_list → billboard_fetch_hot_account_trends_list | `$.data.list[].sec_uid` → `sec_uid` | 第 2 步失败：返回账号列表 |
 | 搜索账号 → 账号分析 | billboard_fetch_hot_account_search_list → billboard_fetch_hot_account_item_analysis_list | `$.data.list[].sec_uid` → `sec_uid` | 第 1 步失败：STOP |
 | 热词 → 热词详情 | billboard_fetch_hot_total_hot_word_list → billboard_fetch_hot_total_hot_word_detail_list | `$.data.list[].word_id` → `word_id`；`$.data.list[].keyword` → `keyword` | 第 1 步失败：STOP |

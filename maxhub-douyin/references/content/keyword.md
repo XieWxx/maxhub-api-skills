@@ -259,34 +259,3 @@
 | code | 含义 | 行动 | 重试 | 降级/替换 |
 |------|------|------|------|----------|
 | 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | — |
-
----
-
-### index_fetch_encrypt_user_id — uid 转加密 user_id
-
-**Full path:** `/api/v1/douyin/index/fetch_encrypt_user_id`
-**Method:** GET · **Risk:** low
-
-#### 用途
-将抖音 uid（纯数字）转换为加密的 user_id。**达人分析端点的前置步骤**——达人端点需要加密后的 user_id。
-
-#### 何时使用 / 不使用
-- ✅ 达人端点需要加密 user_id 时
-- ✅ 已知抖音 uid 但达人端点报参数错误
-- ❌ 已有加密 user_id → 直接使用
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| uid | string | yes | 纯数字 | 抖音 uid |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| user_id | `$.data.user_id` | 加密后的 user_id | index_fetch_daren_* 系列端点 |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 400 | uid 缺失或格式无效 | 校正参数重试 | ≤1 次 | — |
-| 404 | uid 不存在 | STOP | 0 | — |

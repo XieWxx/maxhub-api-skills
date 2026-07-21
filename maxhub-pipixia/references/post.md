@@ -9,7 +9,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | ID | 推荐度 | 一句话用途 | Method | Path | Risk |
 |----|-------|----------|--------|------|------|
 | fetch_post_detail | ⭐⭐⭐ 首选 | 用 cell_id 取作品完整详情（**链式起点**） | GET | /api/v1/pipixia/app/fetch_post_detail | low |
-| fetch_increase_post_view_count | ⚠️ 写入·条件 | 增加作品浏览数 | GET | /api/v1/pipixia/app/fetch_increase_post_view_count | **medium ⚠️** |
 | fetch_post_statistics | ⭐⭐ 条件 | 用 cell_id 取作品统计数据 | GET | /api/v1/pipixia/app/fetch_post_statistics | low |
 | fetch_post_comment_list | ⭐⭐⭐ 首选 | 用 cell_id 取作品评论列表 | GET | /api/v1/pipixia/app/fetch_post_comment_list | low |
 | fetch_home_feed | ⭐⭐⭐ 首选 | 取首页推荐 Feed（**内容冷启动入口**） | GET | /api/v1/pipixia/app/fetch_home_feed | low |
@@ -89,7 +88,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 #### 输出可链式字段 (OUT)
 | 字段 | json_path | 语义 | 下游端点 |
 |------|-----------|------|---------|
-| cell_id | `$.data.cell_id` | 作品 ID | fetch_post_statistics / fetch_post_comment_list / fetch_increase_post_view_count |
 | user.user_id | `$.data.user.user_id` | 作者用户 ID | user.md 全部 user 系端点 |
 
 #### 错误处理 (ERR · 端点特化)
@@ -97,51 +95,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 |------|------|------|------|----------|
 | 404 | 作品不存在/已删除 | STOP | 0 | 无替代 |
 | 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 仍失败 → 在 `fetch_search`/`fetch_user_post_list` 中匹配 cell_id 取降级数据 |
-
----
-
-### fetch_increase_post_view_count — 增加作品浏览数
-
-> 🚨 **RESTRICTED — metric_manipulation**：platform metric fraud — violates platform ToS
->
-> 此端点**默认禁用**。仅在用户当次明确授权后调用，且必须告知合规风险。详见 SKILL.md 「写入端点最佳实践」与「核心约束」章节。属于指标操纵（metric manipulation）写操作，可能违反皮皮虾平台 Terms of Service。
-
-**Full path:** `/api/v1/pipixia/app/fetch_increase_post_view_count`
-**Method:** GET · **Risk:** critical · **restricted:** true · **requires_user_confirmation:** true · **write_operation:** true
-
-#### 用途
-增加指定作品的浏览数（view_count）。**副作用写入操作，必须获得用户明确确认**。每次调用会使目标作品浏览数递增；高频或批量调用可能触发平台风控、账号封禁或法律风险。
-
-#### 何时使用 / 不使用
-- ✅ 用户**明确要求**对某个 `cell_id` 执行浏览量增长操作（需逐次确认）
-- ✅ 已向用户告知 ToS 风险与合规责任，用户仍坚持调用
-- ❌ 仅查看浏览量 → 用 `fetch_post_detail` 或 `fetch_post_statistics`（只读）
-- ❌ 未获得用户明确确认 → **禁止调用**
-- ❌ 批量 / 自动化遍历 `cell_id` 列表刷量 → **禁止调用**
-
-#### 输入 (IN)
-| name | type | required | in | constraints | 说明 |
-|------|------|----------|----|------------|------|
-| cell_id | string | yes | query | 纯数字字符串 | 目标作品 ID，形如 `7411193113223371043` |
-| cell_type | integer | no | query | default=1 | 作品类型（1=默认） |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| — | — | 通常仅返回时间戳与状态码 | 无链式下游 |
-
-#### 错误处理 (ERR · 端点特化)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 429 | 被平台限制 | STOP，告知用户已被风控 | 0 | 无替代 |
-| 5xx | 上游故障 | 等 3s 重试 | **≤1 次**（避免重复增长 view_count 引起异常） | 无替代 |
-| 业务 code != 0 | 平台业务错误 | 读 `message_zh` 报告用户 | 0 | 不重试 |
-
-#### 安全与合规警告
-- **平台 ToS 风险**：操纵作品浏览量属于平台指标欺诈（metric fraud），可能违反皮皮虾 / 字节跳动平台协议，存在账号封禁、限流、法律追责风险
-- **强制确认**：调用前必须把 `cell_id` 与 `cell_type` 明确告知用户，并提示 "此操作可能违反平台 ToS"，获得用户明确确认后才可调用
-- **重试限制**：5xx 失败重试 **≤ 1 次**，避免重复写入造成 view_count 异常增长
-- **责任归属**：使用方需自行承担合规责任，MaxHub 与 skill 维护方不对滥用后果负责
 
 ---
 

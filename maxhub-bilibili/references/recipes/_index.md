@@ -24,7 +24,6 @@
 | video_with_author | 看视频+作者 | "视频作者" "谁发的" | 2 | 2 | recipes/video.md |
 | bv2aid_then_detail | BV转AV取详情 | "BV转AV" "AV号" | 2 | 2 | recipes/video.md |
 | url_video_play | URL取视频+播放 | "链接看视频" "URL播放" | 2 | 2 | recipes/video.md |
-| vip_video_play | 大会员视频播放 | "大会员" "高清" "4K" | 2 | 2 | recipes/video.md |
 | share_to_profile | 分享链接→用户主页 | "分享链接" "b23链接" "看主页" | 2 | 2 | recipes/user.md |
 | profile_with_posts | 用户资料+投稿 | "用户投稿" "UP主视频" "ta的视频" | 2 | 2 | recipes/user.md |
 | profile_with_stats | 用户资料+统计 | "UP主数据" "播放统计" "粉丝数" | 3 | 3 | recipes/user.md |
@@ -67,7 +66,6 @@
 | `feed_to_video` (推荐→视频详情) | `bv_id`, `bvid` | 🔀 `video_with_play` (看视频+播放) | `bv_id`, `bvid` |
 | `feed_to_video` (推荐→视频详情) | `bv_id`, `bvid` | 🔀 `video_with_parts` (看视频+分P) | `bv_id`, `bvid` |
 | `feed_to_video` (推荐→视频详情) | `bv_id`, `bvid` | 🔀 `video_with_comments` (看视频+评论) | `bv_id`, `bvid` |
-| `feed_to_video` (推荐→视频详情) | `bv_id`, `bvid` | 🔀 `vip_video_play` (大会员视频播放) | `bv_id`, `bvid` |
 | `folders_with_videos` (收藏夹+夹内视频) | `id`, `list` | 🔀 `area_to_streamers` (分区→主播列表) | `id`, `list` |
 | `profile_with_dynamic` (用户资料+动态) | `uid` | 🔀 `room_to_profile` (直播间→主播主页) | `uid` |
 | `profile_with_dynamic` (用户资料+动态) | `uid` | 🔀 `folders_with_videos` (收藏夹+夹内视频) | `uid` |
@@ -93,7 +91,6 @@
 | `search_to_video` (搜索→视频详情) | `bv_id`, `bvid` | 🔀 `video_with_play` (看视频+播放) | `bv_id`, `bvid` |
 | `search_to_video` (搜索→视频详情) | `bv_id`, `bvid` | 🔀 `video_with_parts` (看视频+分P) | `bv_id`, `bvid` |
 | `search_to_video` (搜索→视频详情) | `bv_id`, `bvid` | 🔀 `video_with_comments` (看视频+评论) | `bv_id`, `bvid` |
-| `search_to_video` (搜索→视频详情) | `bv_id`, `bvid` | 🔀 `vip_video_play` (大会员视频播放) | `bv_id`, `bvid` |
 | `search_user` (搜索用户→主页) | `uid` | 🔀 `share_to_profile` (分享链接→用户主页) | `uid` |
 | `search_user` (搜索用户→主页) | `uid` | 🔀 `profile_with_posts` (用户资料+投稿) | `uid` |
 | `search_user` (搜索用户→主页) | `uid` | 🔀 `profile_with_stats` (用户资料+统计) | `uid` |
@@ -111,7 +108,6 @@
 | `url_video_play` (URL取视频+播放) | `bvid` | 🔀 `search_to_video` (搜索→视频详情) | `bvid` |
 | `url_video_play` (URL取视频+播放) | `bvid` | 🔀 `feed_to_video` (推荐→视频详情) | `bvid` |
 | `url_video_play` (URL取视频+播放) | `bv_id`, `bvid`, `cid` | `video_with_play` (看视频+播放) | `bv_id`, `bvid`, `cid` |
-| `video_full_interact` (视频+评论+弹幕) | `bv_id`, `bvid`, `cid` | 🔀 `vip_video_play` (大会员视频播放) | `bv_id`, `bvid`, `cid` |
 | `video_full_interact` (视频+评论+弹幕) | `bv_id`, `bvid`, `cid` | 🔀 `video_with_play` (看视频+播放) | `bv_id`, `bvid`, `cid` |
 | `video_full_interact` (视频+评论+弹幕) | `bv_id`, `cid` | 🔀 `video_with_subtitle` (看视频+字幕) | `bv_id`, `cid` |
 | `video_full_interact` (视频+评论+弹幕) | `bv_id`, `bvid` | 🔀 `video_with_parts` (看视频+分P) | `bv_id`, `bvid` |
@@ -130,7 +126,6 @@
 | `video_with_danmaku` (看视频+弹幕) | `cid` | `video_with_play` (看视频+播放) | `cid` |
 | `video_with_danmaku` (看视频+弹幕) | `cid` | `video_with_subtitle` (看视频+字幕) | `cid` |
 | `video_with_danmaku` (看视频+弹幕) | `cid` | `url_video_play` (URL取视频+播放) | `cid` |
-| `video_with_danmaku` (看视频+弹幕) | `cid` | `vip_video_play` (大会员视频播放) | `cid` |
 | `video_with_parts` (看视频+分P) | `bv_id`, `bvid` | 🔀 `video_full_interact` (视频+评论+弹幕) | `bv_id`, `bvid` |
 | `video_with_parts` (看视频+分P) | `bv_id` | 🔀 `comments_with_reply` (评论+回复) | `bv_id` |
 | `video_with_parts` (看视频+分P) | `bvid` | 🔀 `search_to_video` (搜索→视频详情) | `bvid` |
@@ -140,17 +135,10 @@
 | `video_with_play` (看视频+播放) | `bv_id` | 🔀 `comments_with_reply` (评论+回复) | `bv_id` |
 | `video_with_play` (看视频+播放) | `bvid` | 🔀 `search_to_video` (搜索→视频详情) | `bvid` |
 | `video_with_play` (看视频+播放) | `bvid` | 🔀 `feed_to_video` (推荐→视频详情) | `bvid` |
-| `video_with_play` (看视频+播放) | `bv_id`, `bvid`, `cid` | `vip_video_play` (大会员视频播放) | `bv_id`, `bvid`, `cid` |
 | `video_with_subtitle` (看视频+字幕) | `cid` | 🔀 `video_full_interact` (视频+评论+弹幕) | `cid` |
 | `video_with_subtitle` (看视频+字幕) | `cid` | `video_with_play` (看视频+播放) | `cid` |
 | `video_with_subtitle` (看视频+字幕) | `cid` | `url_video_play` (URL取视频+播放) | `cid` |
-| `video_with_subtitle` (看视频+字幕) | `cid` | `vip_video_play` (大会员视频播放) | `cid` |
 | `video_with_subtitle` (看视频+字幕) | `cid` | `video_with_danmaku` (看视频+弹幕) | `cid` |
-| `vip_video_play` (大会员视频播放) | `bv_id`, `bvid`, `cid` | 🔀 `video_full_interact` (视频+评论+弹幕) | `bv_id`, `bvid`, `cid` |
-| `vip_video_play` (大会员视频播放) | `bv_id` | 🔀 `comments_with_reply` (评论+回复) | `bv_id` |
-| `vip_video_play` (大会员视频播放) | `bvid` | 🔀 `search_to_video` (搜索→视频详情) | `bvid` |
-| `vip_video_play` (大会员视频播放) | `bvid` | 🔀 `feed_to_video` (推荐→视频详情) | `bvid` |
-| `vip_video_play` (大会员视频播放) | `bv_id`, `bvid`, `cid` | `video_with_play` (看视频+播放) | `bv_id`, `bvid`, `cid` |
 
 > 🔀 = 跨文件链路 (cross-domain chain)；优先选 🔀 标记的下游 recipe，因为它能扩展 agent 已有的数据视图。
 

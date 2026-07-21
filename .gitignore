@@ -24,3 +24,7 @@ tools/
 # IDE
 .vscode/
 .idea/
+
+# 合规审计日志和确认状态（用户私有，不纳入版本控制）
+.compliance/audit_log.jsonl
+.compliance/confirmed_*.txt

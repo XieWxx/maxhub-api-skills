@@ -18,14 +18,13 @@ Skill: `bilibili-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 1. **路径禁止臆造**：所有路径必须逐字符匹配 [`endpoints_whitelist.yaml`](./endpoints_whitelist.yaml)；不在清单中 → **STOP**，禁止"换一个版本试试"、"改一改路径段试试"、"把 v1 改成 v2 试探"。
 2. **404 / 400 必须先做防臆造自检**：见 [§ 3.1](#-31-防臆造自检清单404--400-处理前置步骤)，绕过自检直接重试或改路径都属于违反防臆造红线。
-3. **写入操作禁止替代**：`fetch_vip_video_playurl` 失败时，禁止用 `fetch_video_playurl` 等"模拟"或"伪造"大会员结果；必须 STOP 并让用户重新确认参数。
-4. **写入端点 5xx 重试 ≤ 1 次**：避免重复扣配额。读端点可重试 1 次。
-5. **找不到能力必须 STOP 并告知用户**：用户请求 Bilibili 不支持的能力（见下方"不支持能力清单"）→ 直接告知该 skill 不支持，**禁止**用其他端点拼凑伪造结果。
-6. **oneOf 参数必须传且只传一个**：如 `av_id` 与 `bv_id` 二选一，同时传或都不传 → 400/422，必须修正后重试。
-7. **替换/降级前必须显式告知用户**：例如"由于 X 失败，已切换到 Y，数据完整度可能下降"；禁止静默降级。
-8. **404 / 410 强制 STOP**：禁止 Agent 自行修改路径段后重试。**自检通过 + 持续 404** 时才建议用户更新 SKILL（详见 [`update.md`](./update.md)）。
-9. **业务 `code != 0` 不重试**：业务错误（配额、合规、权限）不会因重试改变，必须读 `message_zh` 报告用户。
-10. **仅 404 / 410 + 自检通过**才建议用户更新 SKILL：401 / 402 / 403 / 网络错**不是** SKILL 版本问题，禁止误导用户更新。
+3. **写入端点 5xx 重试 ≤ 1 次**：避免重复扣配额。读端点可重试 1 次。
+4. **找不到能力必须 STOP 并告知用户**：用户请求 Bilibili 不支持的能力（见下方"不支持能力清单"）→ 直接告知该 skill 不支持，**禁止**用其他端点拼凑伪造结果。
+5. **oneOf 参数必须传且只传一个**：如 `av_id` 与 `bv_id` 二选一，同时传或都不传 → 400/422，必须修正后重试。
+6. **替换/降级前必须显式告知用户**：例如"由于 X 失败，已切换到 Y，数据完整度可能下降"；禁止静默降级。
+7. **404 / 410 强制 STOP**：禁止 Agent 自行修改路径段后重试。**自检通过 + 持续 404** 时才建议用户更新 SKILL（详见 [`update.md`](./update.md)）。
+8. **业务 `code != 0` 不重试**：业务错误（配额、合规、权限）不会因重试改变，必须读 `message_zh` 报告用户。
+9. **仅 404 / 410 + 自检通过**才建议用户更新 SKILL：401 / 402 / 403 / 网络错**不是** SKILL 版本问题，禁止误导用户更新。
 
 ---
 
@@ -83,7 +82,7 @@ Skill: `bilibili-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 | 域 (Domain) | 端点数 | 行号区间 | 加载命令 |
 |------------|-------|---------|---------|
-| `Video (video.md)` | 11 | 26–105 | `sed -n '26,105p' references/endpoints_whitelist.yaml` |
+| `Video (video.md)` | 10 | 26–105 | `sed -n '26,105p' references/endpoints_whitelist.yaml` |
 | `User (user.md)` | 10 | 106–176 | `sed -n '106,176p' references/endpoints_whitelist.yaml` |
 | `Search (search.md)` | 9 | 177–240 | `sed -n '177,240p' references/endpoints_whitelist.yaml` |
 | `Comments (comments.md)` | 5 | 241–276 | `sed -n '241,276p' references/endpoints_whitelist.yaml` |
@@ -102,7 +101,6 @@ Skill: `bilibili-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | fetch_video_detail | 用 aid 取视频详情 | video.md | GET | low |
 | fetch_video_play_info | 用 URL 取视频播放信息 | video.md | GET | low |
 | fetch_video_playurl | 用 bv_id+cid 取视频流地址 | video.md | GET | low |
-| fetch_vip_video_playurl | 用 bv_id+cid+cookie 取大会员视频流 ⚠️ POST | video.md | POST | **high ⚠️** |
 | fetch_video_subtitle | 用 a_id+c_id 取视频字幕 | video.md | GET | low |
 | fetch_video_parts | 用 bv_id 取视频分P信息 | video.md | GET | low |
 | bv_to_aid | BV号转AV号 | video.md | GET | low |
@@ -159,7 +157,6 @@ Skill: `bilibili-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
   - `fetch_one_video_app`（与 av_id 二选一）
   - `fetch_one_video_web`
   - `fetch_video_playurl`
-  - `fetch_vip_video_playurl` ⚠️
   - `fetch_video_parts`
   - `bv_to_aid`
   - `fetch_video_comments_app`（与 av_id 二选一）
@@ -192,7 +189,6 @@ Skill: `bilibili-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 - **可作为输入（IN）**：
   - `fetch_one_video_v2`（c_id）
   - `fetch_video_playurl`（cid）
-  - `fetch_vip_video_playurl` ⚠️（cid）
   - `fetch_video_subtitle`（c_id）
   - `fetch_video_danmaku`（cid）
 
@@ -279,7 +275,6 @@ Skill: `bilibili-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | HTTP 码 | 子场景 | 行动 | 重试 | 修复链接 / 文档 |
 |--------|-------|------|------|---------------|
 | **400** | 参数错（读端点） | **先做 §3.1 防臆造自检 (B)** → 修正参数后重试 1 次；仍失败 STOP | ≤1 次 | 查端点 reference IN 表 |
-| **400** | 参数错（**写端点 ⚠️ fetch_vip_video_playurl**） | **先做 §3.1 防臆造自检 (B)** → 让用户重新确认参数，**禁止静默重试** | 0 | 查 video.md fetch_vip_video_playurl IN 表 |
 | **401** | API 令牌无效 / 缺失 / 过期 / 未激活 / 用户不存在 | **STOP**，提示用户检查或更换 API Key | 0 | https://www.aconfig.cn |
 | **402** | 余额不足（允许免费额度） | 告知用户当前免费额度已耗尽，可选择充值 | 0 | https://www.aconfig.cn |
 | **402** | 余额不足（不接受免费额度） | 告知用户该端点为付费路由，必须充值 | 0 | https://www.aconfig.cn |
@@ -292,10 +287,8 @@ Skill: `bilibili-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | **422** | 参数校验失败（如 oneOf 互斥同时传） | **先做 §3.1 防臆造自检 (B)** → 修正后重试 1 次；写端点不重试 | 读≤1 / 写=0 | 查端点 reference IN 表 |
 | **429** | 限流 | 读 `Retry-After` 头退避；无该头时指数退避 + jitter；最多重试 2 次 | ≤2 次 | https://www.aconfig.cn |
 | **500/502/503/504** | 上游故障（读端点） | 等 3 秒重试 1 次；仍失败走"端点替换矩阵" | ≤1 次 | — |
-| **500/502/503/504** | 上游故障（**写端点 ⚠️ fetch_vip_video_playurl**） | 等 3 秒重试 1 次封顶，仍失败 STOP（**禁止重复扣配额**） | ≤1 次 | — |
 | **网络超时 / DNS 失败** | 网络异常 | **STOP**，向用户报告网络问题 | 0 | — |
 | **HTTP 200 + `code != 0` 配额耗尽** | 业务层配额错 | 读 `message_zh` 告知，不重试 | 0 | https://www.aconfig.cn |
-| **HTTP 200 + `code != 0` Cookie 无效** | 大会员 Cookie 过期/无效（仅 fetch_vip_video_playurl） | 读 `message_zh` 告知用户更新 Cookie | 0 | — |
 | **HTTP 200 + `code != 0` 其他** | 其他业务错误 | 读 `message_zh` 报告，不重试 | 0 | — |
 
 ---
@@ -337,7 +330,6 @@ Skill: `bilibili-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
    - 是否符合 `pattern` / `enum` / `min` / `max` 等 Constraints？
 4. **传参方式正确**
    - GET 端点：参数应放在 query string，不应放在 request body
-   - POST 端点（fetch_vip_video_playurl）：参数放在 request body（JSON）
    - Authorization 头格式是否为 `Bearer $MAXHUB_API_KEY`？
 5. **没有臆造参数**
    - 是否传入了 IN 表中**未列出**的"看起来合理但 API 不接受"的参数？例如 `sort_by` / `lang` 等 Agent 自行编造的字段
@@ -352,14 +344,12 @@ Skill: `bilibili-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | 错误类型 | 最大重试 | 退避算法 | 是否换端点 |
 |---------|---------|---------|----------|
 | 400 / 422 参数错（读端点） | 1 次（修正参数后） | 立即 | ❌ 不换端点 |
-| 400 / 422 参数错（**写端点 ⚠️ fetch_vip_video_playurl**） | **0 次**（必须用户重新确认参数） | — | ❌ 不换端点 |
 | 401 鉴权错（含令牌过期/未激活/用户不存在） | 0 | — | STOP |
 | **402 余额不足 / 付费路由** | 0 | — | STOP，告知用户充值或升级 |
 | 403 权限/账户禁用/邮箱未验证 | 0 | — | STOP，按子场景给修复指引 |
 | 404 / 410 路径错或资源不存在 | 0 | — | ❌ 不改路径，可走"端点替换矩阵" |
 | 429 限流 | 2 次 | Retry-After 优先；否则 `min(8s, 2^n) * (0.5 + random*0.5)` | ❌ |
 | 5xx 上游错（读端点） | 1 次 | 固定 3s | ✅ 走"端点替换矩阵" |
-| 5xx 上游错（**写端点 ⚠️ fetch_vip_video_playurl**） | **1 次封顶**（避免重复扣配额） | 固定 3s | ❌ |
 | 网络超时 / DNS | 0 | — | STOP |
 | 业务 `code != 0` | 0 | — | 读 `message_zh` 报告，不重试 |
 
@@ -383,7 +373,6 @@ Skill: `bilibili-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 > **强约束**：
 > - 替换前必须**显式告知**用户："由于 X 失败，已切换到 Y，数据完整度可能下降"
 > - 替换次数 ≤ 1 次（禁止无限链式替换）
-> - 写入端点（fetch_vip_video_playurl）**无替代**，失败必须 STOP
 
 | 首选端点 | 替代端点 | 替代条件 | 数据差异 |
 |---------|---------|---------|---------|
@@ -399,7 +388,6 @@ Skill: `bilibili-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | fetch_dynamic_detail_v2 | fetch_dynamic_detail | 仅当用户需要图文/专栏类动态数据 | V1 不含 comment/forward/like，含 favorite/coin |
 | fetch_general_search | fetch_search_all（App 端） | App 端可用 | App 端参数更少，排序选项不同 |
 | fetch_general_search | fetch_search_by_type（App 端） | App 端可用 | App 端有 search_type 分类 |
-| fetch_vip_video_playurl | **无替代** ⚠️ | — | 写入操作，失败 STOP，让用户重新确认 Cookie |
 | fetch_live_room_detail | 无替代 | — | 直播间无替代来源 |
 | fetch_collect_folders | 无替代 | — | 收藏夹无替代来源 |
 | fetch_video_danmaku | 无替代 | — | 弹幕无替代来源 |

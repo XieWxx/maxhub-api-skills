@@ -21,7 +21,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | web_handler_user_profile_v3 | ⭐⭐ 条件 | 用 uid 取用户信息 | GET | /api/v1/douyin/web/handler_user_profile_v3 | low |
 | web_fetch_user_profile_by_uid | ⭐⭐ 条件 | 用 uid 取用户资料（Web） | GET | /api/v1/douyin/web/fetch_user_profile_by_uid | low |
 | web_fetch_user_profile_by_short_id | ⭐ 降级 | 用 short_id 取用户资料 | GET | /api/v1/douyin/web/fetch_user_profile_by_short_id | low |
-| web_encrypt_uid_to_sec_user_id | ⭐⭐ 条件 | uid 加密为 sec_user_id | GET | /api/v1/douyin/web/encrypt_uid_to_sec_user_id | low |
 | web_fetch_batch_user_profile_v1 | ⭐ 降级 | 批量取用户资料 V1（最多 10 个） | GET | /api/v1/douyin/web/fetch_batch_user_profile_v1 | low |
 | web_fetch_batch_user_profile_v2 | ⭐⭐⭐ 首选 | 批量取用户资料 V2（最多 50 个） | GET | /api/v1/douyin/web/fetch_batch_user_profile_v2 | low |
 | app_v3_fetch_user_fans_list | ⭐⭐ 条件 | 取用户粉丝列表（App V3） | GET | /api/v1/douyin/app/v3/fetch_user_fans_list | low |
@@ -45,7 +44,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | 看用户 + 作品 | app_v3_handler_user_profile → app_v3_fetch_user_post_videos | `$.data.user.sec_uid` → `sec_user_id` | 第 1 步失败：STOP；第 2 步空：返回用户信息 + "暂无作品" |
 | 看用户 + 粉丝 | app_v3_handler_user_profile → web_fetch_user_fans_list | `$.data.user.sec_uid` → `sec_user_id` | 第 2 步空：返回用户信息 + "暂无粉丝数据" |
 | 看用户 + 关注 | app_v3_handler_user_profile → web_fetch_user_following_list | `$.data.user.sec_uid` → `sec_user_id` | 第 2 步空：返回用户信息 + "暂无关注数据" |
-| uid → sec_user_id → 用户信息 | web_encrypt_uid_to_sec_user_id → app_v3_handler_user_profile | `$.data.sec_user_id` → `sec_user_id` | 第 1 步失败：STOP |
 | 抖音号 → 用户信息 | web_handler_user_profile_v2 | `unique_id` 直接输入 | 单步完成 |
 | 看用户 + 直播信息 | app_v3_handler_user_profile → 跳转 `live.md` | `$.data.user.uid` → `uid` | 跨文件链路，详见 live.md |
 | 看用户 + 星图数据 | app_v3_handler_user_profile → 跳转 `xingtu.md` | `$.data.user.sec_uid` → `sec_user_id` | 跨文件链路，详见 xingtu.md |
@@ -318,35 +316,6 @@ V4 版本用户信息，额外包含性别、年龄、直播等级、直播间�
 | code | 含义 | 行动 | 重试 | 降级/替换 |
 |------|------|------|------|----------|
 | 404 | short_id 不存在 | STOP | 0 | 无替代 |
-
----
-
-### web_encrypt_uid_to_sec_user_id — uid 加密为 sec_user_id
-
-**Full path:** `/api/v1/douyin/web/encrypt_uid_to_sec_user_id`
-**Method:** GET · **Risk:** low
-
-#### 用途
-将 uid 转换为 sec_user_id。**ID 转换桥梁**——当只有 uid 但下游端点需要 sec_user_id 时使用。
-
-#### 何时使用 / 不使用
-- ✅ 有 uid 但需要 sec_user_id
-- ❌ 已有 sec_user_id → 直接使用
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| uid | string | yes | 纯数字字符串 | 用户 uid |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| sec_user_id | `$.data.sec_user_id` | 用户加密 ID | app_v3_handler_user_profile / video.md |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 404 | uid 不存在 | STOP | 0 | 无替代 |
 
 ---
 

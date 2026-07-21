@@ -30,7 +30,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | web_fetch_multi_video | ⭐ 降级 | 批量获取视频详情（Web） | POST | /api/v1/douyin/web/fetch_multi_video | **high** |
 | app_v3_fetch_video_statistics | ⭐⭐⭐ 首选 | 取视频统计数据（含播放数，最多 2 个） | GET | /api/v1/douyin/app/v3/fetch_video_statistics | low |
 | app_v3_fetch_multi_video_statistics | ⭐⭐ 条件 | 批量取视频统计数据（最多 50 个） | GET | /api/v1/douyin/app/v3/fetch_multi_video_statistics | low |
-| app_v3_add_video_play_count | ⭐ 特殊 | 增加视频播放量（副作用写入，需确认） | GET | /api/v1/douyin/app/v3/add_video_play_count | **high** |
 | app_v3_fetch_share_info_by_share_code | ⭐⭐ 条件 | 用分享口令取分享信息 | GET | /api/v1/douyin/app/v3/fetch_share_info_by_share_code | low |
 | app_v3_generate_douyin_short_url | ⭐⭐ 条件 | 生成抖音短链接 | GET | /api/v1/douyin/app/v3/generate_douyin_short_url | low |
 | app_v3_generate_douyin_video_share_qrcode | ⭐⭐ 条件 | 生成视频分享二维码 | GET | /api/v1/douyin/app/v3/generate_douyin_video_share_qrcode | low |

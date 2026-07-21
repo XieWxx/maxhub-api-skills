@@ -4,8 +4,6 @@
 # Do NOT mutate version segments, append paths, or invent new endpoints from patterns.
 
 
-
-
 # ╔══════════════════════════════════════════════════════════════════╗
 # ║  📍 LOADING MAP — 393 lines total. Agent: load by section.  ║
 # ║  Use:  sed -n '<from>,<to>p' references/endpoints_whitelist.yaml  ║
@@ -47,13 +45,6 @@ endpoints:
     risk: low
     required: [urn]
     optional: [page, pagination_token]
-
-  - id: web_get_user_contact
-    method: GET
-    path: /api/v1/linkedin/web/get_user_contact
-    risk: low
-    required: [username]
-    optional: []
 
   - id: web_get_user_recommendations
     method: GET

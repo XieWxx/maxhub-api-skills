@@ -26,7 +26,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | fetch_batch_check_live_alive | ⭐⭐ 条件 | 批量检测开播状态（最多 50 个，Web API） | GET | /api/v1/tiktok/web/fetch_batch_check_live_alive | low |
 | fetch_tiktok_live_data | ⭐⭐ 条件 | 通过直播链接获取直播间信息（含离线） | GET | /api/v1/tiktok/web/fetch_tiktok_live_data | low |
 | fetch_live_im_fetch | ⭐⭐ 条件 | 获取直播间弹幕参数 | GET | /api/v1/tiktok/web/fetch_live_im_fetch | low |
-| generate_wss_xb_signature | ⭐ 条件 | 生成 WSS X-Bogus 签名 | GET | /api/v1/tiktok/web/generate_wss_xb_signature | low |
 | tiktok_live_room | ❌ 已废弃 | 提取直播间弹幕（已停止服务） | GET | /api/v1/tiktok/web/tiktok_live_room | low |
 | fetch_live_gift_list | ⭐⭐ 条件 | 获取直播间礼物列表 | GET | /api/v1/tiktok/web/fetch_live_gift_list | low |
 | fetch_gift_name_by_id | ⭐⭐ 条件 | 根据 Gift ID 查询礼物名称 | POST | /api/v1/tiktok/web/fetch_gift_name_by_id | low |
@@ -485,25 +484,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 
 ---
 
-### generate_wss_xb_signature — 生成 WSS X-Bogus 签名
-
-**Full path:** `/api/v1/tiktok/web/generate_wss_xb_signature`
-**Method:** GET · **Risk:** low
-
-#### 用途
-生成 TikTok 直播 WSS 连接所需的 X-Bogus 签名。配合 fetch_live_im_fetch 使用。
-
-#### 何时使用 / 不使用
-- ✅ 需要建立 WSS 连接获取弹幕时
-- ❌ 不需要弹幕功能 → 不用调用
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| user_agent | string | no | — | 用户浏览器代理，不填则使用默认 UA |
-
----
-
 ### tiktok_live_room — 提取直播间弹幕 ❌ 已废弃
 
 **Full path:** `/api/v1/tiktok/web/tiktok_live_room`
@@ -514,7 +494,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 
 #### 何时使用 / 不使用
 - ❌ **已废弃，不要调用**
-- ✅ 如需弹幕 → 使用 fetch_live_im_fetch + generate_wss_xb_signature
 
 ---
 

@@ -1,6 +1,6 @@
 <p align="center">
   <img src="https://img.shields.io/badge/skills-20-6366f1?style=for-the-badge&logo=robotframework&logoColor=white" alt="20 Skills">
-  <img src="https://img.shields.io/badge/endpoints-995+-22c55e?style=for-the-badge&logo=fastapi&logoColor=white" alt="995+ Endpoints">
+  <img src="https://img.shields.io/badge/endpoints-984-22c55e?style=for-the-badge&logo=fastapi&logoColor=white" alt="984 Endpoints">
   <img src="https://img.shields.io/badge/license-MIT--0-f59e0b?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="MIT-0 License">
   <img src="https://img.shields.io/badge/version-3.8.0-ec4899?style=for-the-badge&logo=semver&logoColor=white" alt="v3.8.0">
 </p>
@@ -8,8 +8,10 @@
 <h1 align="center">🌐 MaxHub Skills</h1>
 
 <p align="center">
-  <strong>让 AI Agent 轻松接入 20 个主流平台数据 — 一行指令，全网洞察</strong>
+  <strong>让 AI Agent 轻松接入 20 个主流平台数据 - 一行指令，数据直达</strong>
 </p>
+
+<br />
 
 <p align="center">
   <a href="https://www.aconfig.cn">🔑 获取 API Key</a> ·
@@ -17,20 +19,37 @@
   <a href="https://agentskills.io">📖 Agent Skills 标准</a>
 </p>
 
----
+***
 
 ## ✨ 为什么选择 MaxHub Skills？
 
-| 特性 | 说明 |
-|------|------|
-| 🎯 **开箱即用** | 20 个 Skill 覆盖国内外主流平台，安装即用 |
-| 🔗 **统一 API** | 一套 `MAXHUB_API_KEY` 打通所有平台，无需逐个对接 |
-| 🧠 **AI 原生** | 遵循 [Agent Skills](https://agentskills.io) 标准，渐进式加载，语义路由 |
-| 📡 **995+ 端点** | 覆盖视频、用户、搜索、直播、评论、创作者等全场景 |
-| 🌍 **全球覆盖** | 国内（抖音/B站/小红书）+ 海外（TikTok/YouTube/Instagram）一网打尽 |
-| 🔒 **安全合规** | 每个引用文件附带安全声明，SkillHub 安全审计通过 |
+| 特性             | 说明                                                      |
+| -------------- | ------------------------------------------------------- |
+| 🎯 **开箱即用**    | 20 个 Skill 覆盖国内外主流平台，安装即用                               |
+| 🔗 **统一 API**  | 一套 `MAXHUB_API_KEY` 打通所有平台，无需逐个对接                       |
+| 🧠 **AI 原生**   | 遵循 [Agent Skills](https://agentskills.io) 标准，渐进式加载，语义路由 |
+| 📡 **984 端点** | 覆盖视频、用户、搜索、直播、评论、创作者等全场景                                |
+| 🌍 **全球覆盖**    | 国内（抖音/B站/小红书）+ 海外（TikTok/YouTube/Instagram）全覆盖           |
+| 🔒 **安全合规**    | 每个引用文件附带安全声明，高风险端点已移除                              |
 
----
+***
+
+## ⚖️ 法律合规
+
+> **使用本项目前，请务必阅读以下文件：**
+
+| 文档 | 说明 |
+|---|---|
+| 📋 [DATA_USAGE_POLICY.md](./DATA_USAGE_POLICY.md) | 数据使用政策：合法/禁止场景、平台 ToS 冲突提示、PIPL/GDPR 合规指引 |
+| ✅ [COMPLIANCE_CHECKLIST.md](./COMPLIANCE_CHECKLIST.md) | 合规审查清单：使用前必检的合法性、数据保护、平台授权检查项 |
+
+**关键提示**：
+- 本项目通过第三方数据服务（MaxHub API）获取平台数据，**未获得各平台官方授权**
+- 所有合规责任由使用者自行承担，使用前请完成合规审查清单
+- 抖音/TikTok 的高风险端点（刷量操控、反爬绕过、会话伪造等）已从本项目中**移除**
+- LinkedIn、微信、Instagram/Meta 为**高风险平台**，存在显著法律风险
+
+***
 
 ## 🚀 快速开始
 
@@ -51,73 +70,73 @@ export MAXHUB_API_KEY="your-api-key"
 
 Agent 会自动激活 `maxhub-douyin` Skill 并调用对应 API。
 
----
+***
 
 ## 📦 技能矩阵
 
 ### 🎬 短视频 & 视频
 
-| Skill | 平台 | 端点 | 核心能力 |
-|-------|------|:---:|----------|
-| 📺 [maxhub-bilibili](./maxhub-bilibili/) | B站 | 41 | 视频详情、弹幕、直播、UP主画像 |
-| 🎵 [maxhub-douyin](./maxhub-douyin/) | 抖音 | 273 | 视频/用户/搜索/热榜/直播/星图/创作者 |
-| 🎬 [maxhub-kuaishou](./maxhub-kuaishou/) | 快手 | 38 | 视频、用户、直播、评论 |
-| 🎶 [maxhub-tiktok](./maxhub-tiktok/) | TikTok | 174 | 视频/用户/广告/电商/创作者 |
-| ▶️ [maxhub-youtube](./maxhub-youtube/) | YouTube | 38 | 视频、频道、搜索、评论 |
-| 🍉 [maxhub-xigua](./maxhub-xigua/) | 西瓜视频 | 7 | 视频、用户 |
-| 🎥 [maxhub-sora2](./maxhub-sora2/) | Sora2 | 17 | AI 视频、创作者、工具 |
+| Skill                                    | 平台      |  端点 | 核心能力                  |
+| ---------------------------------------- | ------- | :-: | --------------------- |
+| 📺 [maxhub-bilibili](./maxhub-bilibili/) | B站      |  42 | 视频详情、弹幕、直播、UP主画像      |
+| 🎵 [maxhub-douyin](./maxhub-douyin/)     | 抖音      | 275 | 视频/用户/搜索/热榜/直播/星图/创作者 |
+| 🎬 [maxhub-kuaishou](./maxhub-kuaishou/) | 快手      |  38 | 视频、用户、直播、评论           |
+| 🎶 [maxhub-tiktok](./maxhub-tiktok/)     | TikTok  | 154 | 视频/用户/广告/电商/创作者       |
+| ▶️ [maxhub-youtube](./maxhub-youtube/)   | YouTube |  39 | 视频、频道、搜索、评论           |
+| 🍉 [maxhub-xigua](./maxhub-xigua/)       | 西瓜视频    |  8  | 视频、用户                 |
+| 🎥 [maxhub-sora2](./maxhub-sora2/)       | Sora2   |  18 | AI 视频、创作者、工具          |
 
 ### 📱 社交媒体 & 社区
 
-| Skill | 平台 | 端点 | 核心能力 |
-|-------|------|:---:|----------|
-| 📕 [maxhub-xiaohongshu](./maxhub-xiaohongshu/) | 小红书 | 38 | 笔记、用户、搜索、商品 |
-| 🐦 [maxhub-weibo](./maxhub-weibo/) | 微博 | 64 | 博文、用户、热搜、评论 |
-| 💡 [maxhub-zhihu](./maxhub-zhihu/) | 知乎 | 34 | 内容、用户、搜索、热榜 |
-| 📰 [maxhub-toutiao](./maxhub-toutiao/) | 今日头条 | 7 | 内容、用户 |
-| 💬 [maxhub-wechat](./maxhub-wechat/) | 微信 | 22 | 视频号、公众号、搜索 |
-| 🦐 [maxhub-pipixia](./maxhub-pipixia/) | 皮皮虾 | 17 | 内容、用户、热榜 |
-| 📸 [maxhub-instagram](./maxhub-instagram/) | Instagram | 87 | 帖子、用户、搜索、评论 |
-| 𝕏 [maxhub-twitter](./maxhub-twitter/) | Twitter/X | 12 | 推文、搜索、趋势 |
-| 🤖 [maxhub-reddit](./maxhub-reddit/) | Reddit | 28 | 帖子、用户、Subreddit |
-| 🧵 [maxhub-threads](./maxhub-threads/) | Threads | 11 | 帖子、用户 |
-| 🍋 [maxhub-lemon8](./maxhub-lemon8/) | Lemon8 | 16 | 内容、用户、发现 |
+| Skill                                          | 平台        |  端点 | 核心能力            |
+| ---------------------------------------------- | --------- | :-: | --------------- |
+| 📕 [maxhub-xiaohongshu](./maxhub-xiaohongshu/) | 小红书       |  44 | 笔记、用户、搜索、商品     |
+| 🐦 [maxhub-weibo](./maxhub-weibo/)             | 微博        |  65 | 博文、用户、热搜、评论     |
+| 💡 [maxhub-zhihu](./maxhub-zhihu/)             | 知乎        |  41 | 内容、用户、搜索、热榜     |
+| 📰 [maxhub-toutiao](./maxhub-toutiao/)         | 今日头条      |  8  | 内容、用户           |
+| 💬 [maxhub-wechat](./maxhub-wechat/)           | 微信        |  24 | 视频号、公众号、搜索      |
+| 🦐 [maxhub-pipixia](./maxhub-pipixia/)         | 皮皮虾       |  17 | 内容、用户、热榜        |
+| 📸 [maxhub-instagram](./maxhub-instagram/)     | Instagram |  88 | 帖子、用户、搜索、评论     |
+| 𝕏 [maxhub-twitter](./maxhub-twitter/)         | Twitter/X |  13 | 推文、搜索、趋势        |
+| 🤖 [maxhub-reddit](./maxhub-reddit/)           | Reddit    |  29 | 帖子、用户、Subreddit |
+| 🧵 [maxhub-threads](./maxhub-threads/)         | Threads   |  12 | 帖子、用户           |
+| 🍋 [maxhub-lemon8](./maxhub-lemon8/)           | Lemon8    |  15 | 内容、用户、发现        |
 
 ### 💼 职场 & 工具
 
-| Skill | 平台 | 端点 | 核心能力 |
-|-------|------|:---:|----------|
-| 💼 [maxhub-linkedin](./maxhub-linkedin/) | LinkedIn | 85 | 用户、公司、职位、内容 |
-| 📧 [maxhub-temp-mail](./maxhub-temp-mail/) | 临时邮箱 | 3 | 临时邮箱生成与收件 |
+| Skill                                      | 平台       |  端点 | 核心能力        |
+| ------------------------------------------ | -------- | :-: | ----------- |
+| 💼 [maxhub-linkedin](./maxhub-linkedin/)   | LinkedIn |  50 | 用户、公司、职位、内容 |
+| 📧 [maxhub-temp-mail](./maxhub-temp-mail/) | 临时邮箱     |  4  | 临时邮箱生成与收件   |
 
 ### 🛒 SkillHub 安装链接（一一对应）
 
-> 严格使用 SkillHub 进行更新安装：[https://skillhub.cn/user/user_2a9d366c](https://skillhub.cn/user/user_2a9d366c)
+> 严格使用 SkillHub 进行更新安装：<https://skillhub.cn/user/user_2a9d366c>
 
-| 本地技能目录 | SkillHub 安装地址 |
-|---|---|
-| maxhub-bilibili | [https://skillhub.cn/skills/bilibili-pro](https://skillhub.cn/skills/bilibili-pro) |
-| maxhub-douyin | [https://skillhub.cn/skills/douyin-pro](https://skillhub.cn/skills/douyin-pro) |
-| maxhub-instagram | [https://skillhub.cn/skills/instagram-pro](https://skillhub.cn/skills/instagram-pro) |
-| maxhub-kuaishou | [https://skillhub.cn/skills/kuaishou-pro](https://skillhub.cn/skills/kuaishou-pro) |
-| maxhub-lemon8 | [https://skillhub.cn/skills/lemon8](https://skillhub.cn/skills/lemon8) |
-| maxhub-linkedin | [https://skillhub.cn/skills/linkedin-pro](https://skillhub.cn/skills/linkedin-pro) |
-| maxhub-pipixia | [https://skillhub.cn/skills/pipixia-pro](https://skillhub.cn/skills/pipixia-pro) |
-| maxhub-reddit | [https://skillhub.cn/skills/reddit-pro](https://skillhub.cn/skills/reddit-pro) |
-| maxhub-sora2 | [https://skillhub.cn/skills/sora2](https://skillhub.cn/skills/sora2) |
-| maxhub-temp-mail | [https://skillhub.cn/skills/temp-mail](https://skillhub.cn/skills/temp-mail) |
-| maxhub-threads | [https://skillhub.cn/skills/threads-pro](https://skillhub.cn/skills/threads-pro) |
-| maxhub-tiktok | [https://skillhub.cn/skills/tiktok-pro](https://skillhub.cn/skills/tiktok-pro) |
-| maxhub-toutiao | [https://skillhub.cn/skills/toutiao-pro](https://skillhub.cn/skills/toutiao-pro) |
-| maxhub-twitter | [https://skillhub.cn/skills/x-pro](https://skillhub.cn/skills/x-pro) |
-| maxhub-wechat | [https://skillhub.cn/skills/wechat-pro](https://skillhub.cn/skills/wechat-pro) |
-| maxhub-weibo | [https://skillhub.cn/skills/weibo-pro](https://skillhub.cn/skills/weibo-pro) |
-| maxhub-xiaohongshu | [https://skillhub.cn/skills/xiaohongshu-pro](https://skillhub.cn/skills/xiaohongshu-pro) |
-| maxhub-xigua | [https://skillhub.cn/skills/xigua-pro](https://skillhub.cn/skills/xigua-pro) |
-| maxhub-youtube | [https://skillhub.cn/skills/youtube-pro](https://skillhub.cn/skills/youtube-pro) |
-| maxhub-zhihu | [https://skillhub.cn/skills/zhihu-pro](https://skillhub.cn/skills/zhihu-pro) |
+| 本地技能目录             | SkillHub 安装地址                                |
+| ------------------ | -------------------------------------------- |
+| maxhub-bilibili    | <https://skillhub.cn/skills/bilibili-pro>    |
+| maxhub-douyin      | <https://skillhub.cn/skills/douyin-pro>      |
+| maxhub-instagram   | <https://skillhub.cn/skills/instagram-pro>   |
+| maxhub-kuaishou    | <https://skillhub.cn/skills/kuaishou-pro>    |
+| maxhub-lemon8      | <https://skillhub.cn/skills/lemon8>          |
+| maxhub-linkedin    | <https://skillhub.cn/skills/linkedin-pro>    |
+| maxhub-pipixia     | <https://skillhub.cn/skills/pipixia-pro>     |
+| maxhub-reddit      | <https://skillhub.cn/skills/reddit-pro>      |
+| maxhub-sora2       | <https://skillhub.cn/skills/sora2>           |
+| maxhub-temp-mail   | <https://skillhub.cn/skills/temp-mail>       |
+| maxhub-threads     | <https://skillhub.cn/skills/threads-pro>     |
+| maxhub-tiktok      | <https://skillhub.cn/skills/tiktok-pro>      |
+| maxhub-toutiao     | <https://skillhub.cn/skills/toutiao-pro>     |
+| maxhub-twitter     | <https://skillhub.cn/skills/x-pro>           |
+| maxhub-wechat      | <https://skillhub.cn/skills/wechat-pro>      |
+| maxhub-weibo       | <https://skillhub.cn/skills/weibo-pro>       |
+| maxhub-xiaohongshu | <https://skillhub.cn/skills/xiaohongshu-pro> |
+| maxhub-xigua       | <https://skillhub.cn/skills/xigua-pro>       |
+| maxhub-youtube     | <https://skillhub.cn/skills/youtube-pro>     |
+| maxhub-zhihu       | <https://skillhub.cn/skills/zhihu-pro>       |
 
----
+***
 
 ## 🏗️ 项目结构
 
@@ -126,11 +145,14 @@ maxhub-skills/
 ├── SKILL.md                    # 聚合入口（Agent 发现用）
 ├── README.md                   # 本文件
 ├── LICENSE                     # MIT-0
+├── DATA_USAGE_POLICY.md        # 数据使用政策
+├── COMPLIANCE_CHECKLIST.md     # 合规审查清单
 │
 ├── maxhub-bilibili/            # 每个平台一个独立 Skill
 │   ├── SKILL.md                #   技能入口：路由表、交互流程
 │   ├── README.md               #   英文文档
 │   ├── README_CN.md            #   中文文档
+│   ├── DATA_USAGE_POLICY.md    #   平台专属数据使用政策
 │   ├── _meta.json              #   发布元数据
 │   └── references/             #   按需加载的 API 引用
 │       ├── api-video.md
@@ -151,7 +173,7 @@ maxhub-skills/
 - **语义路由** — 文件名即语义（`api-video.md` = 视频接口），无需全文扫描
 - **链式引导** — 常见多步操作（如「搜用户 → 查作品 → 分析评论」）已文档化
 
----
+***
 
 ## 🔧 开发
 
@@ -169,16 +191,16 @@ cp -r _template maxhub-new-platform
 
 ### 文件规范
 
-| 文件 | 必需 | 说明 |
-|------|:---:|------|
-| `SKILL.md` | ✅ | 技能入口，含 frontmatter、路由表、交互协议 |
-| `_meta.json` | ✅ | 发布元数据（ownerId, slug, version） |
-| `README.md` | ✅ | 英文说明 |
-| `README_CN.md` | ✅ | 中文说明 |
-| `references/param-mappings.md` | ✅ | 参数映射规则 |
-| `references/api-*.md` | ✅ | 按功能分类的 API 引用 |
+| 文件                             |  必需 | 说明                            |
+| ------------------------------ | :-: | ----------------------------- |
+| `SKILL.md`                     |  ✅  | 技能入口，含 frontmatter、路由表、交互协议   |
+| `_meta.json`                   |  ✅  | 发布元数据（ownerId, slug, version） |
+| `README.md`                    |  ✅  | 英文说明                          |
+| `README_CN.md`                 |  ✅  | 中文说明                          |
+| `references/param-mappings.md` |  ✅  | 参数映射规则                        |
+| `references/api-*.md`          |  ✅  | 按功能分类的 API 引用                 |
 
----
+***
 
 ## 🤝 贡献
 
@@ -186,13 +208,13 @@ cp -r _template maxhub-new-platform
 
 - 📖 贡献指南：遵循现有 Skill 目录结构，确保 `SKILL.md` frontmatter 完整
 
----
+***
 
 ## 📄 许可
 
 [MIT-0](./LICENSE) © 2026 MaxHub API
 
----
+***
 
 <p align="center">
   <sub>Made with ❤️ by MaxHub Team · Powered by <a href="https://www.aconfig.cn">aconfig.cn</a></sub>

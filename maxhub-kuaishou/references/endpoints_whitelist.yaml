@@ -4,8 +4,6 @@
 # Do NOT mutate version segments, append paths, or invent new endpoints from patterns.
 
 
-
-
 # ╔══════════════════════════════════════════════════════════════════╗
 # ║  📍 LOADING MAP — 304 lines total. Agent: load by section.  ║
 # ║  Use:  sed -n '<from>,<to>p' references/endpoints_whitelist.yaml  ║
@@ -31,7 +29,6 @@ endpoints:
     required: [photo_id]
     optional: []
 
-  - id: app_fetch_videos_batch
     method: GET
     path: /api/v1/kuaishou/app/fetch_videos_batch
     risk: low

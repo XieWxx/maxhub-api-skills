@@ -14,7 +14,6 @@
 | get_video_detail | fetch_video_detail | video.md | 视频 | low | ✓ | ✗ | relay |
 | get_play_info | fetch_video_play_info | video.md | 视频 | low | ✓ | ✗ | relay |
 | get_playurl | fetch_video_playurl | video.md | 视频 | low | ✓ | ✗ | relay |
-| get_vip_playurl | fetch_vip_video_playurl | video.md | 视频 | high | ✗ | ✓ | terminal |
 | get_subtitle | fetch_video_subtitle | video.md | 视频 | low | ✓ | ✗ | relay |
 | get_parts | fetch_video_parts | video.md | 视频 | low | ✓ | ✗ | relay |
 | bv2aid | bv_to_aid | video.md | 视频 | low | ✓ | ✗ | relay |

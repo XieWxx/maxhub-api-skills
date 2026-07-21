@@ -20,12 +20,10 @@ Skill: `lemon8` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 2. **404 / 400 必须先做防臆造自检**：见 [§ 3.1](#-31-防臆造自检清单404--400-处理前置步骤)，绕过自检直接重试或改路径都属于违反防臆造红线。
 3. **读取端点 5xx 重试 ≤ 1 次**：避免重复扣配额。
 4. **找不到能力必须 STOP 并告知用户**：用户请求 Lemon8 不支持的能力（见下方"不支持能力清单"）→ 直接告知该 skill 不支持，**禁止**用其他端点拼凑伪造结果。
-5. **user_id / item_id / forum_id 不可臆造**：均为纯数字 ID；Agent 不可自行编造。`user_id` 可从 `get_user_id` / `get_user_ids` 通过分享链接获取；`item_id` 可从 `get_item_id` / `get_item_ids` 获取。
 6. **替换/降级前必须显式告知用户**：例如"由于 X 失败，已切换到 Y，数据完整度可能下降"；禁止静默降级。
 7. **404 / 410 强制 STOP**：禁止 Agent 自行修改路径段后重试。**自检通过 + 持续 404** 时才建议用户更新 SKILL（详见 [`update.md`](./update.md)）。
 8. **业务 `code != 0` 不重试**：业务错误（配额、合规、权限）不会因重试改变，必须读 `message_zh` 报告用户。
 9. **仅 404 / 410 + 自检通过**才建议用户更新 SKILL：401 / 402 / 403 / 网络错**不是** SKILL 版本问题，禁止误导用户更新。
-10. **POST 端点 body 使用 JSON 序列化**：`get_item_ids` / `get_user_ids` 的 `share_texts` 参数必须用语言原生 JSON 序列化库，禁止手拼 JSON 字符串。
 
 ---
 
@@ -73,10 +71,6 @@ Skill: `lemon8` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | `cursor` / `max_cursor` / `max_behot_time` / `offset` | 分页参数（通用） | 见下方 §2 各字段段 OUT 列表 | 见下方 §2 各字段段 IN 列表 |
 
 
-
-
-
-
 ## 0.4 📍 endpoints_whitelist.yaml 域内导航 (Loading Map)
 
 > 此 yaml 共 **144 行**。**禁止全文加载**——按下表用 `sed -n` 精确加载所需 domain 段。
@@ -96,7 +90,6 @@ Skill: `lemon8` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | fetch_user_follower_list | 用 user_id 取粉丝列表 | user.md | GET | low |
 | fetch_user_following_list | 用 user_id 取关注列表 | user.md | GET | low |
 | get_user_id | 用分享链接取 user_id（**链式入口**） | user.md | GET | low |
-| get_user_ids | 用分享链接批量取 user_id | user.md | POST | low |
 | fetch_post_detail | 用 item_id 取帖子详情（**链式终点**） | content.md | GET | low |
 | fetch_post_comment_list | 用 group_id+item_id+media_id 取评论 | content.md | GET | low |
 | fetch_discover_banners | 取发现页 Banner | content.md | GET | low |
@@ -107,7 +100,6 @@ Skill: `lemon8` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | fetch_topic_post_list | 用话题参数取话题帖子列表 | content.md | GET | low |
 | fetch_search | 搜索（**内容冷启动入口**） | content.md | GET | low |
 | get_item_id | 用分享链接取 item_id（**链式入口**） | content.md | GET | low |
-| get_item_ids | 用分享链接批量取 item_id | content.md | POST | low |
 
 ---
 
@@ -118,7 +110,6 @@ Skill: `lemon8` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 ### `user_id` — 用户 ID（纯数字，如 `7217844966059656197`）
 - **可从这些端点产出（OUT）**：
   - `get_user_id` → `$.data.user_id`（从分享链接提取）
-  - `get_user_ids` → `$.data.user_ids[]`（批量提取）
   - `fetch_user_follower_list` → `$.data.followers[].user_id`（粉丝的 user_id）
   - `fetch_user_following_list` → `$.data.following[].user_id`（关注的 user_id）
   - `fetch_search`（search_tab=user）→ `$.data.users[].user_id`
@@ -131,7 +122,6 @@ Skill: `lemon8` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 ### `item_id` — 帖子/作品 ID（纯数字，如 `7361926875709129222`）
 - **可从这些端点产出（OUT）**：
   - `get_item_id` → `$.data.item_id`（从分享链接提取）
-  - `get_item_ids` → `$.data.item_ids[]`（批量提取）
   - `fetch_topic_post_list` → `$.data.posts[].item_id`
   - `fetch_search` → `$.data.posts[].item_id`
   - `fetch_discover_tab` → `$.data.posts[].item_id`
@@ -284,8 +274,6 @@ Skill: `lemon8` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | 首选端点 | 替代端点 | 替代条件 | 数据差异 |
 |---------|---------|---------|---------|
 | fetch_user_profile | fetch_search（search_tab=user） | 已知用户名关键词 | 搜索结果字段较少，可能命中重名 |
-| get_user_id | get_user_ids（单个链接） | 单个分享链接 | 批量接口开销略大，但功能等价 |
-| get_item_id | get_item_ids（单个链接） | 单个分享链接 | 同上 |
 | fetch_post_detail | fetch_search（搜索帖子标题关键词） | 已知帖子内容关键词 | 搜索结果字段较少，需匹配确认 |
 | fetch_topic_post_list | fetch_search（search_tab=hashtag） | 已知 hashtag_name | 搜索结果可能更广，非话题限定 |
 | fetch_discover_tab | fetch_discover_tab_information_tabs | 需要发现页内容 | Editor's Picks 仅为子集 |

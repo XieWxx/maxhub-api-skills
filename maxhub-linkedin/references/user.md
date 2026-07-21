@@ -14,7 +14,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | web_get_user_profile | ⭐⭐⭐ 首选 | 用 username 取用户资料（**链式起点，产出 urn**） | GET | /api/v1/linkedin/web/get_user_profile | low |
 | web_get_user_posts | ⭐⭐ 条件 | 用 urn 取用户帖子 | GET | /api/v1/linkedin/web/get_user_posts | low |
 | web_get_user_comments | ⭐⭐ 条件 | 用 urn 取用户评论 | GET | /api/v1/linkedin/web/get_user_comments | low |
-| web_get_user_contact | ⭐⭐ 条件 | 用 username 取联系信息（含 PII） | GET | /api/v1/linkedin/web/get_user_contact | low |
 | web_get_user_recommendations | ⭐⭐ 条件 | 用 urn 取推荐信 | GET | /api/v1/linkedin/web/get_user_recommendations | low |
 | web_get_user_videos | ⭐ 条件 | 用 urn 取用户视频 | GET | /api/v1/linkedin/web/get_user_videos | low |
 | web_get_user_images | ⭐ 条件 | 用 urn 取用户图片 | GET | /api/v1/linkedin/web/get_user_images | low |
@@ -234,7 +233,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 
 | 端点 ID | 路径 | 用途 |
 |---------|------|------|
-| web_get_user_contact | /api/v1/linkedin/web/get_user_contact | 用 username 取联系信息 |
 | web_get_user_follower_and_connection | /api/v1/linkedin/web/get_user_follower_and_connection | 用 username 取粉丝/连接数 |
 | web_search_location | /api/v1/linkedin/web/search_location | 用 keyword 搜索地理位置 |
 | web_search_schools | /api/v1/linkedin/web/search_schools | 用 keyword 搜索学校 |

@@ -37,22 +37,18 @@
 
 ---
 
-## guest_cookie — 获取游客Cookie后调用Web端点
 
 **Inputs:** 无
 **Atomic Steps:**
-1. `get_guest_cookie` (starter) → 输出 `$.data.cookie`
 2. `cross_ref:video.md` 或 `cross_ref:user.md` ← `cookie` → 调用 Web 端点
 **Output:** Cookie + Web 端点数据
 **Fallback:** Cookie 获取失败：降级尝试不带 cookie 调用
 
 ---
 
-## device_register — 注册设备获取App Cookie
 
 **Inputs:** 无
 **Atomic Steps:**
-1. `register_device` (starter) → 输出 `$.data.cookie`
 2. `cross_ref:video.md` 或 `cross_ref:comments.md` ← `cookie` → 调用 App V3 端点
 **Output:** 设备 Cookie + App V3 端点数据
 **Fallback:** 注册失败：降级到 Web 端点

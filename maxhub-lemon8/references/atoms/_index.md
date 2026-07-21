@@ -16,9 +16,7 @@
 | fetch_topic_info | fetch_topic_info | content.md | 内容 | low | ✓ | ✗ | relay |
 | fetch_topic_post_list | fetch_topic_post_list | content.md | 内容 | low | ✓ | ✗ | relay |
 | get_item_id | get_item_id | content.md | 内容 | low | ✓ | ✗ | starter |
-| get_item_ids | get_item_ids | content.md | 内容 | low | ✓ | ✗ | starter |
 | get_user_id | get_user_id | user.md | 用户 | low | ✓ | ✗ | starter |
-| get_user_ids | get_user_ids | user.md | 用户 | low | ✓ | ✗ | starter |
 | fetch_user_profile | fetch_user_profile | user.md | 用户 | low | ✓ | ✗ | terminal |
 | fetch_user_follower_list | fetch_user_follower_list | user.md | 用户 | low | ✓ | ✗ | relay |
 | fetch_user_following_list | fetch_user_following_list | user.md | 用户 | low | ✓ | ✗ | relay |

@@ -25,10 +25,8 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | fetch_tag_post | ⭐⭐ 条件 | 用 challengeID 取 Tag 作品 | GET | /api/v1/tiktok/web/fetch_tag_post | low |
 | fetch_user_mix | ⭐⭐ 条件 | 用 mixId 取用户合辑 | GET | /api/v1/tiktok/web/fetch_user_mix | low |
 | fetch_creator_search_insights_videos | ⭐⭐ 条件 | 取创作者搜索洞察相关视频 | GET | /api/v1/tiktok/app/v3/fetch_creator_search_insights_videos | low |
-| add_video_play_count | ⚠️ 写入 | 增加视频播放数 | GET | /api/v1/tiktok/app/v3/add_video_play_count | **high ⚠️** |
 | open_tiktok_app_to_video_detail | ⭐ 条件 | 唤起 APP 跳转视频详情 | GET | /api/v1/tiktok/app/v3/open_tiktok_app_to_video_detail | low |
 | get_aweme_id | ⭐⭐⭐ 首选 | 从视频链接提取 aweme_id | GET | /api/v1/tiktok/web/get_aweme_id | low |
-| get_all_aweme_id | ⭐⭐ 条件 | 批量提取 aweme_id | POST | /api/v1/tiktok/web/get_all_aweme_id | low |
 
 ## 链式调用图谱 (Chain Recipes · 本文件内 + 跨文件)
 
@@ -103,7 +101,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 #### 输出可链式字段 (OUT)
 | 字段 | json_path | 语义 | 下游端点 |
 |------|-----------|------|---------|
-| aweme_id | `$.data.data.aweme_id` | 视频 ID | comments.md 全部评论端点 / analytics.md / add_video_play_count |
 | author.sec_uid | `$.data.data.author.sec_uid` | 作者 sec_user_id | user.md 全部 user 系端点 |
 | author.uid | `$.data.data.author.uid` | 作者 user_id | user.md / fetch_creator_info |
 
@@ -386,36 +383,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 
 ---
 
-### add_video_play_count — 增加视频播放数 ⚠️ 写入操作
-
-**Full path:** `/api/v1/tiktok/app/v3/add_video_play_count`
-**Method:** GET · **Risk:** high · **requires_user_confirmation:** true · **write_operation:** true
-
-#### 用途
-根据视频 ID 增加作品的播放数。**调用前必须由用户明确确认参数**。
-
-#### 何时使用 / 不使用
-- ✅ 用户明确要求增加视频播放数
-- ❌ 用户未确认 → 先与用户确认
-- ❌ 仅需查看视频信息 → 用 fetch_one_video_v3
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| aweme_type | integer | yes | enum: [0, 1] | 作品类型：0=视频 1=图文 |
-| item_id | string | yes | 纯数字长整型 | 视频 ID（即 aweme_id） |
-
-> ⚠️ **写入操作前置确认**：调用前必须向用户确认 aweme_type 和 item_id 准确无误。
-
-#### 错误处理 (ERR · 端点特化)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 400/422 | 参数错 | **重新让用户确认参数**，禁止自行修正后重试 | 0 | — |
-| 5xx | 上游故障 | 等 3s 重试 | **≤1 次** | 仍失败 STOP |
-| 业务 code≠0 | 邀请码无效/频率限制 | 读 `message_zh` 告知用户 | 0 | — |
-
----
-
 ### open_tiktok_app_to_video_detail — 唤起 APP 跳转视频详情
 
 **Full path:** `/api/v1/tiktok/app/v3/open_tiktok_app_to_video_detail`
@@ -455,16 +422,3 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | aweme_id | `$.data.data.aweme_id` | 视频 ID | 本文件多端点 |
 
 ---
-
-### get_all_aweme_id — 批量提取 aweme_id
-
-**Full path:** `/api/v1/tiktok/web/get_all_aweme_id`
-**Method:** POST · **Risk:** low
-
-#### 用途
-批量从视频链接中提取 aweme_id，最多支持 20 个链接。
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| url | array[string] | yes | maxItems=20 | 视频链接列表 |

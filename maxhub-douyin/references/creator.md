@@ -97,7 +97,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 - Creator V2 全部端点需要 `cookie` 参数（用户的抖音创作者平台 Cookie）
 - **必须在用户明确授权后才可传递**
 - 禁止 Agent 自行构造或缓存 cookie
-- cookie 获取方式：调用 `tools.md` 的 `web_generate_ttwid` 或 `web_fetch_douyin_web_guest_cookie`
 
 ### Creator V2 日期参数特化规则
 - `start_date` / `end_date` 格式为 `YYYYMMDD`（如 `20260412`）
