@@ -15,7 +15,6 @@
 
 <p align="center">
   <a href="https://www.aconfig.cn">🔑 获取 API Key</a> ·
-  <a href="https://skillhub.cn/user/user_2a9d366c">🛒 SkillHub 商店</a> ·
   <a href="https://agentskills.io">📖 Agent Skills 标准</a>
 </p>
 
@@ -109,34 +108,7 @@ Agent 会自动激活 `maxhub-douyin` Skill 并调用对应 API。
 | 💼 [maxhub-linkedin](./maxhub-linkedin/)   | LinkedIn |  50 | 用户、公司、职位、内容 |
 | 📧 [maxhub-temp-mail](./maxhub-temp-mail/) | 临时邮箱     |  4  | 临时邮箱生成与收件   |
 
-### 🛒 SkillHub 安装链接（一一对应）
 
-> 严格使用 SkillHub 进行更新安装：<https://skillhub.cn/user/user_2a9d366c>
-
-| 本地技能目录             | SkillHub 安装地址                                |
-| ------------------ | -------------------------------------------- |
-| maxhub-bilibili    | <https://skillhub.cn/skills/bilibili-pro>    |
-| maxhub-douyin      | <https://skillhub.cn/skills/douyin-pro>      |
-| maxhub-instagram   | <https://skillhub.cn/skills/instagram-pro>   |
-| maxhub-kuaishou    | <https://skillhub.cn/skills/kuaishou-pro>    |
-| maxhub-lemon8      | <https://skillhub.cn/skills/lemon8>          |
-| maxhub-linkedin    | <https://skillhub.cn/skills/linkedin-pro>    |
-| maxhub-pipixia     | <https://skillhub.cn/skills/pipixia-pro>     |
-| maxhub-reddit      | <https://skillhub.cn/skills/reddit-pro>      |
-| maxhub-sora2       | <https://skillhub.cn/skills/sora2>           |
-| maxhub-temp-mail   | <https://skillhub.cn/skills/temp-mail>       |
-| maxhub-threads     | <https://skillhub.cn/skills/threads-pro>     |
-| maxhub-tiktok      | <https://skillhub.cn/skills/tiktok-pro>      |
-| maxhub-toutiao     | <https://skillhub.cn/skills/toutiao-pro>     |
-| maxhub-twitter     | <https://skillhub.cn/skills/x-pro>           |
-| maxhub-wechat      | <https://skillhub.cn/skills/wechat-pro>      |
-| maxhub-weibo       | <https://skillhub.cn/skills/weibo-pro>       |
-| maxhub-xiaohongshu | <https://skillhub.cn/skills/xiaohongshu-pro> |
-| maxhub-xigua       | <https://skillhub.cn/skills/xigua-pro>       |
-| maxhub-youtube     | <https://skillhub.cn/skills/youtube-pro>     |
-| maxhub-zhihu       | <https://skillhub.cn/skills/zhihu-pro>       |
-
-***
 
 ## 🏗️ 项目结构
 
