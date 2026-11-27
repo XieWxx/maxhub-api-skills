@@ -15,7 +15,7 @@
 
 <p align="center">
   <a href="https://www.aconfig.cn">🔑 获取 API Key</a> ·
-  <a href="https://github.com/XieWxx/maxhub-api-skills">🛒 GitHub 仓库（https://github.com/XieWxx/maxhub-api-skills）</a> ·
+  <a href="https://github.com/XieWxx/maxhub-api-skills">🛒 GitHub 仓库</a> ·
   <a href="https://agentskills.io">📖 Agent Skills 标准</a>
 </p>
 
