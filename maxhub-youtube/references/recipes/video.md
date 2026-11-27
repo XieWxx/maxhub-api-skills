@@ -116,24 +116,3 @@
 
 ---
 
-## Recipe: trending_to_detail · 趋势视频→详情
-
-> ✋ 用户语义命中：「热门视频」「趋势」「YouTube热门」
-
-### Inputs
-| name | required | type | constraint |
-|------|----------|------|-----------|
-| 无 | — | — | — |
-
-### Atomic Steps
-| step | atom | in_map | extract (json_path → var) | on_err |
-|------|------|--------|--------------------------|--------|
-| 1 | get_trending_videos | — | 趋势结果中 video_id → vid | STOP |
-| 2 | v2_get_video_info_v2 | vid → video_id | — | 返回趋势列表+"详情暂不可取" |
-
-### Output
-- 趋势视频列表（必有）
-- 视频详情（可选）
-
-### Fallback
-全部失败 → STOP

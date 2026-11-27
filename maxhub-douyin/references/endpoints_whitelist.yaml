@@ -22,7 +22,7 @@
 # ║   2403–2411   Pre-call verification protocol            (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
 skill: douyin-pro
-version: "4.0.0"
+version: "2.0.0"
 base_url: https://www.aconfig.cn
 
 endpoints:
@@ -30,6 +30,7 @@ endpoints:
   - id: app_v3_fetch_one_video
     method: GET
     path: /api/v1/douyin/app/v3/fetch_one_video
+    summary: "获取单个作品数据/Get single video data"
     risk: low
     required: [aweme_id]
     optional: []
@@ -37,6 +38,7 @@ endpoints:
   - id: app_v3_fetch_one_video_v2
     method: GET
     path: /api/v1/douyin/app/v3/fetch_one_video_v2
+    summary: "获取单个作品数据 V2/Get single video data V2"
     risk: low
     required: [aweme_id]
     optional: []
@@ -44,6 +46,7 @@ endpoints:
   - id: app_v3_fetch_one_video_v3
     method: GET
     path: /api/v1/douyin/app/v3/fetch_one_video_v3
+    summary: "获取单个作品数据 V3 (无版权限制)/Get single video data V3 (No copyright restrictions)"
     risk: low
     required: [aweme_id]
     optional: []
@@ -51,6 +54,7 @@ endpoints:
   - id: app_v3_fetch_share_info_by_share_code
     method: GET
     path: /api/v1/douyin/app/v3/fetch_share_info_by_share_code
+    summary: "根据分享口令获取分享信息/Get share info by share code"
     risk: low
     required: [share_code]
     optional: []
@@ -58,24 +62,25 @@ endpoints:
   - id: app_v3_fetch_multi_video
     method: POST
     path: /api/v1/douyin/app/v3/fetch_multi_video
+    summary: "批量获取视频信息 V1/Batch Get Video Information V1"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
+    method_semantics: bulk_query
     optional: []
 
   - id: app_v3_fetch_multi_video_v2
     method: POST
     path: /api/v1/douyin/app/v3/fetch_multi_video_v2
+    summary: "批量获取视频信息 V2/Batch Get Video Information V2"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
+    method_semantics: bulk_query
     optional: []
 
   - id: app_v3_fetch_one_video_by_share_url
     method: GET
     path: /api/v1/douyin/app/v3/fetch_one_video_by_share_url
+    summary: "根据分享链接获取单个作品数据/Get single video data by sharing link"
     risk: low
     required: [share_url]
     optional: []
@@ -83,22 +88,25 @@ endpoints:
   - id: app_v3_fetch_video_high_quality_play_url
     method: GET
     path: /api/v1/douyin/app/v3/fetch_video_high_quality_play_url
+    summary: "获取视频的最高画质播放链接/Get the highest quality play URL of the video"
     risk: low
     required: { oneOf: [aweme_id, share_url] }
-    optional: [region]
+    optional: [region, aweme_id, share_url]
 
   - id: app_v3_fetch_multi_video_high_quality_play_url
     method: POST
     path: /api/v1/douyin/app/v3/fetch_multi_video_high_quality_play_url
+    summary: "批量获取视频的最高画质播放链接/Batch get the highest quality play URL of videos"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
-    optional: []
+    method_semantics: bulk_query
+    defaults: {aweme_ids: "7512756548356492544,7448118827402972455,7126745726494821640"}
+    optional: [aweme_ids, region]
 
   - id: app_v3_fetch_video_statistics
     method: GET
     path: /api/v1/douyin/app/v3/fetch_video_statistics
+    summary: "根据视频ID获取作品的统计数据（点赞数、下载数、播放数、分享数）/Get the statistical data of the Post according to the video ID (like count, download count, play count, share count)"
     risk: low
     required: [aweme_ids]
     optional: []
@@ -106,12 +114,14 @@ endpoints:
   - id: app_v3_fetch_multi_video_statistics
     method: GET
     path: /api/v1/douyin/app/v3/fetch_multi_video_statistics
+    summary: "根据视频ID批量获取作品的统计数据（点赞数、下载数、播放数、分享数）/Get the statistical data of the Post according to the video ID (like count, download count, play count, share count)"
     risk: low
     required: [aweme_ids]
     optional: []
   - id: app_v3_handler_user_profile
     method: GET
     path: /api/v1/douyin/app/v3/handler_user_profile
+    summary: "获取指定用户的信息/Get information of specified user"
     risk: low
     required: [sec_user_id]
     optional: []
@@ -119,41 +129,52 @@ endpoints:
   - id: app_v3_fetch_user_fans_list
     method: GET
     path: /api/v1/douyin/app/v3/fetch_user_fans_list
+    summary: "获取用户粉丝列表/Get user fans list"
     risk: low
     required: []
+    defaults: {sec_user_id: "MS4wLjABAAAA9y04iBlVdeMQqTJbqsQZKb-tqWqWW29jPVJqideHT70", max_time: "0", count: 20}
     optional: [sec_user_id, max_time, count]
 
   - id: app_v3_fetch_user_post_videos
     method: GET
     path: /api/v1/douyin/app/v3/fetch_user_post_videos
+    summary: "获取用户主页作品数据/Get user homepage video data"
     risk: low
     required: [sec_user_id]
-    optional: [max_cursor, count, sort_type]
+    defaults: {max_cursor: 0, count: 20, sort_type: 0, channel: "normal"}
+    optional: [max_cursor, count, sort_type, channel]
 
   - id: app_v3_fetch_user_like_videos
     method: GET
     path: /api/v1/douyin/app/v3/fetch_user_like_videos
+    summary: "获取用户喜欢作品数据/Get user like video data"
     risk: low
     required: [sec_user_id]
+    defaults: {max_cursor: 0, counts: 20}
     optional: [max_cursor, counts]
 
   - id: app_v3_fetch_video_comments
     method: GET
     path: /api/v1/douyin/app/v3/fetch_video_comments
+    summary: "获取单个视频评论数据/Get single video comments data"
     risk: low
     required: [aweme_id]
+    defaults: {cursor: 0, count: 20}
     optional: [cursor, count]
 
   - id: app_v3_fetch_video_comment_replies
     method: GET
     path: /api/v1/douyin/app/v3/fetch_video_comment_replies
+    summary: "获取指定视频的评论回复数据/Get comment replies data of specified video"
     risk: low
     required: [item_id, comment_id]
+    defaults: {cursor: 0, count: 20}
     optional: [cursor, count]
 
   - id: app_v3_fetch_video_mix_detail
     method: GET
     path: /api/v1/douyin/app/v3/fetch_video_mix_detail
+    summary: "获取抖音视频合集详情数据/Get Douyin video mix detail data"
     risk: low
     required: [mix_id]
     optional: []
@@ -161,27 +182,34 @@ endpoints:
   - id: app_v3_fetch_video_mix_post_list
     method: GET
     path: /api/v1/douyin/app/v3/fetch_video_mix_post_list
+    summary: "获取抖音视频合集作品列表数据/Get Douyin video mix post list data"
     risk: low
     required: [mix_id]
+    defaults: {cursor: 0, count: 20}
     optional: [cursor, count]
 
   - id: app_v3_fetch_user_series_list
     method: GET
     path: /api/v1/douyin/app/v3/fetch_user_series_list
+    summary: "获取用户短剧合集列表/Get user series list"
     risk: low
     required: []
+    defaults: {user_id: "", sec_user_id: "", cursor: 0}
     optional: [user_id, sec_user_id, cursor]
 
   - id: app_v3_fetch_series_video_list
     method: GET
     path: /api/v1/douyin/app/v3/fetch_series_video_list
+    summary: "获取短剧视频列表/Get series video list"
     risk: low
     required: [series_id]
+    defaults: {cursor: 0}
     optional: [cursor]
 
   - id: app_v3_fetch_series_detail
     method: GET
     path: /api/v1/douyin/app/v3/fetch_series_detail
+    summary: "获取短剧详情信息/Get series detail"
     risk: low
     required: [series_id]
     optional: []
@@ -189,6 +217,7 @@ endpoints:
   - id: app_v3_fetch_music_detail
     method: GET
     path: /api/v1/douyin/app/v3/fetch_music_detail
+    summary: "获取指定音乐的详情数据/Get details of specified music"
     risk: low
     required: [music_id]
     optional: []
@@ -196,13 +225,16 @@ endpoints:
   - id: app_v3_fetch_music_video_list
     method: GET
     path: /api/v1/douyin/app/v3/fetch_music_video_list
+    summary: "获取指定音乐的视频列表数据/Get video list of specified music"
     risk: low
     required: [music_id]
+    defaults: {cursor: 0, count: 10}
     optional: [cursor, count]
 
   - id: app_v3_fetch_hashtag_detail
     method: GET
     path: /api/v1/douyin/app/v3/fetch_hashtag_detail
+    summary: "获取指定话题的详情数据/Get details of specified hashtag"
     risk: low
     required: [ch_id]
     optional: []
@@ -210,20 +242,25 @@ endpoints:
   - id: app_v3_fetch_hashtag_video_list
     method: GET
     path: /api/v1/douyin/app/v3/fetch_hashtag_video_list
+    summary: "获取指定话题的作品数据/Get video list of specified hashtag"
     risk: low
     required: [ch_id]
+    defaults: {cursor: 0, sort_type: 0, count: 10}
     optional: [cursor, sort_type, count]
 
   - id: app_v3_fetch_hot_search_list
     method: GET
     path: /api/v1/douyin/app/v3/fetch_hot_search_list
+    summary: "获取抖音热搜榜数据/Get Douyin hot search list data"
     risk: low
     required: []
+    defaults: {board_type: "0", board_sub_type: ""}
     optional: [board_type, board_sub_type]
 
   - id: app_v3_fetch_live_hot_search_list
     method: GET
     path: /api/v1/douyin/app/v3/fetch_live_hot_search_list
+    summary: "获取抖音直播热搜榜数据/Get Douyin live hot search list data"
     risk: low
     required: []
     optional: []
@@ -231,13 +268,16 @@ endpoints:
   - id: app_v3_fetch_music_hot_search_list
     method: GET
     path: /api/v1/douyin/app/v3/fetch_music_hot_search_list
+    summary: "获取抖音音乐榜数据/Get Douyin music hot search list data"
     risk: low
     required: []
+    defaults: {chart_type: "hot", cursor: "0"}
     optional: [chart_type, cursor]
 
   - id: app_v3_fetch_brand_hot_search_list
     method: GET
     path: /api/v1/douyin/app/v3/fetch_brand_hot_search_list
+    summary: "获取抖音品牌热榜分类数据/Get Douyin brand hot search list data"
     risk: low
     required: []
     optional: []
@@ -245,6 +285,7 @@ endpoints:
   - id: app_v3_fetch_brand_hot_search_list_detail
     method: GET
     path: /api/v1/douyin/app/v3/fetch_brand_hot_search_list_detail
+    summary: "获取抖音品牌热榜具体分类数据/Get Douyin brand hot search list detail data"
     risk: low
     required: [category_id]
     optional: []
@@ -252,6 +293,7 @@ endpoints:
   - id: app_v3_generate_douyin_short_url
     method: GET
     path: /api/v1/douyin/app/v3/generate_douyin_short_url
+    summary: "生成抖音短链接/Generate Douyin short link"
     risk: low
     required: [url]
     optional: []
@@ -259,12 +301,14 @@ endpoints:
   - id: app_v3_generate_douyin_video_share_qrcode
     method: GET
     path: /api/v1/douyin/app/v3/generate_douyin_video_share_qrcode
+    summary: "生成抖音视频分享二维码/Generate Douyin video share QR code"
     risk: low
     required: [object_id]
     optional: []
   - id: app_v3_open_douyin_app_to_video_detail
     method: GET
     path: /api/v1/douyin/app/v3/open_douyin_app_to_video_detail
+    summary: "生成抖音分享链接，唤起抖音APP，跳转指定作品详情页/Generate Douyin share link, call Douyin APP, and jump to the specified video details page"
     risk: low
     required: [aweme_id]
     optional: []
@@ -272,6 +316,7 @@ endpoints:
   - id: app_v3_open_douyin_app_to_user_profile
     method: GET
     path: /api/v1/douyin/app/v3/open_douyin_app_to_user_profile
+    summary: "生成抖音分享链接，唤起抖音APP，跳转指定用户主页/Generate Douyin share link, call Douyin APP, and jump to the specified user profile"
     risk: low
     required: [uid, sec_uid]
     optional: []
@@ -279,19 +324,23 @@ endpoints:
   - id: app_v3_open_douyin_app_to_keyword_search
     method: GET
     path: /api/v1/douyin/app/v3/open_douyin_app_to_keyword_search
+    summary: "生成抖音分享链接，唤起抖音APP，跳转指定关键词搜索结果/Generate Douyin share link, call Douyin APP, and jump to the specified keyword search result"
     risk: low
     required: [keyword]
     optional: []
   - id: web_fetch_one_video
     method: GET
     path: /api/v1/douyin/web/fetch_one_video
+    summary: "获取单个作品数据/Get single video data"
     risk: low
     required: [aweme_id]
+    defaults: {need_anchor_info: false}
     optional: [need_anchor_info]
 
   - id: web_fetch_one_video_v2
     method: GET
     path: /api/v1/douyin/web/fetch_one_video_v2
+    summary: "获取单个作品数据 V2/Get single video data V2"
     risk: low
     required: [aweme_id]
     optional: []
@@ -299,6 +348,7 @@ endpoints:
   - id: web_fetch_one_video_by_share_url
     method: GET
     path: /api/v1/douyin/web/fetch_one_video_by_share_url
+    summary: "根据分享链接获取单个作品数据/Get single video data by sharing link"
     risk: low
     required: [share_url]
     optional: []
@@ -306,31 +356,34 @@ endpoints:
   - id: web_fetch_video_high_quality_play_url
     method: GET
     path: /api/v1/douyin/web/fetch_video_high_quality_play_url
+    summary: "获取视频的最高画质播放链接/Get the highest quality play URL of the video"
     risk: low
     required: { oneOf: [aweme_id, share_url] }
-    optional: [region]
+    optional: [region, aweme_id, share_url]
 
   - id: web_fetch_multi_video_high_quality_play_url
     method: POST
     path: /api/v1/douyin/web/fetch_multi_video_high_quality_play_url
+    summary: "批量获取视频的最高画质播放链接/Batch get the highest quality play URL of videos"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
-    optional: []
+    method_semantics: bulk_query
+    defaults: {aweme_ids: "7512756548356492544,7448118827402972455,7126745726494821640"}
+    optional: [aweme_ids, region]
 
   - id: web_fetch_multi_video
     method: POST
     path: /api/v1/douyin/web/fetch_multi_video
+    summary: "批量获取视频信息/Batch Get Video Information"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
+    method_semantics: bulk_query
     optional: []
 
   - id: web_fetch_one_video_danmaku
     method: GET
     path: /api/v1/douyin/web/fetch_one_video_danmaku
+    summary: "获取单个作品视频弹幕数据/Get single video danmaku data"
     risk: low
     required: [item_id, duration, end_time, start_time]
     optional: []
@@ -338,73 +391,90 @@ endpoints:
   - id: web_fetch_home_feed
     method: POST
     path: /api/v1/douyin/web/fetch_home_feed
+    summary: "获取首页推荐数据/Get home feed data"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
-    optional: []
+    method_semantics: bulk_query
+    defaults: {count: 10, refresh_index: 0, cookie: ""}
+    optional: [cookie, count, refresh_index]
+    credential: cookie
 
   - id: web_fetch_related_posts
     method: GET
     path: /api/v1/douyin/web/fetch_related_posts
+    summary: "获取相关作品推荐数据/Get related posts recommendation data"
     risk: low
     required: [aweme_id]
+    defaults: {refresh_index: 1, count: 20}
     optional: [refresh_index, count]
 
   - id: web_fetch_user_post_videos
     method: GET
     path: /api/v1/douyin/web/fetch_user_post_videos
+    summary: "获取用户主页作品数据/Get user homepage video data"
     risk: low
     required: [sec_user_id]
+    defaults: {max_cursor: "0", count: 20, filter_type: "0"}
     optional: [max_cursor, count, filter_type, cookie]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
 
   - id: web_fetch_user_like_videos
     method: POST
     path: /api/v1/douyin/web/fetch_user_like_videos
+    summary: "获取用户喜欢作品数据/Get user like video data"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: [sec_user_id]
-    optional: []
+    method_semantics: bulk_query
+    defaults: {max_cursor: 0, counts: 20}
+    optional: [cookie, counts, max_cursor]
+    credential: cookie
 
   - id: web_fetch_user_collection_videos
     method: POST
     path: /api/v1/douyin/web/fetch_user_collection_videos
+    summary: "获取用户收藏作品数据/Get user collection video data"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: [cookie]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
-    optional: []
+    method_semantics: bulk_query
+    defaults: {max_cursor: 0, counts: 20}
+    credential: cookie
+    optional: [counts, max_cursor]
 
   - id: web_fetch_user_collects
     method: POST
     path: /api/v1/douyin/web/fetch_user_collects
+    summary: "获取用户收藏夹/Get user collection"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: [cookie]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
-    optional: []
+    method_semantics: bulk_query
+    defaults: {max_cursor: 0, counts: 20}
+    credential: cookie
+    optional: [counts, max_cursor]
 
   - id: web_fetch_user_collects_videos
-    method: GET
+    method: POST
     path: /api/v1/douyin/web/fetch_user_collects_videos
+    summary: "获取用户收藏夹作品（自带Cookie）/Get collection videos with your Cookie"
     risk: low
-    required: [collects_id]
+    required: [collects_id, cookie]
+    defaults: {max_cursor: 0, counts: 20}
+    method_semantics: bulk_query
     optional: [max_cursor, counts]
+    credential: cookie
 
   - id: web_fetch_user_mix_videos
     method: GET
     path: /api/v1/douyin/web/fetch_user_mix_videos
+    summary: "获取用户合辑作品数据/Get user mix video data"
     risk: low
     required: [mix_id]
+    defaults: {max_cursor: 0, counts: 20}
     optional: [max_cursor, counts]
 
   - id: web_fetch_user_live_videos
     method: GET
     path: /api/v1/douyin/web/fetch_user_live_videos
+    summary: "获取用户直播流数据/Get user live video data"
     risk: low
     required: [webcast_id]
     optional: []
@@ -412,6 +482,7 @@ endpoints:
   - id: web_fetch_user_live_videos_by_sec_uid
     method: GET
     path: /api/v1/douyin/web/fetch_user_live_videos_by_sec_uid
+    summary: "通过sec_uid获取指定用户的直播流数据/Get live video data of specified user by sec_uid"
     risk: low
     required: [sec_uid]
     optional: []
@@ -419,6 +490,7 @@ endpoints:
   - id: web_fetch_user_live_videos_by_room_id_v2
     method: GET
     path: /api/v1/douyin/web/fetch_user_live_videos_by_room_id_v2
+    summary: "通过room_id获取指定用户的直播流数据 V2/Gets the live stream data of the specified user by room_id V2"
     risk: low
     required: [room_id]
     optional: []
@@ -426,48 +498,16 @@ endpoints:
   - id: web_fetch_live_gift_ranking
     method: GET
     path: /api/v1/douyin/web/fetch_live_gift_ranking
+    summary: "获取直播间送礼用户排行榜/Get live room gift user ranking"
     risk: low
     required: [room_id]
+    defaults: {rank_type: 30}
     optional: [rank_type]
-
-  - id: web_fetch_live_room_product_result
-    method: GET
-    path: /api/v1/douyin/web/fetch_live_room_product_result
-    risk: low
-    required: [room_id, author_id]
-    optional: [offset, limit]
-
-  - id: web_fetch_product_sku_list
-    method: GET
-    path: /api/v1/douyin/web/fetch_product_sku_list
-    risk: low
-    required: [product_id, author_id]
-    optional: []
-
-  - id: web_fetch_product_coupon
-    method: GET
-    path: /api/v1/douyin/web/fetch_product_coupon
-    risk: low
-    required: [product_id, shop_id, price, author_id, sec_user_id]
-    optional: []
-
-  - id: web_fetch_product_review_score
-    method: GET
-    path: /api/v1/douyin/web/fetch_product_review_score
-    risk: low
-    required: [product_id, shop_id]
-    optional: []
-
-  - id: web_fetch_product_review_list
-    method: GET
-    path: /api/v1/douyin/web/fetch_product_review_list
-    risk: low
-    required: [product_id, shop_id]
-    optional: [cursor, count, sort_type]
 
   - id: web_fetch_user_profile_by_uid
     method: GET
     path: /api/v1/douyin/web/fetch_user_profile_by_uid
+    summary: "使用UID获取用户信息/Get user information by UID"
     risk: low
     required: [uid]
     optional: []
@@ -475,6 +515,7 @@ endpoints:
   - id: web_fetch_batch_user_profile_v1
     method: GET
     path: /api/v1/douyin/web/fetch_batch_user_profile_v1
+    summary: "获取批量用户信息(最多10个)/Get batch user profile (up to 10)"
     risk: low
     required: [sec_user_ids]
     optional: []
@@ -482,6 +523,7 @@ endpoints:
   - id: web_fetch_batch_user_profile_v2
     method: GET
     path: /api/v1/douyin/web/fetch_batch_user_profile_v2
+    summary: "获取批量用户信息(最多50个)/Get batch user profile (up to 50)"
     risk: low
     required: [sec_user_ids]
     optional: []
@@ -489,6 +531,7 @@ endpoints:
   - id: web_fetch_user_live_info_by_uid
     method: GET
     path: /api/v1/douyin/web/fetch_user_live_info_by_uid
+    summary: "使用UID获取用户开播信息/Get user live information by UID"
     risk: low
     required: [uid]
     optional: []
@@ -496,6 +539,7 @@ endpoints:
   - id: web_fetch_user_profile_by_short_id
     method: GET
     path: /api/v1/douyin/web/fetch_user_profile_by_short_id
+    summary: "使用Short ID获取用户信息/Get user information by Short ID"
     risk: low
     required: [short_id]
     optional: []
@@ -503,6 +547,7 @@ endpoints:
   - id: web_handler_shorten_url
     method: GET
     path: /api/v1/douyin/web/handler_shorten_url
+    summary: "生成短链接"
     risk: low
     required: [target_url]
     optional: []
@@ -510,6 +555,7 @@ endpoints:
   - id: web_handler_user_profile
     method: GET
     path: /api/v1/douyin/web/handler_user_profile
+    summary: "使用sec_user_id获取指定用户的信息/Get information of specified user by sec_user_id"
     risk: low
     required: [sec_user_id]
     optional: []
@@ -517,6 +563,7 @@ endpoints:
   - id: web_handler_user_profile_v2
     method: GET
     path: /api/v1/douyin/web/handler_user_profile_v2
+    summary: "使用unique_id（抖音号）获取指定用户的信息/Get information of specified user by unique_id"
     risk: low
     required: [unique_id]
     optional: []
@@ -524,6 +571,7 @@ endpoints:
   - id: web_handler_user_profile_v3
     method: GET
     path: /api/v1/douyin/web/handler_user_profile_v3
+    summary: "根据抖音uid获取指定用户的信息/Get information of specified user by uid"
     risk: low
     required: [uid]
     optional: []
@@ -531,6 +579,7 @@ endpoints:
   - id: web_handler_user_profile_v4
     method: GET
     path: /api/v1/douyin/web/handler_user_profile_v4
+    summary: "根据sec_user_id获取指定用户的信息（性别，年龄，直播等级、牌子）/Get information of specified user by sec_user_id (gender, age, live level、brand)"
     risk: low
     required: [sec_user_id]
     optional: []
@@ -538,43 +587,54 @@ endpoints:
   - id: web_fetch_user_fans_list
     method: GET
     path: /api/v1/douyin/web/fetch_user_fans_list
+    summary: "获取用户粉丝列表/Get user fans list"
     risk: low
     required: []
+    defaults: {sec_user_id: "MS4wLjABAAAA9y04iBlVdeMQqTJbqsQZKb-tqWqWW29jPVJqideHT70", max_time: "0", count: 20, source_type: 1}
     optional: [sec_user_id, max_time, count, source_type]
 
   - id: web_fetch_user_following_list
     method: GET
     path: /api/v1/douyin/web/fetch_user_following_list
+    summary: "获取用户关注列表/Get user following list"
     risk: low
     required: []
+    defaults: {sec_user_id: "MS4wLjABAAAA9y04iBlVdeMQqTJbqsQZKb-tqWqWW29jPVJqideHT70", max_time: "0", count: 20, source_type: 1}
     optional: [sec_user_id, max_time, count, source_type]
 
   - id: web_fetch_video_comments
     method: GET
     path: /api/v1/douyin/web/fetch_video_comments
+    summary: "获取单个视频评论数据/Get single video comments data"
     risk: low
     required: [aweme_id]
+    defaults: {cursor: 0, count: 20}
     optional: [cursor, count]
 
   - id: web_fetch_video_comment_replies
     method: GET
     path: /api/v1/douyin/web/fetch_video_comment_replies
+    summary: "获取指定视频的评论回复数据/Get comment replies data of specified video"
     risk: low
     required: [item_id, comment_id]
+    defaults: {cursor: 0, count: 20}
     optional: [cursor, count]
 
   - id: web_fetch_challenge_posts
     method: POST
     path: /api/v1/douyin/web/fetch_challenge_posts
+    summary: "话题作品/Challenge Posts"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
-    optional: []
+    method_semantics: bulk_query
+    defaults: {challenge_id: "1608846127610893", sort_type: 0, cursor: 0, count: 20, cookie: ""}
+    optional: [challenge_id, cookie, count, cursor, sort_type]
+    credential: cookie
 
   - id: web_fetch_hot_search_result
     method: GET
     path: /api/v1/douyin/web/fetch_hot_search_result
+    summary: "获取抖音热榜数据/Get Douyin hot search results"
     risk: low
     required: []
     optional: []
@@ -582,44 +642,44 @@ endpoints:
   - id: web_fetch_video_channel_result
     method: GET
     path: /api/v1/douyin/web/fetch_video_channel_result
+    summary: "抖音视频频道数据/Douyin video channel data"
     risk: low
     required: [tag_id]
+    defaults: {count: 10, refresh_index: 1}
     optional: [count, refresh_index]
   - id: web_get_sec_user_id
     method: GET
     path: /api/v1/douyin/web/get_sec_user_id
+    summary: "提取单个用户id/Extract single user id"
     risk: low
     required: [url]
     optional: []
   - id: web_get_aweme_id
     method: GET
     path: /api/v1/douyin/web/get_aweme_id
+    summary: "提取单个作品id/Extract single video id"
     risk: low
     required: [url]
     optional: []
   - id: web_get_webcast_id
     method: GET
     path: /api/v1/douyin/web/get_webcast_id
+    summary: "提取直播间号/Extract webcast id"
     risk: low
     required: [url]
     optional: []
   - id: web_webcast_id_2_room_id
     method: GET
     path: /api/v1/douyin/web/webcast_id_2_room_id
+    summary: "直播间号转房间号/Webcast id to room id"
     risk: low
     required: [webcast_id]
-    optional: []
-
-  - id: web_douyin_live_room
-    method: GET
-    path: /api/v1/douyin/web/douyin_live_room
-    risk: low
-    required: [live_room_url, danmaku_type]
     optional: []
 
   - id: web_fetch_live_im_fetch
     method: GET
     path: /api/v1/douyin/web/fetch_live_im_fetch
+    summary: "抖音直播间弹幕参数获取/Douyin live room danmaku parameters"
     risk: low
     required: [room_id, user_unique_id]
     optional: []
@@ -627,227 +687,238 @@ endpoints:
   - id: web_fetch_series_aweme
     method: GET
     path: /api/v1/douyin/web/fetch_series_aweme
+    summary: "短剧作品/Series Video"
     risk: low
     required: [offset, count, content_type]
     optional: [cookie]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
 
   - id: web_fetch_knowledge_aweme
     method: GET
     path: /api/v1/douyin/web/fetch_knowledge_aweme
+    summary: "知识作品推荐/Knowledge Video"
     risk: low
     required: [count]
+    defaults: {refresh_index: 1}
     optional: [refresh_index, cookie]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
 
   - id: web_fetch_game_aweme
     method: GET
     path: /api/v1/douyin/web/fetch_game_aweme
+    summary: "游戏作品推荐/Game Video"
     risk: low
     required: [count]
+    defaults: {refresh_index: 1}
     optional: [refresh_index, cookie]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
 
   - id: web_fetch_cartoon_aweme
     method: GET
     path: /api/v1/douyin/web/fetch_cartoon_aweme
+    summary: "二次元作品推荐/Anime Video"
     risk: low
     required: [count]
+    defaults: {refresh_index: 1}
     optional: [refresh_index, cookie]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
 
   - id: web_fetch_music_aweme
     method: GET
     path: /api/v1/douyin/web/fetch_music_aweme
+    summary: "音乐作品推荐/Music Video"
     risk: low
     required: [count]
+    defaults: {refresh_index: 1}
     optional: [refresh_index, cookie]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
 
   - id: web_fetch_food_aweme
     method: GET
     path: /api/v1/douyin/web/fetch_food_aweme
+    summary: "美食作品推荐/Food Video"
     risk: low
     required: [count]
+    defaults: {refresh_index: 1}
     optional: [refresh_index, cookie]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
 
   # ========== Search API (search.md) ==========
   - id: search_fetch_general_search_v1
     method: POST
     path: /api/v1/douyin/search/fetch_general_search_v1
+    summary: "获取综合搜索 V1/Fetch general search V1"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
-    optional: []
+    method_semantics: bulk_query
+    defaults: {keyword: "猫咪", cursor: 0, sort_type: "0", publish_time: "0", filter_duration: "0", content_type: "0", search_id: "", backtrace: ""}
+    optional: [backtrace, content_type, cursor, filter_duration, keyword, publish_time, search_id, sort_type]
 
   - id: search_fetch_general_search_v2
     method: POST
     path: /api/v1/douyin/search/fetch_general_search_v2
+    summary: "获取综合搜索 V2/Fetch general search V2"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
-    optional: []
+    method_semantics: bulk_query
+    defaults: {keyword: "猫咪", cursor: 0, sort_type: "0", publish_time: "0", filter_duration: "0", content_type: "0", search_id: "", backtrace: ""}
+    optional: [backtrace, content_type, cursor, filter_duration, keyword, publish_time, search_id, sort_type]
 
   - id: search_fetch_search_suggest
     method: POST
     path: /api/v1/douyin/search/fetch_search_suggest
+    summary: "获取搜索关键词推荐/Fetch search keyword suggestions"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
-    optional: []
+    method_semantics: bulk_query
+    defaults: {keyword: "人工智能"}
+    optional: [keyword]
 
   - id: search_fetch_video_search_v1
     method: POST
     path: /api/v1/douyin/search/fetch_video_search_v1
+    summary: "获取视频搜索 V1/Fetch video search V1"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
-    optional: []
+    method_semantics: bulk_query
+    defaults: {keyword: "猫咪", cursor: 0, sort_type: "0", publish_time: "0", filter_duration: "0", content_type: "0", search_id: "", backtrace: ""}
+    optional: [backtrace, content_type, cursor, filter_duration, keyword, publish_time, search_id, sort_type]
 
   - id: search_fetch_video_search_v2
     method: POST
     path: /api/v1/douyin/search/fetch_video_search_v2
+    summary: "获取视频搜索 V2/Fetch video search V2"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
-    optional: []
+    method_semantics: bulk_query
+    defaults: {keyword: "猫咪", cursor: 0, sort_type: "0", publish_time: "0", filter_duration: "0", content_type: "0", search_id: "", backtrace: ""}
+    optional: [backtrace, content_type, cursor, filter_duration, keyword, publish_time, search_id, sort_type]
 
   - id: search_fetch_multi_search
     method: POST
     path: /api/v1/douyin/search/fetch_multi_search
+    summary: "获取多重搜索/Fetch multi-type search"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
-    optional: []
+    method_semantics: bulk_query
+    defaults: {keyword: "猫咪", cursor: 0, sort_type: "0", publish_time: "0", filter_duration: "0", content_type: "0", search_id: "", backtrace: ""}
+    optional: [backtrace, content_type, cursor, filter_duration, keyword, publish_time, search_id, sort_type]
 
   - id: search_fetch_user_search
     method: POST
     path: /api/v1/douyin/search/fetch_user_search
+    summary: "获取用户搜索/Fetch user search"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
-    optional: []
+    method_semantics: bulk_query
+    defaults: {keyword: "猫咪", cursor: 0, douyin_user_fans: "", douyin_user_type: "", search_id: ""}
+    optional: [cursor, douyin_user_fans, douyin_user_type, keyword, search_id]
 
   - id: search_fetch_user_search_v2
     method: POST
     path: /api/v1/douyin/search/fetch_user_search_v2
+    summary: "获取用户搜索 V2/Fetch user search V2"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
-    optional: []
+    method_semantics: bulk_query
+    defaults: {keyword: "猫咪", cursor: 0}
+    optional: [cursor, keyword]
 
   - id: search_fetch_image_search
     method: POST
     path: /api/v1/douyin/search/fetch_image_search
+    summary: "获取图片搜索/Fetch image search"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
-    optional: []
+    method_semantics: bulk_query
+    defaults: {keyword: "猫咪", cursor: 0, sort_type: "0", publish_time: "0", filter_duration: "0", content_type: "0", search_id: "", backtrace: ""}
+    optional: [backtrace, content_type, cursor, filter_duration, keyword, publish_time, search_id, sort_type]
 
   - id: search_fetch_image_search_v3
     method: POST
     path: /api/v1/douyin/search/fetch_image_search_v3
+    summary: "获取图文搜索 V3/Fetch image-text search V3"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: [keyword]
-    optional: []
-
-  - id: search_fetch_live_search_v1
-    method: POST
-    path: /api/v1/douyin/search/fetch_live_search_v1
-    risk: high
-    requires_user_confirmation: true
-    write_operation: true
-    required: []
-    optional: []
+    method_semantics: bulk_query
+    defaults: {cursor: 0, search_id: ""}
+    optional: [cursor, search_id]
 
   - id: search_fetch_challenge_search_v1
     method: POST
     path: /api/v1/douyin/search/fetch_challenge_search_v1
+    summary: "获取话题搜索 V1/Fetch hashtag search V1"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
-    optional: []
+    method_semantics: bulk_query
+    defaults: {keyword: "猫咪", cursor: 0, sort_type: "0", publish_time: "0", filter_duration: "0", content_type: "0", search_id: "", backtrace: ""}
+    optional: [backtrace, content_type, cursor, filter_duration, keyword, publish_time, search_id, sort_type]
 
   - id: search_fetch_challenge_search_v2
     method: POST
     path: /api/v1/douyin/search/fetch_challenge_search_v2
+    summary: "获取话题搜索 V2/Fetch hashtag search V2"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
-    optional: []
+    method_semantics: bulk_query
+    defaults: {keyword: "猫咪", cursor: 0, sort_type: "0", publish_time: "0", filter_duration: "0", content_type: "0", search_id: "", backtrace: ""}
+    optional: [backtrace, content_type, cursor, filter_duration, keyword, publish_time, search_id, sort_type]
 
   - id: search_fetch_challenge_suggest
     method: POST
     path: /api/v1/douyin/search/fetch_challenge_suggest
+    summary: "获取话题推荐搜索/Fetch hashtag suggestions"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
-    optional: []
+    method_semantics: bulk_query
+    defaults: {keyword: "游戏"}
+    optional: [keyword]
 
   - id: search_fetch_experience_search
     method: POST
     path: /api/v1/douyin/search/fetch_experience_search
+    summary: "获取经验搜索/Fetch experience search"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
-    optional: []
+    method_semantics: bulk_query
+    defaults: {keyword: "猫咪", cursor: 0, sort_type: "0", publish_time: "0", filter_duration: "0", content_type: "0", search_id: "", backtrace: ""}
+    optional: [backtrace, content_type, cursor, filter_duration, keyword, publish_time, search_id, sort_type]
 
   - id: search_fetch_music_search
     method: POST
     path: /api/v1/douyin/search/fetch_music_search
+    summary: "获取音乐搜索/Fetch music search"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
-    optional: []
+    method_semantics: bulk_query
+    defaults: {keyword: "猫咪", cursor: 0, sort_type: "0", publish_time: "0", filter_duration: "0", content_type: "0", search_id: "", backtrace: ""}
+    optional: [backtrace, content_type, cursor, filter_duration, keyword, publish_time, search_id, sort_type]
 
   - id: search_fetch_discuss_search
     method: POST
     path: /api/v1/douyin/search/fetch_discuss_search
+    summary: "获取讨论搜索/Fetch discussion search"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
-    optional: []
+    method_semantics: bulk_query
+    defaults: {keyword: "猫咪", cursor: 0, sort_type: "0", publish_time: "0", filter_duration: "0", content_type: "0", search_id: "", backtrace: ""}
+    optional: [backtrace, content_type, cursor, filter_duration, keyword, publish_time, search_id, sort_type]
 
   - id: search_fetch_school_search
     method: POST
     path: /api/v1/douyin/search/fetch_school_search
+    summary: "获取学校搜索/Fetch school search"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
-    optional: []
-
-  - id: search_fetch_vision_search
-    method: POST
-    path: /api/v1/douyin/search/fetch_vision_search
-    risk: high
-    requires_user_confirmation: true
-    write_operation: true
-    required: [image_uri]
-    optional: []
+    method_semantics: bulk_query
+    defaults: {keyword: "北京"}
+    optional: [keyword]
 
   # ========== Billboard API (trending.md) ==========
   - id: billboard_fetch_city_list
     method: GET
     path: /api/v1/douyin/billboard/fetch_city_list
+    summary: "获取中国城市列表/Fetch Chinese city list"
     risk: low
     required: []
     optional: []
@@ -855,6 +926,7 @@ endpoints:
   - id: billboard_fetch_content_tag
     method: GET
     path: /api/v1/douyin/billboard/fetch_content_tag
+    summary: "获取垂类内容标签/Fetch vertical content tags"
     risk: low
     required: []
     optional: []
@@ -862,50 +934,62 @@ endpoints:
   - id: billboard_fetch_hot_category_list
     method: GET
     path: /api/v1/douyin/billboard/fetch_hot_category_list
+    summary: "获取热点榜分类/Fetch hot list category"
     risk: low
     required: [billboard_type]
+    defaults: {snapshot_time: "20250106151500", start_date: "", end_date: "", keyword: ""}
     optional: [snapshot_time, start_date, end_date, keyword]
 
   - id: billboard_fetch_hot_rise_list
     method: GET
     path: /api/v1/douyin/billboard/fetch_hot_rise_list
+    summary: "获取上升热点榜/Fetch rising hot list"
     risk: low
     required: [page, page_size, order]
+    defaults: {sentence_tag: "", keyword: ""}
     optional: [sentence_tag, keyword]
 
   - id: billboard_fetch_hot_city_list
     method: GET
     path: /api/v1/douyin/billboard/fetch_hot_city_list
+    summary: "获取同城热点榜/Fetch city hot list"
     risk: low
     required: [page, page_size, order]
+    defaults: {city_code: "", sentence_tag: "", keyword: ""}
     optional: [city_code, sentence_tag, keyword]
 
   - id: billboard_fetch_hot_challenge_list
     method: GET
     path: /api/v1/douyin/billboard/fetch_hot_challenge_list
+    summary: "获取挑战热榜/Fetch hot challenge list"
     risk: low
     required: [page, page_size]
+    defaults: {keyword: ""}
     optional: [keyword]
 
   - id: billboard_fetch_hot_total_list
     method: GET
     path: /api/v1/douyin/billboard/fetch_hot_total_list
+    summary: "获取热点总榜/Fetch total hot list"
     risk: low
     required: [page, page_size, type]
+    defaults: {snapshot_time: "20250106151500", start_date: "", end_date: "", sentence_tag: "", keyword: ""}
     optional: [snapshot_time, start_date, end_date, sentence_tag, keyword]
 
   - id: billboard_fetch_hot_calendar_list
     method: POST
     path: /api/v1/douyin/billboard/fetch_hot_calendar_list
+    summary: "获取活动日历/Fetch activity calendar"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
-    optional: []
+    method_semantics: bulk_query
+    defaults: {city_code: "", category_code: "", end_date: 1735488000, start_date: 1734902400}
+    optional: [category_code, city_code, end_date, start_date]
 
   - id: billboard_fetch_hot_calendar_detail
     method: GET
     path: /api/v1/douyin/billboard/fetch_hot_calendar_detail
+    summary: "获取活动日历详情/Fetch activity calendar detail"
     risk: low
     required: [calendar_id]
     optional: []
@@ -913,13 +997,16 @@ endpoints:
   - id: billboard_fetch_hot_user_portrait_list
     method: GET
     path: /api/v1/douyin/billboard/fetch_hot_user_portrait_list
+    summary: "获取作品点赞观众画像-仅限热门榜/Fetch work like audience portrait - hot list only"
     risk: low
     required: [aweme_id]
+    defaults: {option: 4}
     optional: [option]
 
   - id: billboard_fetch_hot_comment_word_list
     method: GET
     path: /api/v1/douyin/billboard/fetch_hot_comment_word_list
+    summary: "获取作品评论分析-词云权重/Fetch work comment analysis word cloud weight"
     risk: low
     required: [aweme_id]
     optional: []
@@ -927,22 +1014,26 @@ endpoints:
   - id: billboard_fetch_hot_item_trends_list
     method: GET
     path: /api/v1/douyin/billboard/fetch_hot_item_trends_list
+    summary: "获取作品数据趋势/Fetch post data trend"
     risk: low
     required: []
+    defaults: {aweme_id: "", option: 7, date_window: 1}
     optional: [aweme_id, option, date_window]
 
   - id: billboard_fetch_hot_account_list
     method: POST
     path: /api/v1/douyin/billboard/fetch_hot_account_list
+    summary: "获取热门账号/Fetch hot account list"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
-    optional: []
+    method_semantics: bulk_query
+    defaults: {date_window: 24, page_num: 1, page_size: 10}
+    optional: [date_window, page_num, page_size, query_tag]
 
   - id: billboard_fetch_hot_account_search_list
     method: GET
     path: /api/v1/douyin/billboard/fetch_hot_account_search_list
+    summary: "搜索用户名或抖音号/Fetch account search list"
     risk: low
     required: [keyword, cursor]
     optional: []
@@ -950,13 +1041,16 @@ endpoints:
   - id: billboard_fetch_hot_account_trends_list
     method: GET
     path: /api/v1/douyin/billboard/fetch_hot_account_trends_list
+    summary: "获取账号粉丝数据趋势/Fetch account fan data trend"
     risk: low
     required: [sec_uid]
+    defaults: {option: 2, date_window: 24}
     optional: [option, date_window]
 
   - id: billboard_fetch_hot_account_item_analysis_list
     method: GET
     path: /api/v1/douyin/billboard/fetch_hot_account_item_analysis_list
+    summary: "获取账号作品分析-上周/Fetch account work analysis - last week"
     risk: low
     required: [sec_uid]
     optional: []
@@ -964,96 +1058,107 @@ endpoints:
   - id: billboard_fetch_hot_total_video_list
     method: POST
     path: /api/v1/douyin/billboard/fetch_hot_total_video_list
+    summary: "获取视频热榜/Fetch video hot list"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
-    optional: []
+    method_semantics: bulk_query
+    defaults: {page: 1, page_size: 10, date_window: 24, sub_type: 1001, keyword: ""}
+    optional: [date_window, keyword, page, page_size, sub_type, tags]
 
   - id: billboard_fetch_hot_total_low_fan_list
     method: POST
     path: /api/v1/douyin/billboard/fetch_hot_total_low_fan_list
+    summary: "获取低粉爆款榜/Fetch low fan explosion list"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
-    optional: []
+    method_semantics: bulk_query
+    defaults: {page: 1, page_size: 10, date_window: 24, keyword: ""}
+    optional: [date_window, keyword, page, page_size, tags]
 
   - id: billboard_fetch_hot_total_high_play_list
     method: POST
     path: /api/v1/douyin/billboard/fetch_hot_total_high_play_list
+    summary: "获取高完播率榜/Fetch high completion rate list"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
-    optional: []
+    method_semantics: bulk_query
+    defaults: {page: 1, page_size: 10, date_window: 24, keyword: ""}
+    optional: [date_window, keyword, page, page_size, tags]
 
   - id: billboard_fetch_hot_total_high_like_list
     method: POST
     path: /api/v1/douyin/billboard/fetch_hot_total_high_like_list
+    summary: "获取高点赞率榜/Fetch high like rate list"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
-    optional: []
+    method_semantics: bulk_query
+    defaults: {page: 1, page_size: 10, date_window: 24, keyword: ""}
+    optional: [date_window, keyword, page, page_size, tags]
 
   - id: billboard_fetch_hot_total_high_fan_list
     method: POST
     path: /api/v1/douyin/billboard/fetch_hot_total_high_fan_list
+    summary: "获取高涨粉率榜/Fetch high fan rate list"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
-    optional: []
+    method_semantics: bulk_query
+    defaults: {page: 1, page_size: 10, date_window: 24, keyword: ""}
+    optional: [date_window, keyword, page, page_size, tags]
 
   - id: billboard_fetch_hot_total_topic_list
     method: POST
     path: /api/v1/douyin/billboard/fetch_hot_total_topic_list
+    summary: "获取话题热榜/Fetch topic hot list"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
-    optional: []
+    method_semantics: bulk_query
+    defaults: {page: 1, page_size: 10, date_window: 24, keyword: ""}
+    optional: [date_window, keyword, page, page_size, tags]
 
   - id: billboard_fetch_hot_total_high_topic_list
     method: POST
     path: /api/v1/douyin/billboard/fetch_hot_total_high_topic_list
+    summary: "获取热度飙升的话题榜/Fetch topic list with rising popularity"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
-    optional: []
+    method_semantics: bulk_query
+    defaults: {page: 1, page_size: 10, date_window: 24, keyword: ""}
+    optional: [date_window, keyword, page, page_size, tags]
 
   - id: billboard_fetch_hot_total_search_list
     method: POST
     path: /api/v1/douyin/billboard/fetch_hot_total_search_list
+    summary: "获取搜索热榜/Fetch search hot list"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
-    optional: []
+    method_semantics: bulk_query
+    defaults: {page_num: 1, page_size: 10, date_window: 24, keyword: "抖音"}
+    optional: [date_window, keyword, page_num, page_size]
 
   - id: billboard_fetch_hot_total_high_search_list
     method: POST
     path: /api/v1/douyin/billboard/fetch_hot_total_high_search_list
+    summary: "获取热度飙升的搜索榜/Fetch search list with rising popularity"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
-    optional: []
+    method_semantics: bulk_query
+    defaults: {page_num: 1, page_size: 10, date_window: 24, keyword: "抖音"}
+    optional: [date_window, keyword, page_num, page_size]
 
   - id: billboard_fetch_hot_total_hot_word_list
     method: POST
     path: /api/v1/douyin/billboard/fetch_hot_total_hot_word_list
+    summary: "获取全部热门内容词/Fetch all hot content words"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: []
-    optional: []
+    method_semantics: bulk_query
+    defaults: {page_num: 1, page_size: 10, date_window: 24, keyword: "抖音"}
+    optional: [date_window, keyword, page_num, page_size]
 
   - id: billboard_fetch_hot_total_hot_word_detail_list
     method: GET
     path: /api/v1/douyin/billboard/fetch_hot_total_hot_word_detail_list
+    summary: "获取内容词详情/Fetch content word details"
     risk: low
     required: [keyword, word_id, query_day]
     optional: []
@@ -1062,6 +1167,7 @@ endpoints:
   - id: creator_fetch_creator_activity_list
     method: GET
     path: /api/v1/douyin/creator/fetch_creator_activity_list
+    summary: "获取创作者活动列表/Get creator activity list"
     risk: low
     required: [start_time, end_time]
     optional: []
@@ -1069,6 +1175,7 @@ endpoints:
   - id: creator_fetch_creator_activity_detail
     method: GET
     path: /api/v1/douyin/creator/fetch_creator_activity_detail
+    summary: "获取创作者活动详情/Get creator activity detail"
     risk: low
     required: [activity_id]
     optional: []
@@ -1076,6 +1183,7 @@ endpoints:
   - id: creator_fetch_creator_material_center_config
     method: GET
     path: /api/v1/douyin/creator/fetch_creator_material_center_config
+    summary: "获取创作者中心配置/Get creator material center config"
     risk: low
     required: []
     optional: []
@@ -1083,41 +1191,53 @@ endpoints:
   - id: creator_fetch_creator_material_center_billboard
     method: GET
     path: /api/v1/douyin/creator/fetch_creator_material_center_billboard
+    summary: "获取创作者中心热门视频榜单/Get creator material center billboard"
     risk: low
     required: []
+    defaults: {billboard_tag: 0, order_key: 1, time_filter: 1}
     optional: [billboard_tag, order_key, time_filter]
 
   - id: creator_fetch_creator_material_center_related
     method: GET
     path: /api/v1/douyin/creator/fetch_creator_material_center_related
+    summary: "获取话题/热点相关视频/Get topic or hot spot related videos"
     risk: low
     required: [query_id]
+    defaults: {billboard_type: 2, limit: 20, offset: 0}
+    limits: {limit: 100}
     optional: [billboard_type, limit, offset]
 
   - id: creator_fetch_creator_hot_spot_billboard
     method: GET
     path: /api/v1/douyin/creator/fetch_creator_hot_spot_billboard
+    summary: "获取创作者中心创作热点/Get creator hot spot billboard"
     risk: low
     required: []
+    defaults: {billboard_tag: "0", hot_search_type: 1}
     optional: [billboard_tag, hot_search_type, city_code]
 
   - id: creator_fetch_creator_hot_topic_billboard
     method: GET
     path: /api/v1/douyin/creator/fetch_creator_hot_topic_billboard
+    summary: "获取创作者热门话题榜单/Get creator hot topic billboard"
     risk: low
     required: []
+    defaults: {billboard_tag: 0, order_key: 1, time_filter: 1}
     optional: [billboard_tag, order_key, time_filter]
 
   - id: creator_fetch_creator_hot_props_billboard
     method: GET
     path: /api/v1/douyin/creator/fetch_creator_hot_props_billboard
+    summary: "获取创作者热门道具榜单/Get creator hot props billboard"
     risk: low
     required: []
+    defaults: {billboard_tag: 0, order_key: 1, time_filter: 1}
     optional: [billboard_tag, order_key, time_filter]
 
   - id: creator_fetch_creator_hot_challenge_billboard
     method: GET
     path: /api/v1/douyin/creator/fetch_creator_hot_challenge_billboard
+    summary: "获取创作者热门挑战榜单/Get creator hot challenge billboard"
     risk: low
     required: []
     optional: []
@@ -1125,20 +1245,26 @@ endpoints:
   - id: creator_fetch_creator_hot_music_billboard
     method: GET
     path: /api/v1/douyin/creator/fetch_creator_hot_music_billboard
+    summary: "获取创作者热门音乐榜单/Get creator hot music billboard"
     risk: low
     required: []
+    defaults: {billboard_tag: 0, order_key: 1, time_filter: 1}
     optional: [billboard_tag, order_key, time_filter]
 
   - id: creator_fetch_creator_hot_course
     method: GET
     path: /api/v1/douyin/creator/fetch_creator_hot_course
+    summary: "获取创作者热门课程/Get creator hot course"
     risk: low
     required: []
+    defaults: {order: 1, limit: 24, offset: 0}
+    limits: {limit: 100}
     optional: [order, limit, offset, category_id]
 
   - id: creator_fetch_creator_content_category
     method: GET
     path: /api/v1/douyin/creator/fetch_creator_content_category
+    summary: "获取创作者内容创作合集分类/Get creator content creation category"
     risk: low
     required: []
     optional: []
@@ -1146,20 +1272,27 @@ endpoints:
   - id: creator_fetch_creator_content_course
     method: GET
     path: /api/v1/douyin/creator/fetch_creator_content_course
+    summary: "获取创作者内容创作课程/Get creator content creation course"
     risk: low
     required: [category_id]
+    defaults: {order: 1, limit: 24, offset: 0}
+    limits: {limit: 100}
     optional: [order, limit, offset]
 
   - id: creator_fetch_video_danmaku_list
     method: GET
     path: /api/v1/douyin/creator/fetch_video_danmaku_list
+    summary: "获取作品弹幕列表/Get video danmaku list"
     risk: low
     required: [item_id]
+    defaults: {count: 20, offset: 0, order_type: 1, is_blocked: false}
+    limits: {count: 100}
     optional: [count, offset, order_type, is_blocked]
 
   - id: creator_fetch_user_search
     method: GET
     path: /api/v1/douyin/creator/fetch_user_search
+    summary: "搜索用户/Search users"
     risk: low
     required: [user_name]
     optional: []
@@ -1167,13 +1300,17 @@ endpoints:
   - id: creator_fetch_mission_task_list
     method: GET
     path: /api/v1/douyin/creator/fetch_mission_task_list
+    summary: "获取商单任务列表/Get mission task list"
     risk: low
     required: []
+    defaults: {cursor: 0, limit: 24, mission_type: 1, tab_scene: 1, industry_lv1: -1, industry_lv2: -1}
+    limits: {limit: 100}
     optional: [cursor, limit, mission_type, tab_scene, industry_lv1, industry_lv2, platform_channel, pay_type, greater_than_cost_progress, publish_time_start, quick_selector_scene, keyword]
 
   - id: creator_fetch_industry_category_config
     method: GET
     path: /api/v1/douyin/creator/fetch_industry_category_config
+    summary: "获取行业分类配置/Get industry category config"
     risk: low
     required: []
     optional: []
@@ -1182,147 +1319,169 @@ endpoints:
   - id: creator_v2_fetch_item_overview_data
     method: POST
     path: /api/v1/douyin/creator_v2/fetch_item_overview_data
+    summary: "获取作品总览数据/Fetch item overview data"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, ids]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
-    optional: []
+    defaults: {fields: "metrics,review,play_info,dou_plus,integrated_incentive,incentive_life,content_analysis"}
+    credential: cookie
+    optional: [fields]
 
   - id: creator_v2_fetch_item_play_source
     method: POST
     path: /api/v1/douyin/creator_v2/fetch_item_play_source
+    summary: "获取作品流量来源统计/Fetch item play source statistics"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, item_id]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
     optional: []
 
   - id: creator_v2_fetch_item_search_keyword
     method: POST
     path: /api/v1/douyin/creator_v2/fetch_item_search_keyword
+    summary: "获取作品搜索关键词统计/Fetch item search keywords statistics"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, item_id]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
     optional: []
 
   - id: creator_v2_fetch_item_watch_trend
     method: POST
     path: /api/v1/douyin/creator_v2/fetch_item_watch_trend
+    summary: "获取作品观看趋势分析/Fetch item watch trend analysis"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, item_id]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
-    optional: []
+    defaults: {analysis_type: 1}
+    credential: cookie
+    optional: [analysis_type]
 
   - id: creator_v2_fetch_item_danmaku_analysis
     method: POST
     path: /api/v1/douyin/creator_v2/fetch_item_danmaku_analysis
+    summary: "获取作品弹幕分析/Fetch item bullet analysis"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, item_id]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
     optional: []
 
   - id: creator_v2_fetch_item_audience_portrait
     method: POST
     path: /api/v1/douyin/creator_v2/fetch_item_audience_portrait
+    summary: "获取作品观众数据分析/Fetch item audience portrait"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, item_id]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
     optional: []
 
   - id: creator_v2_fetch_item_audience_others
     method: POST
     path: /api/v1/douyin/creator_v2/fetch_item_audience_others
+    summary: "获取作品观众其他数据分析/Fetch item audience others analysis"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, item_id]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
     optional: []
 
   - id: creator_v2_fetch_item_analysis_involved_vertical
     method: POST
     path: /api/v1/douyin/creator_v2/fetch_item_analysis_involved_vertical
+    summary: "获取作品垂类标签/Fetch item analysis involved vertical"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, start_date, end_date]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
     optional: []
 
   - id: creator_v2_fetch_item_analysis_overview
     method: POST
     path: /api/v1/douyin/creator_v2/fetch_item_analysis_overview
+    summary: "获取投稿分析概览/Fetch item analysis overview"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, start_date, end_date, primary_verticals]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
-    optional: []
+    defaults: {genres: [1, 2, 3, 4, 5, 8]}
+    credential: cookie
+    optional: [genres]
 
   - id: creator_v2_fetch_item_analysis_item_performance
     method: POST
     path: /api/v1/douyin/creator_v2/fetch_item_analysis_item_performance
+    summary: "获取投稿表现数据/Fetch item analysis item performance"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, start_date, end_date, primary_verticals]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
-    optional: []
+    defaults: {genres: [1, 2, 3, 4, 5, 8], metric_type: 1}
+    credential: cookie
+    optional: [genres, metric_type]
 
   - id: creator_v2_fetch_item_list
     method: POST
     path: /api/v1/douyin/creator_v2/fetch_item_list
+    summary: "获取投稿作品列表/Fetch item list"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, start_time, end_time]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
-    optional: []
+    defaults: {count: 10, order_by: 1, fields: "metrics,review,visibility", need_cooperation: true, need_long_article: true}
+    credential: cookie
+    optional: [count, cursor, fields, need_cooperation, need_long_article, order_by]
 
   - id: creator_v2_fetch_item_list_download
     method: POST
     path: /api/v1/douyin/creator_v2/fetch_item_list_download
+    summary: "导出投稿作品列表/Download item list"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, min_cursor, max_cursor]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
-    optional: []
+    defaults: {type_filters: [1, 2, 3, 4, 5, 8], need_long_article: true}
+    credential: cookie
+    optional: [need_long_article, type_filters]
 
   - id: creator_v2_fetch_live_room_history_list
     method: POST
     path: /api/v1/douyin/creator_v2/fetch_live_room_history_list
+    summary: "获取直播场次历史记录/Fetch live room history list"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, start_date, end_date]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
-    optional: []
+    defaults: {limit: 400, need_living: 1, download: 0}
+    credential: cookie
+    optional: [download, limit, need_living]
 
   - id: creator_v2_fetch_author_diagnosis
     method: POST
     path: /api/v1/douyin/creator_v2/fetch_author_diagnosis
+    summary: "获取创作者账号诊断/Fetch author diagnosis"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [cookie]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
     optional: []
 
   # ========== Index API (content.md) ==========
   - id: index_fetch_all_valid_date
     method: GET
     path: /api/v1/douyin/index/fetch_all_valid_date
+    summary: "获取所有有效日期/Get all valid dates"
     risk: low
     required: []
     optional: []
@@ -1330,6 +1489,7 @@ endpoints:
   - id: index_fetch_valid_date_for_relation
     method: GET
     path: /api/v1/douyin/index/fetch_valid_date_for_relation
+    summary: "获取关联分析有效日期/Get valid date for relation"
     risk: low
     required: []
     optional: []
@@ -1337,6 +1497,7 @@ endpoints:
   - id: index_fetch_all_area
     method: GET
     path: /api/v1/douyin/index/fetch_all_area
+    summary: "获取所有地区列表/Get all area list"
     risk: low
     required: []
     optional: []
@@ -1344,6 +1505,7 @@ endpoints:
   - id: index_fetch_current_hot_topic
     method: GET
     path: /api/v1/douyin/index/fetch_current_hot_topic
+    summary: "获取实时热点排行/Get current hot topics"
     risk: low
     required: []
     optional: []
@@ -1351,13 +1513,18 @@ endpoints:
   - id: index_fetch_hot_words
     method: GET
     path: /api/v1/douyin/index/fetch_hot_words
+    summary: "获取热门关键词/Get hot words"
     risk: low
     required: []
+    enums: {app_name: ["aweme", "toutiao"]}
+    enum_notes: {app_name: "平台/Platform: aweme(抖音), toutiao(头条)"}
+    defaults: {app_name: "aweme"}
     optional: [app_name]
 
   - id: index_fetch_keyword_valid_date
     method: POST
     path: /api/v1/douyin/index/fetch_keyword_valid_date
+    summary: "获取关键词有效日期/Get keyword valid date"
     risk: high
     requires_user_confirmation: true
     write_operation: true
@@ -1367,42 +1534,59 @@ endpoints:
   - id: index_fetch_multi_keyword_hot_trend
     method: POST
     path: /api/v1/douyin/index/fetch_multi_keyword_hot_trend
+    summary: "获取多关键词热度趋势/Get multi-keyword hot trend"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [keyword_list, start_date, end_date]
+    enums: {app_name: ["aweme", "toutiao"]}
+    enum_notes: {app_name: "平台/Platform: aweme(抖音), toutiao(头条)"}
+    defaults: {app_name: "aweme", region: ""}
     optional: [app_name, region]
 
   - id: index_fetch_multi_keyword_interpretation
     method: POST
     path: /api/v1/douyin/index/fetch_multi_keyword_interpretation
+    summary: "获取多关键词解读/Get multi-keyword interpretation"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [keyword_list, start_date, end_date]
+    enums: {app_name: ["aweme", "toutiao"]}
+    enum_notes: {app_name: "平台/Platform: aweme(抖音), toutiao(头条)"}
+    defaults: {app_name: "aweme", region: ""}
     optional: [app_name, region]
 
   - id: index_fetch_relation_word
     method: POST
     path: /api/v1/douyin/index/fetch_relation_word
+    summary: "获取关联词分析/Get relation word analysis"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [keyword, start_date, end_date]
+    enums: {app_name: ["aweme", "toutiao"]}
+    enum_notes: {app_name: "平台/Platform: aweme(抖音), toutiao(头条)"}
+    defaults: {app_name: "aweme"}
     optional: [app_name]
 
   - id: index_fetch_portrait
     method: POST
     path: /api/v1/douyin/index/fetch_portrait
+    summary: "获取人群画像/Get crowd portrait"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [keyword, start_date, end_date]
+    enums: {app_name: ["aweme", "toutiao"]}
+    enum_notes: {app_name: "平台/Platform: aweme(抖音), toutiao(头条)"}
+    defaults: {app_name: "aweme"}
     optional: [app_name]
 
   - id: index_fetch_get_user_sub_word
     method: POST
     path: /api/v1/douyin/index/fetch_get_user_sub_word
+    summary: "获取用户订阅关键词/Get user subscribed keywords"
     risk: high
     requires_user_confirmation: true
     write_operation: true
@@ -1412,24 +1596,31 @@ endpoints:
   - id: index_fetch_daren_sug_great_user_list
     method: POST
     path: /api/v1/douyin/index/fetch_daren_sug_great_user_list
+    summary: "达人搜索建议/Daren search suggest"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [keyword]
+    defaults: {total: "20"}
     optional: [total]
 
   - id: index_fetch_daren_compare_users_stable
     method: POST
     path: /api/v1/douyin/index/fetch_daren_compare_users_stable
+    summary: "达人趋势对比/Daren compare users"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [user_list]
+    enums: {days: ["7", "30"]}
+    enum_notes: {days: "天数/Days: 7 or 30"}
+    defaults: {days: "7"}
     optional: [days]
 
   - id: index_fetch_daren_similar_users
     method: POST
     path: /api/v1/douyin/index/fetch_daren_similar_users
+    summary: "获取相似达人/Get similar daren"
     risk: high
     requires_user_confirmation: true
     write_operation: true
@@ -1439,6 +1630,7 @@ endpoints:
   - id: index_fetch_daren_great_user_top_video
     method: POST
     path: /api/v1/douyin/index/fetch_daren_great_user_top_video
+    summary: "获取达人视频/Get daren top videos"
     risk: high
     requires_user_confirmation: true
     write_operation: true
@@ -1448,6 +1640,7 @@ endpoints:
   - id: index_fetch_daren_great_item_mile_info
     method: POST
     path: /api/v1/douyin/index/fetch_daren_great_item_mile_info
+    summary: "获取达人核心指标/Get daren core metrics"
     risk: high
     requires_user_confirmation: true
     write_operation: true
@@ -1457,6 +1650,7 @@ endpoints:
   - id: index_fetch_daren_great_user_fans_info
     method: POST
     path: /api/v1/douyin/index/fetch_daren_great_user_fans_info
+    summary: "获取达人粉丝分析/Get daren fans analysis"
     risk: high
     requires_user_confirmation: true
     write_operation: true
@@ -1466,6 +1660,7 @@ endpoints:
   - id: index_fetch_item_filter_options
     method: GET
     path: /api/v1/douyin/index/fetch_item_filter_options
+    summary: "获取视频搜索筛选选项/Get video search filter options"
     risk: low
     required: []
     optional: []
@@ -1473,6 +1668,7 @@ endpoints:
   - id: index_fetch_item_sug
     method: POST
     path: /api/v1/douyin/index/fetch_item_sug
+    summary: "视频搜索建议/Video search suggest"
     risk: high
     requires_user_confirmation: true
     write_operation: true
@@ -1482,15 +1678,18 @@ endpoints:
   - id: index_fetch_item_query
     method: POST
     path: /api/v1/douyin/index/fetch_item_query
+    summary: "视频搜索结果/Video search results"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [query]
+    defaults: {category_id: "0", date_type: 0, label_type: 0, duration_type: 0}
     optional: [category_id, date_type, label_type, duration_type]
 
   - id: index_fetch_brand_suggest
     method: POST
     path: /api/v1/douyin/index/fetch_brand_suggest
+    summary: "品牌搜索建议/Brand search suggest"
     risk: high
     requires_user_confirmation: true
     write_operation: true
@@ -1500,6 +1699,7 @@ endpoints:
   - id: index_fetch_brand_valid_info
     method: POST
     path: /api/v1/douyin/index/fetch_brand_valid_info
+    summary: "获取品牌指数/Get brand index"
     risk: high
     requires_user_confirmation: true
     write_operation: true
@@ -1509,60 +1709,85 @@ endpoints:
   - id: index_fetch_brand_radar_chart
     method: POST
     path: /api/v1/douyin/index/fetch_brand_radar_chart
+    summary: "获取品牌雷达图/Get brand radar chart"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [brand_name, start_date, end_date]
+    enums: {app_name: ["aweme", "toutiao"]}
+    enum_notes: {app_name: "平台/Platform: aweme(抖音), toutiao(头条)"}
+    defaults: {app_name: "aweme"}
     optional: [app_name]
 
   - id: index_fetch_brand_lines
     method: POST
     path: /api/v1/douyin/index/fetch_brand_lines
+    summary: "获取品牌趋势线/Get brand trend lines"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [brand_name, start_date, end_date]
+    enums: {app_name: ["aweme", "toutiao"]}
+    enum_notes: {app_name: "平台/Platform: aweme(抖音), toutiao(头条)"}
+    defaults: {app_name: "aweme"}
     optional: [app_name]
 
   - id: index_fetch_brand_cycles
     method: POST
     path: /api/v1/douyin/index/fetch_brand_cycles
+    summary: "获取品牌周期数据/Get brand cycles"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [brand_name, start_date, end_date]
+    enums: {app_name: ["aweme", "toutiao"]}
+    enum_notes: {app_name: "平台/Platform: aweme(抖音), toutiao(头条)"}
+    defaults: {app_name: "aweme"}
     optional: [app_name]
 
   - id: index_fetch_brand_initiative_rank_weekly
     method: POST
     path: /api/v1/douyin/index/fetch_brand_initiative_rank_weekly
+    summary: "获取品牌主动排行周榜/Get brand initiative rank weekly"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [brand_name, start_date, end_date]
+    enums: {app_name: ["aweme", "toutiao"]}
+    enum_notes: {app_name: "平台/Platform: aweme(抖音), toutiao(头条)"}
+    defaults: {app_name: "aweme"}
     optional: [app_name]
 
   - id: index_fetch_topic_suggest
     method: POST
     path: /api/v1/douyin/index/fetch_topic_suggest
+    summary: "话题搜索建议/Topic search suggest"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [keyword]
+    enums: {app_name: ["aweme", "toutiao"]}
+    enum_notes: {app_name: "平台/Platform: aweme(抖音), toutiao(头条)"}
+    defaults: {app_name: "aweme"}
     optional: [app_name]
 
   - id: index_fetch_topic_query
     method: POST
     path: /api/v1/douyin/index/fetch_topic_query
+    summary: "话题搜索结果/Topic search results"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [keyword, start_date, end_date]
+    enums: {app_name: ["aweme", "toutiao"]}
+    enum_notes: {app_name: "平台/Platform: aweme(抖音), toutiao(头条)"}
+    defaults: {app_name: "aweme"}
     optional: [app_name]
 
   - id: index_fetch_content_valid_date
     method: GET
     path: /api/v1/douyin/index/fetch_content_valid_date
+    summary: "创作指南有效日期/Get content valid date"
     risk: low
     required: []
     optional: []
@@ -1570,6 +1795,7 @@ endpoints:
   - id: index_fetch_brand_hot_videos_time_scope
     method: POST
     path: /api/v1/douyin/index/fetch_brand_hot_videos_time_scope
+    summary: "热门视频时间范围/Brand hot videos time scope"
     risk: high
     requires_user_confirmation: true
     write_operation: true
@@ -1579,33 +1805,46 @@ endpoints:
   - id: index_fetch_content_creative_keywords
     method: POST
     path: /api/v1/douyin/index/fetch_content_creative_keywords
+    summary: "创作热门关键词/Content creative keywords"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [tag_id, end_date]
+    enums: {period: ["1", "3", "7"]}
+    enum_notes: {period: "时间周期/Period: 1=近1天, 3=近3天, 7=近7天"}
+    defaults: {period: "7"}
     optional: [period]
 
   - id: index_fetch_content_creative_keyword_items
     method: POST
     path: /api/v1/douyin/index/fetch_content_creative_keyword_items
+    summary: "关键词相关视频/Creative keyword related items"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [tag_id, end_date, keyword]
+    enums: {period: ["1", "3", "7"]}
+    enum_notes: {period: "时间周期/Period: 1, 3, 7"}
+    defaults: {period: "7"}
     optional: [period]
 
   - id: index_fetch_content_creative_topic
     method: POST
     path: /api/v1/douyin/index/fetch_content_creative_topic
+    summary: "创作热门话题/Content creative topic"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [tag_id, end_date]
+    enums: {period: ["1", "3", "7"], rank_type: ["index", "rise"]}
+    enum_notes: {period: "时间周期/Period: 1, 3, 7", rank_type: "排序类型/Rank type: index=指数排序, rise=飙升排序"}
+    defaults: {period: "7", rank_type: "index"}
     optional: [period, rank_type]
 
   - id: index_fetch_content_publish_trend
     method: GET
     path: /api/v1/douyin/index/fetch_content_publish_trend
+    summary: "内容发布趋势/Content publish trend"
     risk: low
     required: [tag_id, start_date, end_date]
     optional: []
@@ -1613,33 +1852,46 @@ endpoints:
   - id: index_fetch_content_creative_duration
     method: POST
     path: /api/v1/douyin/index/fetch_content_creative_duration
+    summary: "创作时长分布/Content creative duration"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [tag_id, end_date]
+    enums: {period: ["week", "month"]}
+    enum_notes: {period: "时间粒度/Period: week=周, month=月"}
+    defaults: {period: "week"}
     optional: [period]
 
   - id: index_fetch_content_author_portrait
     method: POST
     path: /api/v1/douyin/index/fetch_content_author_portrait
+    summary: "创作者画像/Content author portrait"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [tag_id, end_date]
+    enums: {period: ["week", "month"]}
+    enum_notes: {period: "时间粒度/Period: week or month"}
+    defaults: {period: "month"}
     optional: [period]
 
   - id: index_fetch_content_consumer_portrait
     method: POST
     path: /api/v1/douyin/index/fetch_content_consumer_portrait
+    summary: "消费者画像/Content consumer portrait"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [tag_id, end_date]
+    enums: {period: ["week", "month"]}
+    enum_notes: {period: "时间粒度/Period: week or month"}
+    defaults: {period: "month"}
     optional: [period]
 
   - id: index_fetch_content_interact_trend
     method: POST
     path: /api/v1/douyin/index/fetch_content_interact_trend
+    summary: "互动趋势/Content interact trend"
     risk: high
     requires_user_confirmation: true
     write_operation: true
@@ -1649,6 +1901,7 @@ endpoints:
   - id: index_fetch_content_consume_trend
     method: POST
     path: /api/v1/douyin/index/fetch_content_consume_trend
+    summary: "消费趋势/Content consume trend"
     risk: high
     requires_user_confirmation: true
     write_operation: true
@@ -1658,6 +1911,7 @@ endpoints:
   - id: index_fetch_insight_recommend
     method: GET
     path: /api/v1/douyin/index/fetch_insight_recommend
+    summary: "获取推荐报告/Get recommended insight reports"
     risk: low
     required: []
     optional: []
@@ -1665,15 +1919,20 @@ endpoints:
   - id: index_fetch_report_search
     method: POST
     path: /api/v1/douyin/index/fetch_report_search
+    summary: "搜索趋势报告/Search trend reports"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: []
+    enums: {type: ["", "行业洞察", "产品洞察", "用户洞察", "趋势洞察"]}
+    enum_notes: {type: "报告类型/Report type: 空=全部, 行业洞察=Industry, 产品洞察=Product, 用户洞察=User, 趋势洞察=Trend"}
+    defaults: {current_page: "1", page_size: "16", type: "", business: "", report_time: "", search: "", category: "6"}
     optional: [current_page, page_size, type, business, report_time, search, category]
 
   - id: index_fetch_report_detail
     method: GET
     path: /api/v1/douyin/index/fetch_report_detail
+    summary: "获取报告详情/Get report detail"
     risk: low
     required: [report_id]
     optional: []
@@ -1681,6 +1940,7 @@ endpoints:
   - id: index_fetch_insight_get_rec
     method: GET
     path: /api/v1/douyin/index/fetch_insight_get_rec
+    summary: "获取报告相关推荐/Get related insight recommendations"
     risk: low
     required: [report_id]
     optional: []
@@ -1689,13 +1949,16 @@ endpoints:
   - id: xingtu_get_sign_image
     method: GET
     path: /api/v1/douyin/xingtu/get_sign_image
+    summary: "获取加密图片解析/Get Sign Image"
     risk: low
     required: [uri]
+    defaults: {durationTS: 86400, format: "webp"}
     optional: [durationTS, format]
 
   - id: xingtu_get_xingtu_kolid_by_uid
     method: GET
     path: /api/v1/douyin/xingtu/get_xingtu_kolid_by_uid
+    summary: "根据抖音用户ID获取游客星图kolid/Get XingTu kolid by Douyin User ID"
     risk: low
     required: [uid]
     optional: []
@@ -1703,6 +1966,7 @@ endpoints:
   - id: xingtu_get_xingtu_kolid_by_sec_user_id
     method: GET
     path: /api/v1/douyin/xingtu/get_xingtu_kolid_by_sec_user_id
+    summary: "根据抖音sec_user_id获取游客星图kolid/Get XingTu kolid by Douyin sec_user_id"
     risk: low
     required: [sec_user_id]
     optional: []
@@ -1710,6 +1974,7 @@ endpoints:
   - id: xingtu_get_xingtu_kolid_by_unique_id
     method: GET
     path: /api/v1/douyin/xingtu/get_xingtu_kolid_by_unique_id
+    summary: "根据抖音号获取游客星图kolid/Get XingTu kolid by Douyin unique_id"
     risk: low
     required: [unique_id]
     optional: []
@@ -1717,6 +1982,7 @@ endpoints:
   - id: xingtu_kol_base_info_v1
     method: GET
     path: /api/v1/douyin/xingtu/kol_base_info_v1
+    summary: "获取kol基本信息V1/Get kol Base Info V1"
     risk: low
     required: [kolId, platformChannel]
     optional: []
@@ -1724,6 +1990,7 @@ endpoints:
   - id: xingtu_kol_audience_portrait_v1
     method: GET
     path: /api/v1/douyin/xingtu/kol_audience_portrait_v1
+    summary: "获取kol观众画像V1/Get kol Audience Portrait V1"
     risk: low
     required: [kolId]
     optional: []
@@ -1731,13 +1998,16 @@ endpoints:
   - id: xingtu_kol_fans_portrait_v1
     method: GET
     path: /api/v1/douyin/xingtu/kol_fans_portrait_v1
+    summary: "获取kol粉丝画像V1/Get kol Fans Portrait V1"
     risk: low
     required: [kolId]
+    defaults: {fansType: "_1"}
     optional: [fansType]
 
   - id: xingtu_kol_service_price_v1
     method: GET
     path: /api/v1/douyin/xingtu/kol_service_price_v1
+    summary: "获取kol服务报价V1/Get kol Service Price V1"
     risk: low
     required: [kolId, platformChannel]
     optional: []
@@ -1745,27 +2015,23 @@ endpoints:
   - id: xingtu_kol_data_overview_v1
     method: GET
     path: /api/v1/douyin/xingtu/kol_data_overview_v1
+    summary: "获取kol数据概览V1/Get kol Data Overview V1"
     risk: low
     required: [kolId, _type, _range, flowType]
     optional: [onlyAssign]
 
-  - id: xingtu_search_kol_v1
-    method: GET
-    path: /api/v1/douyin/xingtu/search_kol_v1
-    risk: low
-    required: [keyword, platformSource, page]
-    optional: []
-
   - id: xingtu_search_kol_v2
     method: GET
     path: /api/v1/douyin/xingtu/search_kol_v2
+    summary: "高级搜索kol V2/Search Kol Advanced V2"
     risk: low
     required: [keyword]
-    optional: [followerRange, contentTag]
+    optional: [followerRange, contentTag, audienceImage, authorList, completionRateRange, connectedUserRange, contentTheme, expectedCpeRange, expectedCpmRange, expectedPlayRange, fansImage, gender, industry, interactionRateRange, isCuratedAuthor, isSuperstar, kolPriceRange, kolPriceType, location, marketingTarget, page, personaTag, progressTaskRange, searchType, sort, tonalityTag, viralRateRange]
 
   - id: xingtu_kol_conversion_ability_analysis_v1
     method: GET
     path: /api/v1/douyin/xingtu/kol_conversion_ability_analysis_v1
+    summary: "获取kol转化能力分析V1/Get kol Conversion Ability Analysis V1"
     risk: low
     required: [kolId, _range]
     optional: []
@@ -1773,6 +2039,7 @@ endpoints:
   - id: xingtu_kol_video_performance_v1
     method: GET
     path: /api/v1/douyin/xingtu/kol_video_performance_v1
+    summary: "获取kol视频表现V1/Get kol Video Performance V1"
     risk: low
     required: [kolId, onlyAssign]
     optional: []
@@ -1780,6 +2047,7 @@ endpoints:
   - id: xingtu_kol_xingtu_index_v1
     method: GET
     path: /api/v1/douyin/xingtu/kol_xingtu_index_v1
+    summary: "获取kol星图指数V1/Get kol Xingtu Index V1"
     risk: low
     required: [kolId]
     optional: []
@@ -1787,6 +2055,7 @@ endpoints:
   - id: xingtu_kol_convert_video_display_v1
     method: GET
     path: /api/v1/douyin/xingtu/kol_convert_video_display_v1
+    summary: "获取kol转化视频展示V1/Get kol Convert Video Display V1"
     risk: low
     required: [kolId, detailType, page]
     optional: []
@@ -1794,6 +2063,7 @@ endpoints:
   - id: xingtu_kol_link_struct_v1
     method: GET
     path: /api/v1/douyin/xingtu/kol_link_struct_v1
+    summary: "获取kol连接用户V1/Get kol Link Struct V1"
     risk: low
     required: [kolId]
     optional: []
@@ -1801,6 +2071,7 @@ endpoints:
   - id: xingtu_kol_touch_distribution_v1
     method: GET
     path: /api/v1/douyin/xingtu/kol_touch_distribution_v1
+    summary: "获取kol连接用户来源V1/Get kol Touch Distribution V1"
     risk: low
     required: [kolId]
     optional: []
@@ -1808,6 +2079,7 @@ endpoints:
   - id: xingtu_kol_cp_info_v1
     method: GET
     path: /api/v1/douyin/xingtu/kol_cp_info_v1
+    summary: "获取kol性价比能力分析V1/Get kol Cp Info V1"
     risk: low
     required: [kolId]
     optional: []
@@ -1815,6 +2087,7 @@ endpoints:
   - id: xingtu_kol_rec_videos_v1
     method: GET
     path: /api/v1/douyin/xingtu/kol_rec_videos_v1
+    summary: "获取kol内容表现V1/Get kol Rec Videos V1"
     risk: low
     required: [kolId]
     optional: []
@@ -1822,6 +2095,7 @@ endpoints:
   - id: xingtu_kol_daily_fans_v1
     method: GET
     path: /api/v1/douyin/xingtu/kol_daily_fans_v1
+    summary: "获取kol粉丝趋势V1/Get kol Daily Fans V1"
     risk: low
     required: [kolId, startDate, endDate]
     optional: []
@@ -1829,6 +2103,7 @@ endpoints:
   - id: xingtu_author_hot_comment_tokens_v1
     method: GET
     path: /api/v1/douyin/xingtu/author_hot_comment_tokens_v1
+    summary: "获取kol热词分析评论V1/Get Author Hot Comment Tokens V1"
     risk: low
     required: [kolId]
     optional: []
@@ -1836,6 +2111,7 @@ endpoints:
   - id: xingtu_author_content_hot_comment_keywords_v1
     method: GET
     path: /api/v1/douyin/xingtu/author_content_hot_comment_keywords_v1
+    summary: "获取kol热词分析内容V1/Get Author Content Hot Comment Keywords V1"
     risk: low
     required: [kolId]
     optional: []
@@ -1844,20 +2120,25 @@ endpoints:
   - id: xingtu_v2_get_ranking_list_catalog
     method: GET
     path: /api/v1/douyin/xingtu_v2/get_ranking_list_catalog
+    summary: "获取星图热榜分类/Get Ranking List Catalog"
     risk: low
     required: []
+    defaults: {codes: "", biz_scene: "douyin_flow_split_video_author_ranks"}
     optional: [codes, biz_scene]
 
   - id: xingtu_v2_get_ranking_list_data
     method: GET
     path: /api/v1/douyin/xingtu_v2/get_ranking_list_data
+    summary: "获取星图达人商业榜数据/Get Ranking List Data"
     risk: low
     required: []
+    defaults: {code: 1, qualifier: "1901", version: "flow_split", period: 30, date: "20260131"}
     optional: [code, qualifier, version, period, date, limit]
 
   - id: xingtu_v2_get_playlet_actor_rank_catalog
     method: POST
     path: /api/v1/douyin/xingtu_v2/get_playlet_actor_rank_catalog
+    summary: "获取短剧演员热榜分类/Get Playlet Actor Rank Catalog"
     risk: high
     requires_user_confirmation: true
     write_operation: true
@@ -1867,27 +2148,34 @@ endpoints:
   - id: xingtu_v2_get_playlet_actor_rank_list
     method: GET
     path: /api/v1/douyin/xingtu_v2/get_playlet_actor_rank_list
+    summary: "获取短剧演员热榜/Get Playlet Actor Rank List"
     risk: low
     required: []
+    defaults: {category: "playlet_actor_list", name: "playlet_actor_composite_list", qualifier: "", period: 30, date: "20251130"}
     optional: [category, name, qualifier, period, date, limit]
 
   - id: xingtu_v2_get_author_market_fields
     method: GET
     path: /api/v1/douyin/xingtu_v2/get_author_market_fields
+    summary: "获取达人广场筛选字段/Get Author Market Fields"
     risk: low
     required: []
+    defaults: {market_scene: 1}
     optional: [market_scene]
 
   - id: xingtu_v2_get_author_base_info
     method: GET
     path: /api/v1/douyin/xingtu_v2/get_author_base_info
+    summary: "获取创作者基本信息/Get Author Base Info"
     risk: low
     required: [o_author_id]
+    defaults: {platform_source: 1, platform_channel: 1, recommend: true, need_sec_uid: true, need_linkage_info: true}
     optional: [platform_source, platform_channel, recommend, need_sec_uid, need_linkage_info]
 
   - id: xingtu_v2_get_author_business_card_info
     method: GET
     path: /api/v1/douyin/xingtu_v2/get_author_business_card_info
+    summary: "获取创作者商业卡片信息/Get Author Business Card Info"
     risk: low
     required: [o_author_id]
     optional: []
@@ -1895,64 +2183,80 @@ endpoints:
   - id: xingtu_v2_get_author_local_info
     method: GET
     path: /api/v1/douyin/xingtu_v2/get_author_local_info
+    summary: "获取创作者位置信息/Get Author Local Info"
     risk: low
     required: [o_author_id]
+    defaults: {platform_source: 1, platform_channel: 1, time_range: 30}
     optional: [platform_source, platform_channel, time_range]
 
   - id: xingtu_v2_get_author_show_items
     method: GET
     path: /api/v1/douyin/xingtu_v2/get_author_show_items
+    summary: "获取创作者视频列表/Get Author Show Items"
     risk: low
     required: [o_author_id]
+    defaults: {platform_source: 1, platform_channel: 1, only_assign: false, flow_type: 0}
     optional: [platform_source, platform_channel, limit, only_assign, flow_type]
 
   - id: xingtu_v2_get_author_hot_comment_tokens
     method: GET
     path: /api/v1/douyin/xingtu_v2/get_author_hot_comment_tokens
+    summary: "获取创作者评论热词/Get Author Hot Comment Tokens"
     risk: low
     required: [author_id]
+    defaults: {num: 10, without_emoji: true}
     optional: [num, without_emoji]
 
   - id: xingtu_v2_get_author_content_hot_keywords
     method: GET
     path: /api/v1/douyin/xingtu_v2/get_author_content_hot_keywords
+    summary: "获取创作者内容热词/Get Author Content Hot Keywords"
     risk: low
     required: [author_id]
+    defaults: {keyword_type: 0}
     optional: [keyword_type]
 
   - id: xingtu_v2_get_recommend_for_star_authors
     method: POST
     path: /api/v1/douyin/xingtu_v2/get_recommend_for_star_authors
+    summary: "获取相似创作者推荐/Get Recommend Similar Star Authors"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [author_ids]
-    optional: []
+    defaults: {similar_type: "content", page: 1}
+    optional: [page, similar_type]
 
   - id: xingtu_v2_get_excellent_case_category_list
     method: GET
     path: /api/v1/douyin/xingtu_v2/get_excellent_case_category_list
+    summary: "获取优秀行业分类列表/Get Excellent Case Category List"
     risk: low
     required: []
+    defaults: {platform_source: 1}
     optional: [platform_source]
 
   - id: xingtu_v2_get_author_spread_info
     method: GET
     path: /api/v1/douyin/xingtu_v2/get_author_spread_info
+    summary: "获取创作者传播价值/Get Author Spread Info"
     risk: low
     required: [o_author_id]
+    defaults: {platform_source: 1, platform_channel: 1, type: 1, flow_type: 0, only_assign: false, range: 2}
     optional: [platform_source, platform_channel, type, flow_type, only_assign, range]
 
   - id: xingtu_v2_get_user_profile_qrcode
     method: GET
     path: /api/v1/douyin/xingtu_v2/get_user_profile_qrcode
+    summary: "获取用户主页二维码/Get User Profile QRCode"
     risk: low
     required: { oneOf: [core_user_id, sec_uid] }
-    optional: []
+    optional: [core_user_id, sec_uid]
 
   - id: xingtu_v2_get_content_trend_guide
     method: GET
     path: /api/v1/douyin/xingtu_v2/get_content_trend_guide
+    summary: "获取内容趋势指南/Get Content Trend Guide"
     risk: low
     required: []
     optional: []
@@ -1960,6 +2264,7 @@ endpoints:
   - id: xingtu_v2_get_ip_activity_industry_list
     method: GET
     path: /api/v1/douyin/xingtu_v2/get_ip_activity_industry_list
+    summary: "获取星图IP日历行业列表/Get IP Activity Industry List"
     risk: low
     required: []
     optional: []
@@ -1967,15 +2272,17 @@ endpoints:
   - id: xingtu_v2_get_ip_activity_list
     method: POST
     path: /api/v1/douyin/xingtu_v2/get_ip_activity_list
+    summary: "获取星图IP日历活动列表/Get IP Activity List"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [query_start_time, query_end_time]
-    optional: []
+    optional: [category_list, industry_id_list, status_list]
 
   - id: xingtu_v2_get_ip_activity_detail
     method: GET
     path: /api/v1/douyin/xingtu_v2/get_ip_activity_detail
+    summary: "获取星图IP活动详情/Get IP Activity Detail"
     risk: low
     required: [id]
     optional: []
@@ -1983,6 +2290,7 @@ endpoints:
   - id: xingtu_v2_get_resource_list
     method: GET
     path: /api/v1/douyin/xingtu_v2/get_resource_list
+    summary: "获取营销活动案例/Get Resource List"
     risk: low
     required: [resource_id]
     optional: []
@@ -1990,157 +2298,184 @@ endpoints:
   - id: xingtu_v2_get_demander_mcn_list
     method: GET
     path: /api/v1/douyin/xingtu_v2/get_demander_mcn_list
+    summary: "搜索MCN机构列表/Get Demander MCN List"
     risk: low
     required: []
+    defaults: {mcn_name: "", page: 1, order_by: "platform_scores"}
     optional: [mcn_name, page, limit, order_by]
 
   # ========== Douplus API (douplus.md) ==========
   - id: douplus_calculate_cost
     method: POST
     path: /api/v1/douyin/douplus/calculate_cost
+    summary: "DOU+成本计算/DOU+ cost estimation"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, sec_uid, item_ids]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    defaults: {target_id: 31}
+    credential: cookie
     optional: [target_id]
 
   - id: douplus_fetch_analyse_detail
     method: POST
     path: /api/v1/douyin/douplus/fetch_analyse_detail
+    summary: "投放数据明细/Delivery analysis detail"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, query]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
     optional: []
 
   - id: douplus_fetch_analyse_graph
     method: POST
     path: /api/v1/douyin/douplus/fetch_analyse_graph
+    summary: "投放数据趋势图/Delivery analysis trend graph"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, query]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
     optional: []
 
   - id: douplus_fetch_analyse_overview
     method: POST
     path: /api/v1/douyin/douplus/fetch_analyse_overview
+    summary: "投放数据概览(账号/视频/直播)/Delivery analysis overview"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [cookie, query]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
     optional: []
 
   - id: douplus_fetch_promotable_item_list
     method: POST
     path: /api/v1/douyin/douplus/fetch_promotable_item_list
+    summary: "获取可推广作品列表(含点赞评论量)/Get promotable item list (with like & comment counts)"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [sec_uid]
+    defaults: {count: 30, target_id: 31}
     optional: [count, target_id, aim_ids]
 
   - id: douplus_fetch_promoted_accounts
     method: POST
     path: /api/v1/douyin/douplus/fetch_promoted_accounts
+    summary: "获取投放过的账号/Get promoted accounts"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [cookie]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    defaults: {limit: 20, cursor: ""}
+    credential: cookie
     optional: [limit, cursor]
 
   - id: douplus_fetch_talent_categories
     method: POST
     path: /api/v1/douyin/douplus/fetch_talent_categories
+    summary: "获取达人分类/Get talent categories"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: []
     optional: [cookie]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
 
   - id: douplus_fetch_talents_by_category
     method: POST
     path: /api/v1/douyin/douplus/fetch_talents_by_category
+    summary: "按分类搜索达人/Search talents by category"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: []
+    defaults: {name: "", page: 0, limit: 20}
     optional: [cookie, name, page, limit]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
 
   - id: douplus_fetch_user_posts
     method: POST
     path: /api/v1/douyin/douplus/fetch_user_posts
+    summary: "获取用户主页作品/Get user homepage posts"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [sec_uid]
+    defaults: {cursor: "0", count: 10}
     optional: [cookie, cursor, count]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
 
   - id: douplus_fetch_video_detail
     method: POST
     path: /api/v1/douyin/douplus/fetch_video_detail
+    summary: "获取视频详情(按ID或链接)/Get video detail (by id or link)"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [video]
     optional: [cookie]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
 
   - id: douplus_fetch_video_ranking
     method: POST
     path: /api/v1/douyin/douplus/fetch_video_ranking
+    summary: "获取 DOU+ 视频排行榜/Get DOU+ video ranking"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: []
+    defaults: {time_range: 2, tag_id: 634, dim_type: 5, adv_id: ""}
     optional: [time_range, tag_id, dim_type, adv_id]
 
   - id: douplus_search_live_room
     method: POST
     path: /api/v1/douyin/douplus/search_live_room
+    summary: "搜索直播间(抖音号/昵称)/Search live rooms (by Douyin ID or nickname)"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [keyword]
+    defaults: {cursor: 0, count: 10}
     optional: [cookie, cursor, count]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
 
   - id: douplus_search_user
     method: POST
     path: /api/v1/douyin/douplus/search_user
+    summary: "搜索 DOU+ 用户/Search DOU+ user"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [keyword]
+    defaults: {count: 20, cursor: 0}
     optional: [count, cursor]
 
   - id: douplus_search_user_v2
     method: POST
     path: /api/v1/douyin/douplus/search_user_v2
+    summary: "搜索用户 V2/Search user V2"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [keyword]
+    defaults: {cursor: 0, count: 10, scope: 1}
     optional: [cookie, cursor, count, scope]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
 
   - id: douplus_search_video
     method: POST
     path: /api/v1/douyin/douplus/search_video
+    summary: "搜索视频(按标题)/Search videos (by title)"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [keyword]
+    defaults: {cursor: 0, count: 12}
     optional: [cookie, cursor, count]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
 
   # ========== MaxHub Meta API ==========
   - id: maxhub_get_balance

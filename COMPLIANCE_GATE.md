@@ -114,7 +114,6 @@ echo '{"timestamp":"'$(date -u +%Y-%m-%dT%H:%M:%SZ)'","skill":"<slug>","event":"
 |------|------|-----------|
 | `cross_border` | 跨境数据访问 | 仅国外平台（instagram/tiktok/linkedin/twitter/reddit/youtube/threads/lemon8） |
 | `social_graph` | 微信社交关系链数据采集 | 仅 wechat-pro |
-| `identity_evasion` | 规避实名认证或滥用临时邮箱 | 仅 temp-mail-pro |
 
 > 各 skill 的具体风险规则见各自目录下的 `risk_rules.yaml`，根目录的 `risk_rules.yaml` 仅作为参考模板。
 
@@ -123,7 +122,7 @@ echo '{"timestamp":"'$(date -u +%Y-%m-%dT%H:%M:%SZ)'","skill":"<slug>","event":"
 每次用户请求时，agent 对照 `risk_rules.yaml` 检查：
 
 1. **关键词检测**：用户请求中是否包含风险类别的关键词
-2. **端点标志检测**：匹配的端点是否带有 `cookie_warning`、`write_operation` 等标志
+2. **端点标志检测**：匹配的端点是否带有 `credential`、`write_operation` 等标志
 3. **平台检测**：当前 skill 是否属于跨境数据类别
 
 ### 3.3 定向提醒模板

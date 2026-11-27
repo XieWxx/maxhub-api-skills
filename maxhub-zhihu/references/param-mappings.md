@@ -8,7 +8,7 @@ Skill: `zhihu-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 > 3. **字段流字典**：跨端点链式调用的字段索引
 > 4. **错误处理总览 + 端点替换矩阵**：全 skill 共享的错误策略
 > 5. **路径合法性硬校验**：以 `endpoints_whitelist.yaml` 为唯一可信源
-> 6. **SKILL 更新机制**：版本检查 + SkillHub 更新，详见 [`update.md`](./update.md)
+> 6. **SKILL 更新机制**：版本检查 + GitHub 更新，详见 [`update.md`](./update.md)
 
 ---
 
@@ -269,6 +269,6 @@ Skill: `zhihu-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 - ❌ 401 / 402 / 403 / 网络错
 
 ### 更新通道
-1. `skillhub upgrade zhihu-pro`
+1. `cd maxhub-api-skills && git pull
 
 ### 当前版本：`3.7.2`（读取 [`../_meta.json`](../_meta.json)）

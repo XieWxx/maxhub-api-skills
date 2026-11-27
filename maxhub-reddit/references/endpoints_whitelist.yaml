@@ -21,7 +21,7 @@
 # ║    237–244    Pre-call verification protocol            (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
 skill: reddit-pro
-version: "4.0.0"
+version: "2.0.0"
 base_url: https://www.aconfig.cn
 
 endpoints:
@@ -29,204 +29,287 @@ endpoints:
   - id: fetch_home_feed
     method: GET
     path: /api/v1/reddit/app/fetch_home_feed
+    summary: "获取Reddit APP首页推荐内容/Fetch Reddit APP Home Feed"
     risk: low
     required: []
-    optional: [sort, filter_posts, after, need_format]
+    enums: {sort: ["BEST", "HOT", "NEW", "TOP", "CONTROVERSIAL", "RISING"]}
+    enum_notes: {sort: "排序方式/Sort method: HOT, NEW, TOP, BEST, CONTROVERSIAL"}
+    defaults: {language: "en-US", sort: "BEST", filter_posts: [], after: "", need_format: false}
+    optional: [sort, filter_posts, after, need_format, language]
 
   - id: fetch_popular_feed
     method: GET
     path: /api/v1/reddit/app/fetch_popular_feed
+    summary: "获取Reddit APP流行推荐内容/Fetch Reddit APP Popular Feed"
     risk: low
     required: []
-    optional: [sort, time, filter_posts, after, need_format]
+    enums: {sort: ["BEST", "HOT", "NEW", "TOP", "CONTROVERSIAL", "RISING"], time: ["ALL", "HOUR", "DAY", "WEEK", "MONTH", "YEAR"]}
+    enum_notes: {sort: "排序方式/Sort method: BEST, HOT, NEW, TOP, CONTROVERSIAL, RISING", time: "时间范围/Time range: ALL, HOUR, DAY, WEEK, MONTH, YEAR"}
+    defaults: {language: "en-US", sort: "BEST", time: "ALL", filter_posts: [], after: "", need_format: false}
+    optional: [sort, time, filter_posts, after, need_format, language]
 
   - id: fetch_games_feed
     method: GET
     path: /api/v1/reddit/app/fetch_games_feed
+    summary: "获取Reddit APP游戏推荐内容/Fetch Reddit APP Games Feed"
     risk: low
     required: []
-    optional: [sort, time, after, need_format]
+    enums: {sort: ["BEST", "HOT", "NEW", "TOP", "CONTROVERSIAL", "RISING"], time: ["ALL", "HOUR", "DAY", "WEEK", "MONTH", "YEAR"]}
+    enum_notes: {sort: "排序方式/Sort method: NEW, HOT, TOP, RISING", time: "时间范围/Time range: ALL, HOUR, DAY, WEEK, MONTH, YEAR"}
+    defaults: {language: "en-US", sort: "NEW", time: "ALL", after: "", need_format: false}
+    optional: [sort, time, after, need_format, language]
 
   - id: fetch_news_feed
     method: GET
     path: /api/v1/reddit/app/fetch_news_feed
+    summary: "获取Reddit APP资讯推荐内容/Fetch Reddit APP News Feed"
     risk: low
     required: []
-    optional: [subtopic_ids, after, need_format]
+    defaults: {language: "en-US", subtopic_ids: ["all"], after: "", need_format: false}
+    optional: [subtopic_ids, after, need_format, language]
 
   - id: fetch_explore_feed
     method: GET
     path: /api/v1/reddit/app/fetch_explore_feed
+    summary: "获取Reddit APP发现页(社区分类+推荐社区)/Fetch Reddit APP Explore Feed"
     risk: low
     required: []
-    optional: [sort, time, need_format]
+    enums: {sort: ["BEST", "HOT", "NEW", "TOP", "CONTROVERSIAL", "RISING"], time: ["ALL", "HOUR", "DAY", "WEEK", "MONTH", "YEAR"]}
+    enum_notes: {sort: "排序方式/Sort method: BEST, HOT, NEW, TOP, CONTROVERSIAL", time: "时间范围/Time range: ALL, HOUR, DAY, WEEK, MONTH, YEAR"}
+    defaults: {language: "en-US", sort: "BEST", time: "ALL", need_format: false}
+    optional: [sort, time, need_format, language]
 
   - id: fetch_topic_feed
     method: GET
     path: /api/v1/reddit/app/fetch_topic_feed
+    summary: "按分类获取Reddit APP feed/Fetch Reddit APP Topic Feed"
     risk: low
     required: [topic_id]
-    optional: [scheme_name, sort, time, need_format]
+    enums: {sort: ["BEST", "HOT", "NEW", "TOP", "CONTROVERSIAL", "RISING"], time: ["ALL", "HOUR", "DAY", "WEEK", "MONTH", "YEAR"]}
+    enum_notes: {sort: "排序方式/Sort method: BEST, HOT, NEW, TOP, CONTROVERSIAL", time: "时间范围/Time range: ALL, HOUR, DAY, WEEK, MONTH, YEAR"}
+    defaults: {language: "en-US", scheme_name: "communities_tab_taxonomy_topics_default", sort: "BEST", time: "ALL", need_format: false}
+    optional: [scheme_name, sort, time, need_format, language]
 
   # ========== Posts / 帖子 (content.md) ==========
   - id: fetch_post_details
     method: GET
     path: /api/v1/reddit/app/fetch_post_details
+    summary: "获取单个Reddit帖子详情/Fetch Single Reddit Post Details"
     risk: low
     required: [post_id]
-    optional: [include_comment_id, comment_id, need_format]
+    defaults: {language: "en-US", include_comment_id: false, comment_id: "", need_format: false}
+    optional: [include_comment_id, comment_id, need_format, language]
 
   - id: fetch_post_details_batch
     method: GET
     path: /api/v1/reddit/app/fetch_post_details_batch
+    summary: "批量获取Reddit帖子详情(最多5条)/Fetch Reddit Post Details in Batch (Max 5)"
     risk: low
     required: [post_ids]
-    optional: [include_comment_id, comment_id, need_format]
+    defaults: {language: "en-US", include_comment_id: false, comment_id: "", need_format: false}
+    optional: [include_comment_id, comment_id, need_format, language]
 
   - id: fetch_post_details_batch_large
     method: GET
     path: /api/v1/reddit/app/fetch_post_details_batch_large
+    summary: "大批量获取Reddit帖子详情(最多30条)/Fetch Reddit Post Details in Large Batch (Max 30)"
     risk: low
     required: [post_ids]
-    optional: [include_comment_id, comment_id, need_format]
+    defaults: {language: "en-US", include_comment_id: false, comment_id: "", need_format: false}
+    optional: [include_comment_id, comment_id, need_format, language]
 
   # ========== Comments / 评论 (content.md) ==========
   - id: fetch_post_comments
     method: GET
     path: /api/v1/reddit/app/fetch_post_comments
+    summary: "获取Reddit APP帖子评论/Fetch Reddit APP Post Comments"
     risk: low
     required: [post_id]
-    optional: [sort_type, after, need_format]
+    enums: {sort_type: ["CONFIDENCE", "NEW", "TOP", "HOT", "CONTROVERSIAL", "OLD", "RANDOM"]}
+    enum_notes: {sort_type: "排序方式/Sort method: CONFIDENCE, NEW, TOP, HOT, CONTROVERSIAL, OLD, RANDOM"}
+    defaults: {language: "en-US", sort_type: "CONFIDENCE", after: "", need_format: false}
+    optional: [sort_type, after, need_format, language]
 
   - id: fetch_comment_replies
     method: GET
     path: /api/v1/reddit/app/fetch_comment_replies
+    summary: "获取Reddit APP评论回复（二级评论）/Fetch Reddit APP Comment Replies (Sub-comments)"
     risk: low
     required: [post_id, cursor]
-    optional: [sort_type, need_format]
+    enums: {sort_type: ["CONFIDENCE", "NEW", "TOP", "HOT", "CONTROVERSIAL", "OLD", "RANDOM"]}
+    enum_notes: {sort_type: "排序方式/Sort method: CONFIDENCE, NEW, TOP, HOT, CONTROVERSIAL, OLD, RANDOM"}
+    defaults: {language: "en-US", sort_type: "CONFIDENCE", need_format: false}
+    optional: [sort_type, need_format, language]
 
   # ========== Reddit Answers / 精简数据 (content.md) ==========
   - id: fetch_generated_posts
     method: GET
     path: /api/v1/reddit/app/fetch_generated_posts
+    summary: "批量获取Reddit Answers卡片精简帖子信息/Fetch Reddit Answers Generated Posts"
     risk: low
     required: [post_ids]
-    optional: [need_format]
+    defaults: {language: "en-US", need_format: false}
+    optional: [need_format, language]
 
   - id: fetch_generated_comments
     method: GET
     path: /api/v1/reddit/app/fetch_generated_comments
+    summary: "批量获取Reddit Answers卡片精简评论信息/Fetch Reddit Answers Generated Comments"
     risk: low
     required: [comment_ids]
-    optional: [need_format]
+    defaults: {language: "en-US", need_format: false}
+    optional: [need_format, language]
 
   # ========== Search / 搜索 (search.md) ==========
   - id: fetch_search_typeahead
     method: GET
     path: /api/v1/reddit/app/fetch_search_typeahead
+    summary: "获取Reddit APP搜索自动补全建议/Fetch Reddit APP Search Typeahead Suggestions"
     risk: low
     required: [query]
-    optional: [safe_search, allow_nsfw, need_format]
+    enums: {safe_search: ["unset", "strict"], allow_nsfw: ["0", "1"]}
+    enum_notes: {safe_search: "安全搜索设置/Safe search setting: unset, strict", allow_nsfw: "是否允许NSFW内容/Allow NSFW content: 0 or 1"}
+    defaults: {language: "en-US", safe_search: "unset", allow_nsfw: "0", need_format: false}
+    optional: [safe_search, allow_nsfw, need_format, language]
 
   - id: fetch_dynamic_search
     method: GET
     path: /api/v1/reddit/app/fetch_dynamic_search
+    summary: "获取Reddit APP动态搜索结果/Fetch Reddit APP Dynamic Search Results"
     risk: low
     required: [query]
-    optional: [search_type, sort, time_range, safe_search, allow_nsfw, after, need_format]
+    enums: {search_type: ["post", "community", "comment", "media", "people"], safe_search: ["unset", "strict"], allow_nsfw: ["0", "1"]}
+    enum_notes: {search_type: "搜索类型/Search type: post(帖子), community(社区), comment(评论), media(媒体), people(用户)", safe_search: "安全搜索设置/Safe search setting: unset, strict", allow_nsfw: "是否允许NSFW内容/Allow NSFW content: 0, 1"}
+    defaults: {language: "en-US", search_type: "post", safe_search: "unset", allow_nsfw: "0", after: "", need_format: false}
+    optional: [search_type, sort, time_range, safe_search, allow_nsfw, after, need_format, language]
 
   - id: fetch_community_highlights
     method: GET
     path: /api/v1/reddit/app/fetch_community_highlights
+    summary: "获取Reddit APP社区亮点/Fetch Reddit APP Community Highlights"
     risk: low
     required: [subreddit_id]
-    optional: [need_format]
+    defaults: {language: "en-US", need_format: false}
+    optional: [need_format, language]
 
   - id: fetch_trending_searches
     method: GET
     path: /api/v1/reddit/app/fetch_trending_searches
+    summary: "获取Reddit APP今日热门搜索/Fetch Reddit APP Trending Searches"
     risk: low
     required: []
-    optional: [need_format]
+    defaults: {language: "en-US", need_format: false}
+    optional: [need_format, language]
 
   # ========== Subreddit / 版块 (subreddit.md) ==========
   - id: fetch_subreddit_style
     method: GET
     path: /api/v1/reddit/app/fetch_subreddit_style
+    summary: "获取Reddit APP版块规则样式信息/Fetch Reddit APP Subreddit Rules and Style Info"
     risk: low
     required: []
-    optional: [subreddit_name, need_format]
+    defaults: {language: "en-US", subreddit_name: "pics", need_format: false}
+    optional: [subreddit_name, need_format, language]
 
   - id: fetch_subreddit_post_channels
     method: GET
     path: /api/v1/reddit/app/fetch_subreddit_post_channels
+    summary: "获取Reddit APP版块帖子频道信息/Fetch Reddit APP Subreddit Post Channels"
     risk: low
     required: []
-    optional: [subreddit_name, sort, range, need_format]
+    enums: {sort: ["BEST", "HOT", "NEW", "TOP", "CONTROVERSIAL", "RISING"], range: ["ALL", "HOUR", "DAY", "WEEK", "MONTH", "YEAR"]}
+    enum_notes: {sort: "排序方式/Sort method: HOT, NEW, TOP, CONTROVERSIAL, RISING", range: "时间范围/Time range: HOUR, DAY, WEEK, MONTH, YEAR, ALL"}
+    defaults: {language: "en-US", subreddit_name: "pics", sort: "HOT", range: "DAY", need_format: false}
+    optional: [subreddit_name, sort, range, need_format, language]
 
   - id: fetch_subreddit_info
     method: GET
     path: /api/v1/reddit/app/fetch_subreddit_info
+    summary: "获取Reddit APP版块信息/Fetch Reddit APP Subreddit Info"
     risk: low
     required: []
-    optional: [subreddit_name, need_format]
+    defaults: {language: "en-US", subreddit_name: "pics", need_format: false}
+    optional: [subreddit_name, need_format, language]
 
   - id: fetch_subreddit_settings
     method: GET
     path: /api/v1/reddit/app/fetch_subreddit_settings
+    summary: "获取Reddit APP版块设置/Fetch Reddit APP Subreddit Settings"
     risk: low
     required: [subreddit_id]
-    optional: [need_format]
+    defaults: {language: "en-US", need_format: false}
+    optional: [need_format, language]
 
   - id: fetch_subreddit_feed
     method: GET
     path: /api/v1/reddit/app/fetch_subreddit_feed
+    summary: "获取Reddit APP版块Feed内容/Fetch Reddit APP Subreddit Feed"
     risk: low
     required: [subreddit_name]
-    optional: [sort, filter_posts, after, need_format]
+    enums: {sort: ["BEST", "HOT", "NEW", "TOP", "CONTROVERSIAL", "RISING"]}
+    enum_notes: {sort: "排序方式/Sort method: BEST, HOT, NEW, TOP, CONTROVERSIAL, RISING"}
+    defaults: {language: "en-US", sort: "BEST", filter_posts: [], after: "", need_format: false}
+    optional: [sort, filter_posts, after, need_format, language]
 
   - id: check_subreddit_muted
     method: GET
     path: /api/v1/reddit/app/check_subreddit_muted
+    summary: "检查版块是否静音/Check if Subreddit is Muted"
     risk: low
     required: [subreddit_id]
-    optional: [need_format]
+    defaults: {language: "en-US", need_format: false}
+    optional: [need_format, language]
 
   # ========== User / 用户 (user.md) ==========
   - id: fetch_user_profile
     method: GET
     path: /api/v1/reddit/app/fetch_user_profile
+    summary: "获取Reddit APP用户资料信息/Fetch Reddit APP User Profile"
     risk: low
     required: [username]
-    optional: [need_format]
+    defaults: {language: "en-US", need_format: false}
+    optional: [need_format, language]
 
   - id: fetch_user_active_subreddits
     method: GET
     path: /api/v1/reddit/app/fetch_user_active_subreddits
+    summary: "获取用户活跃的社区列表/Fetch User's Active Subreddits"
     risk: low
     required: [username]
-    optional: [need_format]
+    defaults: {language: "en-US", need_format: false}
+    optional: [need_format, language]
 
   - id: fetch_user_comments
     method: GET
     path: /api/v1/reddit/app/fetch_user_comments
+    summary: "获取用户评论列表/Fetch User Comments"
     risk: low
     required: [username]
-    optional: [sort, page_size, after, need_format]
+    enums: {sort: ["NEW", "TOP", "HOT", "CONTROVERSIAL"]}
+    enum_notes: {sort: "排序方式/Sort method: NEW, TOP, HOT, CONTROVERSIAL"}
+    defaults: {language: "en-US", sort: "NEW", page_size: 25, after: "", need_format: false}
+    limits: {page_size: 100}
+    optional: [sort, page_size, after, need_format, language]
 
   - id: fetch_user_posts
     method: GET
     path: /api/v1/reddit/app/fetch_user_posts
+    summary: "获取用户发布的帖子列表/Fetch User Posts"
     risk: low
     required: [username]
-    optional: [sort, after, need_format]
+    enums: {sort: ["NEW", "TOP", "HOT", "CONTROVERSIAL"]}
+    enum_notes: {sort: "排序方式/Sort method: NEW, TOP, HOT, CONTROVERSIAL"}
+    defaults: {language: "en-US", sort: "NEW", after: "", need_format: false}
+    optional: [sort, after, need_format, language]
 
   - id: fetch_user_trophies
     method: GET
     path: /api/v1/reddit/app/fetch_user_trophies
+    summary: "获取用户公开奖杯/Fetch User Public Trophies"
     risk: low
     required: [username]
-    optional: [need_format]
+    defaults: {language: "en-US", need_format: false}
+    optional: [need_format, language]
 
   # ========== MaxHub Meta API ==========
   - id: maxhub_get_balance

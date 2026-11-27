@@ -124,7 +124,7 @@ echo '{"timestamp":"'$(date -u +%Y-%m-%dT%H:%M:%SZ)'","skill":"reddit-pro","even
 每次用户请求时，agent 对照 `risk_rules.yaml` 检查：
 
 1. **关键词检测**：用户请求中是否包含风险类别的关键词
-2. **端点标志检测**：匹配的端点是否带有 `cookie_warning`、`write_operation` 等标志
+2. **端点标志检测**：匹配的端点是否带有 `credential`、`write_operation` 等标志
 3. **跨境数据检测**：本 skill 涉及境外平台，自动触发 `cross_border` 类别
 
 ### 3.3 定向提醒模板

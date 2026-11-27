@@ -8,7 +8,7 @@ Skill: `pipixia-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 > 3. **字段流字典**：跨端点链式调用的字段索引
 > 4. **错误处理总览 + 端点替换矩阵**：全 skill 共享的错误策略
 > 5. **路径合法性硬校验**：以 `endpoints_whitelist.yaml` 为唯一可信源
-> 6. **SKILL 更新机制**：版本检查 + SkillHub 更新，详见 [`update.md`](./update.md)
+> 6. **SKILL 更新机制**：版本检查 + GitHub 更新，详见 [`update.md`](./update.md)
 
 ---
 
@@ -292,7 +292,7 @@ Skill: `pipixia-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 ---
 
-## 6. SKILL 更新机制（版本检查 + SkillHub 更新）
+## 6. SKILL 更新机制（版本检查 + GitHub 更新）
 
 > 完整流程见 [`update.md`](./update.md)。本节给出关键索引：
 
@@ -308,8 +308,8 @@ Skill: `pipixia-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 - ❌ §3.1(A) 自检**失败**——这是 Agent 臆造路径，不是 SKILL 过时
 
 ### 更新通道（按优先级）
-1. **国内首选 ⭐⭐⭐**：`skillhub upgrade pipixia-pro`（腾讯云 CDN 加速 + 安全审计）
-   - Web 入口：https://skillhub.cn/skills/pipixia-pro
+1. **国内首选 ⭐⭐⭐**：`cd maxhub-api-skills && git pull CDN 加速 + 安全审计）
+   - Web 入口：https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-pipixia
 
 ### 当前版本
 - 读取 [`../_meta.json`](../_meta.json) 中的 `version` 字段（当前：`3.7.2`）

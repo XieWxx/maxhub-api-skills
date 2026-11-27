@@ -3,7 +3,7 @@
 快手数据查询 Skill，通过 MaxHub API 接入快手平台 App 端与 Web 端双链路。覆盖短视频详情、批量查询、链接解析、用户资料、投稿与收藏、视频评论与子回复、综合搜索、热榜矩阵、直播信息与回放等全部能力，共 **39 个端点**。专注服务快手内容创作者、直播带货分析师、KOL 投放运营、短剧追踪团队与本地生活商家。
 
 - 官网：[https://www.aconfig.cn](https://www.aconfig.cn)
-- SkillHub 商店：[https://skillhub.cn/user/user_2a9d366c](https://skillhub.cn/user/user_2a9d366c)
+- GitHub 仓库（https://github.com/XieWxx/maxhub-api-skills）：[https://github.com/XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)
 
 ## 功能
 
@@ -40,11 +40,20 @@
 - 视频/用户/图集/直播/音乐/Tag 垂直搜索
 - 按时间/时长/性别过滤
 
-## 安装
+## 安装（由 Agent 执行）
+
+对 Agent 说「安装 maxhub-kuaishou skill」，Agent 会从 GitHub 拉取并安装到技能目录，无需手动操作。
+
+<details><summary>手动安装（备用）</summary>
 
 ```bash
-npx skillhub install kuaishou-pro
+git clone https://github.com/XieWxx/maxhub-api-skills.git
+# 本 skill 位于仓库的 maxhub-kuaishou/ 目录
 ```
+
+更新：`cd maxhub-api-skills && git pull`
+
+</details>
 
 ## 配置
 

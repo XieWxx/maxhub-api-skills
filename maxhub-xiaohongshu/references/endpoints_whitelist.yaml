@@ -25,7 +25,7 @@
 # ║    365–372    Pre-call verification protocol            (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
 skill: xiaohongshu-pro
-version: "4.0.0"
+version: "2.0.0"
 base_url: https://www.aconfig.cn
 
 endpoints:
@@ -33,64 +33,45 @@ endpoints:
   - id: get_image_note_detail
     method: GET
     path: /api/v1/xiaohongshu/app_v2/get_image_note_detail
+    summary: "获取图文笔记详情/Get image note detail"
     risk: low
     required: { oneOf: [note_id, share_text] }
-    optional: []
+    defaults: {note_id: "", share_text: ""}
+    optional: [note_id, share_text]
 
   - id: get_video_note_detail
     method: GET
     path: /api/v1/xiaohongshu/app_v2/get_video_note_detail
+    summary: "获取视频笔记详情/Get video note detail"
     risk: low
     required: { oneOf: [note_id, share_text] }
-    optional: []
+    defaults: {note_id: "", share_text: ""}
+    optional: [note_id, share_text]
 
   - id: get_note_comments
     method: GET
     path: /api/v1/xiaohongshu/app_v2/get_note_comments
+    summary: "获取笔记评论列表/Get note comments"
     risk: low
     required: { oneOf: [note_id, share_text] }
-    optional: [cursor, index, pageArea, sort_strategy]
+    defaults: {note_id: "", share_text: "", cursor: "", index: 0, pageArea: "UNFOLDED", sort_strategy: "latest_v2"}
+    optional: [cursor, index, pageArea, sort_strategy, note_id, share_text]
 
   - id: get_note_sub_comments
     method: GET
     path: /api/v1/xiaohongshu/app_v2/get_note_sub_comments
+    summary: "获取笔记二级评论列表/Get note sub comments"
     risk: low
     required: [comment_id]
+    defaults: {note_id: "", share_text: "", cursor: "", index: 1}
     optional: [note_id, share_text, cursor, index]
 
   # ========== Notes (note.md) — Web V2 ==========
-  - id: fetch_feed_notes
-    method: GET
-    path: /api/v1/xiaohongshu/web_v2/fetch_feed_notes
-    risk: low
-    required: [note_id]
-    optional: [share_text]
-
-  - id: fetch_feed_notes_v2
-    method: GET
-    path: /api/v1/xiaohongshu/web_v2/fetch_feed_notes_v2
-    risk: low
-    required: [note_id]
-    optional: [share_text]
-
-  - id: fetch_note_comments_web_v2
-    method: GET
-    path: /api/v1/xiaohongshu/web_v2/fetch_note_comments
-    risk: low
-    required: [note_id]
-    optional: [cursor]
-
-  - id: fetch_sub_comments_web_v2
-    method: GET
-    path: /api/v1/xiaohongshu/web_v2/fetch_sub_comments
-    risk: low
-    required: [note_id, comment_id]
-    optional: [cursor]
-
   # ========== Notes (note.md) — Web V3 ==========
   - id: fetch_note_detail
     method: GET
     path: /api/v1/xiaohongshu/web_v3/fetch_note_detail
+    summary: "获取笔记详情/Fetch note detail"
     risk: low
     required: [note_id, xsec_token]
     optional: []
@@ -99,43 +80,36 @@ endpoints:
   - id: get_user_info
     method: GET
     path: /api/v1/xiaohongshu/app_v2/get_user_info
+    summary: "获取用户信息/Get user info"
     risk: low
     required: { oneOf: [user_id, share_text] }
-    optional: []
+    defaults: {user_id: "", share_text: ""}
+    optional: [share_text, user_id]
 
   - id: get_user_posted_notes
     method: GET
     path: /api/v1/xiaohongshu/app_v2/get_user_posted_notes
+    summary: "获取用户笔记列表/Get user posted notes"
     risk: low
     required: { oneOf: [user_id, share_text] }
-    optional: [cursor]
+    defaults: {user_id: "", share_text: "", cursor: ""}
+    optional: [cursor, share_text, user_id]
 
   - id: get_user_faved_notes
     method: GET
     path: /api/v1/xiaohongshu/app_v2/get_user_faved_notes
+    summary: "获取用户收藏笔记列表/Get user faved notes"
     risk: low
     required: { oneOf: [user_id, share_text] }
-    optional: [cursor]
+    defaults: {user_id: "", share_text: "", cursor: ""}
+    optional: [cursor, share_text, user_id]
 
   # ========== Users (user.md) — Web V2 ==========
-  - id: fetch_home_notes_app
-    method: GET
-    path: /api/v1/xiaohongshu/web_v2/fetch_home_notes_app
-    risk: low
-    required: [user_id]
-    optional: [cursor]
-
-  - id: fetch_user_info_app
-    method: GET
-    path: /api/v1/xiaohongshu/web_v2/fetch_user_info_app
-    risk: low
-    required: [user_id]
-    optional: []
-
   # ========== Users (user.md) — Web V3 ==========
   - id: fetch_user_info
     method: GET
     path: /api/v1/xiaohongshu/web_v3/fetch_user_info
+    summary: "获取用户信息/Fetch user info"
     risk: low
     required: [user_id]
     optional: []
@@ -144,64 +118,73 @@ endpoints:
   - id: search_notes
     method: GET
     path: /api/v1/xiaohongshu/app_v2/search_notes
+    summary: "搜索笔记/Search notes"
     risk: low
     required: [keyword]
+    defaults: {page: 1, sort_type: "general", note_type: "不限", time_filter: "不限", search_id: "", search_session_id: "", source: "explore_feed", ai_mode: 0}
     optional: [page, sort_type, note_type, time_filter, search_id, search_session_id, source, ai_mode]
 
   - id: search_users
     method: GET
     path: /api/v1/xiaohongshu/app_v2/search_users
+    summary: "搜索用户/Search users"
     risk: low
     required: [keyword]
+    defaults: {page: 1, search_id: "", source: "explore_feed"}
     optional: [page, search_id, source]
 
   - id: search_images
     method: GET
     path: /api/v1/xiaohongshu/app_v2/search_images
+    summary: "搜索图片/Search images"
     risk: low
     required: [keyword]
+    defaults: {page: 1, search_id: "", search_session_id: "", word_request_id: "", source: "explore_feed"}
     optional: [page, search_id, search_session_id, word_request_id, source]
 
   - id: search_products
     method: GET
     path: /api/v1/xiaohongshu/app_v2/search_products
+    summary: "搜索商品/Search products"
     risk: low
     required: [keyword]
+    defaults: {page: 1, search_id: "", source: "explore_feed"}
     optional: [page, search_id, source]
 
   - id: search_groups
     method: GET
     path: /api/v1/xiaohongshu/app_v2/search_groups
+    summary: "搜索群聊/Search groups"
     risk: low
     required: [keyword]
+    defaults: {page_no: 0, search_id: "", source: "unifiedSearchGroup", is_recommend: 0}
     optional: [page_no, search_id, source, is_recommend]
 
   # ========== Search (search.md) — Web V2 ==========
-  - id: fetch_hot_list
-    method: GET
-    path: /api/v1/xiaohongshu/web_v2/fetch_hot_list
-    risk: low
-    required: []
-    optional: []
-
   # ========== Search (search.md) — Web V3 ==========
   - id: fetch_search_suggest
     method: GET
     path: /api/v1/xiaohongshu/web_v3/fetch_search_suggest
+    summary: "获取搜索联想词/Fetch search suggestions"
     risk: low
     required: []
+    defaults: {keyword: ""}
     optional: [keyword]
 
   - id: fetch_homefeed
     method: GET
     path: /api/v1/xiaohongshu/web_v3/fetch_homefeed
+    summary: "获取首页推荐/Fetch homepage feed"
     risk: low
     required: []
+    defaults: {num: 20, cursor_score: "", category: "homefeed_recommend", need_filter_image: false}
+    limits: {num: 40}
     optional: [num, cursor_score, category, need_filter_image]
 
   - id: fetch_homefeed_categories
     method: GET
     path: /api/v1/xiaohongshu/web_v3/fetch_homefeed_categories
+    summary: "获取首页分类列表/Fetch homepage categories"
     risk: low
     required: []
     optional: []
@@ -210,81 +193,106 @@ endpoints:
   - id: get_product_detail
     method: GET
     path: /api/v1/xiaohongshu/app_v2/get_product_detail
+    summary: "获取商品详情/Get product detail"
     risk: low
     required: [sku_id]
+    defaults: {source: "mall_search", pre_page: "mall_search"}
     optional: [source, pre_page]
 
   - id: get_product_review_overview
     method: GET
     path: /api/v1/xiaohongshu/app_v2/get_product_review_overview
+    summary: "获取商品评论总览/Get product review overview"
     risk: low
     required: [sku_id]
+    defaults: {tab: 2}
     optional: [tab]
 
   - id: get_product_reviews
     method: GET
     path: /api/v1/xiaohongshu/app_v2/get_product_reviews
+    summary: "获取商品评论列表/Get product reviews"
     risk: low
     required: [sku_id]
+    defaults: {page: 0, sort_strategy_type: 0, share_pics_only: 0, from_page: "score_page"}
     optional: [page, sort_strategy_type, share_pics_only, from_page]
 
   - id: get_product_recommendations
     method: GET
     path: /api/v1/xiaohongshu/app_v2/get_product_recommendations
+    summary: "获取商品推荐列表/Get product recommendations"
     risk: low
     required: [sku_id]
+    defaults: {cursor_score: "", region: "US"}
     optional: [cursor_score, region]
 
   - id: get_topic_info
     method: GET
     path: /api/v1/xiaohongshu/app_v2/get_topic_info
+    summary: "获取话题详情/Get topic info"
     risk: low
     required: [page_id]
+    defaults: {source: "normal", note_id: ""}
     optional: [source, note_id]
 
   - id: get_topic_feed
     method: GET
     path: /api/v1/xiaohongshu/app_v2/get_topic_feed
+    summary: "获取话题笔记列表/Get topic feed"
     risk: low
     required: [page_id]
+    defaults: {sort: "trend", cursor_score: "", last_note_id: "", last_note_ct: "", session_id: "", first_load_time: "", source: "normal"}
     optional: [sort, cursor_score, last_note_id, last_note_ct, session_id, first_load_time, source]
 
   - id: get_creator_inspiration_feed
     method: GET
     path: /api/v1/xiaohongshu/app_v2/get_creator_inspiration_feed
+    summary: "获取创作者推荐灵感列表/Get creator inspiration feed"
     risk: low
     required: []
+    defaults: {cursor: "", tab: 0, source: "creator_center"}
     optional: [cursor, tab, source]
 
   - id: get_creator_hot_inspiration_feed
     method: GET
     path: /api/v1/xiaohongshu/app_v2/get_creator_hot_inspiration_feed
+    summary: "获取创作者热点灵感列表/Get creator hot inspiration feed"
     risk: low
     required: []
+    defaults: {cursor: ""}
     optional: [cursor]
 
   # ========== PGY API (pgy.md) — 蒲公英创作者数据分析 ==========
   - id: pgy_get_blogger_core_data
     method: POST
     path: /api/v1/xiaohongshu/pgy/get_blogger_core_data
+    summary: "获取蒲公英博主核心数据/Get PGY blogger core data trend"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [user_id]
-    optional: [note_type, date_type, advertise_switch]
+    enums: {business: [0, 1], note_type: [1, 2, 3], date_type: [1, 2], advertise_switch: [0, 1]}
+    enum_notes: {business: "笔记口径 0=日常笔记(默认) 1=合作笔记/Note scope", note_type: "笔记类型 3=图文+视频(默认) 1=图文 2=视频/Note type", date_type: "时间范围 1=近30日(默认) 2=近90日/Date range", advertise_switch: "流量类型 1=全部(含合作) 0=仅自然流量/Traffic type"}
+    defaults: {business: 0, note_type: 3, date_type: 1, advertise_switch: 1}
+    optional: [note_type, date_type, advertise_switch, business]
 
   - id: pgy_get_blogger_data_summary
     method: POST
     path: /api/v1/xiaohongshu/pgy/get_blogger_data_summary
+    summary: "获取蒲公英博主数据概览/Get PGY blogger data summary"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [user_id]
-    optional: []
+    enums: {business: [0, 1]}
+    enum_notes: {business: "笔记口径 0=日常笔记(默认) 1=合作笔记/Note scope"}
+    defaults: {business: 0}
+    optional: [business]
 
   - id: pgy_get_blogger_detail
     method: POST
     path: /api/v1/xiaohongshu/pgy/get_blogger_detail
+    summary: "获取蒲公英博主详情/Get PGY blogger detail"
     risk: high
     requires_user_confirmation: true
     write_operation: true
@@ -294,15 +302,20 @@ endpoints:
   - id: pgy_get_blogger_fans_history
     method: POST
     path: /api/v1/xiaohongshu/pgy/get_blogger_fans_history
+    summary: "获取蒲公英博主粉丝增长历史/Get PGY blogger fans growth history"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [user_id]
-    optional: [date_type]
+    enums: {increase_type: [1, 2], date_type: [1, 2]}
+    enum_notes: {increase_type: "曲线口径 1=粉丝总量(默认，累计) 2=粉丝增量(每日新增)/Curve: 1=total, 2=daily increment", date_type: "时间范围 1=近30日(默认) 2=近60日/Date range: 1=last 30d, 2=last 60d"}
+    defaults: {increase_type: 1, date_type: 1}
+    optional: [date_type, increase_type]
 
   - id: pgy_get_blogger_fans_profile
     method: POST
     path: /api/v1/xiaohongshu/pgy/get_blogger_fans_profile
+    summary: "获取蒲公英博主粉丝画像/Get PGY blogger fans profile"
     risk: high
     requires_user_confirmation: true
     write_operation: true
@@ -312,6 +325,7 @@ endpoints:
   - id: pgy_get_blogger_fans_summary
     method: POST
     path: /api/v1/xiaohongshu/pgy/get_blogger_fans_summary
+    summary: "获取蒲公英博主粉丝概览/Get PGY blogger fans summary"
     risk: high
     requires_user_confirmation: true
     write_operation: true
@@ -321,33 +335,48 @@ endpoints:
   - id: pgy_get_blogger_list
     method: POST
     path: /api/v1/xiaohongshu/pgy/get_blogger_list
+    summary: "蒲公英笔记博主广场（找博主/选号）/PGY note blogger square"
     risk: high
     requires_user_confirmation: true
     write_operation: true
-    required: [brand_user_id]
-    optional: [page_num, page_size, fans_number_lower, fans_number_upper]
+    required: []
+    enums: {search_type: [0, 1], column: ["comprehensiverank", "fansCount", "price", "clickNum", "mEngagementNum", "accumCommonImpMedinNum30d", "accumPicCommonImpMedinNum30d", "accumVideoCommonImpMedinNum30d", "pictureClickMidNum", "videoClickMidNum", "pictureInterMidNum", "videoInterMidNum", "thousandLikePercent30", "pictureThousandLikePercent30", "videoThousandLikePercent30", "hundredLikePercent30", "pictureHundredLikePercent30", "videoHundredLikePercent30", "videoFinishRate", "accumCoopImpMedinNum30d", "readMidCoop30", "interMidCoop30", "mCpuvNum30d", "picturePrice", "videoPrice", "pictureReadCost", "videoReadCost", "inviteReply48hNumRatio", "fans30GrowthRate", "fansActiveIn28dLv", "fansEngageNum30dLv", "kliveCnt30d", "avgLiveViewerNum", "avgAgmv90d"], sort: ["desc", "asc"]}
+    enum_notes: {search_type: "1=按笔记关键词找博主(默认) 0=按昵称搜/Search mode", column: "排序字段，共 34 个，见接口说明的排序字段表/Sort column, 34 options, see endpoint docs", sort: "排序方向 desc/asc"}
+    defaults: {page_num: 1, page_size: 20, keyword: "", search_type: 1, column: "comprehensiverank", sort: "desc"}
+    limits: {page_num: 250.0, page_size: 20.0}
+    optional: [page_num, page_size, fans_number_lower, fans_number_upper, brand_user_id, blogger, column, coop, fans, flags, goal, keyword, live, note, search_type, similar_user_id, similar_word, sort]
 
   - id: pgy_get_blogger_notes
     method: POST
     path: /api/v1/xiaohongshu/pgy/get_blogger_notes
+    summary: "获取蒲公英博主笔记案例/Get PGY blogger note cases"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [user_id]
-    optional: [page_number, page_size, note_type, order_type, advertise_switch]
+    enums: {note_type: [1, 2, 3, 4], order_type: [1, 2, 3], advertise_switch: [0, 1], is_third_platform: [0, 1]}
+    enum_notes: {note_type: "笔记类型 4=全部类型(默认) 3=合作笔记 1=图文 2=视频/Note type", order_type: "排序 1=最新发布(默认) 2=阅读最多 3=互动最多/Sort", advertise_switch: "流量类型 1=全部(含商业合作) 0=仅自然流量/Traffic type", is_third_platform: "1=只看跨域合作笔记 0=不限(默认)/Cross-platform notes only"}
+    defaults: {page_number: 1, page_size: 8, note_type: 4, order_type: 1, advertise_switch: 1, feature_tag: "", content_tag: "", is_third_platform: 0}
+    limits: {page_number: 1000.0, page_size: 8.0}
+    optional: [page_number, page_size, note_type, order_type, advertise_switch, content_tag, feature_tag, is_third_platform]
 
   - id: pgy_get_blogger_notes_rate
     method: POST
     path: /api/v1/xiaohongshu/pgy/get_blogger_notes_rate
+    summary: "获取蒲公英博主数据表现/Get PGY blogger performance metrics"
     risk: high
     requires_user_confirmation: true
     write_operation: true
     required: [user_id]
-    optional: [note_type, date_type, advertise_switch]
+    enums: {business: [0, 1], note_type: [1, 2, 3], date_type: [1, 2], advertise_switch: [0, 1]}
+    enum_notes: {business: "笔记口径 0=日常笔记(默认) 1=合作笔记/Note scope: 0=organic, 1=sponsored", note_type: "笔记类型 3=图文+视频(默认) 1=图文 2=视频/Note type", date_type: "时间范围 1=近30日(默认) 2=近90日/Date range: 1=last 30d, 2=last 90d", advertise_switch: "流量类型 1=全部(含合作) 0=仅自然流量/Traffic type"}
+    defaults: {business: 0, note_type: 3, date_type: 1, advertise_switch: 1}
+    optional: [note_type, date_type, advertise_switch, business]
 
   - id: pgy_get_note_detail
     method: POST
     path: /api/v1/xiaohongshu/pgy/get_note_detail
+    summary: "获取蒲公英笔记详情/Get PGY note detail"
     risk: high
     requires_user_confirmation: true
     write_operation: true
@@ -355,13 +384,6 @@ endpoints:
     optional: []
 
   # ========== Web V3 Hot List API (search.md) ==========
-  - id: web_v3_fetch_hot_list
-    method: GET
-    path: /api/v1/xiaohongshu/web_v3/fetch_hot_list
-    risk: low
-    required: []
-    optional: []
-
   # ========== MaxHub Meta API ==========
   - id: maxhub_get_balance
     method: GET

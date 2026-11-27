@@ -2,7 +2,7 @@
 # Agent 在调用 API 前必须逐字符核对本文件，不在清单中的路径禁止调用。
 
 skill: toutiao-pro
-version: "4.0.0"
+version: "2.0.0"
 base_url: https://www.aconfig.cn
 
 endpoints:
@@ -10,6 +10,7 @@ endpoints:
   - id: app_get_article_info
     method: GET
     path: /api/v1/toutiao/app/get_article_info
+    summary: "获取指定文章的信息/Get information of specified article"
     risk: low
     required: [group_id]
     optional: []
@@ -17,6 +18,7 @@ endpoints:
   - id: app_get_video_info
     method: GET
     path: /api/v1/toutiao/app/get_video_info
+    summary: "获取指定视频的信息/Get information of specified video"
     risk: low
     required: [group_id]
     optional: []
@@ -24,6 +26,7 @@ endpoints:
   - id: app_get_comments
     method: GET
     path: /api/v1/toutiao/app/get_comments
+    summary: "获取指定作品的评论/Get comments of specified post"
     risk: low
     required: [group_id, offset]
     optional: []
@@ -32,6 +35,7 @@ endpoints:
   - id: app_get_user_info
     method: GET
     path: /api/v1/toutiao/app/get_user_info
+    summary: "获取指定用户的信息/Get information of specified user"
     risk: low
     required: [user_id]
     optional: []
@@ -39,6 +43,7 @@ endpoints:
   - id: app_get_user_id
     method: GET
     path: /api/v1/toutiao/app/get_user_id
+    summary: "从头条用户主页获取用户user_id/Get user_id from user profile"
     risk: low
     required: [user_profile_url]
     optional: []
@@ -47,6 +52,7 @@ endpoints:
   - id: web_get_article_info
     method: GET
     path: /api/v1/toutiao/web/get_article_info
+    summary: "获取指定文章的信息/Get information of specified article"
     risk: low
     required: [aweme_id]
     optional: []
@@ -54,6 +60,7 @@ endpoints:
   - id: web_get_video_info
     method: GET
     path: /api/v1/toutiao/web/get_video_info
+    summary: "获取指定视频的信息/Get information of specified video"
     risk: low
     required: [aweme_id]
     optional: []

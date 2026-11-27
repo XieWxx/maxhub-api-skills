@@ -8,7 +8,7 @@ Skill: `youtube-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 > 3. **字段流字典**：跨端点链式调用的字段索引
 > 4. **错误处理总览 + 端点替换矩阵**：全 skill 共享的错误策略
 > 5. **路径合法性硬校验**：以 `endpoints_whitelist.yaml` 为唯一可信源
-> 6. **SKILL 更新机制**：版本检查 + SkillHub 更新，详见 [`update.md`](./update.md)
+> 6. **SKILL 更新机制**：版本检查 + GitHub 更新，详见 [`update.md`](./update.md)
 
 ---
 
@@ -88,18 +88,13 @@ Skill: `youtube-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 | ID | 一句话用途 | Reference File | Method | Risk |
 |----|----------|---------------|--------|------|
-| web_get_video_info | 获取视频元数据及下载信息（Web V1） | video.md | GET | low |
-| web_get_video_info_v2 | 获取视频元数据 V2（Web V1） | video.md | GET | low |
-| web_get_video_subtitles | 获取视频字幕（需先取 subtitle_url） | video.md | GET | low |
 | web_get_relate_video | 获取推荐视频 | video.md | GET | low |
-| web_get_trending_videos | 获取趋势视频 | video.md | GET | low |
 | web_v2_get_video_info | 获取视频详情（Web V2，原始数据） | video.md | GET | low |
 | web_v2_get_video_info_v2 | 获取视频详情 V2（Web V2，结构化数据） | video.md | GET | low |
 | web_v2_get_video_streams | 获取视频流信息（URL 为 null，需两步法） | video.md | GET | low |
 | web_v2_get_video_streams_v2 | 获取视频流信息 V2（URL 已解密，一步到位） | video.md | GET | low |
 | web_v2_get_signed_stream_url | 获取已签名的视频流 URL（需 itag） | video.md | GET | low |
 | web_v2_get_video_captions | 获取视频字幕（Web V2） | video.md | GET | low |
-| web_v2_get_video_captions_v2 | 获取视频字幕 V2（Web V2 备用） | video.md | GET | low |
 | web_v2_get_related_videos | 获取视频相似内容（Web V2） | video.md | GET | low |
 
 ### Channel 端点 (channel.md)
@@ -110,7 +105,6 @@ Skill: `youtube-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | web_get_channel_id_v2 | 用频道 URL 获取频道 ID（支持多种格式） | channel.md | GET | low |
 | web_get_channel_url | 用频道 ID 获取频道 URL | channel.md | GET | low |
 | web_get_channel_info | 获取频道信息 | channel.md | GET | low |
-| web_get_channel_videos_v2 | 获取频道视频列表（支持排序/类型筛选） | channel.md | GET | low |
 | web_get_channel_short_videos | 获取频道短视频 | channel.md | GET | low |
 | web_v2_get_channel_description | 获取频道描述信息（需两次请求取完整数据） | channel.md | GET | low |
 | web_v2_get_channel_id | 用频道 URL 获取频道 ID（Web V2） | channel.md | GET | low |
@@ -159,12 +153,10 @@ Skill: `youtube-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
   - `web_get_relate_video` → 推荐结果中的 video_id
   - `web_search_channel` → 搜索结果中的 video_id
 - **可作为输入（IN）**：
-  - `web_get_video_info` / `web_get_video_info_v2`
   - `web_v2_get_video_info` / `web_v2_get_video_info_v2`
   - `web_get_relate_video`
   - `web_v2_get_video_streams` / `web_v2_get_video_streams_v2`
   - `web_v2_get_signed_stream_url`
-  - `web_v2_get_video_captions` / `web_v2_get_video_captions_v2`
   - `web_v2_get_related_videos`
   - `web_v2_get_video_comments`
 
@@ -180,7 +172,6 @@ Skill: `youtube-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 - **可作为输入（IN）**：
   - `web_get_channel_info`
   - `web_get_channel_url` / `web_v2_get_channel_url`
-  - `web_get_channel_videos_v2`
   - `web_get_channel_short_videos`
   - `web_v2_get_channel_description`
   - `web_v2_get_channel_videos`
@@ -213,8 +204,6 @@ Skill: `youtube-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 - **输入**：`web_v2_get_signed_stream_url.itag`
 
 ### `subtitle_url` — 字幕 URL（Web 端专用）
-- **产出**：`web_get_video_info` → 响应中的 subtitleUrl 字段
-- **输入**：`web_get_video_subtitles.subtitle_url`
 
 ---
 
@@ -342,14 +331,10 @@ Skill: `youtube-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | 首选端点 | 替代端点 | 替代条件 | 数据差异 |
 |---------|---------|---------|---------|
 | web_v2_get_video_info_v2 | web_v2_get_video_info | V2 返回空字段时（年龄限制等） | V1 字段更全但部分场景不稳定 |
-| web_v2_get_video_info_v2 | web_get_video_info | Web V2 全部不可用时 | 返回结构不同，含流媒体数据 |
 | web_v2_get_video_streams_v2 | web_v2_get_video_streams + web_v2_get_signed_stream_url | V2 不可用时 | 需两步法，先取 itag 再取 URL |
-| web_v2_get_video_captions | web_v2_get_video_captions_v2 | 字幕列表为空时 | V2 为备用实现，覆盖更好 |
-| web_v2_get_video_captions | web_get_video_subtitles | Web V2 不可用时 | 需先从 get_video_info 取 subtitle_url |
 | web_v2_get_general_search_v2 | web_v2_get_general_search | V2 不可用时 | 返回原始数据，需自行解析 |
 | web_v2_get_shorts_search_v2 | web_v2_get_shorts_search | V2 不可用时 | 返回原始数据，需自行解析 |
 | web_v2_get_channel_description | web_get_channel_info | Web V2 不可用时 | 字段较少，无注册时间等高级信息 |
-| web_v2_get_channel_videos | web_get_channel_videos_v2 | Web V2 不可用时 | 参数名不同（lang vs language_code） |
 | web_v2_get_channel_id | web_get_channel_id_v2 | Web V2 不可用时 | 功能相同 |
 | web_v2_get_channel_id | web_get_channel_id | 有频道名称但无 URL 时 | 仅支持名称查询，不支持 URL 格式 |
 | web_v2_get_related_videos | web_get_relate_video | Web V2 不可用时 | 返回结构不同 |
@@ -361,7 +346,6 @@ Skill: `youtube-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | web_search_video | web_v2_get_general_search_v2 | Web 端不可用时 | V2 返回结构化数据，更推荐 |
 | web_search_channel | web_v2_get_general_search_v2（type=channel） | Web 端不可用时 | 需在 V2 搜索结果中过滤频道 |
 | web_v2_search_channels | web_v2_get_general_search_v2（type=channel） | 专用频道搜索不可用时 | 结果中需手动过滤频道类型 |
-| web_get_trending_videos | 无替代 | — | 趋势视频无替代来源 |
 
 ---
 
@@ -372,7 +356,7 @@ Skill: `youtube-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 ---
 
-## 6. SKILL 更新机制（版本检查 + SkillHub 更新）
+## 6. SKILL 更新机制（版本检查 + GitHub 更新）
 
 > 完整流程见 [`update.md`](./update.md)。本节给出关键索引：
 
@@ -388,8 +372,8 @@ Skill: `youtube-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 - §3.1(A) 自检**失败**——这是 Agent 臆造路径，不是 SKILL 过时
 
 ### 更新通道
-1. `skillhub upgrade youtube-pro`
-   - Web 入口：https://skillhub.cn/skills/youtube-pro
+1. `cd maxhub-api-skills && git pull
+   - Web 入口：https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-youtube
 
 ### 当前版本
 - 读取 [`../_meta.json`](../_meta.json) 中的 `version` 字段（当前：`3.7.2`）

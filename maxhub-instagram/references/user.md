@@ -16,7 +16,7 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | v1_fetch_user_info_by_username_v3 | ⭐⭐ 条件 | 用 username 取用户数据 V3（含高清头像） | GET | /api/v1/instagram/v1/fetch_user_info_by_username_v3 | low |
 | v1_fetch_user_info_by_id | ⭐⭐ 条件 | 用 user_id 取用户数据 | GET | /api/v1/instagram/v1/fetch_user_info_by_id | low |
 | v1_fetch_user_info_by_id_v2 | ⭐⭐ 条件 | 用 user_id 取用户数据 V2（含 bio_links） | GET | /api/v1/instagram/v1/fetch_user_info_by_id_v2 | low |
-| v1_fetch_user_about_info | ⭐⭐ 条件 | 用 user_id 取用户 About 信息 | GET | /api/v1/instagram/v1/fetch_user_about_info | low |
+| v1_fetch_user_about_info | ⭐⭐ 条件 | 用 user_id 取用户 About 信息 | GET | /api/v1/instagram/v2/fetch_user_about_info | low |
 | v1_fetch_user_posts | ⭐⭐ 条件 | 用 user_id 取用户帖子列表 | GET | /api/v1/instagram/v1/fetch_user_posts | low |
 | v1_fetch_user_posts_v2 | ⭐⭐ 条件 | 用 user_id 取用户帖子列表 V2（GraphQL） | GET | /api/v1/instagram/v1/fetch_user_posts_v2 | low |
 | v1_fetch_user_reels | ⭐⭐ 条件 | 用 user_id 取用户 Reels 列表 | GET | /api/v1/instagram/v1/fetch_user_reels | low |

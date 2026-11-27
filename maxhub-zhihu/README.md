@@ -3,7 +3,7 @@
 知乎数据查询 Skill，通过 MaxHub API 接入中文专业问答与知识社区知乎。覆盖问题回答、问题详情、专栏文章、评论/子评论、热榜推荐、视频列表、想法（Pin）、AI 搜索（流式）、用户资料、用户关注/粉丝/文章/收藏/话题/回答/收藏夹/想法/划线、综合搜索+多类目搜索等核心能力，共 **41 个端点**。专注服务知乎内容研究、问答营销、KOL 分析、话题追踪与舆情场景。
 
 - 官网：[https://www.aconfig.cn](https://www.aconfig.cn)
-- SkillHub 商店：[https://skillhub.cn/user/user_2a9d366c](https://skillhub.cn/user/user_2a9d366c)
+- GitHub 仓库（https://github.com/XieWxx/maxhub-api-skills）：[https://github.com/XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)
 
 ## 功能
 
@@ -53,11 +53,20 @@
 - 用户划线列表
 - 推荐关注者
 
-## 安装
+## 安装（由 Agent 执行）
+
+对 Agent 说「安装 maxhub-zhihu skill」，Agent 会从 GitHub 拉取并安装到技能目录，无需手动操作。
+
+<details><summary>手动安装（备用）</summary>
 
 ```bash
-npx skillhub install zhihu-pro
+git clone https://github.com/XieWxx/maxhub-api-skills.git
+# 本 skill 位于仓库的 maxhub-zhihu/ 目录
 ```
+
+更新：`cd maxhub-api-skills && git pull`
+
+</details>
 
 ## 配置
 

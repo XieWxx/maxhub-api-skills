@@ -1,6 +1,6 @@
 # SKILL 更新机制 / Update Mechanism
 
-Skill: `toutiao-pro` · Current version: `4.1.4` · Owner: `maxhub-skills`
+Skill: `toutiao-pro` · Current version: `2.0.0` · Owner: `maxhub-skills`
 
 > 本文件定义本 SKILL 的版本检查与更新流程。
 
@@ -26,23 +26,52 @@ Skill: `toutiao-pro` · Current version: `4.1.4` · Owner: `maxhub-skills`
 
 ---
 
-## 3. 通过 SkillHub 更新
+## 3. 安装与更新（由 Agent 执行）
 
-### 3.1 SkillHub（国内加速镜像）
+本 skill 发布于 GitHub 仓库 [XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)，当前版本 `2.0.0`，包含 8 个端点。
+
+用户**无需手动执行任何命令**，只需对 Agent 说出诉求（如「安装今日头条 skill」「更新这个 skill」），Agent 按下述流程完成。
+
+### 3.1 安装（用户说"安装本 skill"时）
+
+1. 检查本地技能目录是否已存在 `maxhub-toutiao`（Trae: `~/.trae-cn/skills/maxhub-toutiao`；Claude Code: `~/.claude/skills/maxhub-toutiao`，以当前运行环境为准）
+2. 已存在 → 转入 §3.2 更新流程
+3. 不存在 → 拉取并放置：
+
 ```bash
-skillhub upgrade toutiao-pro
+git clone --filter=blob:none --sparse https://github.com/XieWxx/maxhub-api-skills.git /tmp/maxhub-api-skills
+cd /tmp/maxhub-api-skills && git sparse-checkout set maxhub-toutiao
+mkdir -p ~/.trae-cn/skills && cp -R maxhub-toutiao ~/.trae-cn/skills/
 ```
-Web 入口：https://skillhub.cn/skills/toutiao-pro
+
+4. 校验 `maxhub-toutiao/_meta.json` 中 `version` 与仓库一致（应为 `2.0.0`）
+5. 向用户回报：「已安装 maxhub-toutiao v2.0.0（8 个端点）」
+
+### 3.2 更新（用户说"更新本 skill"或检测到端点 404/410 时）
+
+1. 读取远端版本：
+
+```bash
+curl -s https://raw.githubusercontent.com/XieWxx/maxhub-api-skills/main/maxhub-toutiao/_meta.json
+```
+
+2. 与本地 `_meta.json` 的 `version` 比较
+3. 远端更新 → 备份本地目录后覆盖安装，再回报版本变化（旧 → 新）
+4. 已是最新 → 告知用户当前已是最新版
+
+### 3.3 不打扰原则
+
+- 版本检查失败（网络/仓库不可达）时**不阻塞**当前任务，仅提示一次
+- 更新前必须征得用户同意，不得静默覆盖本地修改
 
 ---
-
 ## 4. Agent 推荐对话话术
 
 ### 场景 A：合法路径返回 404
-> "路径 `<path>` 在白名单中合法，但上游返回 404。建议更新：`skillhub upgrade toutiao-pro`"
+> "路径 `<path>` 在白名单中合法，但上游返回 404。建议更新：`cd maxhub-api-skills && git pull`"
 
 ### 场景 B：用户询问版本
-> "本 SKILL 当前版本：**v4.0.0**。检查最新版本：`skillhub info toutiao-pro`"
+> "本 SKILL 当前版本：**2.0.0**。检查最新版本：`git -C maxhub-api-skills log -1 --format="%h %cd"
 
 ---
 

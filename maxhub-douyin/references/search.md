@@ -22,7 +22,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | search_fetch_user_search_v2 | ⭐ 降级 | 用户搜索 V2（不支持筛选） | POST | /api/v1/douyin/search/fetch_user_search_v2 | **high** |
 | search_fetch_image_search | ⭐⭐ 条件 | 图片搜索（图片合集帖子） | POST | /api/v1/douyin/search/fetch_image_search | **high** |
 | search_fetch_image_search_v3 | ⭐⭐ 条件 | 图文搜索 V3（aweme_type=68） | POST | /api/v1/douyin/search/fetch_image_search_v3 | **high** |
-| search_fetch_live_search_v1 | ⭐⭐ 条件 | 直播搜索 | POST | /api/v1/douyin/search/fetch_live_search_v1 | **high** |
 | search_fetch_challenge_search_v1 | ⭐⭐ 条件 | 话题搜索 V1 | POST | /api/v1/douyin/search/fetch_challenge_search_v1 | **high** |
 | search_fetch_challenge_search_v2 | ⭐ 降级 | 话题搜索 V2 | POST | /api/v1/douyin/search/fetch_challenge_search_v2 | **high** |
 | search_fetch_challenge_suggest | ⭐⭐ 条件 | 话题推荐搜索 | POST | /api/v1/douyin/search/fetch_challenge_suggest | **high** |
@@ -32,7 +31,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | search_fetch_music_search | ⭐⭐ 条件 | 音乐搜索 | POST | /api/v1/douyin/search/fetch_music_search | **high** |
 | search_fetch_discuss_search | ⭐⭐ 条件 | 讨论搜索（问答内容） | POST | /api/v1/douyin/search/fetch_discuss_search | **high** |
 | search_fetch_school_search | ⭐ 条件 | 学校搜索 | POST | /api/v1/douyin/search/fetch_school_search | **high** |
-| search_fetch_vision_search | ⭐⭐ 条件 | 图像识别搜索（以图搜图） | POST | /api/v1/douyin/search/fetch_vision_search | **high** |
 
 ---
 
@@ -43,10 +41,8 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | 搜索视频 → 看详情 | search_fetch_video_search_v1 → video.md | `$.data.data[].aweme_id` → `aweme_id` | 第 1 步失败：STOP；跨文件链路 |
 | 搜索用户 → 看主页 | search_fetch_user_search → user.md | `$.data.user_list[].sec_uid` → `sec_user_id` | 跨文件链路 |
 | 搜索话题 → 看视频 | search_fetch_challenge_search_v1 → video.md | `$.data.challenge_list[].cid` → `ch_id` | 跨文件链路 |
-| 搜索直播 → 看直播详情 | search_fetch_live_search_v1 → live.md | `$.data.data[].room_id` → `room_id` | 跨文件链路 |
 | 搜索音乐 → 看音乐视频 | search_fetch_music_search → video.md | `$.data.music[].music_id` → `music_id` | 跨文件链路 |
 | 综合搜索 → 看视频 + 看用户 | search_fetch_general_search_v1 → video.md + user.md | `aweme_id` + `sec_uid` 双路流出 | 按需组合 |
-| 以图搜图 → 看视频 | search_fetch_vision_search → video.md | `$.data.data[].aweme_id` → `aweme_id` | 跨文件链路 |
 
 ---
 
@@ -354,37 +350,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 
 ---
 
-### search_fetch_live_search_v1 — 直播搜索
-
-**Full path:** `/api/v1/douyin/search/fetch_live_search_v1`
-**Method:** POST · **Risk:** **high**
-
-#### 用途
-搜索正在直播的房间，返回主播资料、观众人数、拉流地址等。
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| keyword | string | yes | — | 搜索关键词 |
-| cursor | integer | no | default: 0 | 翻页游标 |
-| sort_type | string | no | — | 排序方式 |
-| publish_time | string | no | — | 发布时间筛选 |
-| filter_duration | string | no | — | 时长过滤 |
-| content_type | string | no | 固定 "1" | 内容类型（直播） |
-| search_id | string | no | default: "" | 搜索 ID |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| data[].room_id | `$.data.data[].room_id` | 直播间 ID | live.md |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 无替代 |
-
----
-
 ### search_fetch_challenge_search_v1 — 话题搜索 V1
 
 **Full path:** `/api/v1/douyin/search/fetch_challenge_search_v1`
@@ -637,34 +602,3 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 无替代 |
 
 ---
-
-### search_fetch_vision_search — 图像识别搜索
-
-**Full path:** `/api/v1/douyin/search/fetch_vision_search`
-**Method:** POST · **Risk:** **high**
-
-#### 用途
-以图搜图/视觉搜索，通过图片 URI 搜索相似的视频/图文内容。`image_uri` 可从抖音其他接口的返回数据中获取。
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| image_uri | string | yes | — | 图片 URI（从其他接口返回获取） |
-| cursor | integer | no | default: 0 | 翻页游标 |
-| search_id | string | no | default: "" | 搜索 ID |
-| search_source | string | no | enum: "graphic_detail"=图片详情页搜索, "visual_normal_search"=带关键词追加搜索 | 搜索来源 |
-| detection | string | no | 格式 "x1,y1,x2,y2" | 检测区域坐标 |
-| detection_index | integer | no | default: 0 | 检测索引 |
-| user_query | string | no | 仅 search_source="visual_normal_search" 时使用 | 搜索关键词 |
-| aweme_id | string | no | 仅 search_source="visual_normal_search" 时使用 | 原视频 ID |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| data[].aweme_id | `$.data.data[].aweme_id` | 相似视频 ID | video.md |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 400 | image_uri 缺失 | 补全参数重试 | ≤1 次 | — |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 无替代 |

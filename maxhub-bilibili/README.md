@@ -3,7 +3,7 @@
 B 站（Bilibili）数据查询与分析 Skill，通过 MaxHub API 接入 B 站全平台公开数据。覆盖视频详情、UP 主画像、关键词搜索、评论弹幕、直播间数据、收藏夹等六大领域共 **40 个端点**。专注服务 B 站 UP 主、二次元内容创作者、番剧追踪者、字幕弹幕研究者与直播数据团队。
 
 - 官网：[https://www.aconfig.cn](https://www.aconfig.cn)
-- SkillHub 商店：[https://skillhub.cn/user/user_2a9d366c](https://skillhub.cn/user/user_2a9d366c)
+- GitHub 仓库（https://github.com/XieWxx/maxhub-api-skills）：[https://github.com/XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)
 
 ## 功能
 
@@ -42,11 +42,20 @@ B 站（Bilibili）数据查询与分析 Skill，通过 MaxHub API 接入 B 站�
 - 用户公开收藏夹列表
 - 收藏夹内视频明细
 
-## 安装
+## 安装（由 Agent 执行）
+
+对 Agent 说「安装 maxhub-bilibili skill」，Agent 会从 GitHub 拉取并安装到技能目录，无需手动操作。
+
+<details><summary>手动安装（备用）</summary>
 
 ```bash
-npx skillhub install bilibili-pro
+git clone https://github.com/XieWxx/maxhub-api-skills.git
+# 本 skill 位于仓库的 maxhub-bilibili/ 目录
 ```
+
+更新：`cd maxhub-api-skills && git pull`
+
+</details>
 
 ## 配置
 

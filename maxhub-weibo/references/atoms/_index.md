@@ -12,10 +12,6 @@
 | app_fetch_video_detail | app_fetch_video_detail | post.md | 视频 | low | ✓ | ✗ | starter |
 | app_fetch_video_featured_feed | app_fetch_video_featured_feed | post.md | 视频 | low | ✓ | ✗ | standalone |
 | app_fetch_home_recommend_feed | app_fetch_home_recommend_feed | post.md | 发现 | low | ✓ | ✗ | starter |
-| web_fetch_post_detail | web_fetch_post_detail | post.md | 微博内容 | low | ✓ | ✗ | starter |
-| web_fetch_config_list | web_fetch_config_list | post.md | 频道 | low | ✓ | ✗ | starter |
-| web_fetch_trend_top | web_fetch_trend_top | post.md | 频道 | low | ✓ | ✗ | relay |
-| web_fetch_channel_feed | web_fetch_channel_feed | post.md | 频道 | low | ✓ | ✗ | standalone |
 | web_v2_fetch_post_detail | web_v2_fetch_post_detail | post.md | 微博内容 | low | ✓ | ✗ | starter |
 | web_v2_check_allow_comment | web_v2_check_allow_comment_with_pic | post.md | 微博内容 | low | ✓ | ✗ | standalone |
 | web_v2_fetch_user_recommend_timeline | web_v2_fetch_user_recommend_timeline | post.md | 发现 | low | ✓ | ✗ | starter |
@@ -29,8 +25,6 @@
 | app_fetch_user_articles | app_fetch_user_articles | user.md | 用户 | low | ✓ | ✗ | terminal |
 | app_fetch_user_audios | app_fetch_user_audios | user.md | 用户 | low | ✓ | ✗ | terminal |
 | app_fetch_user_profile_feed | app_fetch_user_profile_feed | user.md | 用户 | low | ✓ | ✗ | relay |
-| web_fetch_user_info | web_fetch_user_info | user.md | 用户 | low | ✓ | ✗ | standalone |
-| web_fetch_user_posts | web_fetch_user_posts | user.md | 用户 | low | ✓ | ✗ | relay |
 | web_v2_fetch_user_info | web_v2_fetch_user_info | user.md | 用户 | low | ✓ | ✗ | starter |
 | web_v2_fetch_user_basic_info | web_v2_fetch_user_basic_info | user.md | 用户 | low | ✓ | ✗ | standalone |
 | web_v2_fetch_user_posts | web_v2_fetch_user_posts | user.md | 用户 | low | ✓ | ✗ | relay |
@@ -46,9 +40,6 @@
 | app_fetch_ai_smart_search | app_fetch_ai_smart_search | search.md | 搜索 | low | ✓ | ✗ | standalone |
 | app_fetch_hot_search | app_fetch_hot_search | search.md | 热搜 | low | ✓ | ✗ | starter |
 | app_fetch_hot_search_categories | app_fetch_hot_search_categories | search.md | 热搜 | low | ✓ | ✗ | standalone |
-| web_fetch_search | web_fetch_search | search.md | 搜索 | low | ✓ | ✗ | starter |
-| web_fetch_hot_search | web_fetch_hot_search | search.md | 热搜 | low | ✓ | ✗ | standalone |
-| web_fetch_search_topics | web_fetch_search_topics | search.md | 热搜 | low | ✓ | ✗ | standalone |
 | web_v2_fetch_hot_search_index | web_v2_fetch_hot_search_index | search.md | 热搜 | low | ✓ | ✗ | standalone |
 | web_v2_fetch_hot_search_summary | web_v2_fetch_hot_search_summary | search.md | 热搜 | low | ✓ | ✗ | starter |
 | web_v2_fetch_hot_search | web_v2_fetch_hot_search | search.md | 热搜 | low | ✓ | ✗ | standalone |
@@ -66,8 +57,6 @@
 | web_v2_fetch_pic_search | web_v2_fetch_pic_search | search.md | 搜索 | low | ✓ | ✗ | standalone |
 | web_v2_fetch_topic_search | web_v2_fetch_topic_search | search.md | 搜索 | low | ✓ | ✗ | standalone |
 | app_fetch_status_comments | app_fetch_status_comments | comments.md | 评论 | low | ✓ | ✗ | relay |
-| web_fetch_post_comments | web_fetch_post_comments | comments.md | 评论 | low | ✓ | ✗ | relay |
-| web_fetch_comment_replies | web_fetch_comment_replies | comments.md | 评论 | low | ✓ | ✗ | terminal |
 | web_v2_fetch_post_comments | web_v2_fetch_post_comments | comments.md | 评论 | low | ✓ | ✗ | relay |
 | web_v2_fetch_post_sub_comments | web_v2_fetch_post_sub_comments | comments.md | 评论 | low | ✓ | ✗ | terminal |
 

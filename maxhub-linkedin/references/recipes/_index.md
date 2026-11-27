@@ -12,14 +12,7 @@
 | recipe_id | display_name | trigger_keywords | steps | est_calls | file |
 |-----------|-------------|-----------------|-------|-----------|------|
 | user_profile_with_posts | 用户资料+帖子 | "用户帖子" "领英帖子" "这个人发了什么" | 2 | 2 | recipes/user.md |
-| search_people_to_profile | 搜索人→资料 | "搜索人" "找人" "领英找人" | 2 | 2 | recipes/user.md |
 | user_top_card | 用户顶部卡片 | "用户概览" "用户简介" "快速了解" | 1 | 1 | recipes/user.md |
-| post_with_comments | 帖子+评论 | "帖子评论" "看看评论" | 2 | 2 | recipes/content.md |
-| search_posts_to_detail | 搜索帖子→详情 | "搜索帖子" "找帖子" "领英文章" | 2 | 2 | recipes/content.md |
-| hashtag_to_posts | 话题→帖子 | "话题动态" "hashtag" "标签帖子" | 1 | 1 | recipes/content.md |
-| company_with_employees | 公司+员工 | "公司员工" "谁在这家公司" | 2 | 2 | recipes/company.md |
-| company_with_posts | 公司+帖子 | "公司帖子" "公司动态" | 2 | 2 | recipes/company.md |
-| company_with_jobs | 公司+职位 | "公司职位" "公司招聘" | 2 | 2 | recipes/company.md |
 | search_jobs_to_detail | 搜索职位→详情 | "搜索职位" "找工作" "领英职位" | 2 | 2 | recipes/jobs.md |
 
 

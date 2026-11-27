@@ -17,7 +17,7 @@
 # ║    151–157    调用前验证协议                                   (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
 skill: pipixia-pro
-version: "4.0.0"
+version: "2.0.0"
 base_url: https://www.aconfig.cn
 
 endpoints:
@@ -25,14 +25,17 @@ endpoints:
   - id: fetch_post_detail
     method: GET
     path: /api/v1/pipixia/app/fetch_post_detail
+    summary: "获取单个作品数据/Get single video data"
     risk: low
     required: [cell_id]
+    defaults: {cell_type: 1}
     optional: [cell_type]
 
 
   - id: fetch_post_statistics
     method: GET
     path: /api/v1/pipixia/app/fetch_post_statistics
+    summary: "获取作品统计数据/Get post statistics"
     risk: low
     required: [cell_id]
     optional: []
@@ -40,36 +43,45 @@ endpoints:
   - id: fetch_post_comment_list
     method: GET
     path: /api/v1/pipixia/app/fetch_post_comment_list
+    summary: "获取作品评论列表/Get post comment list"
     risk: low
     required: [cell_id]
+    defaults: {cell_type: 1, offset: "0"}
     optional: [cell_type, offset]
 
   # ========== Feed (post.md) ==========
   - id: fetch_home_feed
     method: GET
     path: /api/v1/pipixia/app/fetch_home_feed
+    summary: "获取首页推荐/Get home feed"
     risk: low
     required: []
+    defaults: {cursor: "0"}
     optional: [cursor]
 
   - id: fetch_home_short_drama_feed
     method: GET
     path: /api/v1/pipixia/app/fetch_home_short_drama_feed
+    summary: "获取首页短剧推荐/Get home short drama feed"
     risk: low
     required: []
+    defaults: {page: 1}
     optional: [page]
 
   # ========== Search (post.md) ==========
   - id: fetch_search
     method: GET
     path: /api/v1/pipixia/app/fetch_search
+    summary: "搜索接口/Search API"
     risk: low
     required: [keyword]
+    defaults: {offset: "0", search_type: "1"}
     optional: [offset, search_type]
 
   - id: fetch_hot_search_words
     method: GET
     path: /api/v1/pipixia/app/fetch_hot_search_words
+    summary: "获取热搜词条/Get hot search words"
     risk: low
     required: []
     optional: []
@@ -77,6 +89,7 @@ endpoints:
   - id: fetch_hot_search_board_list
     method: GET
     path: /api/v1/pipixia/app/fetch_hot_search_board_list
+    summary: "获取热搜榜单列表/Get hot search board list"
     risk: low
     required: []
     optional: []
@@ -84,6 +97,7 @@ endpoints:
   - id: fetch_hot_search_board_detail
     method: GET
     path: /api/v1/pipixia/app/fetch_hot_search_board_detail
+    summary: "获取热搜榜单详情/Get hot search board detail"
     risk: low
     required: [block_type]
     optional: []
@@ -92,6 +106,7 @@ endpoints:
   - id: fetch_hashtag_detail
     method: GET
     path: /api/v1/pipixia/app/fetch_hashtag_detail
+    summary: "获取话题详情/Get hashtag detail"
     risk: low
     required: [hashtag_id]
     optional: []
@@ -99,14 +114,17 @@ endpoints:
   - id: fetch_hashtag_post_list
     method: GET
     path: /api/v1/pipixia/app/fetch_hashtag_post_list
+    summary: "获取话题作品列表/Get hashtag post list"
     risk: low
     required: [hashtag_id]
+    defaults: {cursor: "0", feed_count: "0", hashtag_request_type: "0", hashtag_sort_type: "3"}
     optional: [cursor, feed_count, hashtag_request_type, hashtag_sort_type]
 
   # ========== Tools (post.md) ==========
   - id: fetch_short_url
     method: GET
     path: /api/v1/pipixia/app/fetch_short_url
+    summary: "生成短连接/Generate short URL"
     risk: low
     required: [original_url]
     optional: []
@@ -115,6 +133,7 @@ endpoints:
   - id: fetch_user_info
     method: GET
     path: /api/v1/pipixia/app/fetch_user_info
+    summary: "获取用户信息/Get user information"
     risk: low
     required: [user_id]
     optional: []
@@ -122,22 +141,28 @@ endpoints:
   - id: fetch_user_post_list
     method: GET
     path: /api/v1/pipixia/app/fetch_user_post_list
+    summary: "获取用户作品列表/Get user post list"
     risk: low
     required: [user_id]
+    defaults: {cursor: "0", feed_count: "0"}
     optional: [cursor, feed_count]
 
   - id: fetch_user_follower_list
     method: GET
     path: /api/v1/pipixia/app/fetch_user_follower_list
+    summary: "获取用户粉丝列表/Get user follower list"
     risk: low
     required: [user_id]
+    defaults: {cursor: "0"}
     optional: [cursor]
 
   - id: fetch_user_following_list
     method: GET
     path: /api/v1/pipixia/app/fetch_user_following_list
+    summary: "获取用户关注列表/Get user following list"
     risk: low
     required: [user_id]
+    defaults: {cursor: "0"}
     optional: [cursor]
 
   # ========== MaxHub Meta API ==========

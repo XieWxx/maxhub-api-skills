@@ -1,7 +1,8 @@
 {
   "ownerId": "maxhub-skills",
   "slug": "x-pro",
-  "version": "4.1.4",
+  "version": "2.0.0",
   "publishedAt": 0,
-  "homepage": "https://skillhub.cn/skills/x-pro"
+  "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-twitter",
+  "repository": "https://github.com/XieWxx/maxhub-api-skills"
 }

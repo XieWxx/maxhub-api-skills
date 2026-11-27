@@ -3,7 +3,7 @@
 Lemon8 数据查询 Skill，通过 MaxHub API 接入字节跳动旗下海外种草社区 Lemon8。覆盖笔记详情、评论、用户资料、关注/粉丝、Discover 发现、热搜词、话题、综合搜索、分享文本解析等核心能力，共 **17 个端点**。专注服务 Lemon8 种草研究、海外内容运营、话题趋势监测与跨境品牌投放场景。
 
 - 官网：[https://www.aconfig.cn](https://www.aconfig.cn)
-- SkillHub 商店：[https://skillhub.cn/user/user_2a9d366c](https://skillhub.cn/user/user_2a9d366c)
+- GitHub 仓库（https://github.com/XieWxx/maxhub-api-skills）：[https://github.com/XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)
 
 ## 功能
 
@@ -32,11 +32,20 @@ Lemon8 数据查询 Skill，通过 MaxHub API 接入字节跳动旗下海外种�
 - 单条解析 user_id/item_id
 - 批量解析接口
 
-## 安装
+## 安装（由 Agent 执行）
+
+对 Agent 说「安装 maxhub-lemon8 skill」，Agent 会从 GitHub 拉取并安装到技能目录，无需手动操作。
+
+<details><summary>手动安装（备用）</summary>
 
 ```bash
-npx skillhub install lemon8
+git clone https://github.com/XieWxx/maxhub-api-skills.git
+# 本 skill 位于仓库的 maxhub-lemon8/ 目录
 ```
+
+更新：`cd maxhub-api-skills && git pull`
+
+</details>
 
 ## 配置
 

@@ -22,8 +22,6 @@
 | product_detail_then_reviews | 商品详情加评论 | "商品评论" "买家评价" | 2 | 2 | recipes/product.md |
 | product_detail_then_recommend | 商品详情加推荐 | "推荐商品" "相似商品" | 2 | 2 | recipes/product.md |
 | topic_info_then_feed | 话题详情看笔记 | "话题笔记" "话题内容" | 2 | 2 | recipes/product.md |
-| trending_then_search | 热搜词搜笔记 | "热搜词搜笔记" | 2 | 2 | recipes/search.md |
-| hot_list_then_detail | 热榜看笔记详情 | "热榜看笔记详情" | 2 | 2 | recipes/search.md |
 | homefeed_then_detail | 推荐看笔记详情 | "推荐看笔记详情" | 2 | 2 | recipes/search.md |
 | share_link_to_detail | 分享链接看详情 | "分享链接" "打开链接" | 1 | 1 | recipes/note.md |
 | full_note_with_comments_replies | 笔记全链路详情评论回复 | "完整笔记" "详情评论回复" | 3 | 3 | recipes/note.md |
@@ -80,15 +78,11 @@
 | `search_product_then_detail` (搜商品看详情) | `keyword` | `search_note_then_detail` (搜索笔记看详情) | `keyword` |
 | `search_product_then_detail` (搜商品看详情) | `sku_id` | `product_detail_then_reviews` (商品详情加评论) | `sku_id` |
 | `search_product_then_detail` (搜商品看详情) | `sku_id` | `product_detail_then_recommend` (商品详情加推荐) | `sku_id` |
-| `search_product_then_detail` (搜商品看详情) | `keyword` | `trending_then_search` (热搜词搜笔记) | `keyword` |
 | `search_user_then_profile` (搜索用户看主页) | `keyword` | `search_product_then_detail` (搜商品看详情) | `keyword` |
 | `search_user_then_profile` (搜索用户看主页) | `keyword` | `search_note_then_detail` (搜索笔记看详情) | `keyword` |
 | `search_user_then_profile` (搜索用户看主页) | `user_id` | `note_detail_then_author` (笔记看作者主页) | `user_id` |
 | `search_user_then_profile` (搜索用户看主页) | `user_id` | `user_notes_then_detail` (用户笔记看详情) | `user_id` |
 | `search_user_then_profile` (搜索用户看主页) | `user_id` | `user_profile_then_notes` (用户资料加笔记) | `user_id` |
-| `trending_then_search` (热搜词搜笔记) | `keyword` | `search_user_then_profile` (搜索用户看主页) | `keyword` |
-| `trending_then_search` (热搜词搜笔记) | `keyword` | `search_product_then_detail` (搜商品看详情) | `keyword` |
-| `trending_then_search` (热搜词搜笔记) | `keyword` | `search_note_then_detail` (搜索笔记看详情) | `keyword` |
 | `user_notes_then_detail` (用户笔记看详情) | `note_id`, `user_id` | `note_detail_then_author` (笔记看作者主页) | `note_id`, `user_id` |
 | `user_notes_then_detail` (用户笔记看详情) | `user_id` | `search_user_then_profile` (搜索用户看主页) | `user_id` |
 | `user_notes_then_detail` (用户笔记看详情) | `note_id` | `search_note_then_detail` (搜索笔记看详情) | `note_id` |

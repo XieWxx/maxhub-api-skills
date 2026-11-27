@@ -63,7 +63,6 @@
 | get_share_qr | fetch_share_qr_code | user.md | 用户 | low | ✓ | ✗ | terminal |
 | open_app_user | open_tiktok_app_to_user_profile | user.md | 用户 | low | ✓ | ✗ | terminal |
 | get_creator_info | fetch_creator_info | user.md | 用户 | low | ✓ | ✗ | relay |
-| get_showcase_products | fetch_creator_showcase_product_list | user.md | 用户 | low | ✓ | ✗ | terminal |
 | get_user_web | fetch_user_profile | user.md | 用户 | low | ✓ | ✗ | standalone |
 | get_user_post_web | fetch_user_post | user.md | 用户 | low | ✓ | ✗ | standalone |
 | get_user_repost_web | fetch_user_repost | user.md | 用户 | low | ✓ | ✗ | standalone |
@@ -96,7 +95,6 @@
 | get_insights_detail | fetch_creator_search_insights_detail | search.md | 搜索 | low | ✓ | ✗ | terminal |
 | get_insights_trend | fetch_creator_search_insights_trend | search.md | 搜索 | low | ✓ | ✗ | terminal |
 | get_music_chart | fetch_music_chart_list | search.md | 搜索 | low | ✓ | ✗ | terminal |
-| search_product | fetch_product_search | search.md | 搜索 | low | ✓ | ✗ | starter |
 | get_short_link | fetch_share_short_link | search.md | 搜索 | low | ✓ | ✗ | terminal |
 | translate_content | fetch_content_translate | search.md | 搜索 | low | ✓ | ✗ | standalone |
 | open_app_search | open_tiktok_app_to_keyword_search | search.md | 搜索 | low | ✓ | ✗ | terminal |
@@ -184,9 +182,6 @@
 
 | atom_id | endpoint_id | file | domain | risk | idempotent | write_op | chain_role |
 |---------|------------|------|--------|------|-----------|---------|------------|
-| get_product_detail | fetch_product_detail | shop.md | 电商 | low | ✓ | ✗ | starter |
-| get_product_detail_v2 | fetch_product_detail_v2 | shop.md | 电商 | low | ✓ | ✗ | standalone |
-| get_product_detail_v3 | fetch_product_detail_v3 | shop.md | 电商 | low | ✓ | ✗ | standalone |
 | get_product_reviews | fetch_product_reviews_v2 | shop.md | 电商 | low | ✓ | ✗ | terminal |
 | get_seller_products | fetch_seller_products_list | shop.md | 电商 | low | ✓ | ✗ | relay |
 | get_seller_products_v2 | fetch_seller_products_list_v2 | shop.md | 电商 | low | ✓ | ✗ | standalone |
@@ -196,20 +191,6 @@
 | get_category_list | fetch_products_category_list | shop.md | 电商 | low | ✓ | ✗ | starter |
 | get_products_by_category | fetch_products_by_category_id | shop.md | 电商 | low | ✓ | ✗ | relay |
 | get_hot_products | fetch_hot_selling_products_list | shop.md | 电商 | low | ✓ | ✗ | starter |
-| app_get_product | app_v3_fetch_product_detail | shop.md | 电商 | low | ✓ | ✗ | standalone |
-| app_get_product_v2 | app_v3_fetch_product_detail_v2 | shop.md | 电商 | low | ✓ | ✗ | standalone |
-| app_get_product_v3 | app_v3_fetch_product_detail_v3 | shop.md | 电商 | low | ✓ | ✗ | standalone |
-| app_get_product_v4 | app_v3_fetch_product_detail_v4 | shop.md | 电商 | low | ✓ | ✗ | standalone |
-| app_get_review | app_v3_fetch_product_review | shop.md | 电商 | low | ✓ | ✗ | terminal |
-| app_get_shop_id | app_v3_fetch_shop_id_by_share_link | shop.md | 电商 | low | ✓ | ✗ | starter |
-| app_get_product_id | app_v3_fetch_product_id_by_share_link | shop.md | 电商 | low | ✓ | ✗ | starter |
-| app_get_shop_pages | app_v3_fetch_shop_home_page_list | shop.md | 电商 | low | ✓ | ✗ | terminal |
-| app_get_shop_home | app_v3_fetch_shop_home | shop.md | 电商 | low | ✓ | ✗ | terminal |
-| app_get_shop_recommend | app_v3_fetch_shop_product_recommend | shop.md | 电商 | low | ✓ | ✗ | terminal |
-| app_get_shop_products | app_v3_fetch_shop_product_list | shop.md | 电商 | low | ✓ | ✗ | relay |
-| app_get_shop_products_v2 | app_v3_fetch_shop_product_list_v2 | shop.md | 电商 | low | ✓ | ✗ | standalone |
-| app_get_shop_info | app_v3_fetch_shop_info | shop.md | 电商 | low | ✓ | ✗ | terminal |
-| app_get_shop_category | app_v3_fetch_shop_product_category | shop.md | 电商 | low | ✓ | ✗ | starter |
 
 ### 工具（tools）
 

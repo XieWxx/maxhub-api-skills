@@ -17,7 +17,7 @@
 # ║    303–310    Pre-call verification protocol            (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
 skill: kuaishou-pro
-version: "4.0.0"
+version: "2.0.0"
 base_url: https://www.aconfig.cn
 
 endpoints:
@@ -25,12 +25,15 @@ endpoints:
   - id: app_fetch_one_video
     method: GET
     path: /api/v1/kuaishou/app/fetch_one_video
+    summary: "视频详情V1/Video detailsV1"
     risk: low
     required: [photo_id]
     optional: []
 
+  - id: app_fetch_videos_batch
     method: GET
     path: /api/v1/kuaishou/app/fetch_videos_batch
+    summary: "快手批量视频查询接口/Kuaishou batch video query API"
     risk: low
     required: [photo_ids]
     optional: []
@@ -38,6 +41,7 @@ endpoints:
   - id: app_fetch_one_video_by_url
     method: GET
     path: /api/v1/kuaishou/app/fetch_one_video_by_url
+    summary: "根据链接获取单个作品数据/Fetch single video by URL"
     risk: low
     required: [share_text]
     optional: []
@@ -45,6 +49,7 @@ endpoints:
   - id: app_generate_kuaishou_share_link
     method: GET
     path: /api/v1/kuaishou/app/generate_kuaishou_share_link
+    summary: "生成快手分享链接/Generate Kuaishou share link"
     risk: low
     required: [shareObjectId]
     optional: []
@@ -52,6 +57,7 @@ endpoints:
   - id: web_fetch_one_video
     method: GET
     path: /api/v1/kuaishou/web/fetch_one_video
+    summary: "获取单个作品数据 V1/Get single video data V1"
     risk: low
     required: [share_text]
     optional: []
@@ -59,6 +65,7 @@ endpoints:
   - id: web_fetch_one_video_v2
     method: GET
     path: /api/v1/kuaishou/web/fetch_one_video_v2
+    summary: "获取单个作品数据 V2/Get single video data V2"
     risk: low
     required: [photo_id]
     optional: []
@@ -66,6 +73,7 @@ endpoints:
   - id: web_fetch_one_video_by_url
     method: GET
     path: /api/v1/kuaishou/web/fetch_one_video_by_url
+    summary: "链接获取作品数据/Fetch single video by URL"
     risk: low
     required: [url]
     optional: []
@@ -73,6 +81,7 @@ endpoints:
   - id: web_generate_share_short_url
     method: GET
     path: /api/v1/kuaishou/web/generate_share_short_url
+    summary: "生成分享短连接/Generate share short URL"
     risk: low
     required: [photo_id]
     optional: []
@@ -81,6 +90,7 @@ endpoints:
   - id: app_fetch_one_user_v2
     method: GET
     path: /api/v1/kuaishou/app/fetch_one_user_v2
+    summary: "获取单个用户数据V2/Get single user data V2"
     risk: low
     required: [user_id]
     optional: []
@@ -88,13 +98,18 @@ endpoints:
   - id: app_fetch_user_post_v2
     method: GET
     path: /api/v1/kuaishou/app/fetch_user_post_v2
+    summary: "用户视频列表V2/User video list V2"
     risk: low
     required: [user_id]
+    enums: {sort: ["latest", "hot"]}
+    enum_notes: {sort: "latest(最新, 默认) / hot(热门)"}
+    defaults: {pcursor: "", sort: "latest"}
     optional: [pcursor, sort]
 
   - id: app_fetch_user_hot_post
     method: GET
     path: /api/v1/kuaishou/app/fetch_user_hot_post
+    summary: "获取用户热门作品数据/Get user hot post data"
     risk: low
     required: [user_id]
     optional: [pcursor]
@@ -102,6 +117,7 @@ endpoints:
   - id: web_fetch_user_info
     method: GET
     path: /api/v1/kuaishou/web/fetch_user_info
+    summary: "获取用户信息/Fetch user info"
     risk: low
     required: [user_id]
     optional: []
@@ -109,6 +125,7 @@ endpoints:
   - id: web_fetch_user_collect
     method: GET
     path: /api/v1/kuaishou/web/fetch_user_collect
+    summary: "获取用户收藏作品/Fetch user collect"
     risk: low
     required: [user_id]
     optional: [pcursor]
@@ -116,6 +133,7 @@ endpoints:
   - id: web_fetch_get_user_id
     method: GET
     path: /api/v1/kuaishou/web/fetch_get_user_id
+    summary: "获取用户ID/Fetch user ID"
     risk: low
     required: [share_link]
     optional: []
@@ -124,6 +142,7 @@ endpoints:
   - id: app_fetch_video_comment
     method: GET
     path: /api/v1/kuaishou/app/fetch_video_comment
+    summary: "获取单个作品评论数据/Get single video comment data"
     risk: low
     required: [photo_id]
     optional: [pcursor]
@@ -131,13 +150,16 @@ endpoints:
   - id: app_fetch_video_sub_comments
     method: GET
     path: /api/v1/kuaishou/app/fetch_video_sub_comments
+    summary: "评论二级回复/Video sub comments"
     risk: low
     required: [photo_id, root_comment_id]
+    defaults: {pcursor: "", count: 8}
     optional: [pcursor, count]
 
   - id: web_fetch_one_video_comment
     method: GET
     path: /api/v1/kuaishou/web/fetch_one_video_comment
+    summary: "获取作品一级评论/Fetch video comments"
     risk: low
     required: [photo_id]
     optional: [pcursor]
@@ -145,14 +167,17 @@ endpoints:
   - id: web_fetch_one_video_sub_comment
     method: GET
     path: /api/v1/kuaishou/web/fetch_one_video_sub_comment
+    summary: "获取作品二级评论/Fetch video sub comments"
     risk: low
     required: [photo_id, root_comment_id]
+    defaults: {pcursor: ""}
     optional: [pcursor]
 
   # ========== Search / 搜索 (search.md) ==========
   - id: app_fetch_selection_feed
     method: GET
     path: /api/v1/kuaishou/app/fetch_selection_feed
+    summary: "精选/推荐Feed流/Selection feed"
     risk: low
     required: []
     optional: []
@@ -160,62 +185,85 @@ endpoints:
   - id: app_search_comprehensive
     method: GET
     path: /api/v1/kuaishou/app/search_comprehensive
+    summary: "综合搜索/Comprehensive search"
     risk: low
     required: [keyword]
+    enums: {sort_type: ["all", "newest", "most_likes"], publish_time: ["all", "one_day", "one_week", "one_month"], duration: ["all", "under_1_min", "1_to_5_min", "over_5_min"]}
+    enum_notes: {sort_type: "可选值: all(综合排序), newest(最新发布), most_likes(最多点赞)", publish_time: "可选值: all(全部), one_day(近一日), one_week(近一周), one_month(近一月)", duration: "可选值: all(全部), under_1_min(1分钟以内), 1_to_5_min(1-5分钟), over_5_min(5分钟以上)"}
+    defaults: {sort_type: "all", publish_time: "all", duration: "all"}
     optional: [pcursor, sort_type, publish_time, duration]
 
   - id: app_search_video_v2
     method: GET
     path: /api/v1/kuaishou/app/search_video_v2
+    summary: "搜索视频V2/Search video V2"
     risk: low
     required: [keyword]
+    defaults: {pcursor: ""}
     optional: [pcursor]
 
   - id: app_search_user_v2
     method: GET
     path: /api/v1/kuaishou/app/search_user_v2
+    summary: "搜索用户V2/Search user V2"
     risk: low
     required: [keyword]
+    enums: {user_relation: ["all", "same_city", "verified", "live", "following"], user_gender: ["all", "male", "female"], fans_sort: ["default", "most_to_least", "least_to_most"]}
+    enum_notes: {user_relation: "all / same_city / verified / live / following", user_gender: "all / male / female", fans_sort: "default / most_to_least / least_to_most"}
+    defaults: {pcursor: "", user_relation: "all", user_gender: "all", fans_sort: "default"}
     optional: [pcursor, user_relation, user_gender, fans_sort]
 
   - id: app_search_image
     method: GET
     path: /api/v1/kuaishou/app/search_image
+    summary: "搜索图片作品/Search image"
     risk: low
     required: [keyword]
+    defaults: {pcursor: ""}
     optional: [pcursor]
 
   - id: app_search_live
     method: GET
     path: /api/v1/kuaishou/app/search_live
+    summary: "搜索直播间/Search live"
     risk: low
     required: [keyword]
+    defaults: {pcursor: ""}
     optional: [pcursor]
 
   - id: app_search_music
     method: GET
     path: /api/v1/kuaishou/app/search_music
+    summary: "搜索音乐/Search music"
     risk: low
     required: [keyword]
+    defaults: {pcursor: ""}
     optional: [pcursor]
 
   - id: app_search_tag
     method: GET
     path: /api/v1/kuaishou/app/search_tag
+    summary: "搜索话题标签/Search tag"
     risk: low
     required: [keyword]
+    defaults: {pcursor: ""}
     optional: [pcursor]
 
   - id: app_fetch_tag_feed
     method: GET
     path: /api/v1/kuaishou/app/fetch_tag_feed
+    summary: "话题标签聚合页/Tag feed"
     risk: low
     required: [general_tag_id]
+    enums: {tab: ["hot", "latest", "image", "live"]}
+    enum_notes: {tab: "hot(最热门) / latest(最新发布) / image(图片) / live(直播)"}
+    defaults: {tab: "hot", tag_type: 1, tag_source: 2, pcursor: ""}
     optional: [tab, tag_name, tag_type, tag_source, from_photo_id, pcursor]
 
   - id: app_fetch_hot_board_categories
     method: GET
     path: /api/v1/kuaishou/app/fetch_hot_board_categories
+    summary: "快手热榜分类/Kuaishou hot categories"
     risk: low
     required: []
     optional: []
@@ -223,13 +271,16 @@ endpoints:
   - id: app_fetch_hot_board_detail
     method: GET
     path: /api/v1/kuaishou/app/fetch_hot_board_detail
+    summary: "快手热榜详情/Kuaishou hot board detail"
     risk: low
     required: []
+    defaults: {boardType: 1, boardId: "1"}
     optional: [boardType, boardId]
 
   - id: app_fetch_hot_search_person
     method: GET
     path: /api/v1/kuaishou/app/fetch_hot_search_person
+    summary: "快手热搜人物榜单/Kuaishou hot search person board"
     risk: low
     required: []
     optional: []
@@ -237,6 +288,7 @@ endpoints:
   - id: web_fetch_kuaishou_hot_list_v1
     method: GET
     path: /api/v1/kuaishou/web/fetch_kuaishou_hot_list_v1
+    summary: "获取快手热榜 V1/Fetch Kuaishou Hot List V1"
     risk: low
     required: []
     optional: []
@@ -244,14 +296,17 @@ endpoints:
   - id: web_fetch_kuaishou_hot_list_v2
     method: GET
     path: /api/v1/kuaishou/web/fetch_kuaishou_hot_list_v2
+    summary: "获取快手热榜 V2/Fetch Kuaishou Hot List V2"
     risk: low
     required: []
+    defaults: {board_type: "1"}
     optional: [board_type]
 
   # ========== Live / 直播 (live.md) ==========
   - id: app_fetch_user_live_info
     method: GET
     path: /api/v1/kuaishou/app/fetch_user_live_info
+    summary: "获取用户直播信息/Get user live info"
     risk: low
     required: [user_id]
     optional: []
@@ -259,34 +314,43 @@ endpoints:
   - id: app_fetch_live_top_list
     method: GET
     path: /api/v1/kuaishou/app/fetch_live_top_list
+    summary: "快手直播榜单/Kuaishou live top list"
     risk: low
     required: []
+    defaults: {subTabId: 0, subTabName: ""}
     optional: [subTabId, subTabName]
 
   - id: app_fetch_shopping_top_list
     method: GET
     path: /api/v1/kuaishou/app/fetch_shopping_top_list
+    summary: "快手购物榜单/Kuaishou shopping top list"
     risk: low
     required: []
+    defaults: {subTabId: 0, subTabName: ""}
     optional: [subTabId, subTabName]
 
   - id: app_fetch_brand_top_list
     method: GET
     path: /api/v1/kuaishou/app/fetch_brand_top_list
+    summary: "快手品牌榜单/Kuaishou brand top list"
     risk: low
     required: []
+    defaults: {subTabId: 0, subTabName: ""}
     optional: [subTabId, subTabName]
 
   - id: app_fetch_music_ranking
     method: GET
     path: /api/v1/kuaishou/app/fetch_music_ranking
+    summary: "音乐榜单/Music ranking"
     risk: low
     required: []
+    defaults: {tab_id: 100002, count: 20, pcursor: ""}
     optional: [tab_id, count, pcursor]
 
   - id: web_fetch_user_live_replay
     method: GET
     path: /api/v1/kuaishou/web/fetch_user_live_replay
+    summary: "获取用户直播回放/Fetch user live replay"
     risk: low
     required: [user_id]
     optional: [pcursor]

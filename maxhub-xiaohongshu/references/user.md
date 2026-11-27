@@ -11,10 +11,7 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | get_user_info | ⭐⭐⭐ 首选 | 用 user_id/分享链接 取用户信息（App V2，支持 share_text） | GET | /api/v1/xiaohongshu/app_v2/get_user_info | low |
 | get_user_posted_notes | ⭐⭐⭐ 首选 | 用 user_id/分享链接 取用户笔记列表（App V2） | GET | /api/v1/xiaohongshu/app_v2/get_user_posted_notes | low |
 | get_user_faved_notes | ⭐⭐ 条件 | 用 user_id/分享链接 取用户收藏列表（App V2，仅公开收藏） | GET | /api/v1/xiaohongshu/app_v2/get_user_faved_notes | low |
-| fetch_home_notes_app | ⭐⭐ 降级 | 用 user_id 取用户笔记列表（Web V2） | GET | /api/v1/xiaohongshu/web_v2/fetch_home_notes_app | low |
-| fetch_user_info_app | ⭐⭐ 降级 | 用 user_id 取 App 用户信息（Web V2） | GET | /api/v1/xiaohongshu/web_v2/fetch_user_info_app | low |
 | fetch_user_info | ⭐⭐ 降级 | 用 user_id 取用户信息（Web V3） | GET | /api/v1/xiaohongshu/web_v3/fetch_user_info | low |
-| fetch_user_notes | ⭐⭐ 降级 | 用 user_id 取用户笔记列表（Web V3，支持 num） | GET | /api/v1/xiaohongshu/web_v3/fetch_user_notes | low |
 
 ## 链式调用图谱 (Chain Recipes · 本文件内 + 跨文件)
 
@@ -29,8 +26,8 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 ## 跨 reference 链路 (In-Chain)
 - **流入本文件**：`note.md` 的 `get_image_note_detail` / `get_video_note_detail` 输出 `$.data.user.user_id` → 本文件全部 user 系端点
 - **流入本文件**：`note.md` 的 `get_note_comments` 输出 `$.data.data.comments[].user.user_id` → 本文件
-- **流入本文件**：`search.md` 的 `search_users` / `fetch_search_users` 输出 `$.data.users[].user_id` → 本文件
-- **流出本文件**：`get_user_posted_notes` / `fetch_user_notes` 的 `$.data.data.notes[].note_id` → `note.md` 多端点
+- **流入本文件**：`search.md` 的 `search_users` 输出 `$.data.users[].user_id` → 本文件
+- **流出本文件**：`get_user_posted_notes` 的 `$.data.data.notes[].note_id` → `note.md` 多端点
 - **流出本文件**：`get_user_faved_notes` 的 `$.data.data.notes[].note_id` → `note.md`
 
 ## 错误处理契约 (Error Contract · 本文件全端点共享)
@@ -131,7 +128,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 |------|------|------|------|----------|
 | 404 | 用户不存在 | STOP | 0 | — |
 | 空数据 | 该用户暂无笔记 | 返回"暂无笔记" | 0 | — |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 降级到 fetch_home_notes_app 或 fetch_user_notes |
 
 ---
 
@@ -171,66 +167,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 
 ---
 
-### fetch_home_notes_app — 获取用户笔记列表（Web V2）
-
-**Full path:** `/api/v1/xiaohongshu/web_v2/fetch_home_notes_app`
-**Method:** GET · **Risk:** low
-
-#### 用途
-通过 Web V2 接口获取用户笔记列表。不支持 share_text 入参。
-
-#### 何时使用 / 不使用
-- ✅ App V2 的 get_user_posted_notes 5xx 时的降级选择
-- ❌ 首选应使用 App V2（支持 share_text）
-- ❌ 只有分享链接 → 用 App V2
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| user_id | string | yes | 24 位 hex | 用户ID |
-| cursor | string | no | — | 分页游标 |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| notes[].note_id | `$.data.notes[].note_id` | 笔记 ID | note.md |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 404 | 用户不存在 | STOP | 0 | — |
-
----
-
-### fetch_user_info_app — 获取 App 用户信息（Web V2）
-
-**Full path:** `/api/v1/xiaohongshu/web_v2/fetch_user_info_app`
-**Method:** GET · **Risk:** low
-
-#### 用途
-通过 Web V2 接口获取 App 端用户信息。不支持 share_text 入参。
-
-#### 何时使用 / 不使用
-- ✅ App V2 的 get_user_info 5xx 时的降级选择
-- ❌ 首选应使用 App V2（支持 share_text）
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| user_id | string | yes | 24 位 hex | 用户ID |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| user_id | `$.data.user_id` | 用户 ID（回显） | 复用 |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 404 | 用户不存在 | STOP | 0 | — |
-
----
-
 ### fetch_user_info — 获取用户信息（Web V3）
 
 **Full path:** `/api/v1/xiaohongshu/web_v3/fetch_user_info`
@@ -259,35 +195,3 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | 404 | 用户不存在 | STOP | 0 | — |
 
 ---
-
-### fetch_user_notes — 获取用户笔记列表（Web V3）
-
-**Full path:** `/api/v1/xiaohongshu/web_v3/fetch_user_notes`
-**Method:** GET · **Risk:** low
-
-#### 用途
-通过 Web V3 接口获取用户发布的笔记列表（含分页）。支持 num 参数控制返回数量。
-
-#### 何时使用 / 不使用
-- ✅ App V2 / Web V2 用户笔记端点不可用时的降级选择
-- ✅ 需要精确控制返回数量（num 参数）
-- ❌ 首选应使用 App V2（支持 share_text）
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| user_id | string | yes | 24 位 hex | 用户ID |
-| cursor | string | no | — | 分页游标 |
-| num | integer | no | max=30, default=30 | 返回数量，最大 30 |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| notes[].note_id | `$.data.notes[].note_id` | 笔记 ID | note.md |
-| cursor | `$.data.cursor` | 下一页游标 | 同端点翻页 |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 404 | 用户不存在 | STOP | 0 | — |
-| 空数据 | 该用户暂无笔记 | 返回"暂无笔记" | 0 | — |

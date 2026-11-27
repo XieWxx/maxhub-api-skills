@@ -27,7 +27,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | fetch_creator_search_insights_detail | ⭐⭐ 条件 | 搜索洞察详情（用户画像） | GET | /api/v1/tiktok/app/v3/fetch_creator_search_insights_detail | low |
 | fetch_creator_search_insights_trend | ⭐⭐ 条件 | 搜索洞察趋势 | GET | /api/v1/tiktok/app/v3/fetch_creator_search_insights_trend | low |
 | fetch_music_chart_list | ⭐⭐ 条件 | 音乐排行榜（Top 50 / Viral 50） | GET | /api/v1/tiktok/app/v3/fetch_music_chart_list | low |
-| fetch_product_search | ⭐⭐ 条件 | 商品搜索（支持价格/评分筛选） | GET | /api/v1/tiktok/app/v3/fetch_product_search | low |
 | fetch_share_short_link | ⭐ 条件 | 获取分享短链接 | GET | /api/v1/tiktok/app/v3/fetch_share_short_link | low |
 | fetch_content_translate | ⭐⭐ 条件 | 内容翻译（支持 20+ 语言） | POST | /api/v1/tiktok/app/v3/fetch_content_translate | low |
 | open_tiktok_app_to_keyword_search | ⭐ 条件 | 唤起 APP 跳转关键词搜索 | GET | /api/v1/tiktok/app/v3/open_tiktok_app_to_keyword_search | low |
@@ -420,33 +419,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | scene | integer | no | enum: [0, 1] | 排行榜类型：0=Top 50 1=Viral 50 |
 | cursor | integer | no | default=0 | 分页游标 |
 | count | integer | no | default=50, max=50 | 每页数量 |
-
----
-
-### fetch_product_search — 商品搜索
-
-**Full path:** `/api/v1/tiktok/app/v3/fetch_product_search`
-**Method:** GET · **Risk:** low
-
-#### 用途
-获取商品搜索结果。支持价格、评分、优惠等筛选。
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| keyword | string | yes | — | 搜索关键词 |
-| cursor | integer | no | default=0 | 翻页游标 |
-| count | integer | no | default=12 | 每页数量 |
-| sort_type | integer | no | enum: [1, 2, 3, 4, 5] | 排序：1=综合 2=销量 3=价格高到低 4=价格低到高 5=最新 |
-| customer_review_four_star | boolean | no | default=False | 四星以上评价 |
-| have_discount | boolean | no | default=False | 有优惠 |
-| min_price | string | no | — | 最低价格 |
-| max_price | string | no | — | 最高价格 |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| products[].product_id | `$.data.data.products[].product_id` | 商品 ID | shop.md 相关端点 |
 
 ---
 

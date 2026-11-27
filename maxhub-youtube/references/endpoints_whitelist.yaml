@@ -20,78 +20,58 @@
 # ║    300–307    Pre-call verification protocol            (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
 skill: youtube-pro
-version: "4.0.0"
+version: "2.0.0"
 base_url: https://www.aconfig.cn
 
 endpoints:
   # ========== Video - Web (video.md) ==========
-  - id: web_get_video_info
-    method: GET
-    path: /api/v1/youtube/web/get_video_info
-    risk: low
-    required: [video_id]
-    optional: [url_access, lang, videos, audios, subtitles, related]
-
-  - id: web_get_video_info_v2
-    method: GET
-    path: /api/v1/youtube/web/get_video_info_v2
-    risk: low
-    required: [video_id]
-    optional: []
-
-  - id: web_get_video_subtitles
-    method: GET
-    path: /api/v1/youtube/web/get_video_subtitles
-    risk: low
-    required: [subtitle_url]
-    optional: [format, fix_overlap, target_lang]
-
   - id: web_get_relate_video
     method: GET
     path: /api/v1/youtube/web/get_relate_video
+    summary: "获取推荐视频/Get related videos"
     risk: low
     required: [video_id]
     optional: [continuation_token]
-
-  - id: web_get_trending_videos
-    method: GET
-    path: /api/v1/youtube/web/get_trending_videos
-    risk: low
-    required: []
-    optional: [language_code, country_code, section]
 
   # ========== Video - Web V2 (video.md) ==========
   - id: web_v2_get_video_info
     method: GET
     path: /api/v1/youtube/web_v2/get_video_info
+    summary: "获取视频详情 /Get video information"
     risk: low
     required: [video_id]
+    defaults: {language_code: "zh-CN", need_format: true}
     optional: [language_code, need_format]
 
   - id: web_v2_get_video_info_v2
     method: GET
     path: /api/v1/youtube/web_v2/get_video_info_v2
+    summary: "获取视频详情 V2/Get video information V2"
     risk: low
     required: { oneOf: [video_id, video_url] }
-    optional: [need_format]
+    defaults: {need_format: true}
+    optional: [need_format, video_id, video_url]
 
   - id: web_v2_get_video_streams
     method: GET
     path: /api/v1/youtube/web_v2/get_video_streams
+    summary: "获取视频流信息/Get video streams info"
     risk: low
     required: { oneOf: [video_id, video_url] }
-    optional: []
+    optional: [video_id, video_url]
 
   - id: web_v2_get_video_streams_v2
     method: GET
     path: /api/v1/youtube/web_v2/get_video_streams_v2
+    summary: "获取视频流信息 V2/Get video streams info V2"
     risk: low
     required: { oneOf: [video_id, video_url] }
-    optional: []
+    optional: [video_id, video_url]
 
   - id: web_v2_get_signed_stream_url
     method: GET
     path: /api/v1/youtube/web_v2/get_signed_stream_url
+    summary: "获取已签名的视频流URL/Get signed video stream URL"
     risk: low
     required: [itag]
     optional: [video_id, video_url]
@@ -99,28 +79,28 @@ endpoints:
   - id: web_v2_get_video_captions
     method: GET
     path: /api/v1/youtube/web_v2/get_video_captions
+    summary: "获取视频字幕/Get video captions"
     risk: low
     required: { oneOf: [video_id, video_url] }
-    optional: [language_code, format]
-
-  - id: web_v2_get_video_captions_v2
-    method: GET
-    path: /api/v1/youtube/web_v2/get_video_captions_v2
-    risk: low
-    required: { oneOf: [video_id, video_url] }
-    optional: [language_code, format]
+    enums: {format: ["srt", "xml", "json3", "txt"]}
+    enum_notes: {format: "字幕格式/Caption format"}
+    defaults: {format: "srt"}
+    optional: [language_code, format, video_id, video_url]
 
   - id: web_v2_get_related_videos
     method: GET
     path: /api/v1/youtube/web_v2/get_related_videos
+    summary: "获取视频相似内容/Get related videos"
     risk: low
     required: { oneOf: [video_id, video_url] }
-    optional: [need_format]
+    defaults: {need_format: true}
+    optional: [need_format, video_id, video_url]
 
   # ========== Channel - Web (channel.md) ==========
   - id: web_get_channel_id
     method: GET
     path: /api/v1/youtube/web/get_channel_id
+    summary: "获取频道ID/Get channel ID"
     risk: low
     required: [channel_name]
     optional: []
@@ -128,6 +108,7 @@ endpoints:
   - id: web_get_channel_id_v2
     method: GET
     path: /api/v1/youtube/web/get_channel_id_v2
+    summary: "从频道URL获取频道ID V2/Get channel ID from URL V2"
     risk: low
     required: [channel_url]
     optional: []
@@ -135,6 +116,7 @@ endpoints:
   - id: web_get_channel_url
     method: GET
     path: /api/v1/youtube/web/get_channel_url
+    summary: "从频道ID获取频道URL/Get channel URL from channel ID"
     risk: low
     required: [channel_id]
     optional: []
@@ -142,20 +124,15 @@ endpoints:
   - id: web_get_channel_info
     method: GET
     path: /api/v1/youtube/web/get_channel_info
+    summary: "获取频道信息/Get channel information"
     risk: low
     required: [channel_id]
     optional: []
 
-  - id: web_get_channel_videos_v2
-    method: GET
-    path: /api/v1/youtube/web/get_channel_videos_v2
-    risk: low
-    required: [channel_id]
-    optional: [lang, sortBy, contentType, nextToken]
-
   - id: web_get_channel_short_videos
     method: GET
     path: /api/v1/youtube/web/get_channel_short_videos
+    summary: "获取频道短视频/Get channel short videos"
     risk: low
     required: [channel_id]
     optional: [continuation_token]
@@ -164,13 +141,16 @@ endpoints:
   - id: web_v2_get_channel_description
     method: GET
     path: /api/v1/youtube/web_v2/get_channel_description
+    summary: "获取频道描述信息/Get channel description"
     risk: low
     required: { oneOf: [channel_id, continuation_token] }
-    optional: [language_code, country_code, need_format]
+    defaults: {language_code: "zh-CN", country_code: "US", need_format: true}
+    optional: [language_code, country_code, need_format, channel_id, continuation_token]
 
   - id: web_v2_get_channel_id
     method: GET
     path: /api/v1/youtube/web_v2/get_channel_id
+    summary: "从频道URL获取频道ID /Get channel ID from URL"
     risk: low
     required: [channel_url]
     optional: []
@@ -178,6 +158,7 @@ endpoints:
   - id: web_v2_get_channel_url
     method: GET
     path: /api/v1/youtube/web_v2/get_channel_url
+    summary: "从频道ID获取频道URL/Get channel URL from channel ID"
     risk: low
     required: [channel_id]
     optional: []
@@ -185,117 +166,147 @@ endpoints:
   - id: web_v2_get_channel_videos
     method: GET
     path: /api/v1/youtube/web_v2/get_channel_videos
+    summary: "获取频道视频 /Get channel videos"
     risk: low
     required: [channel_id]
+    defaults: {language_code: "zh-CN", country_code: "US", need_format: true}
     optional: [language_code, country_code, continuation_token, need_format]
 
   - id: web_v2_get_channel_shorts
     method: GET
     path: /api/v1/youtube/web_v2/get_channel_shorts
+    summary: "获取频道短视频列表/Get channel shorts"
     risk: low
     required: { oneOf: [channel_id, channel_url] }
-    optional: [continuation_token, need_format]
+    defaults: {need_format: true}
+    optional: [continuation_token, need_format, channel_id, channel_url]
 
   - id: web_v2_get_channel_community_posts
     method: GET
     path: /api/v1/youtube/web_v2/get_channel_community_posts
+    summary: "获取频道帖子列表/Get channel community posts"
     risk: low
     required: [channel_id]
+    defaults: {language_code: "zh-CN", country_code: "US", need_format: true}
     optional: [language_code, country_code, continuation_token, need_format]
 
   # ========== Comments - Web V2 (comments.md) ==========
   - id: web_v2_get_video_comments
     method: GET
     path: /api/v1/youtube/web_v2/get_video_comments
+    summary: "获取视频评论/Get video comments"
     risk: low
     required: [video_id]
+    defaults: {language_code: "zh-CN", country_code: "US", sort_by: "top", need_format: true}
     optional: [language_code, country_code, sort_by, continuation_token, need_format]
 
   - id: web_v2_get_video_comment_replies
     method: GET
     path: /api/v1/youtube/web_v2/get_video_comment_replies
+    summary: "获取视频二级评论/Get video sub comments"
     risk: low
     required: [continuation_token]
+    defaults: {language_code: "zh-CN", country_code: "US", need_format: true}
     optional: [language_code, country_code, need_format]
 
   - id: web_v2_get_post_detail
     method: GET
     path: /api/v1/youtube/web_v2/get_post_detail
+    summary: "获取帖子详情/Get post detail"
     risk: low
     required: [post_id]
+    defaults: {language_code: "zh-CN", country_code: "US", need_format: true}
     optional: [language_code, country_code, need_format]
 
   - id: web_v2_get_post_comments
     method: GET
     path: /api/v1/youtube/web_v2/get_post_comments
+    summary: "获取帖子评论/Get post comments"
     risk: low
     required: { oneOf: [post_id, continuation_token] }
-    optional: [language_code, country_code, need_format]
+    defaults: {language_code: "zh-CN", country_code: "US", need_format: true}
+    optional: [language_code, country_code, need_format, continuation_token, post_id]
 
   - id: web_v2_get_post_comment_replies
     method: GET
     path: /api/v1/youtube/web_v2/get_post_comment_replies
+    summary: "获取帖子评论回复/Get post comment replies"
     risk: low
     required: [continuation_token]
+    defaults: {language_code: "zh-CN", country_code: "US", need_format: true}
     optional: [language_code, country_code, need_format]
 
   # ========== Search - Web (search.md) ==========
   - id: web_search_video
     method: GET
     path: /api/v1/youtube/web/search_video
+    summary: "搜索视频/Search video"
     risk: low
     required: [search_query]
+    defaults: {language_code: "en", order_by: "this_month", country_code: "us"}
     optional: [language_code, order_by, country_code, continuation_token]
 
   - id: web_search_channel
     method: GET
     path: /api/v1/youtube/web/search_channel
+    summary: "搜索频道/Search channel"
     risk: low
     required: [channel_id, search_query]
+    defaults: {language_code: "en", country_code: "us"}
     optional: [language_code, country_code, continuation_token]
 
   # ========== Search - Web V2 (search.md) ==========
   - id: web_v2_get_general_search
     method: GET
     path: /api/v1/youtube/web_v2/get_general_search
+    summary: "综合搜索（原始数据，推荐使用V2）/General search (raw data, recommend V2)"
     risk: low
     required: [search_query]
+    defaults: {language_code: "zh-CN", country_code: "US", time_zone: "America/Los_Angeles"}
     optional: [language_code, country_code, time_zone, upload_time, duration, content_type, feature, sort_by, continuation_token]
 
   - id: web_v2_get_general_search_v2
     method: GET
     path: /api/v1/youtube/web_v2/get_general_search_v2
+    summary: "综合搜索V2/General search V2"
     risk: low
-    required: [keyword]
-    optional: [continuation_token, upload_date, type, duration, features, sort_by]
+    required: []
+    optional: [continuation_token, upload_date, type, duration, features, sort_by, keyword]
 
   - id: web_v2_get_shorts_search
     method: GET
     path: /api/v1/youtube/web_v2/get_shorts_search
+    summary: "Shorts搜索（原始数据，推荐使用V2）/Shorts search (raw data, recommend V2)"
     risk: low
     required: [search_query]
+    defaults: {language_code: "en-US", country_code: "US", time_zone: "America/Los_Angeles", filter_mixed_content: true}
     optional: [language_code, country_code, time_zone, upload_time, sort_by, continuation_token, filter_mixed_content]
 
   - id: web_v2_get_shorts_search_v2
     method: GET
     path: /api/v1/youtube/web_v2/get_shorts_search_v2
+    summary: "Shorts搜索V2/Shorts search V2"
     risk: low
-    required: [keyword]
-    optional: [continuation_token, upload_date, sort_by]
+    required: []
+    optional: [continuation_token, upload_date, sort_by, keyword]
 
   - id: web_v2_get_search_suggestions
     method: GET
     path: /api/v1/youtube/web_v2/get_search_suggestions
+    summary: "获取搜索推荐词/Get search suggestions"
     risk: low
     required: [keyword]
+    defaults: {language: "en", region: "US"}
     optional: [language, region]
 
   - id: search_channels
     method: GET
     path: /api/v1/youtube/web_v2/search_channels
+    summary: "搜索频道/Search channels"
     risk: low
-    required: [keyword]
-    optional: [continuation_token, need_format]
+    required: []
+    defaults: {need_format: true}
+    optional: [continuation_token, need_format, keyword]
 
   # ========== MaxHub Meta API ==========
   - id: maxhub_get_balance

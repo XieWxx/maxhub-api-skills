@@ -3,7 +3,7 @@
 Twitter/X 数据查询与海外舆情研究 Skill，通过 MaxHub API 接入 Twitter/X 平台。覆盖推文详情、评论（最新/热门）、转推用户列表、搜索时间线、趋势话题、用户资料、用户推文/回复/媒体、关注/粉丝等全部能力，共 **13 个端点**。专注服务海外舆情监控、Twitter KOL 影响力分析、推文爆款研究、趋势话题追踪等场景。
 
 - 官网：[https://www.aconfig.cn](https://www.aconfig.cn)
-- SkillHub 商店：[https://skillhub.cn/user/user_2a9d366c](https://skillhub.cn/user/user_2a9d366c)
+- GitHub 仓库（https://github.com/XieWxx/maxhub-api-skills）：[https://github.com/XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)
 
 ## 功能
 
@@ -32,11 +32,20 @@ Twitter/X 数据查询与海外舆情研究 Skill，通过 MaxHub API 接入 Twi
 - 关注/粉丝列表
 - screen_name ↔ rest_id 互通（用户名与数字 ID 双入口）
 
-## 安装
+## 安装（由 Agent 执行）
+
+对 Agent 说「安装 maxhub-twitter skill」，Agent 会从 GitHub 拉取并安装到技能目录，无需手动操作。
+
+<details><summary>手动安装（备用）</summary>
 
 ```bash
-npx skillhub install x-pro
+git clone https://github.com/XieWxx/maxhub-api-skills.git
+# 本 skill 位于仓库的 maxhub-twitter/ 目录
 ```
+
+更新：`cd maxhub-api-skills && git pull`
+
+</details>
 
 ## 配置
 

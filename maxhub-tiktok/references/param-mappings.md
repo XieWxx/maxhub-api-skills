@@ -8,7 +8,7 @@ Skill: `tiktok-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 > 3. **字段流字典**：跨端点链式调用的字段索引
 > 4. **错误处理总览 + 端点替换矩阵**：全 skill 共享的错误策略
 > 5. **路径合法性硬校验**：以 `endpoints_whitelist.yaml` 为唯一可信源
-> 6. **SKILL 更新机制**：版本检查 + SkillHub 更新，详见 [`update.md`](./update.md)
+> 6. **SKILL 更新机制**：版本检查 + GitHub 更新，详见 [`update.md`](./update.md)
 
 ---
 
@@ -148,7 +148,6 @@ Skill: `tiktok-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | fetch_share_qr_code | 获取分享二维码 | user.md | GET | low |
 | open_tiktok_app_to_user_profile | 唤起 APP 跳转用户主页 | user.md | GET | low |
 | fetch_creator_info | 获取带货创作者信息 | user.md | GET | low |
-| fetch_creator_showcase_product_list | 获取创作者橱窗商品 | user.md | GET | low |
 | fetch_user_profile | 获取用户资料（Web API） | user.md | GET | low |
 | fetch_user_post | 获取用户作品列表（Web API） | user.md | GET | low |
 | fetch_user_repost | 获取用户转发（Web API） | user.md | GET | low |
@@ -206,7 +205,6 @@ Skill: `tiktok-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | fetch_creator_search_insights | 创作者搜索洞察 | search.md | GET | low |
 | fetch_creator_search_insights_detail | 搜索洞察详情 | search.md | GET | low |
 | fetch_creator_search_insights_trend | 搜索洞察趋势 | search.md | GET | low |
-| fetch_product_search | 商品搜索 | search.md | GET | low |
 | fetch_share_short_link | 生成分享短链接 | search.md | GET | low |
 | fetch_content_translate | 内容翻译 | search.md | POST | low |
 | open_tiktok_app_to_keyword_search | 唤起 APP 搜索 | search.md | GET | low |
@@ -270,22 +268,8 @@ Skill: `tiktok-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 | ID | 一句话用途 | Reference File | Method | Risk |
 |----|----------|---------------|--------|------|
-| fetch_product_detail_app_v3 | 商品详情（App V3） | shop.md | GET | low |
-| fetch_product_detail_v2_app_v3 | 商品详情 V2（App V3） | shop.md | GET | low |
-| fetch_product_detail_v3_app_v3 | 商品详情 V3（App V3，支持 region） | shop.md | GET | low |
-| fetch_product_detail_v4_app_v3 | 商品详情 V4（App V3，支持 region） | shop.md | GET | low |
-| fetch_product_review_app_v3 | 商品评论（App V3） | shop.md | GET | low |
 | fetch_shop_id_by_share_link | 通过分享链接获取店铺 ID | shop.md | GET | low |
-| fetch_product_id_by_share_link | 通过分享链接获取商品 ID | shop.md | GET | low |
-| fetch_shop_home_page_list | 商家主页列表 | shop.md | GET | low |
-| fetch_shop_home | 商家主页 | shop.md | GET | low |
-| fetch_shop_product_recommend | 商家商品推荐 | shop.md | GET | low |
-| fetch_shop_product_list | 商家商品列表 | shop.md | GET | low |
-| fetch_shop_product_list_v2 | 商家商品列表 V2 | shop.md | GET | low |
-| fetch_shop_info | 商家信息 | shop.md | GET | low |
-| fetch_shop_product_category | 商家分类 | shop.md | GET | low |
 | fetch_product_detail_shop_web | 商品详情（Shop Web） | shop.md | GET | low |
-| fetch_product_detail_v2_shop_web | 商品详情 V2（Shop Web） | shop.md | GET | low |
 | fetch_product_detail_v3_shop_web | 商品详情 V3（Shop Web） | shop.md | GET | low |
 | fetch_product_reviews_v2 | 商品评论 V2（Shop Web） | shop.md | GET | low |
 | fetch_seller_products_list | 商家商品列表（Shop Web） | shop.md | GET | low |
@@ -336,7 +320,6 @@ Skill: `tiktok-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
   - `fetch_user_post_videos` / `fetch_user_post_videos_v2` / `fetch_user_post_videos_v3`
   - `fetch_user_like_videos`
   - `fetch_user_follower_list` / `fetch_user_following_list`
-  - `fetch_creator_showcase_product_list`（作为 kol_id）
   - `fetch_user_post` / `fetch_user_repost` / `fetch_user_like` / `fetch_user_collect` / `fetch_user_play_list` / `fetch_user_fans` / `fetch_user_follow`（作为 secUid）
 
 ### `user_id` — 用户 UID（纯数字）
@@ -386,9 +369,7 @@ Skill: `tiktok-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 ### `product_id` — 商品 ID
 - **可从这些端点产出（OUT）**：
-  - `fetch_product_search` → `$.data.data.product_card[].product_id`
   - `fetch_search_products_list` → `$.data.data.product_card[].product_id`
-  - `fetch_product_id_by_share_link` → `$.data.data.product_id`
   - `fetch_live_room_product_list` → `$.data.data.product[].product_id`
 - **可作为输入（IN）**：
   - `fetch_product_detail_*` 系列
@@ -399,8 +380,6 @@ Skill: `tiktok-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
   - `fetch_shop_id_by_share_link` → `$.data.data.shop_id`
   - `fetch_product_detail_*` → `$.data.data.shop.seller_id` 或 `$.data.data.seller_id`
 - **可作为输入（IN）**：
-  - `fetch_shop_home_page_list` / `fetch_shop_home` / `fetch_shop_product_*` / `fetch_shop_product_category`（作为 seller_id）
-  - `fetch_shop_info`（作为 shop_id）
 
 ### `cursor` / `max_cursor` / `offset` / `page_token` — 分页游标（通用）
 - **产出/输入**：所有支持分页的端点。不同端点使用不同的分页参数名：
@@ -560,8 +539,6 @@ Skill: `tiktok-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | fetch_search_video | fetch_video_search_result（App V3） | Web API 失败时 | 同上 |
 | fetch_video_comments | fetch_post_comment（Web API） | App V3 失败时 | Web API 参数名不同（aweme_id vs itemId） |
 | fetch_product_detail_v4 | fetch_product_detail_v3 / v2 / v1 | V4 失败时 | 低版本字段更少 |
-| fetch_product_detail_shop_web | fetch_product_detail_app_v3 | Shop Web 失败时 | App V3 无 seller_id/region |
-| fetch_shop_product_list_v2 | fetch_shop_product_list | V2 失败时 | V1 字段更少 |
 | handler_user_profile | fetch_user_profile（Web API） | App V3 失败时 | 参数名不同 |
 
 ---
@@ -573,7 +550,7 @@ Skill: `tiktok-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 ---
 
-## 6. SKILL 更新机制（版本检查 + SkillHub 更新）
+## 6. SKILL 更新机制（版本检查 + GitHub 更新）
 
 > 完整流程见 [`update.md`](./update.md)。本节给出关键索引：
 
@@ -589,8 +566,8 @@ Skill: `tiktok-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 - ❌ §3.1(A) 自检**失败**——这是 Agent 臆造路径，不是 SKILL 过时
 
 ### 更新通道
-1. `skillhub upgrade tiktok-pro`
-   - Web 入口：https://skillhub.cn/skills/tiktok-pro
+1. `cd maxhub-api-skills && git pull
+   - Web 入口：https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-tiktok
 
 ### 当前版本
 - 读取 [`../_meta.json`](../_meta.json) 中的 `version` 字段（当前：`3.7.2`）

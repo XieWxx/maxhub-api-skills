@@ -3,7 +3,7 @@
 抖音全场景数据查询 Skill，通过 MaxHub API 接入抖音平台全量公开数据。覆盖视频详情、用户画像、关键词搜索、热搜热榜、创作者后台、星图 KOL 分析、抖音指数、直播数据、评论弹幕、DOU+ 推广数据分析等十一大领域共 **290 个端点**。专注服务于抖音内容创作者、新媒体运营、星图投放分析师、直播数据团队与品牌竞品研究者。
 
 - 官网：[https://www.aconfig.cn](https://www.aconfig.cn)
-- SkillHub 商店：[https://skillhub.cn/user/user_2a9d366c](https://skillhub.cn/user/user_2a9d366c)
+- GitHub 仓库（https://github.com/XieWxx/maxhub-api-skills）：[https://github.com/XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)
 
 ## 功能
 
@@ -100,11 +100,20 @@
 - 获取用户主页作品、视频详情（支持 ID 或链接）与 DOU+ 视频排行榜
 - 搜索 DOU+ 用户（V1/V2）、视频与直播间，辅助投放选材与受众定位
 
-## 安装
+## 安装（由 Agent 执行）
+
+对 Agent 说「安装 maxhub-douyin skill」，Agent 会从 GitHub 拉取并安装到技能目录，无需手动操作。
+
+<details><summary>手动安装（备用）</summary>
 
 ```bash
-npx skillhub install douyin-pro
+git clone https://github.com/XieWxx/maxhub-api-skills.git
+# 本 skill 位于仓库的 maxhub-douyin/ 目录
 ```
+
+更新：`cd maxhub-api-skills && git pull`
+
+</details>
 
 ## 配置
 

@@ -16,7 +16,7 @@
 # ║    180–188    Pre-call verification protocol            (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
 skill: wechat-pro
-version: "4.0.0"
+version: "2.0.0"
 base_url: https://www.aconfig.cn
 
 endpoints:
@@ -24,166 +24,217 @@ endpoints:
   - id: fetch_article_detail
     method: POST
     path: /api/v1/wechat_mp/v2/fetch_article_detail
+    summary: "获取公众号文章详情/Get WeChat MP Article Detail"
     risk: high
     required: [url]
+    defaults: {raw: true}
     optional: [raw]
 
   - id: fetch_article_stats
     method: POST
     path: /api/v1/wechat_mp/v2/fetch_article_stats
+    summary: "获取公众号文章互动数据/Get WeChat MP Article Stats"
     risk: high
     required: [url]
+    defaults: {raw: true}
     optional: [raw]
 
   - id: fetch_article_comments
     method: POST
     path: /api/v1/wechat_mp/v2/fetch_article_comments
+    summary: "获取公众号文章评论/Get WeChat MP Article Comments"
     risk: high
     required: [url]
-    optional: [buffer, raw]
+    defaults: {buffer: "", raw: true}
+    optional: [buffer, raw, comment_id]
 
   - id: fetch_comment_replies
     method: POST
     path: /api/v1/wechat_mp/v2/fetch_comment_replies
+    summary: "获取公众号评论的二级回复/Get WeChat MP Comment Replies"
     risk: high
     required: [url]
-    optional: [content_id, offset, all_pages, raw]
+    defaults: {content_id: "", offset: 0, raw: true}
+    optional: [content_id, offset, all_pages, raw, comment_id]
 
   - id: fetch_related_articles
     method: POST
     path: /api/v1/wechat_mp/v2/fetch_related_articles
+    summary: "获取公众号关联文章/Get WeChat MP Related Articles"
     risk: high
     required: [url]
+    defaults: {raw: true}
     optional: [raw]
 
   - id: fetch_article_ad
     method: POST
     path: /api/v1/wechat_mp/v2/fetch_article_ad
+    summary: "获取公众号文章广告/Get WeChat MP Article Ads"
     risk: high
     required: [url]
+    defaults: {raw: true}
     optional: [raw]
 
   - id: fetch_account_profile
     method: POST
     path: /api/v1/wechat_mp/v2/fetch_account_profile
+    summary: "获取公众号资料页/Get WeChat MP Account Profile"
     risk: high
     required: [username]
+    defaults: {raw: true}
     optional: [raw]
 
   - id: fetch_account_articles
     method: POST
     path: /api/v1/wechat_mp/v2/fetch_account_articles
+    summary: "获取公众号文章列表/Get WeChat MP Account Articles"
     risk: high
     required: [username]
+    defaults: {page_size: 20, offset: "", raw: true}
+    limits: {page_size: 100.0}
     optional: [page_size, offset, item_show_type, raw]
 
   - id: fetch_account_services
     method: POST
     path: /api/v1/wechat_mp/v2/fetch_account_services
+    summary: "获取公众号服务/自定义菜单/Get WeChat MP Account Services & Custom Menu"
     risk: high
     required: [username]
+    defaults: {raw: true}
     optional: [raw]
 
   # ========== 微信视频号 / WeChat Channels (channels.md) ==========
   - id: fetch_channel_info
     method: POST
     path: /api/v1/wechat_channels/v2/fetch_channel_info
+    summary: "获取视频号账号信息/Get WeChat Channels Account Info"
     risk: high
     required: [username]
+    defaults: {raw: true}
     optional: [raw]
 
   - id: fetch_channel_id_to_username
     method: POST
     path: /api/v1/wechat_channels/v2/fetch_channel_id_to_username
+    summary: "视频号ID转finder username/Convert Channel ID to Finder Username"
     risk: high
     required: [channel_id]
+    defaults: {raw: false}
     optional: [raw]
 
   - id: fetch_user_videos
     method: POST
     path: /api/v1/wechat_channels/v2/fetch_user_videos
+    summary: "获取视频号用户作品列表/Get WeChat Channels User Videos"
     risk: high
     required: [username]
+    defaults: {last_buffer: "", raw: true}
     optional: [last_buffer, raw]
 
   - id: fetch_video_detail
     method: POST
     path: /api/v1/wechat_channels/v2/fetch_video_detail
+    summary: "获取视频号作品详情/Get WeChat Channels Video Detail"
     risk: high
     required: { oneOf: [object_id, export_id, share_url] }
-    optional: [object_nonce_id, raw]
+    defaults: {object_id: "", export_id: "", object_nonce_id: "", share_url: "", raw: true}
+    optional: [object_nonce_id, raw, export_id, object_id, share_url]
 
   - id: fetch_video_comments
     method: POST
     path: /api/v1/wechat_channels/v2/fetch_video_comments
+    summary: "获取视频号作品评论/Get WeChat Channels Video Comments"
     risk: high
     required: [object_id]
+    defaults: {last_buffer: "", comment_id: "", raw: true}
     optional: [last_buffer, comment_id, raw]
 
   - id: fetch_video_share_url
     method: POST
     path: /api/v1/wechat_channels/v2/fetch_video_share_url
+    summary: "生成视频号作品分享链接/Generate WeChat Channels Video Share URL"
     risk: high
     required: [object_id]
+    defaults: {raw: true}
     optional: [raw]
 
   - id: fetch_user_profile
     method: POST
     path: /api/v1/wechat_channels/v2/fetch_user_profile
+    summary: "获取视频号账号主页资料+统计/Get WeChat Channels User Profile & Stats"
     risk: high
     required: [username]
+    defaults: {raw: true}
     optional: [raw]
 
   - id: fetch_user_collections
     method: POST
     path: /api/v1/wechat_channels/v2/fetch_user_collections
+    summary: "获取视频号合集列表/Get WeChat Channels User Collections"
     risk: high
     required: [username]
+    defaults: {raw: true}
     optional: [raw]
 
   - id: fetch_collection_videos
     method: POST
     path: /api/v1/wechat_channels/v2/fetch_collection_videos
+    summary: "获取视频号合集内视频/Get WeChat Channels Collection Videos"
     risk: high
     required: [topic_id]
+    defaults: {topic: "", username: "", last_buffer: "", topic_type: 16, raw: true}
+    limits: {topic_type: 1000.0}
     optional: [topic, username, last_buffer, topic_type, raw]
 
   - id: fetch_live_history
     method: POST
     path: /api/v1/wechat_channels/v2/fetch_live_history
+    summary: "获取视频号直播回放列表/Get WeChat Channels Live History"
     risk: high
     required: [username]
+    defaults: {last_buffer: "", flag: 12, raw: true}
+    limits: {flag: 1000.0}
     optional: [last_buffer, flag, raw]
 
   - id: fetch_live_detail
     method: POST
     path: /api/v1/wechat_channels/v2/fetch_live_detail
+    summary: "获取视频号直播间详情/Get WeChat Channels Live Detail"
     risk: high
     required: [live_id]
+    defaults: {scene: 5, finder_username: "", raw: true}
+    limits: {scene: 1000.0}
     optional: [scene, finder_username, raw]
 
   - id: fetch_search_channel_videos
     method: POST
     path: /api/v1/wechat_channels/v2/fetch_search_channel_videos
+    summary: "视频号号内搜索/Search Videos Within a WeChat Channel"
     risk: high
     required: [username, keyword]
-    optional: [raw]
+    defaults: {raw: true}
+    optional: [raw, cursor]
 
   # ========== 微信搜一搜 / WeChat Search (search.md) ==========
   - id: fetch_search
     method: POST
     path: /api/v1/wechat_search/v2/fetch_search
+    summary: "微信综合搜索（搜一搜）/WeChat Universal Search"
     risk: high
     required: [keyword]
+    enums: {business_type: ["all", "account", "article", "video", "sticker", "underline", "encyclopedia", "live_stream", "comment", "listen", "news", "photos", "book", "moments", "image", "mini_game", "weixin_index", "ai_search"]}
+    enum_notes: {business_type: "垂类字符串键（共 18 个）。**实测有结果**：综合 all / 公众号·服务号·视频号 account / 文章 article / 视频 video / 表情 sticker。其余键（underline / encyclopedia / live_stream / comment / listen / news / photos / book / moments / image / mini_game / weixin_index / ai_search）由微信服务端按账号与地区下发，当前实测恒返回空结果（count=0 + no_more 文案，仍按一次正常调用计费）。当前账号真正可用的 tab 以综合搜索响应里的 categories 为准；传列表外的值直接报错（422）/Vertical key (18 total). **Verified to return data**: all / account / article / video / sticker. The rest (underline / encyclopedia / live_stream / comment / listen / news / photos / book / moments / image / mini_game / weixin_index / ai_search) are gated server-side per account & region and currently always come back empty (count=0 plus a no_more message — still billed as a normal call). Use the `categories` field of an `all` search for the authoritative per-account tab list. Values outside this list are rejected (422)"}
+    defaults: {business_type: "all", sort: "default", publish_time: "all", offset: 0, raw: true}
     optional: [business_type, sort, publish_time, offset, cursor, raw]
 
   - id: wechat_search_v2_fetch_search_videos
     method: POST
     path: /api/v1/wechat_search/v2/fetch_search_videos
+    summary: "搜视频号视频（时长/排序/时间筛选）/WeChat Channels Video Search"
     risk: high
-    requires_user_confirmation: true
-    write_operation: true
     required: [keyword]
+    method_semantics: bulk_query
+    defaults: {duration: "all", sort: "default", publish_time: "all", offset: 0, raw: true}
     optional: [duration, sort, publish_time, offset, cursor, raw]
 
   # ========== MaxHub Meta API ==========

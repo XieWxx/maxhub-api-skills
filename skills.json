@@ -1,145 +1,132 @@
 {
-  "total": 20,
+  "total": 18,
   "skills": [
     {
       "name": "maxhub-bilibili",
       "slug": "bilibili-pro",
-      "version": "4.0.0",
-      "homepage": "https://skillhub.cn/skills/bilibili-pro",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-bilibili",
       "directory": "maxhub-bilibili"
     },
     {
       "name": "maxhub-douyin",
       "slug": "douyin-pro",
-      "version": "4.0.0",
-      "homepage": "https://skillhub.cn/skills/douyin-pro",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-douyin",
       "directory": "maxhub-douyin"
     },
     {
       "name": "maxhub-instagram",
       "slug": "instagram-pro",
-      "version": "4.0.0",
-      "homepage": "https://skillhub.cn/skills/instagram-pro",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-instagram",
       "directory": "maxhub-instagram"
     },
     {
       "name": "maxhub-kuaishou",
       "slug": "kuaishou-pro",
-      "version": "4.0.0",
-      "homepage": "https://skillhub.cn/skills/kuaishou-pro",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-kuaishou",
       "directory": "maxhub-kuaishou"
     },
     {
       "name": "maxhub-lemon8",
       "slug": "lemon8",
-      "version": "4.0.0",
-      "homepage": "https://skillhub.cn/skills/lemon8",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-lemon8",
       "directory": "maxhub-lemon8"
     },
     {
       "name": "maxhub-linkedin",
       "slug": "linkedin-pro",
-      "version": "4.0.0",
-      "homepage": "https://skillhub.cn/skills/linkedin-pro",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-linkedin",
       "directory": "maxhub-linkedin"
     },
     {
       "name": "maxhub-pipixia",
       "slug": "pipixia-pro",
-      "version": "4.0.0",
-      "homepage": "https://skillhub.cn/skills/pipixia-pro",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-pipixia",
       "directory": "maxhub-pipixia"
     },
     {
       "name": "maxhub-reddit",
       "slug": "reddit-pro",
-      "version": "4.0.0",
-      "homepage": "https://skillhub.cn/skills/reddit-pro",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-reddit",
       "directory": "maxhub-reddit"
-    },
-    {
-      "name": "maxhub-sora2",
-      "slug": "sora2",
-      "version": "4.0.0",
-      "homepage": "https://skillhub.cn/skills/sora2",
-      "directory": "maxhub-sora2"
-    },
-    {
-      "name": "maxhub-temp-mail",
-      "slug": "temp-mail",
-      "version": "4.0.0",
-      "homepage": "https://skillhub.cn/skills/temp-mail",
-      "directory": "maxhub-temp-mail"
     },
     {
       "name": "threads-pro",
       "slug": "threads-pro",
-      "version": "4.0.0",
-      "homepage": "https://skillhub.cn/skills/threads-pro",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-threads",
       "directory": "maxhub-threads"
     },
     {
       "name": "tiktok-pro",
       "slug": "tiktok-pro",
-      "version": "4.0.0",
-      "homepage": "https://skillhub.cn/skills/tiktok-pro",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-tiktok",
       "directory": "maxhub-tiktok"
     },
     {
       "name": "toutiao-pro",
       "slug": "toutiao-pro",
-      "version": "4.0.0",
-      "homepage": "https://skillhub.cn/skills/toutiao-pro",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-toutiao",
       "directory": "maxhub-toutiao"
     },
     {
       "name": "x-pro",
       "slug": "x-pro",
-      "version": "4.0.0",
-      "homepage": "https://skillhub.cn/skills/x-pro",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-twitter",
       "directory": "maxhub-twitter"
     },
     {
       "name": "wechat-pro",
       "slug": "wechat-pro",
-      "version": "4.0.0",
-      "homepage": "https://skillhub.cn/skills/wechat-pro",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-wechat",
       "directory": "maxhub-wechat"
     },
     {
       "name": "weibo-pro",
       "slug": "weibo-pro",
-      "version": "4.0.0",
-      "homepage": "https://skillhub.cn/skills/weibo-pro",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-weibo",
       "directory": "maxhub-weibo"
     },
     {
       "name": "xiaohongshu-pro",
       "slug": "xiaohongshu-pro",
-      "version": "4.0.0",
-      "homepage": "https://skillhub.cn/skills/xiaohongshu-pro",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-xiaohongshu",
       "directory": "maxhub-xiaohongshu"
     },
     {
       "name": "xigua-pro",
       "slug": "xigua-pro",
-      "version": "4.0.0",
-      "homepage": "https://skillhub.cn/skills/xigua-pro",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-xigua",
       "directory": "maxhub-xigua"
     },
     {
       "name": "youtube-pro",
       "slug": "youtube-pro",
-      "version": "4.0.0",
-      "homepage": "https://skillhub.cn/skills/youtube-pro",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-youtube",
       "directory": "maxhub-youtube"
     },
     {
       "name": "zhihu-pro",
       "slug": "zhihu-pro",
-      "version": "4.0.0",
-      "homepage": "https://skillhub.cn/skills/zhihu-pro",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-zhihu",
       "directory": "maxhub-zhihu"
     }
-  ]
+  ],
+  "repository": "https://github.com/XieWxx/maxhub-api-skills"
 }

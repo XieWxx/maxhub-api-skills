@@ -1,7 +1,8 @@
 {
   "ownerId": "maxhub-skills",
   "slug": "linkedin-pro",
-  "version": "4.1.4",
+  "version": "2.0.0",
   "publishedAt": 0,
-  "homepage": "https://skillhub.cn/skills/linkedin-pro"
+  "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-linkedin",
+  "repository": "https://github.com/XieWxx/maxhub-api-skills"
 }

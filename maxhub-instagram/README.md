@@ -3,7 +3,7 @@
 Instagram 数据查询 Skill，通过 MaxHub API 接入 Instagram 平台，覆盖 V1/V2/V3 三大版本接口。全面支持帖子（Post）、Reels、Stories、Highlights、用户资料、粉丝/关注、Hashtag、Location、评论与回复、综合搜索等数据采集场景，共 **88 个端点**。专注服务海外网红营销、跨境品牌监控、社媒数据爬取、用户增长分析与内容选题等业务。
 
 - 官网：[https://www.aconfig.cn](https://www.aconfig.cn)
-- SkillHub 商店：[https://skillhub.cn/user/user_2a9d366c](https://skillhub.cn/user/user_2a9d366c)
+- GitHub 仓库（https://github.com/XieWxx/maxhub-api-skills）：[https://github.com/XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)
 
 ## 功能
 
@@ -45,11 +45,20 @@ Instagram 数据查询 Skill，通过 MaxHub API 接入 Instagram 平台，覆�
 - 经纬度坐标搜索
 - 城市/地区列表
 
-## 安装
+## 安装（由 Agent 执行）
+
+对 Agent 说「安装 maxhub-instagram skill」，Agent 会从 GitHub 拉取并安装到技能目录，无需手动操作。
+
+<details><summary>手动安装（备用）</summary>
 
 ```bash
-npx skillhub install instagram-pro
+git clone https://github.com/XieWxx/maxhub-api-skills.git
+# 本 skill 位于仓库的 maxhub-instagram/ 目录
 ```
+
+更新：`cd maxhub-api-skills && git pull`
+
+</details>
 
 ## 配置
 

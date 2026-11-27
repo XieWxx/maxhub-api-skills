@@ -14,7 +14,7 @@
 # ║    143–150    Pre-call verification protocol            (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
 skill: lemon8
-version: "4.0.0"
+version: "2.0.0"
 base_url: https://www.aconfig.cn
 
 endpoints:
@@ -22,6 +22,7 @@ endpoints:
   - id: fetch_user_profile
     method: GET
     path: /api/v1/lemon8/app/fetch_user_profile
+    summary: "获取指定用户的信息/Get information of specified user"
     risk: low
     required: [user_id]
     optional: []
@@ -29,33 +30,33 @@ endpoints:
   - id: fetch_user_follower_list
     method: GET
     path: /api/v1/lemon8/app/fetch_user_follower_list
+    summary: "获取指定用户的粉丝列表/Get fans list of specified user"
     risk: low
     required: [user_id]
+    defaults: {cursor: ""}
     optional: [cursor]
 
   - id: fetch_user_following_list
     method: GET
     path: /api/v1/lemon8/app/fetch_user_following_list
+    summary: "获取指定用户的关注列表/Get following list of specified user"
     risk: low
     required: [user_id]
+    defaults: {cursor: ""}
     optional: [cursor]
 
   - id: get_user_id
     method: GET
     path: /api/v1/lemon8/app/get_user_id
+    summary: "通过分享链接获取用户ID/Get user ID through sharing link"
     risk: low
     required: [share_text]
     optional: []
 
-    method: POST
-    risk: low
-    required: [share_texts]
-    optional: []
-
-  # ========== Content (content.md) ==========
   - id: fetch_post_detail
     method: GET
     path: /api/v1/lemon8/app/fetch_post_detail
+    summary: "获取指定作品的信息/Get information of specified post"
     risk: low
     required: [item_id]
     optional: []
@@ -63,13 +64,16 @@ endpoints:
   - id: fetch_post_comment_list
     method: GET
     path: /api/v1/lemon8/app/fetch_post_comment_list
+    summary: "获取指定作品的评论列表/Get comments list of specified post"
     risk: low
     required: [group_id, item_id, media_id]
+    defaults: {offset: "0"}
     optional: [offset]
 
   - id: fetch_discover_banners
     method: GET
     path: /api/v1/lemon8/app/fetch_discover_banners
+    summary: "获取发现页Banner/Get banners of discover page"
     risk: low
     required: []
     optional: []
@@ -77,6 +81,7 @@ endpoints:
   - id: fetch_discover_tab
     method: GET
     path: /api/v1/lemon8/app/fetch_discover_tab
+    summary: "获取发现页主体内容/Get main content of discover page"
     risk: low
     required: []
     optional: []
@@ -84,6 +89,7 @@ endpoints:
   - id: fetch_discover_tab_information_tabs
     method: GET
     path: /api/v1/lemon8/app/fetch_discover_tab_information_tabs
+    summary: "获取发现页的 Editor's Picks/Get Editor's Picks of discover page"
     risk: low
     required: []
     optional: []
@@ -91,6 +97,7 @@ endpoints:
   - id: fetch_hot_search_keywords
     method: GET
     path: /api/v1/lemon8/app/fetch_hot_search_keywords
+    summary: "获取热搜关键词/Get hot search keywords"
     risk: low
     required: []
     optional: []
@@ -98,6 +105,7 @@ endpoints:
   - id: fetch_topic_info
     method: GET
     path: /api/v1/lemon8/app/fetch_topic_info
+    summary: "获取话题信息/Get topic information"
     risk: low
     required: [forum_id]
     optional: []
@@ -105,30 +113,29 @@ endpoints:
   - id: fetch_topic_post_list
     method: GET
     path: /api/v1/lemon8/app/fetch_topic_post_list
+    summary: "获取话题作品列表/Get topic post list"
     risk: low
     required: [category, category_parameter, hashtag_name]
+    defaults: {max_behot_time: "", sort_type: "0"}
     optional: [max_behot_time, sort_type]
 
   - id: fetch_search
     method: GET
     path: /api/v1/lemon8/app/fetch_search
+    summary: "搜索接口/Search API"
     risk: low
     required: [query]
+    defaults: {max_cursor: "", filter_type: "", order_by: "", search_tab: "main"}
     optional: [max_cursor, filter_type, order_by, search_tab]
 
   - id: get_item_id
     method: GET
     path: /api/v1/lemon8/app/get_item_id
+    summary: "通过分享链接获取作品ID/Get post ID through sharing link"
     risk: low
     required: [share_text]
     optional: []
 
-    method: POST
-    risk: low
-    required: [share_texts]
-    optional: []
-
-  # ========== MaxHub Meta API ==========
   - id: maxhub_get_balance
     method: GET
     path: /api/maxhub/balance

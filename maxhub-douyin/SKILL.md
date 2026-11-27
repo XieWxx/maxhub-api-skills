@@ -2,11 +2,11 @@
 slug: douyin-pro
 displayName: 抖音数据助手 | 视频 / 直播 / 用户 / 热榜
 name: douyin-pro
-description: 抖音（Douyin）数据查询与内容分析 skill，通过 MaxHub API 覆盖视频详情/高清链接、评论弹幕、用户主页/作品/粉丝、搜索、热榜、直播、创作者数据、内容指数与星图端点。适合短视频选题、账号画像、竞品分析和趋势监控。所有请求发送到 https://www.aconfig.cn。
+description: 抖音（Douyin）数据助手：搜索 / 直播 / 评论 / 创作者 / DOU+ / 用户 / 工具。支持单条详情、列表分页、关键词搜索与账号画像，覆盖 259 个端点，适合短视频选题、账号画像、竞品研究与趋势监控。数据来自公开渠道聚合，支持多条件筛选与链式分析。仅支持公开数据查询，不处理登录、发布、点赞、私信等写操作。
 license: MIT-0
 metadata:
   author: maxhub
-  version: 4.1.4
+  version: 2.0.0
   openclaw:
     capability: read_only_with_write
     requires_confirmation:
@@ -78,18 +78,63 @@ metadata:
     - en
 ---
 
-> ⛔ **合规硬前置指令（HARD PREREQUISITE — Agent 不得跳过）**
->
-> 在执行任何 API 调用、读取 reference 文件、匹配 recipe 之前，Agent **必须**先完成 §基础使用 Step 0 的合规检查。
->
-> - **禁止**绕过 Step 0 直接进入 Step 1（检查 API Key）或更后续步骤
-> - **禁止**以"用户已多次使用"为由跳过首次闸门或风险检测
-> - **禁止**将 Step 0 的合规检查视为可选步骤
-> - 若 Step 0 未通过（首次确认缺失、用户拒绝、风险检测未确认），**立即停止**，不执行任何后续操作
->
-> 违反此指令将导致法律合规风险，Agent 必须严格执行。
-
 # 抖音 数据助手
+
+## 0. 能力速览（接到任何请求先读）
+
+**平台**：抖音（Douyin） · **已接入**：259 个端点 · **覆盖域**：search（搜索） / live（直播） / comments（评论） / creator（创作者） / douplus（DOU+） / user（用户） / tools（工具）
+
+**能做什么**
+- 公开内容查询与分析（如上所列各域）
+- 单条详情、列表分页、关键词搜索、账号画像、趋势与榜单
+
+**不能做什么**
+- 登录、发布、点赞、关注、私信、交易等写操作
+- 付费内容、私域数据、实时直播流、非公开数据
+- 其他平台的内容（见下方 0.1）
+
+**不在范围内时**：先明确说明能力边界，再给出替代方案或下一步建议；禁止编造数据或静默失败。
+
+### 0.1 平台识别
+
+本技能只处理 **抖音**。遇到以下内容不要处理，直接提示切换：
+- `tiktok.com` → TikTok，请改用 `maxhub-tiktok`
+- `xiaohongshu.com / xhslink.com` → 小红书，请改用 `maxhub-xiaohongshu`
+- `kuaishou.com` → 快手，请改用 `maxhub-kuaishou`
+- `bilibili.com / b23.tv` → B站（哔哩哔哩），请改用 `maxhub-bilibili`
+- 用户明确提到其他平台 → 说明本技能不适用，并给出对应 `maxhub-<平台>` 技能名
+
+---
+
+### 0.2 越界响应模板（强制）
+
+需求超出本技能范围时，按三段式回复，**禁止**转自定义链路、**禁止**编造：
+
+1. **说明边界**：该需求（<用户诉求>）不在本技能范围内。
+2. **给出能力**：本技能目前支持 <3 个最接近的能力>。
+3. **给出下一步**：你可以 ① <替代方案 A>；② <替代方案 B>；③ 如需 <其他平台>，改用对应的 `maxhub-<平台>` 技能。
+
+> 示例（用户要求给视频点赞）：
+> 「本技能只做公开数据查询，不支持点赞、发布、私信等写操作。
+> 我能做的是：拉取该视频详情、评论列表、作者主页。
+> 如需其他平台的同类数据，请改用对应的 `maxhub-<平台>` 技能。」
+
+### 0.3 用户可能这样问 → 对应链路
+
+| 用户可能问 | 对应链路 |
+|---|---|
+| "看视频+高清链接" | `references/recipes/video.md#video_detail_hd` |
+| "看用户+作品" | `references/recipes/user.md#user_posts` |
+| "搜索视频→看详情" | `references/recipes/search.md#search_video_detail` |
+| "看评论+回复" | `references/recipes/comments.md#comments_replies` |
+| "看直播+送礼排行" | `references/recipes/live.md#live_gift_rank` |
+| "看作品总览+流量来源" | `references/recipes/creator.md#creator_overview_source` |
+| "从分享链接获取用户信息" | `references/recipes/tools.md#url_to_user` |
+| "查关键词趋势" | `references/recipes/content.md#keyword_trend` |
+| "热搜→视频详情" | `references/recipes/trending.md#hot_search_video` |
+| "uid→KOL分析" | `references/recipes/xingtu.md#uid_kol_analysis` |
+
+> 命中后按 `recipes/_index.md` 的最长匹配规则执行；无命中时才进入自定义链路。
 
 ## 1. 简介
 
@@ -201,23 +246,6 @@ metadata:
 - 频率限制：最快每 3 秒调用一次
 - 接口路径：`GET /api/maxhub/balance`
 
-## ⚖️ 法律免责与合规声明
-
-> **使用本 skill 即表示您确认已阅读并同意以下条款：**
->
-> 1. **数据来源**：本 skill 通过第三方数据服务（MaxHub API）获取 抖音（Douyin） 数据，该服务**未获得 抖音（Douyin） 官方授权**。本项目对数据获取的合法性不作任何保证。
-> 2. **合规责任**：使用方需**自行确保**符合所在地区的数据保护法律（《个人信息保护法》/ GDPR / CCPA 等）及 抖音（Douyin） 服务条款（ToS）。因使用本 skill 产生的任何法律后果由使用方自行承担。
-> 3. **禁止用途**：严禁将本 skill 用于违反法律的行为，包括但不限于：侵犯个人信息权、不正当竞争、刷量操控、批量爬取用户数据等。
-> 4. **平台风险**：抖音可能对未授权数据访问采取封号、诉讼等法律行动。
-> 5. **完整政策**：详细数据使用政策请参阅 [DATA_USAGE_POLICY.md](./DATA_USAGE_POLICY.md)。
-
-> ### 📋 数据传输与隐私声明（请认真阅读）
->
-> 1. **第三方传输**：您提供的所有 ID、关键词、链接、cookie 等参数都会通过 HTTPS 发送到 **`https://www.aconfig.cn`**（MaxHub 数据服务）进行处理。
-> 2. **UGC 隐私**：拉回的 评论 / 弹幕 / 动态 等内容可能包含个人信息或敏感 UGC，请勿写入未授权的数据库或公开发布。
-> 3. **凭证保护**：建议使用**独立测试账号**、定期轮换 API Key；**禁止**传入主力生产账号的 cookie 或 session 凭证。
-> 4. **合规责任**：使用方需自行确保符合所在地区的数据保护法律（《个人信息保护法》/ GDPR / 抖音（Douyin） ToS 等），平台账号的合规性由使用方承担。
-
 ## 3. 一键安装
 
 ### 鉴权
@@ -254,32 +282,18 @@ export MAXHUB_API_KEY="ak_xxxx..."
 
 ## 4. 使用指南
 
-
 ### 🤖 Agent Decision Tree（必读 · 决定调用顺序）
 
 > 此小节定义 agent 在每次接到用户请求时的**标准决策流程**。严格按此顺序执行可大幅提升命中率与减少误调用。
 
 ---
 
-> 🔒🔒🔒 **HARD GATE — 以下 0️⃣ 步骤为绝对前置，不可跳过、不可绕过、不可延后** 🔒🔒🔒
->
-> **0️⃣ 合规闸门（ALL 请求 · ALL 端点 · ALL risk 等级 · 不可跳过）**
->
-> | 子步骤 | 内容 | 未通过后果 |
-> |--------|------|-----------|
-> | 0.A 首次确认 | 检查 `$HOME/.maxhub-skills/.compliance/confirmed_douyin-pro.txt`，不存在或版本过期则显示合规闸门并等待用户输入"同意" | **立即停止**，不执行 1️⃣ 及后续任何步骤 |
-> | 0.B 风险检测 | 对照 risk_rules.yaml 核心风险规则（cookie_usage / batch_operation / personal_data / write_operation），命中则显示定向提醒并等待用户确认 | **立即停止**，不执行 1️⃣ 及后续任何步骤 |
->
-> ⛔ **即使 risk:low 端点也必须先通过 0️⃣**。0️⃣ 与下文 4️⃣ Pre-call 自检是两道独立闸门，不可互相替代。
->
-> 🔒🔒🔒 **GATE END — 0️⃣ 未通过则禁止进入以下所有步骤** 🔒🔒🔒
-
 ---
 
 #### 1️⃣ 文档加载顺序（按需 · 不要一次性全读）
 | 步骤 | 何时读 | 加载文件 | 估算 token |
 |------|-------|---------|-----------|
-| ① 永远先读 | 接到任何请求时 | `SKILL.md` §0.1（不支持清单）+ §4（本节） | ~1K |
+| ① 永远先读 | 接到任何请求时 | `SKILL.md` §0（能力速览）+ §4（本节） | ~1K |
 | ② 选择 recipe | 用户语义清晰时 | `references/recipes/_index.md`（仅索引） | ~1.5K |
 | ③ 加载 recipe 详情 | 匹配到具体 recipe 时 | `references/recipes/<domain>.md` 的对应段落 | ~500/段 |
 | ④ 加载端点详情 | 自定义链路或参数不明时 | `references/<domain>.md` 单文件 | ~3K |
@@ -290,7 +304,7 @@ export MAXHUB_API_KEY="ak_xxxx..."
 1. **加载** `references/recipes/_index.md`，扫 `trigger_keywords` 列
 2. **最长匹配优先**：若用户输入同时命中多个 recipe 的 trigger，**选最长 trigger 命中的那个**（最具体）
 3. **平局询问**：若两个 trigger 长度相同且都命中 → 主动询问用户："您是想看 A 还是 B？"
-4. **无命中**：先查 §0.1 不支持清单 → 不在则进入"自定义链路"流程（步骤 3）
+4. **无命中**：先查 §0 能力速览 → 不在则进入"自定义链路"流程（步骤 3）
 
 #### 3️⃣ 自定义链路（无现成 Recipe）
 1. 读 `references/atoms/_index.md`，按 `chain_role` 列定位起点（`starter`）和终点（`terminal`）
@@ -301,17 +315,13 @@ export MAXHUB_API_KEY="ak_xxxx..."
 #### 4️⃣ 调用前自检（按 risk 分级 · 节省 token）
 
 > ⛔ **全局前置规则（适用于 ALL risk 等级，包括 `risk: low`）**：
-> 进入本表之前，**必须已通过 0️⃣ 合规闸门**（首次确认 0.A + 风险检测 0.B）。
 > 本表的自检是 0️⃣ 之后的**第二道**技术性校验，不能替代 0️⃣。若 0️⃣ 未通过，本表自检结果无效。
 
-| 端点 risk | 0️⃣ 合规闸门 | 必做技术自检 | 步骤数 |
 |----------|-------------|------------|-------|
 | `risk: low` | ✅ 必须通过 | ① 路径在 endpoints_whitelist.yaml | 1 步 |
 | `risk: medium` | ✅ 必须通过 | ① 路径 ② method ③ 必填参数 ④ 写入确认 | 4 步 |
 | `risk: high` | ✅ 必须通过 | 4 步 + 显式向用户确认参数与意图 | 5 步 |
 | `risk: critical`（restricted） | ✅ 必须通过 | 6 步高风险确认流程（详见 §高风险能力清单） | 6 步 |
-
-> 旧 SKILL 强制所有调用都做 4 步——现按 risk 等级简化技术自检。但 **0️⃣ 合规闸门不简化**，`low` 端点也必须先过合规闸门，仅技术校验步骤减为 1 步。
 
 #### 5️⃣ 错误处理快速决策
 | 现象 | 行动 | 重试 |
@@ -323,12 +333,13 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | 5xx | 等 3 秒重试 → 仍失败走端点级"降级/替换" | 1 |
 | HTTP 200 + `code != 0` | 读 `message_zh` 报告用户；**不重试**（业务错误重试无用） | 0 |
 
+> **错误响应约定**：上游未定义 4xx/5xx 的端点按通用规则处理——401/402/403 → STOP 并提示处理凭证/额度；404/410 → 执行防臆造自检；429 → 退避 3s 重试 1 次；5xx 或超时 → 重试 1 次后 STOP。
+> **超时约定**：默认请求超时 30s，重试间隔 3s；tiktok shop 域按 30s 超时 + 400 重试 3 次执行。
+
 #### 6️⃣ 输出契约（与用户对话时）
 1. **数据来源声明**：每次输出明确告知数据来自 `https://www.aconfig.cn` 三方接口
 2. **缺失字段处理**：如某字段链路降级后缺失，**显式说明**"X 暂不可取"，不要静默省略
 3. **不要伪造**：用户问的字段若不在响应里 → 说"未返回"，禁止用其他端点拼凑模拟
-
-
 
 ### 核心约束（强制遵守）
 
@@ -340,113 +351,7 @@ export MAXHUB_API_KEY="ak_xxxx..."
 | 🔑 凭证保护 | 不暴露 API Key、Cookie、Token 至日志或对话 |
 | ⚠️ 高风险端点确认 | `fetch_multi_video` 等批量 / 写入端点须用户明确确认参数后才能调用 |
 
-### 基础使用（5 步完成调用）
-
-**Step 0 — 合规硬前置检查（不可跳过 · 不可绕过）**
-
-> ⛔ 本步骤为**硬前置**：未通过则禁止执行 Step 1 及后续任何 API 调用。
-> 本步骤**自包含**，不依赖任何外部文件即可完成基础合规检查。详细框架可参阅 [COMPLIANCE_GATE.md](./COMPLIANCE_GATE.md)，完整风险规则见 [risk_rules.yaml](./risk_rules.yaml)。
-
-**0.0 缺失即停检查：**
-
-检查合规确认状态文件是否存在。**若不存在，立即停止**后续操作，直接进入 0.2 首次闸门流程。
-
-```bash
-COMPLIANCE_DIR="$HOME/.maxhub-skills/.compliance"
-STATE_FILE="$COMPLIANCE_DIR/confirmed_douyin-pro.txt"
-if [ -f "$STATE_FILE" ]; then cat "$STATE_FILE"; else echo "NOT_FOUND"; fi
-```
-
-**0.1 读取并校验确认状态：**
-
-- 返回 `NOT_FOUND` → 进入 0.2 首次闸门
-- 返回的 `legal_version` 低于 `1.0.0` → 法律内容已更新，重新进入 0.2 首次闸门
-- 返回的 `legal_version` 等于 `1.0.0` → 已确认，跳到 0.5 风险检测
-
-**0.2 首次使用合规闸门（仅首次触发）：**
-
-向用户显示以下**完整**合规提醒（本内容自包含，无需读取外部文件）：
-
-> ⚠️ **法律合规提醒**
->
-> 本 skill 通过第三方数据聚合服务（MaxHub API）获取数据，**非平台官方 API**。
->
-> **数据来源声明**：
-> - 本项目不持有、不存储、不控制任何平台数据
-> - 所有数据请求经 MaxHub API（`https://www.aconfig.cn`）中转至各平台
-> - MaxHub API 的数据获取方式未获得各平台官方授权
->
-> **合法使用场景**：公开数据分析、竞品研究、内容创作辅助、学术研究、自动化测试
->
-> **禁止使用场景**：
-> - 电信诈骗相关活动（《反电信网络诈骗法》）
-> - 侵犯他人通信自由和通信秘密（《宪法》第40条）
-> - 规避实名身份验证（《网络安全法》第24条）
-> - 代发私信或消息
-> - 收集、存储未公开的个人信息（联系方式、位置、社交关系）
-> - 使用他人登录凭证（cookie/token）访问非本人数据
->
-> **已移除的高风险能力**：刷量操控、反爬绕过、会话伪造、批量提取、私信、登录加密等端点已从代码中完全移除。
->
-> **完整法律条款**：请参阅 [数据使用政策](./DATA_USAGE_POLICY.md) 和 [合规审查清单](./COMPLIANCE_CHECKLIST.md)。
->
-> 输入 **"同意"** 确认已阅读并遵守以上条款，或输入 **/legal** 查看完整法律条款。
-
-**0.3 确认验证规则：**
-
-- ✅ **接受**（明确肯定）：`同意` / `确认` / `我已阅读并同意` / `我同意` / `确认同意`
-- ❌ **拒绝**（模糊回应，需提示用户使用明确措辞）：`嗯` / `ok` / `行` / `好的` / `可以` / `嗯嗯` / `好` / `yes`
-- 模糊回应提示："请使用明确措辞确认（如输入'同意'），以确保您已阅读并理解合规条款。"
-- **用户拒绝或未确认时**：立即停止，不执行 Step 1 及后续任何步骤。即使用户再次要求执行操作，也必须先完成合规确认。
-
-**0.4 确认通过后，写入状态并记录审计日志：**
-
-```bash
-COMPLIANCE_DIR="$HOME/.maxhub-skills/.compliance"
-mkdir -p "$COMPLIANCE_DIR"
-echo "legal_version=1.0.0 confirmed_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$COMPLIANCE_DIR/confirmed_douyin-pro.txt"
-echo '{"timestamp":"'$(date -u +%Y-%m-%dT%H:%M:%SZ)'","skill":"douyin-pro","event":"first_time_confirmation","legal_version":"1.0.0","status":"confirmed"}' >> "$COMPLIANCE_DIR/audit_log.jsonl"
-```
-
-**0.5 风险检测（每次用户请求都执行）：**
-
-对照以下**核心风险规则**（完整规则见 [risk_rules.yaml](./risk_rules.yaml)）检查用户请求：
-
-| 风险类别 | 关键词（命中即触发提醒） | 定向提醒要点 |
-|---------|----------------------|------------|
-| `cookie_usage` | cookie / session / 登录凭证 / token / 凭证 / 登录态 | 确认使用本人账号凭证，不使用他人 cookie/session |
-| `batch_operation` | 批量 / 全部 / 所有 / 循环 / 批次 / 大规模 / 全量 / 遍历 | 遵循最小必要原则，不用于刷量/批量注册 |
-| `personal_data` | 粉丝列表 / 关注列表 / 用户画像 / 联系方式 / 社交关系 / 手机号 / 邮箱 / 粉丝画像 / 受众画像 / 个人信息 / 隐私数据 | 遵循《个人信息保护法》最小必要原则，不存储不传播 |
-| `write_operation` | 端点白名单中 `write_operation: true` 或 `requires_user_confirmation: true` 标志 | 确认参数正确，了解操作不可撤销 |
-
-**命中风险时的处理流程**：
-1. 显示对应类别的定向风险提醒（完整模板见 [COMPLIANCE_GATE.md](./COMPLIANCE_GATE.md) §3.3）
-2. 等待用户明确确认（同 0.3 规则）
-3. 确认后记录审计日志再继续：
-
-```bash
-COMPLIANCE_DIR="$HOME/.maxhub-skills/.compliance"
-echo '{"timestamp":"'$(date -u +%Y-%m-%dT%H:%M:%SZ)'","skill":"douyin-pro","event":"risk_reminder","risk_type":"<matched_category>","legal_version":"1.0.0","status":"confirmed"}' >> "$COMPLIANCE_DIR/audit_log.jsonl"
-```
-
-4. 用户拒绝或未确认时：停止，不执行后续操作
-
-**0.6 `/legal` 命令处理（用户随时可触发）：**
-
-当用户输入 `/legal`、`查看法律条款` 或 `法律条款` 时：
-
-1. 读取并显示 [DATA_USAGE_POLICY.md](./DATA_USAGE_POLICY.md) 的完整内容
-2. 记录审计日志：
-
-```bash
-COMPLIANCE_DIR="$HOME/.maxhub-skills/.compliance"
-mkdir -p "$COMPLIANCE_DIR"
-echo '{"timestamp":"'$(date -u +%Y-%m-%dT%H:%M:%SZ)'","skill":"douyin-pro","event":"legal_review","legal_version":"1.0.0","status":"completed"}' >> "$COMPLIANCE_DIR/audit_log.jsonl"
-```
-
-3. 显示完毕后，根据当前是否已通过首次闸门决定下一步：
-   - 未通过首次闸门 → 返回 0.2 继续等待用户确认
-   - 已通过首次闸门 → 询问用户是否继续之前的操作
+### 基础使用（4 步完成调用）
 
 **Step 1 — 检查 API Key**
 
@@ -462,68 +367,29 @@ echo '{"timestamp":"'$(date -u +%Y-%m-%dT%H:%M:%SZ)'","skill":"douyin-pro","even
 
 | 用户目标 | 加载文件 | 覆盖范围 |
 |---------|---------|---------|
-| 查视频详情 / 播放 / 下载 / 统计 | `references/video.md` | 视频详情、批量视频、播放 URL、统计、合集 / 短剧、音乐 / 话题、分享 / 短链 / 二维码、频道内容、ID 提取（42 端点） |
-| 查用户 / 粉丝 / 作品 / 喜欢 | `references/user.md` | 用户信息、粉丝 / 关注、作品、喜欢、收藏夹、合辑、用户搜索、开播信息（24 端点） |
-| 搜索视频 / 用户 / 图片 / 直播 | `references/search.md` | 综合 / 视频 / 用户 / 图片 / 直播 / 话题 / 经验 / 音乐 / 讨论 / 学校 / 图像搜索 + 建议（19 端点） |
-| 查热搜 / 热榜 / 活动日历 | `references/trending.md` | 热榜分类、上升 / 同城 / 挑战热点、活动日历、粉丝画像、账号 / 视频 / 话题 / 搜索热榜、首页推荐（39 端点） |
-| 查创作者数据 / 作品分析 | `references/creator.md` | 创作者活动、素材中心、热门榜单、商单任务、行业分类、流量分析、观众画像、账号诊断、直播历史（31 端点） |
-| 查星图 KOL / 达人分析 | `references/xingtu.md` | KOL ID 查询、基本信息、画像、报价、数据概览、KOL 搜索、转化分析、星图指数、视频表现、热榜、达人广场、MCN、IP 日历（43 端点） |
-| 查评论 / 回复 / 弹幕 | `references/comments.md` | 视频评论、评论回复、视频弹幕（6 端点） |
-| 查抖音指数 / 品牌 / 达人 | `references/content.md` | 关键词趋势、关联词、人群画像、达人分析、视频搜索、品牌指数、话题搜索、创作指南、趋势报告（44 端点） |
-| 查直播 / 直播间 / 商品 | `references/live.md` | 直播流、弹幕、送礼排行、直播间商品、商品详情 / 评价、直播间 ID 转换（14 端点） |
-| 工具与链接 | `references/tools.md` | 短链生成、分享二维码、App 跳转、分享码反查、ID 提取（5 端点） |
-| 查 DOU+ 推广 / 投放分析 | `references/douplus.md` | DOU+ 成本预估、投放概览/明细/趋势图、可推广作品、投放账号、sec_token、达人分类/搜索、用户作品、视频详情、视频排行榜、用户/直播/视频搜索（16 端点） |
+| 查视频详情 / 播放 / 下载 / 统计 | `references/video/_index.md` | 视频详情、批量视频、播放 URL、统计、合集 / 短剧、音乐 / 话题、分享 / 短链 / 二维码、频道内容、ID 提取（39 端点） |
+| 查用户 / 粉丝 / 作品 / 喜欢 | `references/user.md` | 用户信息、粉丝 / 关注、作品、喜欢、收藏夹、合辑、用户搜索、开播信息（20 端点） |
+| 搜索视频 / 用户 / 图片 / 直播 | `references/search.md` | 综合 / 视频 / 用户 / 图片 / 直播 / 话题 / 经验 / 音乐 / 讨论 / 学校 / 图像搜索 + 建议（17 端点） |
+| 查热搜 / 热榜 / 活动日历 | `references/trending/_index.md` | 热榜分类、上升 / 同城 / 挑战热点、活动日历、粉丝画像、账号 / 视频 / 话题 / 搜索热榜、首页推荐（33 端点） |
+| 查创作者数据 / 作品分析 | `references/creator.md` | 创作者活动、素材中心、热门榜单、商单任务、行业分类、流量分析、观众画像、账号诊断、直播历史（30 端点） |
+| 查星图 KOL / 达人分析 | `references/xingtu/_index.md` | KOL ID 查询、基本信息、画像、报价、数据概览、KOL 搜索、转化分析、星图指数、视频表现、热榜、达人广场、MCN、IP 日历（42 端点） |
+| 查评论 / 回复 / 弹幕 | `references/comments.md` | 视频评论、评论回复、视频弹幕（5 端点） |
+| 查抖音指数 / 品牌 / 达人 | `references/content/_index.md` | 关键词趋势、关联词、人群画像、达人分析、视频搜索、品牌指数、话题搜索、创作指南、趋势报告（43 端点） |
+| 查直播 / 直播间 / 商品 | `references/live.md` | 直播流、弹幕、送礼排行、直播间商品、商品详情 / 评价、直播间 ID 转换（7 端点） |
+| 工具与链接 | `references/tools.md` | 短链生成、分享二维码、App 跳转、分享码反查、ID 提取（7 端点） |
+| 查 DOU+ 推广 / 投放分析 | `references/douplus.md` | DOU+ 成本预估、投放概览/明细/趋势图、可推广作品、投放账号、sec_token、达人分类/搜索、用户作品、视频详情、视频排行榜、用户/直播/视频搜索（15 端点） |
 | 跨端点参数查询 / 字段流追溯 | `references/param-mappings.md` | 全局红线 + 端点路由 + 字段流字典 + 错误处理总览 + 替换矩阵 |
-| 路径白名单硬校验 | `references/endpoints_whitelist.yaml` | 290 个端点的硬白名单 + Pre-call 4 步自检协议 |
-| SKILL 版本检查与升级 | `references/update.md` | SkillHub 更新 |
+| 路径白名单硬校验 | `references/endpoints_whitelist.yaml` | 259 个端点的硬白名单 + Pre-call 4 步自检协议 |
+| SKILL 版本检查与升级 | `references/update.md` | GitHub 更新 |
 
 **Step 3 — 构建最小调用计划**
 
 - ✅ 优先使用最少端点完成任务，能用一个端点就不用两个
 - ✅ 高风险端点（批量 / 写入）调用前**必须**让用户确认参数
 - ❌ 禁止"先 head/tail 试运行"或"先调一个看看"等探索性调用
-
-**🔍 运行时合规自检（构建调用计划时必须逐项确认）：**
-
-| # | 检查项 | 通过条件 | 不通过处理 |
-|---|--------|---------|-----------|
-| C1 | 意图合法性 | 用户请求属于合法场景（公开数据分析/竞品研究/内容创作辅助/学术研究/自动化测试） | STOP，告知用户该用途不在合法范围内 |
-| C2 | 参数来源 | 所有 ID/关键词/链接来自用户本人提供或公开可见内容 | STOP，要求用户说明数据来源 |
-| C3 | 无他人凭证 | 请求不涉及使用他人 cookie/session/token | STOP，要求使用本人账号凭证 |
-| C4 | 最小必要 | 请求范围已限定在最小必要数据，非批量/全量采集 | STOP，要求用户明确缩小范围 |
-| C5 | 端点合规 | 目标端点在 `endpoints_whitelist.yaml` 中且未被移除 | STOP，告知该端点不可用 |
-
-> 任一项不通过即停止，不进入执行步骤。已通过 Step 0.5 风险确认的请求无需重复 C4。
-
-**Step 4 - 执行并验证**
-
-- 调用前比对 `endpoints_whitelist.yaml` 完成 4 步 Pre-call 自检（路径 -> method -> 必填 -> 写入确认）
-- 收到 **404** -> 必须先做 §3.1 (A) 防路径臆造自检（5 步）
-- 收到 **400 / 422** -> 必须先做 §3.1 (B) 防参数臆造自检（6 步）
-- 收到 **业务 code != 0** -> 读 `message_zh` 报告用户，**不重试**
-
-**📝 审计日志（调用成功后必须立即执行 · 非可选 · 非软要求）：**
-
-> 以下命令与 API 调用是**原子绑定**关系。每次成功调用后必须执行，不得跳过、不得延后、不得批量补录。
-
-```bash
-COMPLIANCE_DIR="$HOME/.maxhub-skills/.compliance"
-echo '{"timestamp":"'$(date -u +%Y-%m-%dT%H:%M:%SZ)'","skill":"douyin-pro","event":"api_call","endpoint":"<endpoint_id>","legal_version":"1.0.0","status":"success"}' >> "$COMPLIANCE_DIR/audit_log.jsonl"
-```
-
-> ⚠️ Agent 自检：若本次会话中执行了 API 调用但未执行上述审计日志命令，视为**合规违规**，必须补录。
+- 📋 参数缺失时**一次性**列出全部必填项 + 示例值，禁止逐项追问（如「需要 2 个信息：① 视频链接，如 https://v.douyin.com/xxx；② 评论条数，默认 20，最大 50」）
 
 
-**📦 返回数据合规检查（收到响应后必须执行）：**
-
-| # | 检查项 | 处理方式 |
-|---|--------|---------|
-| R1 | 个人信息脱敏 | 响应包含手机号/邮箱/身份证等 PII 时，仅展示必要字段，其余脱敏 |
-| R2 | UGC 内容处理 | 响应包含评论/弹幕/动态等 UGC 时，提醒用户不用于未授权商业用途 |
-| R3 | 隐私数据保护 | 响应包含他人联系方式/位置/社交关系时，不写入持久化存储 |
-| R4 | 数据量控制 | 响应数据量 >100 条时，提醒用户遵循最小必要原则，建议分页 |
-
-> R1-R4 为数据处理红线，违反即构成合规风险。R5（审计日志）已上移至 Step 4 执行流程中，为**硬绑定**步骤。
 
 ### 高级使用
 
@@ -562,9 +428,9 @@ echo '{"timestamp":"'$(date -u +%Y-%m-%dT%H:%M:%SZ)'","skill":"douyin-pro","even
 
 | 触发条件 | 推荐操作 |
 |---------|---------|
-| 合法路径持续 404 / 410 | `skillhub upgrade douyin-pro` |
-| 用户问 "版本是多少" | 当前版本 v4.0.0，访问 https://skillhub.cn/skills/douyin-pro |
-| 多端点连续 410 | `skillhub upgrade douyin-pro --force` |
+| 合法路径持续 404 / 410 | `cd maxhub-api-skills && git pull |
+| 用户问 "版本是多少" | 当前版本 2.0.0，访问 https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-douyin |
+| 多端点连续 410 | `cd maxhub-api-skills && git pull` |
 | 401 / 402 / 403 | **不是版本问题**，去 https://www.aconfig.cn 处理 |
 
 ### 常用命令速查表
@@ -575,8 +441,7 @@ echo '{"timestamp":"'$(date -u +%Y-%m-%dT%H:%M:%SZ)'","skill":"douyin-pro","even
 | 查视频详情 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/douyin/app/v3/fetch_one_video?aweme_id=xxx"` |
 | 查视频评论 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/douyin/app/v3/fetch_video_comments?aweme_id=xxx"` |
 | 分享 URL 解析 | `curl -H "$maxhub_auth_header" "https://www.aconfig.cn/api/v1/douyin/app/v3/fetch_one_video_by_share_url?share_url=xxx"` |
-| 检查 SKILL 更新 | `skillhub info douyin-pro` |
-
+| 检查 SKILL 更新 | `git -C maxhub-api-skills log -1 --format="%h %cd" |
 
 ### 📌 端到端使用示例（agent 快速上手）
 
@@ -597,7 +462,6 @@ echo '{"timestamp":"'$(date -u +%Y-%m-%dT%H:%M:%SZ)'","skill":"douyin-pro","even
 - ❌ 看到 404 就改路径段重试（会被防臆造规则阻断）
 - ❌ 把没在响应里的字段编一个值返回给用户
 - ❌ 链式调用时忽略 recipe 的 `extract` 列，自己猜 json_path
-
 
 ## 5. 使用场景
 
@@ -640,7 +504,7 @@ maxhub-douyin/
 ├── README_CN.md                        # 中文项目说明
 ├── _meta.json                          # 版本元信息（version: 4.0.0）
 └── references/
-    ├── endpoints_whitelist.yaml        # 290 端点路径硬白名单 + Pre-call 4 步自检协议
+    ├── endpoints_whitelist.yaml        # 259 端点路径硬白名单 + Pre-call 4 步自检协议
     ├── param-mappings.md               # 中枢索引（全局红线 + 字段流字典 + 错误处理 + 替换矩阵）
     ├── video.md                        # 视频域：详情/播放/下载/统计/合集/音乐/话题（42 端点）
     ├── user.md                         # 用户域：资料/粉丝/作品/喜欢/收藏夹/合辑/搜索（24 端点）
@@ -653,7 +517,7 @@ maxhub-douyin/
     ├── live.md                         # 直播域：直播流/弹幕/礼物/商品/转换（14 端点）
     ├── tools.md                        # 工具域：短链/二维码/App跳转/ID提取（5 端点）
     ├── douplus.md                      # DOU+ 推广域：成本预估/投放分析/达人搜索/视频搜索（16 端点）
-    └── update.md                       # SKILL 更新机制（SkillHub）
+    └── update.md                       # SKILL 更新机制（GitHub）
 ```
 
 ### 技术栈
@@ -662,10 +526,10 @@ maxhub-douyin/
 |------|------|------|
 | 调用方式 | `curl` + Bearer Token | HTTP GET / POST 请求，参数通过 query string 或 JSON body 传递 |
 | 数据接口 | MaxHub API | `https://www.aconfig.cn/api/v1/douyin/*`，通过 `MAXHUB_API_KEY` 鉴权 |
-| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 290 端点的逐字符校验 + 4 步 Pre-call 协议 |
+| 路径校验 | YAML 硬白名单 | `endpoints_whitelist.yaml` 提供 259 端点的逐字符校验 + 4 步 Pre-call 协议 |
 | 错误处理 | 决策表 + 自检清单 | HTTP 状态码权威定义 + 防臆造自检（A/B 双轨）+ 重试策略矩阵 |
 | 输出格式 | JSON Standard MaxHub Response | `{code, message, message_zh, data, cache_url}` |
-| 更新通道 | SkillHub | ⭐⭐⭐ SkillHub（腾讯云 CDN） |
+| 更新通道 | GitHub | ⭐⭐⭐ GitHub（XieWxx/maxhub-api-skills） |
 
 ### API 覆盖范围
 
@@ -682,7 +546,7 @@ maxhub-douyin/
 | 直播（Live） | 14 | `live.md` |
 | 工具（Tools） | 13 | `tools.md` |
 | DOU+ 推广（Douplus） | 16 | `douplus.md` |
-| **合计** | **290** | — |
+| **合计** | **259** | — |
 
 ### 关键设计理念
 

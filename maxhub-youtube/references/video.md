@@ -8,18 +8,13 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 ## 端点索引 (Endpoint Index)
 | ID | 推荐度 | 一句话用途 | Method | Path | Risk |
 |----|-------|----------|--------|------|------|
-| web_get_video_info | ⭐⭐ 降级 | 获取视频元数据及下载信息（Web V1，含流媒体直链） | GET | /api/v1/youtube/web/get_video_info | low |
-| web_get_video_info_v2 | ⭐ 条件 | 获取视频元数据 V2（Web V1，简化版） | GET | /api/v1/youtube/web/get_video_info_v2 | low |
-| web_get_video_subtitles | ⭐⭐ 降级 | 获取视频字幕（需先取 subtitle_url） | GET | /api/v1/youtube/web/get_video_subtitles | low |
 | web_get_relate_video | ⭐⭐ 降级 | 获取推荐视频（Web V1） | GET | /api/v1/youtube/web/get_relate_video | low |
-| web_get_trending_videos | ⭐⭐⭐ 首选 | 获取趋势视频（无入参，冷启动入口） | GET | /api/v1/youtube/web/get_trending_videos | low |
 | web_v2_get_video_info | ⭐⭐ 条件 | 获取视频详情（Web V2，原始完整数据） | GET | /api/v1/youtube/web_v2/get_video_info | low |
 | web_v2_get_video_info_v2 | ⭐⭐⭐ 首选 | 获取视频详情 V2（Web V2，结构化数据，**链式起点**） | GET | /api/v1/youtube/web_v2/get_video_info_v2 | low |
 | web_v2_get_video_streams | ⭐⭐ 条件 | 获取视频流信息（URL 为 null，需两步法） | GET | /api/v1/youtube/web_v2/get_video_streams | low |
 | web_v2_get_video_streams_v2 | ⭐⭐⭐ 首选 | 获取视频流信息 V2（URL 已解密，一步到位） | GET | /api/v1/youtube/web_v2/get_video_streams_v2 | low |
 | web_v2_get_signed_stream_url | ⭐⭐ 条件 | 获取已签名的视频流 URL（需 itag，配合 streams 两步法） | GET | /api/v1/youtube/web_v2/get_signed_stream_url | low |
 | web_v2_get_video_captions | ⭐⭐⭐ 首选 | 获取视频字幕（Web V2，支持多格式） | GET | /api/v1/youtube/web_v2/get_video_captions | low |
-| web_v2_get_video_captions_v2 | ⭐⭐ 备用 | 获取视频字幕 V2（Web V2 备用实现） | GET | /api/v1/youtube/web_v2/get_video_captions_v2 | low |
 | web_v2_get_related_videos | ⭐⭐⭐ 首选 | 获取视频相似内容（Web V2，结构化数据） | GET | /api/v1/youtube/web_v2/get_related_videos | low |
 
 ## 链式调用图谱 (Chain Recipes · 本文件内 + 跨文件)
@@ -27,12 +22,9 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | 用户目标 | 链路 | 字段流 (json_path → 下游参数) | 中间步失败时的容错 |
 |---------|------|-------|-------------------|
 | 看视频详情 + 评论 | web_v2_get_video_info_v2 → 跳转 `comments.md` web_v2_get_video_comments | `$.data.video_id` → `video_id` | 第 1 步失败：STOP；第 2 步失败：返回视频详情 + "评论暂不可取" |
-| 看视频详情 + 字幕 | web_v2_get_video_info_v2 → web_v2_get_video_captions | `$.data.video_id` → `video_id` | 第 2 步失败：降级到 web_v2_get_video_captions_v2 |
 | 看视频详情 + 推荐 | web_v2_get_video_info_v2 → web_v2_get_related_videos | `$.data.video_id` → `video_id` | 第 2 步失败：降级到 web_get_relate_video |
 | 获取视频流（一步法） | web_v2_get_video_streams_v2 | 直接获取所有已解密 URL | 5xx 降级到两步法 |
 | 获取视频流（两步法） | web_v2_get_video_streams → web_v2_get_signed_stream_url | `$.data.formats[].itag` / `$.data.adaptive_formats[].itag` → `itag` | 第 1 步失败：STOP；第 2 步失败：返回格式列表 + "播放地址获取失败" |
-| 获取字幕（Web V1） | web_get_video_info → web_get_video_subtitles | 响应中 `subtitleUrl` → `subtitle_url` | 第 1 步失败：STOP；第 2 步失败：降级到 Web V2 字幕端点 |
-| 趋势视频 → 详情 | web_get_trending_videos → web_v2_get_video_info_v2 | 趋势结果中 `video_id` → `video_id` | 跨文件链路 |
 
 ## 跨 reference 链路 (In-Chain)
 - **流入本文件**：`search.md` 的搜索端点输出 `video_id` → 本文件多个端点
@@ -94,111 +86,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 
 ## 端点详情
 
-### web_get_video_info — 获取视频信息 V1 (Web)
-
-**Full path:** `/api/v1/youtube/web/get_video_info`
-**Method:** GET · **Risk:** low
-
-#### 用途
-获取视频元数据及下载信息。支持控制返回的音视频格式和字幕。**Web V1 端点，含流媒体直链**。
-
-#### 何时使用 / 不使用
-- ✅ 需要流媒体直链（url_access=normal）
-- ✅ 需要控制音视频格式返回
-- ✅ Web V2 端点不可用时的降级方案
-- ❌ 只需要视频基本信息 → 推荐 `web_v2_get_video_info_v2`（结构化数据更易解析）
-- ❌ 需要清洗后的结构化数据 → 用 Web V2 端点
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| video_id | string | yes | length=11 | 视频ID，如 `LuIL5JATZsc` |
-| url_access | string | no | enum=`normal,blocked` | URL访问模式：normal=包含音视频URL, blocked=不包含（默认 normal） |
-| lang | string | no | — | 语言代码（IETF标签），默认 en-US |
-| videos | string | no | enum=`auto,true raw,false` | 视频格式选择（默认 auto） |
-| audios | string | no | enum=`auto,true,raw,false` | 音频格式选择（默认 auto） |
-| subtitles | boolean | no | — | 是否获取字幕（默认 true） |
-| related | boolean | no | — | 是否获取相关视频（默认 true） |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| video_id | `$.data.video_id` | 视频 ID | 本文件多端点 / comments.md / search.md |
-| subtitleUrl | 响应中的 subtitleUrl | 字幕 URL | web_get_video_subtitles |
-
-#### 错误处理 (ERR · 端点特化)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 404 | 视频不存在/已删除 | STOP | 0 | 无替代 |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 降级到 web_v2_get_video_info_v2 |
-
----
-
-### web_get_video_info_v2 — 获取视频信息 V2 (Web)
-
-**Full path:** `/api/v1/youtube/web/get_video_info_v2`
-**Method:** GET · **Risk:** low
-
-#### 用途
-获取视频元数据 V2（Web V1 简化版），仅需要 video_id。
-
-#### 何时使用 / 不使用
-- ✅ 仅需基础视频元数据
-- ❌ 需要流媒体直链 → 用 `web_get_video_info`（url_access=normal）
-- ❌ 需要结构化数据 → 用 `web_v2_get_video_info_v2`
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| video_id | string | yes | length=11 | 视频ID |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| video_id | `$.data.video_id` | 视频 ID | 本文件多端点 |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 404 | 视频不存在 | STOP | 0 | — |
-
----
-
-### web_get_video_subtitles — 获取视频字幕 (Web)
-
-**Full path:** `/api/v1/youtube/web/get_video_subtitles`
-**Method:** GET · **Risk:** low
-
-#### 用途
-通过字幕 URL 获取视频字幕内容。需先调用 `web_get_video_info` 获取 subtitleUrl。
-
-#### 何时使用 / 不使用
-- ✅ 已从 web_get_video_info 取得 subtitle_url
-- ✅ Web V2 字幕端点不可用时的降级方案
-- ❌ 无 subtitle_url → 先调 web_get_video_info
-- ❌ 优先使用 Web V2 字幕端点（更方便，直接用 video_id）
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| subtitle_url | string | yes | startsWith=`https://www.youtube.com/api/timedtext` | 字幕URL（从视频详情获取） |
-| format | string | no | enum=`srt,xml,vtt,txt` | 字幕格式（默认 srt） |
-| fix_overlap | boolean | no | — | 修复重叠字幕（默认 true） |
-| target_lang | string | no | — | 目标语言代码（留空保持原语言），如 zh-CN |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| — | — | 字幕内容直接交付用户 | — |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 400 | subtitle_url 格式错 | 检查 URL 来源 | ≤1 次 | — |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 降级到 web_v2_get_video_captions |
-
----
-
 ### web_get_relate_video — 获取推荐视频 (Web)
 
 **Full path:** `/api/v1/youtube/web/get_relate_video`
@@ -227,38 +114,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 |------|------|------|------|----------|
 | 404 | 视频不存在 | STOP | 0 | — |
 | 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 降级到 web_v2_get_related_videos |
-
----
-
-### web_get_trending_videos — 获取趋势视频
-
-**Full path:** `/api/v1/youtube/web/get_trending_videos`
-**Method:** GET · **Risk:** low
-
-#### 用途
-获取 YouTube 趋势视频。**视频冷启动入口**——用户没有具体 video_id 时，可从此端点采集 video_id 进入其他链路。
-
-#### 何时使用 / 不使用
-- ✅ 用户问"YouTube 有什么热门视频"等无明确目标的场景
-- ✅ 链式起点：批量取 video_id 后并行调用视频详情等
-- ❌ 用户已给 video_id → 直接 web_v2_get_video_info_v2
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| language_code | string | no | — | 语言代码（默认 en） |
-| country_code | string | no | — | 国家代码（默认 us） |
-| section | string | no | enum=`Now,Music,Gaming,Movies` | 类型（默认 Now） |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| 趋势结果中 video_id | — | 趋势视频 ID | 本文件多端点 / comments.md |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 无替代（趋势是顶层入口） |
 
 ---
 
@@ -292,7 +147,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | code | 含义 | 行动 | 重试 | 降级/替换 |
 |------|------|------|------|----------|
 | 404 | 视频不存在 | STOP | 0 | — |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 降级到 web_get_video_info |
 
 ---
 
@@ -336,7 +190,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 |------|------|------|------|----------|
 | 422 | video_id/video_url 格式错 | 修正后重试 | ≤1 次 | 换 video_url |
 | 404 | 视频不存在/已删除 | STOP | 0 | 无替代 |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 降级到 web_v2_get_video_info 或 web_get_video_info |
 
 ---
 
@@ -450,7 +303,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 #### 何时使用 / 不使用
 - ✅ 需要获取视频字幕
 - ✅ 首选字幕获取端点
-- ❌ 本端点返回空字幕列表 → 降级到 `web_v2_get_video_captions_v2`
 
 #### 输入 (IN)
 | name | type | required | constraints | 说明 |
@@ -470,38 +322,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | code | 含义 | 行动 | 重试 | 降级/替换 |
 |------|------|------|------|----------|
 | 404 | 视频不存在 | STOP | 0 | — |
-| 空字幕列表 | 该视频无字幕 | 告知用户 | 0 | 降级到 web_v2_get_video_captions_v2 重试 |
-
----
-
-### web_v2_get_video_captions_v2 — 获取视频字幕 V2 (Web V2)
-
-**Full path:** `/api/v1/youtube/web_v2/get_video_captions_v2`
-**Method:** GET · **Risk:** low
-
-#### 用途
-字幕接口的备用实现，对部分 get_video_captions 取不到字幕的视频有更好的覆盖。
-
-#### 何时使用 / 不使用
-- ✅ web_v2_get_video_captions 返回空字幕列表时重试
-- ❌ 首选 web_v2_get_video_captions
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| video_id | string | oneOf(video_id, video_url) | length=11 | 视频ID |
-| video_url | string | oneOf(video_id, video_url) | startsWith=`https://www.youtube.com/watch` | 视频URL |
-| language_code | string | no | — | 语言代码，为空时返回可用字幕列表 |
-| format | string | no | enum=`srt,xml,json3,txt` | 字幕格式（默认 srt） |
-
-#### 输出可链式字段 (OUT)
-与 web_v2_get_video_captions 相同结构。
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 404 | 视频不存在 | STOP | 0 | — |
-| 空字幕列表 | 该视频无字幕 | 告知用户 | 0 | 降级到 web_get_video_subtitles（需先取 subtitle_url） |
 
 ---
 

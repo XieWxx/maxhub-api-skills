@@ -1,0 +1,32 @@
+name: validate-skills
+
+# skill 仓库一致性校验：YAML、版本、slug、atoms 引用、断链、recipe、错误分组、字段、参数、分域数字
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install pyyaml
+
+      # --strict：WARN 也阻断。若后续出现可接受的历史告警，可改为不带 --strict
+      - name: Validate
+        run: python scripts/validate.py --strict
+
+      # 失败时输出结构化结果，便于在日志中定位
+      - name: Report (on failure)
+        if: failure()
+        run: python scripts/validate.py --json || true

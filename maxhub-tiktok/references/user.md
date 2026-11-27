@@ -30,7 +30,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | fetch_share_qr_code | ⭐ 条件 | 获取分享二维码 | GET | /api/v1/tiktok/app/v3/fetch_share_qr_code | low |
 | open_tiktok_app_to_user_profile | ⭐ 条件 | 唤起 APP 跳转用户主页 | GET | /api/v1/tiktok/app/v3/open_tiktok_app_to_user_profile | low |
 | fetch_creator_info | ⭐⭐ 条件 | 获取带货创作者信息 | GET | /api/v1/tiktok/app/v3/fetch_creator_info | low |
-| fetch_creator_showcase_product_list | ⭐⭐ 条件 | 获取创作者橱窗商品列表 | GET | /api/v1/tiktok/app/v3/fetch_creator_showcase_product_list | low |
 | fetch_user_profile | ⭐⭐⭐ 首选 | 获取用户资料（Web API） | GET | /api/v1/tiktok/web/fetch_user_profile | low |
 | fetch_user_post | ⭐⭐ 条件 | 获取用户作品列表（Web API，需 tt_chain_token） | GET | /api/v1/tiktok/web/fetch_user_post | low |
 | fetch_user_repost | ⭐⭐ 条件 | 获取用户转发作品（Web API） | GET | /api/v1/tiktok/web/fetch_user_repost | low |
@@ -54,7 +53,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | URL → 用户资料 | get_sec_user_id → handler_user_profile | `$.data.data.sec_user_id` → `sec_user_id` | 第 1 步失败：STOP |
 | URL → 用户作品 | get_sec_user_id → fetch_user_post_videos_v3 | `$.data.data.sec_user_id` → `sec_user_id` | 同上 |
 | 用户资料 → 创作者信息 | handler_user_profile → fetch_creator_info | `$.data.data.user.uid` → `creator_uid` | 第 2 步空：返回资料 + "非带货创作者" |
-| 创作者信息 → 橱窗商品 | fetch_creator_info → fetch_creator_showcase_product_list | `$.data.data.creator_info.sec_user_id` → `kol_id` | 第 2 步空：返回创作者信息 + "橱窗暂无商品" |
 | 用户资料 → 直播详情 | fetch_user_profile(Web) → fetch_user_live_detail | `$.data.data.user.uniqueId` → `uniqueId` | 第 2 步空：返回资料 + "当前未直播" |
 | 用户作品 → 视频详情 | fetch_user_post_videos_v3 → 跳转 `video.md` fetch_one_video_v3 | `$.data.data.aweme_list[].aweme_id` → `aweme_id` | 跨文件链路 |
 | 用户资料 → 类似推荐 | handler_user_profile → fetch_similar_user_recommendations | `$.data.data.user.sec_uid` → `sec_uid` | 第 2 步空：返回资料 + "暂无推荐" |
@@ -609,9 +607,7 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 
 #### 何时使用 / 不使用
 - ✅ 用户想看带货创作者的详细信息
-- ✅ 链式产出 sec_user_id 给 fetch_creator_showcase_product_list
 - ❌ 想看普通用户资料 → handler_user_profile
-- ❌ 想看橱窗商品 → fetch_creator_showcase_product_list
 
 #### 输入 (IN)
 | name | type | required | constraints | 说明 |
@@ -622,9 +618,7 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | 字段 | json_path | 语义 | 下游端点 |
 |------|-----------|------|---------|
 | creator_info.creator_id | `$.data.data.creator_info.creator_id` | 创作者 ID | 回显 |
-| creator_info.sec_user_id | `$.data.data.creator_info.sec_user_id` | 创作者 sec_user_id | fetch_creator_showcase_product_list（作为 kol_id） |
 | creator_info.followers_info.count | `$.data.data.creator_info.followers_info.count` | 粉丝数 | 仅展示 |
-| creator_info.product_count_info.count | `$.data.data.creator_info.product_count_info.count` | 橱窗商品数 | 用于决定是否调用 fetch_creator_showcase_product_list |
 | live_info.room_id | `$.data.data.live_info.room_id` | 直播间 ID | 跳转 live 相关端点 |
 
 #### 错误处理 (ERR)
@@ -632,34 +626,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 |------|------|------|------|----------|
 | 404 | 创作者不存在 | STOP | 0 | — |
 | 业务 code≠0 | 非带货创作者 | 告知用户 | 0 | — |
-
----
-
-### fetch_creator_showcase_product_list — 获取创作者橱窗商品列表
-
-**Full path:** `/api/v1/tiktok/app/v3/fetch_creator_showcase_product_list`
-**Method:** GET · **Risk:** low
-
-#### 用途
-获取带货创作者橱窗中的商品列表。需要创作者的 sec_user_id 作为 kol_id。
-
-#### 何时使用 / 不使用
-- ✅ 已知创作者 sec_user_id，想看其橱窗商品
-- ❌ 想看创作者信息 → fetch_creator_info
-- ❌ 只有 creator_uid 没有 sec_user_id → 先用 fetch_creator_info 获取
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| kol_id | string | yes | 混合字母数字 | 创作者的 sec_user_id |
-| count | integer | no | default=20 | 每页数量 |
-| next_scroll_param | string | no | — | 翻页参数，第一页为空字符串，后续为上次响应的 next_scroll_param |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| next_scroll_param | `$.data.data.next_scroll_param` | 下一页参数 | 同端点翻页 |
-| products[].product_id | `$.data.data.products[].product_id` | 商品 ID | shop.md 相关端点 |
 
 ---
 

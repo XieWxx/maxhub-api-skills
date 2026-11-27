@@ -182,6 +182,6 @@ Skill: `xigua-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 - ❌ 401 / 402 / 403 / 网络错
 
 ### 更新通道
-1. `skillhub upgrade xigua-pro`
+1. `cd maxhub-api-skills && git pull
 
 ### 当前版本：`3.7.2`

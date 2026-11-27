@@ -4,7 +4,7 @@
 # Do NOT mutate version segments, append paths, or invent new endpoints from patterns.
 
 skill: threads-pro
-version: "4.0.0"
+version: "2.0.0"
 base_url: https://www.aconfig.cn
 
 endpoints:
@@ -12,6 +12,7 @@ endpoints:
   - id: fetch_user_info
     method: GET
     path: /api/v1/threads/web/fetch_user_info
+    summary: "获取用户信息/Get user info"
     risk: low
     required: [username]
     optional: []
@@ -19,6 +20,7 @@ endpoints:
   - id: fetch_user_info_by_id
     method: GET
     path: /api/v1/threads/web/fetch_user_info_by_id
+    summary: "根据用户ID获取用户信息/Get user info by ID"
     risk: low
     required: [user_id]
     optional: []
@@ -26,6 +28,7 @@ endpoints:
   - id: fetch_user_posts
     method: GET
     path: /api/v1/threads/web/fetch_user_posts
+    summary: "获取用户帖子列表（无分页）/Get user posts (no pagination)"
     risk: low
     required: [user_id]
     optional: [end_cursor]
@@ -33,6 +36,7 @@ endpoints:
   - id: fetch_user_reposts
     method: GET
     path: /api/v1/threads/web/fetch_user_reposts
+    summary: "获取用户转发列表（无分页）/Get user reposts (no pagination)"
     risk: low
     required: [user_id]
     optional: [end_cursor]
@@ -40,6 +44,7 @@ endpoints:
   - id: fetch_user_replies
     method: GET
     path: /api/v1/threads/web/fetch_user_replies
+    summary: "获取用户回复列表（无分页）/Get user replies (no pagination)"
     risk: low
     required: [user_id]
     optional: [end_cursor]
@@ -48,6 +53,7 @@ endpoints:
   - id: fetch_post_detail
     method: GET
     path: /api/v1/threads/web/fetch_post_detail
+    summary: "获取帖子详情/Get post detail"
     risk: low
     required: [post_id]
     optional: []
@@ -55,13 +61,15 @@ endpoints:
   - id: fetch_post_detail_v2
     method: GET
     path: /api/v1/threads/web/fetch_post_detail_v2
+    summary: "获取帖子详情 V2(支持链接)/Get post detail V2(supports URL)"
     risk: low
     required: { oneOf: [post_id, url] }
-    optional: []
+    optional: [post_id, url]
 
   - id: fetch_post_comments
     method: GET
     path: /api/v1/threads/web/fetch_post_comments
+    summary: "获取帖子评论（无分页）/Get post comments (no pagination)"
     risk: low
     required: [post_id]
     optional: [end_cursor]
@@ -69,6 +77,7 @@ endpoints:
   - id: search_top
     method: GET
     path: /api/v1/threads/web/search_top
+    summary: "搜索热门内容（无分页）/Search top content (no pagination)"
     risk: low
     required: [query]
     optional: [end_cursor]
@@ -76,6 +85,7 @@ endpoints:
   - id: search_recent
     method: GET
     path: /api/v1/threads/web/search_recent
+    summary: "搜索最新内容（无分页）/Search recent content (no pagination)"
     risk: low
     required: [query]
     optional: [end_cursor]
@@ -83,6 +93,7 @@ endpoints:
   - id: search_profiles
     method: GET
     path: /api/v1/threads/web/search_profiles
+    summary: "搜索用户档案/Search profiles"
     risk: low
     required: [query]
     optional: []

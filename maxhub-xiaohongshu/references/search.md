@@ -13,11 +13,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | search_images | ⭐⭐ 条件 | 用 keyword 搜索图片（App V2） | GET | /api/v1/xiaohongshu/app_v2/search_images | low |
 | search_products | ⭐⭐ 条件 | 用 keyword 搜索商品（App V2，**keyword→sku_id 入口**） | GET | /api/v1/xiaohongshu/app_v2/search_products | low |
 | search_groups | ⭐ 条件 | 用 keyword 搜索群聊（App V2） | GET | /api/v1/xiaohongshu/app_v2/search_groups | low |
-| fetch_hot_list | ⭐⭐⭐ 首选 | 取小红书热榜（Web V2，无参数） | GET | /api/v1/xiaohongshu/web_v2/fetch_hot_list | low |
-| web_v3_fetch_hot_list | ⭐⭐ 降级 | 取小红书热榜（Web V3，无参数） | GET | /api/v1/xiaohongshu/web_v3/fetch_hot_list | low |
-| fetch_search_notes | ⭐⭐ 降级 | 用 keyword 搜索笔记（Web V3，参数较少） | GET | /api/v1/xiaohongshu/web_v3/fetch_search_notes | low |
-| fetch_search_users | ⭐⭐ 降级 | 用 keyword 搜索用户（Web V3，参数较少） | GET | /api/v1/xiaohongshu/web_v3/fetch_search_users | low |
-| fetch_trending | ⭐⭐⭐ 首选 | 取热搜词（Web V3，无参数） | GET | /api/v1/xiaohongshu/web_v3/fetch_trending | low |
 | fetch_search_suggest | ⭐⭐ 条件 | 取搜索联想词（Web V3） | GET | /api/v1/xiaohongshu/web_v3/fetch_search_suggest | low |
 | fetch_homefeed | ⭐⭐ 条件 | 取首页推荐 Feed（Web V3，**冷启动入口**） | GET | /api/v1/xiaohongshu/web_v3/fetch_homefeed | low |
 | fetch_homefeed_categories | ⭐⭐ 条件 | 取首页分类列表（Web V3，无参数） | GET | /api/v1/xiaohongshu/web_v3/fetch_homefeed_categories | low |
@@ -29,14 +24,12 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | 搜索笔记 → 看详情 | search_notes → note.md 的 get_image_note_detail | `$.data.items[].note_id` → `note_id` | 跨文件链路 |
 | 搜索用户 → 看主页 | search_users → user.md 的 get_user_info | `$.data.users[].user_id` → `user_id` | 跨文件链路 |
 | 搜索商品 → 看详情 | search_products → product.md 的 get_product_detail | `$.data.items[].sku_id` → `sku_id` | 跨文件链路 |
-| 热搜词 → 搜索笔记 | fetch_trending → search_notes | 热搜词 → `keyword` | 第 1 步失败：让用户自行输入关键词 |
-| 热榜 → 看笔记详情 | fetch_hot_list → note.md | 热榜笔记 note_id → `note_id` | 跨文件链路 |
 | 首页推荐 → 看详情 | fetch_homefeed → note.md | `$.data.items[].note_id` → `note_id` | 跨文件链路 |
 | 搜索联想 → 搜索 | fetch_search_suggest → search_notes | 联想词 → `keyword` | 第 1 步失败：让用户自行输入 |
 
 ## 跨 reference 链路 (In-Chain)
-- **流出本文件**：`search_notes` / `fetch_search_notes` 的 `$.data.items[].note_id` → `note.md` 多端点
-- **流出本文件**：`search_users` / `fetch_search_users` 的 `$.data.users[].user_id` → `user.md` 多端点
+- **流出本文件**：`search_notes` 的 `$.data.items[].note_id` → `note.md` 多端点
+- **流出本文件**：`search_users` 的 `$.data.users[].user_id` → `user.md` 多端点
 - **流出本文件**：`search_products` 的 `$.data.items[].sku_id` → `product.md` 多端点
 - **流出本文件**：`fetch_homefeed` 的 `$.data.items[].note_id` → `note.md`
 - **流入本文件**：`fetch_homefeed_categories` 输出分类 ID → `fetch_homefeed.category`
@@ -100,7 +93,7 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | code | 含义 | 行动 | 重试 | 降级/替换 |
 |------|------|------|------|----------|
 | 空结果 | 关键词未命中 | STOP，告知用户 | 0 | — |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 降级到 fetch_search_notes（Web V3） |
+| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | STOP（无可降级端点） |
 
 ---
 
@@ -137,7 +130,7 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 |------|------|------|------|----------|
 | 空结果 | 关键词未命中 | STOP，告知用户 | 0 | — |
 | 多结果 | 重名 | 让用户选择或返回前 N 个候选 | 0 | — |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 降级到 fetch_search_users（Web V3） |
+| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | STOP（无可降级端点） |
 
 ---
 
@@ -236,149 +229,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | code | 含义 | 行动 | 重试 | 降级/替换 |
 |------|------|------|------|----------|
 | 空结果 | 关键词未命中 | STOP | 0 | — |
-
----
-
-### fetch_hot_list — 获取小红书热榜
-
-**Full path:** `/api/v1/xiaohongshu/web_v2/fetch_hot_list`
-**Method:** GET · **Risk:** low
-
-#### 用途
-获取小红书热榜数据。无参数。
-
-#### 何时使用 / 不使用
-- ✅ 用户问"小红书热榜/热门话题"
-- ❌ 想看热搜词 → fetch_trending
-
-#### 输入 (IN)
-无参数。
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| items[].note_id | `$.data.items[].note_id` | 热榜笔记 ID | note.md |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 降级到 fetch_trending（热搜词，语义不同） |
-
----
-
-### web_v3_fetch_hot_list — 获取小红书热榜（Web V3）
-
-**Full path:** `/api/v1/xiaohongshu/web_v3/fetch_hot_list`
-**Method:** GET · **Risk:** low
-
-#### 用途
-通过 Web V3 接口获取小红书热榜数据。无参数。**与 Web V2 的 fetch_hot_list 并存，作为 V2 故障时的降级方案**。
-
-#### 何时使用 / 不使用
-- ✅ Web V2 的 fetch_hot_list 5xx 时的降级选择
-- ✅ 用户明确要求 V3 版本
-- ❌ 首选应使用 Web V2 的 fetch_hot_list（语义权威，字段结构更稳定）
-- ❌ 想看热搜词 → fetch_trending
-
-#### 输入 (IN)
-无参数。
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| items[].note_id | `$.data.items[].note_id` | 热榜笔记 ID | note.md |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 降级到 fetch_trending（热搜词，语义不同） |
-
----
-
-### fetch_search_notes — 搜索笔记（Web V3）
-
-**Full path:** `/api/v1/xiaohongshu/web_v3/fetch_search_notes`
-**Method:** GET · **Risk:** low
-
-#### 用途
-通过 Web V3 接口搜索笔记。参数较少，不支持 time_filter / ai_mode 等。
-
-#### 何时使用 / 不使用
-- ✅ App V2 的 search_notes 5xx 时的降级选择
-- ❌ 首选应使用 App V2（功能更全）
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| keyword | string | yes | — | 搜索关键词 |
-| page | integer | no | default=1 | 页码 |
-| sort | string | no | enum=`general, time_descending, popularity_descending` | 排序方式 |
-| note_type | integer | no | enum=`0, 1, 2` | 笔记类型：0=全部, 1=图文, 2=视频 |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| items[].note_id | `$.data.items[].note_id` | 笔记 ID | note.md |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 空结果 | 关键词未命中 | STOP | 0 | — |
-
----
-
-### fetch_search_users — 搜索用户（Web V3）
-
-**Full path:** `/api/v1/xiaohongshu/web_v3/fetch_search_users`
-**Method:** GET · **Risk:** low
-
-#### 用途
-通过 Web V3 接口搜索用户。参数较少。
-
-#### 何时使用 / 不使用
-- ✅ App V2 的 search_users 5xx 时的降级选择
-- ❌ 首选应使用 App V2
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| keyword | string | yes | — | 搜索关键词 |
-| page | integer | no | default=1 | 页码 |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| users[].user_id | `$.data.users[].user_id` | 用户 ID | user.md |
-
-#### 错误处理 (ERR)
-同 search_users。
-
----
-
-### fetch_trending — 获取热搜词
-
-**Full path:** `/api/v1/xiaohongshu/web_v3/fetch_trending`
-**Method:** GET · **Risk:** low
-
-#### 用途
-获取小红书热搜词列表。无参数。
-
-#### 何时使用 / 不使用
-- ✅ 用户问"热搜/热门搜索词"
-- ❌ 想看热榜（具体笔记排名）→ fetch_hot_list
-
-#### 输入 (IN)
-无参数。
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| queries[].query | `$.data.queries[].query` | 热搜关键词 | search_notes.keyword |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 无替代 |
 
 ---
 

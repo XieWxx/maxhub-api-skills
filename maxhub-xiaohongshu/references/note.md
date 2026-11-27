@@ -12,13 +12,7 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | get_video_note_detail | ⭐⭐⭐ 首选 | 用 note_id/分享链接 取视频笔记详情（**链式起点**） | GET | /api/v1/xiaohongshu/app_v2/get_video_note_detail | low |
 | get_note_comments | ⭐⭐⭐ 首选 | 用 note_id/分享链接 取笔记一级评论（App V2，支持排序/折叠） | GET | /api/v1/xiaohongshu/app_v2/get_note_comments | low |
 | get_note_sub_comments | ⭐⭐ 条件 | 用 comment_id 取二级评论回复（App V2，仅当用户明确要"回复"） | GET | /api/v1/xiaohongshu/app_v2/get_note_sub_comments | low |
-| fetch_feed_notes | ⭐⭐ 降级 | 用 note_id 取笔记详情 + 关联推荐（Web V2 V1） | GET | /api/v1/xiaohongshu/web_v2/fetch_feed_notes | low |
-| fetch_feed_notes_v2 | ⭐⭐ 降级 | 用 note_id 取笔记详情 + 关联推荐（Web V2 V2） | GET | /api/v1/xiaohongshu/web_v2/fetch_feed_notes_v2 | low |
-| fetch_note_comments_web_v2 | ⭐⭐ 降级 | 用 note_id 取笔记评论（Web V2，参数较少） | GET | /api/v1/xiaohongshu/web_v2/fetch_note_comments | low |
-| fetch_sub_comments_web_v2 | ⭐⭐ 降级 | 用 note_id+comment_id 取子评论（Web V2） | GET | /api/v1/xiaohongshu/web_v2/fetch_sub_comments | low |
 | fetch_note_detail | ⭐⭐ 条件 | 用 note_id+xsec_token 取笔记详情（Web V3，需安全令牌） | GET | /api/v1/xiaohongshu/web_v3/fetch_note_detail | low |
-| fetch_note_comments_web_v3 | ⭐⭐ 条件 | 用 note_id+xsec_token 取笔记评论（Web V3，需安全令牌） | GET | /api/v1/xiaohongshu/web_v3/fetch_note_comments | low |
-| fetch_sub_comments_web_v3 | ⭐ 条件 | 用 note_id+root_comment_id+xsec_token 取子评论（Web V3） | GET | /api/v1/xiaohongshu/web_v3/fetch_sub_comments | low |
 
 ## 链式调用图谱 (Chain Recipes · 本文件内 + 跨文件)
 
@@ -32,9 +26,9 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | Web V3 笔记详情 | fetch_note_detail（需 xsec_token） | note_id + xsec_token 直接入参 | 缺 xsec_token → 降级到 App V2 |
 
 ## 跨 reference 链路 (In-Chain)
-- **流入本文件**：`search.md` 的 `search_notes` / `fetch_search_notes` 输出 `$.data.items[].note_id` → 本文件多个端点的 `note_id`
+- **流入本文件**：`search.md` 的 `search_notes` 输出 `$.data.items[].note_id` → 本文件多个端点的 `note_id`
 - **流入本文件**：`search.md` 的 `fetch_homefeed` 输出 `$.data.items[].note_id` → 本文件多个端点
-- **流入本文件**：`user.md` 的 `get_user_posted_notes` / `fetch_user_notes` 输出 `$.data.data.notes[].note_id` → 本文件
+- **流入本文件**：`user.md` 的 `get_user_posted_notes` 输出 `$.data.data.notes[].note_id` → 本文件
 - **流入本文件**：`product.md` 的 `get_topic_feed` 输出 `$.data.notes[].note_id` → 本文件
 - **流出本文件**：`$.data.user.user_id` → `user.md` 全部 user 系端点的 `user_id`
 - **流出本文件**：`$.data.data.comments[].user.user_id` → `user.md`（评论者 user_id）
@@ -114,7 +108,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 #### 输出可链式字段 (OUT)
 | 字段 | json_path | 语义 | 下游端点 |
 |------|-----------|------|---------|
-| note_id | `$.data.note_id` | 笔记 ID | get_note_comments / get_note_sub_comments / fetch_feed_notes 等 |
 | user.user_id | `$.data.user.user_id` | 作者用户 ID | user.md 全部 user 系端点 |
 | interact_info | `$.data.interact_info` | 互动数据（点赞/收藏/评论数） | 用于决定是否调用评论端点 |
 
@@ -122,7 +115,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | code | 含义 | 行动 | 重试 | 降级/替换 |
 |------|------|------|------|----------|
 | 404 | 笔记不存在/已删除 | STOP | 0 | 无替代 |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 降级到 fetch_feed_notes（Web V2）或 fetch_note_detail（Web V3，需 xsec_token） |
 
 ---
 
@@ -199,7 +191,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | code | 含义 | 行动 | 重试 | 降级/替换 |
 |------|------|------|------|----------|
 | 404 | note_id 不存在 | STOP | 0 | 无（评论无替代来源） |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 降级到 fetch_note_comments_web_v2 或 fetch_note_comments_web_v3 |
 
 ---
 
@@ -233,129 +224,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | cursor | `$.data.data.cursor` | 分页游标（JSON 对象含 cursor+index） | 同端点翻页 |
 
 #### 错误处理 (ERR · 端点特化)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 404 | comment_id 不存在 | STOP | 0 | 无 |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 降级到 fetch_sub_comments_web_v2 或 fetch_sub_comments_web_v3 |
-
----
-
-### fetch_feed_notes — 获取图文笔记详情 V1（Web V2）
-
-**Full path:** `/api/v1/xiaohongshu/web_v2/fetch_feed_notes`
-**Method:** GET · **Risk:** low
-
-#### 用途
-通过 Web V2 接口获取笔记详情及关联推荐笔记。返回单一笔记和推荐列表。
-
-#### 何时使用 / 不使用
-- ✅ App V2 端点 5xx 时的降级选择
-- ✅ 需要关联推荐笔记数据
-- ❌ 首选应使用 App V2 端点（字段更完整）
-- ❌ 不需要推荐笔记 → 用 get_image_note_detail 更高效
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| note_id | string | yes | 24 位 hex | 笔记ID |
-| share_text | string | no | xhslink.com 链接 | 分享链接（可选，note_id 优先） |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| note_id | `$.data.note_id` | 笔记 ID | 本文件多端点 |
-| user.user_id | `$.data.user.user_id` | 作者用户 ID | user.md |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 404 | note_id 不存在 | STOP | 0 | 无 |
-
----
-
-### fetch_feed_notes_v2 — 获取图文笔记详情 V2（Web V2）
-
-**Full path:** `/api/v1/xiaohongshu/web_v2/fetch_feed_notes_v2`
-**Method:** GET · **Risk:** low
-
-#### 用途
-同 fetch_feed_notes 的 V2 版本，返回单一笔记和关联推荐笔记。
-
-#### 何时使用 / 不使用
-- ✅ fetch_feed_notes 不可用时的备选
-- ❌ 首选应使用 App V2 或 fetch_feed_notes
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| note_id | string | yes | 24 位 hex | 笔记ID |
-| share_text | string | no | xhslink.com 链接 | 分享链接 |
-
-#### 输出可链式字段 (OUT)
-同 fetch_feed_notes。
-
-#### 错误处理 (ERR)
-同 fetch_feed_notes。
-
----
-
-### fetch_note_comments_web_v2 — 获取笔记评论（Web V2）
-
-**Full path:** `/api/v1/xiaohongshu/web_v2/fetch_note_comments`
-**Method:** GET · **Risk:** low
-
-#### 用途
-通过 Web V2 接口获取笔记评论列表。参数较少，不支持排序策略和折叠控制。
-
-#### 何时使用 / 不使用
-- ✅ App V2 的 get_note_comments 5xx 时的降级选择
-- ❌ 首选应使用 App V2（支持排序/折叠）
-- ❌ 需要 xsec_token → 用 Web V3
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| note_id | string | yes | 24 位 hex | 笔记ID |
-| cursor | string | no | — | 分页游标 |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| comments[].comment_id | `$.data.comments[].comment_id` | 评论 ID | fetch_sub_comments_web_v2 |
-| comments[].user.user_id | `$.data.comments[].user.user_id` | 评论者用户 ID | user.md |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 404 | note_id 不存在 | STOP | 0 | 无 |
-
----
-
-### fetch_sub_comments_web_v2 — 获取子评论（Web V2）
-
-**Full path:** `/api/v1/xiaohongshu/web_v2/fetch_sub_comments`
-**Method:** GET · **Risk:** low
-
-#### 用途
-通过 Web V2 接口获取子评论列表。
-
-#### 何时使用 / 不使用
-- ✅ App V2 的 get_note_sub_comments 5xx 时的降级选择
-- ❌ 首选应使用 App V2
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| note_id | string | yes | 24 位 hex | 笔记ID |
-| comment_id | string | yes | 24 位 hex | 父评论ID |
-| cursor | string | no | — | 分页游标 |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| comments[].user.user_id | `$.data.comments[].user.user_id` | 回复者用户 ID | user.md |
-
-#### 错误处理 (ERR)
 | code | 含义 | 行动 | 重试 | 降级/替换 |
 |------|------|------|------|----------|
 | 404 | comment_id 不存在 | STOP | 0 | 无 |
@@ -395,69 +263,3 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 降级到 get_image_note_detail / get_video_note_detail |
 
 ---
-
-### fetch_note_comments_web_v3 — 获取笔记评论（Web V3）
-
-**Full path:** `/api/v1/xiaohongshu/web_v3/fetch_note_comments`
-**Method:** GET · **Risk:** low
-
-#### 用途
-通过 Web V3 接口获取笔记评论列表。需要 xsec_token。XHS 已升级评论接口风控，xsec_token 为必填。
-
-#### 何时使用 / 不使用
-- ✅ 有 xsec_token，且 App V2 / Web V2 评论端点不可用
-- ❌ 没有 xsec_token → 用 App V2 的 get_note_comments
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| note_id | string | yes | 24 位 hex | 笔记ID |
-| cursor | string | no | — | 分页游标 |
-| xsec_token | string | yes | — | 安全令牌（必填） |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| comments[].comment_id | `$.data.comments[].comment_id` | 评论 ID | fetch_sub_comments_web_v3.root_comment_id |
-| comments[].user.user_id | `$.data.comments[].user.user_id` | 评论者用户 ID | user.md |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 404 | note_id 不存在或 xsec_token 无效 | STOP | 0 | 降级到 App V2 |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 降级到 get_note_comments 或 fetch_note_comments_web_v2 |
-
----
-
-### fetch_sub_comments_web_v3 — 获取子评论（Web V3）
-
-**Full path:** `/api/v1/xiaohongshu/web_v3/fetch_sub_comments`
-**Method:** GET · **Risk:** low
-
-#### 用途
-通过 Web V3 接口获取子评论列表。需要 xsec_token。注意参数名为 `root_comment_id`（非 comment_id）。
-
-#### 何时使用 / 不使用
-- ✅ 有 xsec_token，且 App V2 / Web V2 子评论端点不可用
-- ❌ 没有 xsec_token → 用 App V2 的 get_note_sub_comments
-- ❌ 注意参数名差异：本端点用 `root_comment_id`，App V2 / Web V2 用 `comment_id`
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| note_id | string | yes | 24 位 hex | 笔记ID |
-| root_comment_id | string | yes | 24 位 hex | 父评论ID（注意：非 comment_id） |
-| num | integer | no | default=10 | 返回数量 |
-| cursor | string | no | — | 分页游标 |
-| xsec_token | string | yes | — | 安全令牌（必填） |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| comments[].user.user_id | `$.data.comments[].user.user_id` | 回复者用户 ID | user.md |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 404 | root_comment_id 不存在或 xsec_token 无效 | STOP | 0 | 降级到 App V2 |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 降级到 get_note_sub_comments 或 fetch_sub_comments_web_v2 |

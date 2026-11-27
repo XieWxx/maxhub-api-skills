@@ -3,7 +3,7 @@
 YouTube 数据查询 Skill，通过 MaxHub API 接入 YouTube 平台 Web / Web V2 双版本接口。覆盖视频详情、播放流（Streams）、字幕（Captions）、推荐与趋势、频道资料、频道视频与 Shorts、社区帖子、视频评论与回复、综合搜索与建议词等全部能力，共 **39 个端点**。专注服务 YouTube 内容创作者、跨境短视频研究、频道竞品分析与字幕翻译爬取业务。
 
 - 官网：[https://www.aconfig.cn](https://www.aconfig.cn)
-- SkillHub 商店：[https://skillhub.cn/user/user_2a9d366c](https://skillhub.cn/user/user_2a9d366c)
+- GitHub 仓库（https://github.com/XieWxx/maxhub-api-skills）：[https://github.com/XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)
 
 ## 功能
 
@@ -45,11 +45,20 @@ YouTube 数据查询 Skill，通过 MaxHub API 接入 YouTube 平台 Web / Web V
 - 按地区/分区趋势视频榜
 - 相关推荐视频
 
-## 安装
+## 安装（由 Agent 执行）
+
+对 Agent 说「安装 maxhub-youtube skill」，Agent 会从 GitHub 拉取并安装到技能目录，无需手动操作。
+
+<details><summary>手动安装（备用）</summary>
 
 ```bash
-npx skillhub install youtube-pro
+git clone https://github.com/XieWxx/maxhub-api-skills.git
+# 本 skill 位于仓库的 maxhub-youtube/ 目录
 ```
+
+更新：`cd maxhub-api-skills && git pull`
+
+</details>
 
 ## 配置
 

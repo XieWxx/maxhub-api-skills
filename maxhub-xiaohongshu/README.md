@@ -3,7 +3,7 @@
 小红书数据查询与种草内容研究 Skill，通过 MaxHub API 接入小红书平台。覆盖笔记详情、评论与子评论、用户资料、用户发布/收藏笔记、综合搜索（笔记/用户/图片/商品/话题）、热榜与首页推荐、商品详情与评价、话题信息与 Feed、创作者灵感、蒲公英（PGY）创作者商业化数据分析等全部能力，共 **44 个端点**。专注服务于内容种草研究、商品选品、KOL 数据采集、笔记爆款规律分析、蒲公英博主选号与笔记效果评估等场景。
 
 - 官网：[https://www.aconfig.cn](https://www.aconfig.cn)
-- SkillHub 商店：[https://skillhub.cn/user/user_2a9d366c](https://skillhub.cn/user/user_2a9d366c)
+- GitHub 仓库（https://github.com/XieWxx/maxhub-api-skills）：[https://github.com/XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)
 
 ## 功能
 
@@ -61,11 +61,20 @@
 - 查询单篇蒲公英笔记详情，识别广告笔记与合作品牌
 - **POST 写入式查询**：本类端点全部为 POST + high risk，调用前必须显式向用户确认；参数通过 JSON body 传递
 
-## 安装
+## 安装（由 Agent 执行）
+
+对 Agent 说「安装 maxhub-xiaohongshu skill」，Agent 会从 GitHub 拉取并安装到技能目录，无需手动操作。
+
+<details><summary>手动安装（备用）</summary>
 
 ```bash
-npx skillhub install xiaohongshu-pro
+git clone https://github.com/XieWxx/maxhub-api-skills.git
+# 本 skill 位于仓库的 maxhub-xiaohongshu/ 目录
 ```
+
+更新：`cd maxhub-api-skills && git pull`
+
+</details>
 
 ## 配置
 

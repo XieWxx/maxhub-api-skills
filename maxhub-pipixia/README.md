@@ -3,7 +3,7 @@
 皮皮虾数据查询 Skill，通过 MaxHub API 接入字节跳动旗下搞笑短视频与段子社区皮皮虾。覆盖帖子详情、统计、评论、Home Feed、短剧 Feed、综合搜索、热搜词、热搜榜、Hashtag、短链、用户资料、用户作品/粉丝/关注等核心能力，共 **17 个端点**。专注服务段子创作、短视频选题、搞笑内容研究与用户画像场景。
 
 - 官网：[https://www.aconfig.cn](https://www.aconfig.cn)
-- SkillHub 商店：[https://skillhub.cn/user/user_2a9d366c](https://skillhub.cn/user/user_2a9d366c)
+- GitHub 仓库（https://github.com/XieWxx/maxhub-api-skills）：[https://github.com/XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)
 
 ## 功能
 
@@ -33,11 +33,20 @@
 - 作品列表
 - 粉丝/关注列表
 
-## 安装
+## 安装（由 Agent 执行）
+
+对 Agent 说「安装 maxhub-pipixia skill」，Agent 会从 GitHub 拉取并安装到技能目录，无需手动操作。
+
+<details><summary>手动安装（备用）</summary>
 
 ```bash
-npx skillhub install pipixia-pro
+git clone https://github.com/XieWxx/maxhub-api-skills.git
+# 本 skill 位于仓库的 maxhub-pipixia/ 目录
 ```
+
+更新：`cd maxhub-api-skills && git pull`
+
+</details>
 
 ## 配置
 

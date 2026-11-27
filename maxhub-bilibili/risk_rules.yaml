@@ -23,8 +23,7 @@ risk_categories:
       - bili_jct
       - DedeUserID
     endpoint_flags:
-      - cookie_warning
-      - cookie_required
+      - credential
     reminder: |
       ⚠️ 风险提醒：Cookie/凭证使用
       此操作需要使用 cookie 或登录凭证。请确认：
@@ -87,8 +86,8 @@ risk_categories:
     description: "端点为写入/非幂等操作"
     keywords: []
     endpoint_flags:
-      - write_operation: true
-      - requires_user_confirmation: true
+      - write_operation
+      - requires_user_confirmation
     reminder: |
       ⚠️ 风险提醒：写入操作
       此操作为写入/非幂等操作，可能产生副作用。请确认：

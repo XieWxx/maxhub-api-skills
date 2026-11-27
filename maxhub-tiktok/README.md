@@ -3,7 +3,7 @@
 TikTok 海外短视频数据查询与分析 Skill，通过 MaxHub API 接入 TikTok 全平台公开数据。覆盖视频详情、用户画像、搜索趋势、评论直播、广告分析、创作者后台、TikTok Shop 电商、虚假流量分析、签名加密工具等九大领域共 **175 个端点**。专注服务 TikTok 出海创作者、跨境电商运营、海外营销广告优化师与数据分析团队。
 
 - 官网：[https://www.aconfig.cn](https://www.aconfig.cn)
-- SkillHub 商店：[https://skillhub.cn/user/user_2a9d366c](https://skillhub.cn/user/user_2a9d366c)
+- GitHub 仓库（https://github.com/XieWxx/maxhub-api-skills）：[https://github.com/XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)
 
 ## 功能
 
@@ -69,11 +69,20 @@ TikTok 海外短视频数据查询与分析 Skill，通过 MaxHub API 接入 Tik
 - XBogus/XGnarly 签名
 - 加密解密、设备注册、游客 Cookie
 
-## 安装
+## 安装（由 Agent 执行）
+
+对 Agent 说「安装 maxhub-tiktok skill」，Agent 会从 GitHub 拉取并安装到技能目录，无需手动操作。
+
+<details><summary>手动安装（备用）</summary>
 
 ```bash
-npx skillhub install tiktok-pro
+git clone https://github.com/XieWxx/maxhub-api-skills.git
+# 本 skill 位于仓库的 maxhub-tiktok/ 目录
 ```
+
+更新：`cd maxhub-api-skills && git pull`
+
+</details>
 
 ## 配置
 

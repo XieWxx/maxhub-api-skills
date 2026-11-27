@@ -3,7 +3,7 @@
 LinkedIn 职业社交数据查询 Skill，通过 MaxHub API 接入领英平台。覆盖用户资料、公司情报、内容动态、职位搜索四大领域，并提供 Web 与 Web V2 双版本接口，共 **51 个端点**。专注服务于 B2B 营销、招聘市场分析、海外人才画像、企业竞调与商业情报场景。
 
 - 官网：[https://www.aconfig.cn](https://www.aconfig.cn)
-- SkillHub 商店：[https://skillhub.cn/user/user_2a9d366c](https://skillhub.cn/user/user_2a9d366c)
+- GitHub 仓库（https://github.com/XieWxx/maxhub-api-skills）：[https://github.com/XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)
 
 ## 功能
 
@@ -44,11 +44,20 @@ LinkedIn 职业社交数据查询 Skill，通过 MaxHub API 接入领英平台�
 - V2 接口以稳定的 url 取代易变的内部 ID，降低长期采集失效风险
 - 当 V2 接口字段缺失时，可降级到 Web 版本兜底完成同等数据采集
 
-## 安装
+## 安装（由 Agent 执行）
+
+对 Agent 说「安装 maxhub-linkedin skill」，Agent 会从 GitHub 拉取并安装到技能目录，无需手动操作。
+
+<details><summary>手动安装（备用）</summary>
 
 ```bash
-npx skillhub install linkedin-pro
+git clone https://github.com/XieWxx/maxhub-api-skills.git
+# 本 skill 位于仓库的 maxhub-linkedin/ 目录
 ```
+
+更新：`cd maxhub-api-skills && git pull`
+
+</details>
 
 ## 配置
 

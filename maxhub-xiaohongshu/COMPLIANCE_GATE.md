@@ -123,7 +123,7 @@ echo '{"timestamp":"'$(date -u +%Y-%m-%dT%H:%M:%SZ)'","skill":"xiaohongshu-pro",
 每次用户请求时，agent 对照 `risk_rules.yaml` 检查：
 
 1. **关键词检测**：用户请求中是否包含风险类别的关键词
-2. **端点标志检测**：匹配的端点是否带有 `cookie_warning`、`write_operation` 等标志
+2. **端点标志检测**：匹配的端点是否带有 `credential`、`write_operation` 等标志
 3. **平台检测**：本 skill 为国内平台，不触发跨境数据类别
 
 ### 3.3 定向提醒模板

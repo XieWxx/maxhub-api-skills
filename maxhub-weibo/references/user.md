@@ -17,8 +17,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | app_fetch_user_articles | ⭐⭐ 条件 | 用 uid 取用户文章列表 | GET | /api/v1/weibo/app/fetch_user_articles | low |
 | app_fetch_user_audios | ⭐ 条件 | 用 uid 取用户音频列表 | GET | /api/v1/weibo/app/fetch_user_audios | low |
 | app_fetch_user_profile_feed | ⭐⭐ 条件 | 用 uid 取用户主页动态 | GET | /api/v1/weibo/app/fetch_user_profile_feed | low |
-| web_fetch_user_info | ⭐⭐ 条件 | 用 uid 取用户信息（Web 端） | GET | /api/v1/weibo/web/fetch_user_info | low |
-| web_fetch_user_posts | ⭐⭐ 条件 | 用 uid 取用户微博列表（Web 端） | GET | /api/v1/weibo/web/fetch_user_posts | low |
 | web_v2_fetch_user_info | ⭐⭐⭐ 首选 | 用 uid/custom 取用户信息（**支持用户名查询**） | GET | /api/v1/weibo/web_v2/fetch_user_info | low |
 | web_v2_fetch_user_basic_info | ⭐⭐ 条件 | 用 uid 取用户基本信息（Web V2 端，轻量级） | GET | /api/v1/weibo/web_v2/fetch_user_basic_info | low |
 | web_v2_fetch_user_posts | ⭐⭐⭐ 首选 | 用 uid 取用户微博（Web V2 端，feature 控制） | GET | /api/v1/weibo/web_v2/fetch_user_posts | low |
@@ -295,37 +293,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | 字段 | json_path | 语义 | 下游端点 |
 |------|-----------|------|---------|
 | list[].idstr | `$.data.list[].idstr` | 微博 ID | post.md |
-
----
-
-### web_fetch_user_info — 获取用户信息 (Web)
-
-**Full path:** `/api/v1/weibo/web/fetch_user_info`
-**Method:** GET · **Risk:** low
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| uid | string | yes | — | 用户 ID |
-
----
-
-### web_fetch_user_posts — 获取用户微博列表 (Web)
-
-**Full path:** `/api/v1/weibo/web/fetch_user_posts`
-**Method:** GET · **Risk:** low
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| uid | string | yes | — | 用户 ID |
-| page | integer | no | min=1 | 页码 (default: 1) |
-| since_id | string | no | — | 翻页 ID，从上一页结果获取 |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| list[].id | `$.data.list[].id` | 微博 ID | post.md web_fetch_post_detail |
 
 ---
 

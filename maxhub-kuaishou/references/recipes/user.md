@@ -112,7 +112,7 @@
 | step | atom | in_map | extract (json_path → var) | on_err |
 |------|------|--------|---------------------------|--------|
 | 1 | app_fetch_one_user_v2 | user_id → user_id | `$.data.user_id` → user_id | STOP |
-| 2 | cross_ref:live.md#app_fetch_user_live_info | user_id → user_id | — | 返回资料 + "直播信息暂不可取" |
+| 2 | app_fetch_user_live_info | user_id → user_id | — | 返回资料 + "直播信息暂不可取" |
 
 ### Output
 - 用户资料（必有）

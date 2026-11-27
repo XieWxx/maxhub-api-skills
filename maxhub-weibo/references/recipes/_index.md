@@ -24,7 +24,6 @@
 | username_to_profile | 用户名查主页 | "用户名查用户" | 2 | 2 | recipes/user.md |
 | hot_search_then_search | 热搜词搜微博 | "热门搜索" | 2 | 2 | recipes/search.md |
 | hot_ranking_then_detail | 热门榜单看详情 | "热门榜单" "微博榜单" | 2 | 2 | recipes/post.md |
-| channel_config_then_trend | 频道看热门 | "频道热门" "频道内容" | 2 | 2 | recipes/post.md |
 | recommend_feed_then_detail | 推荐看微博详情 | "首页推荐" | 2 | 2 | recipes/post.md |
 | advanced_search_then_detail | 高级搜看详情 | "高级搜索" "筛选搜索" | 2 | 2 | recipes/search.md |
 | user_video_collection | 用户视频收藏 | "视频收藏" "收藏夹" | 2 | 2 | recipes/user.md |

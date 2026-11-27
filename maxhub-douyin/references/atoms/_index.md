@@ -100,7 +100,6 @@
 | search_user_v2 | search_fetch_user_search_v2 | search.md | 搜索 | high | ✗ | ✓ | standalone |
 | search_image | search_fetch_image_search | search.md | 搜索 | high | ✗ | ✓ | starter |
 | search_image_v3 | search_fetch_image_search_v3 | search.md | 搜索 | high | ✗ | ✓ | standalone |
-| search_live | search_fetch_live_search_v1 | search.md | 搜索 | high | ✗ | ✓ | starter |
 | search_challenge | search_fetch_challenge_search_v1 | search.md | 搜索 | high | ✗ | ✓ | starter |
 | search_challenge_v2 | search_fetch_challenge_search_v2 | search.md | 搜索 | high | ✗ | ✓ | standalone |
 | search_challenge_suggest | search_fetch_challenge_suggest | search.md | 搜索 | high | ✗ | ✓ | standalone |
@@ -110,7 +109,6 @@
 | search_music | search_fetch_music_search | search.md | 搜索 | high | ✗ | ✓ | starter |
 | search_discuss | search_fetch_discuss_search | search.md | 搜索 | high | ✗ | ✓ | starter |
 | search_school | search_fetch_school_search | search.md | 搜索 | high | ✗ | ✓ | terminal |
-| search_vision | search_fetch_vision_search | search.md | 搜索 | high | ✗ | ✓ | starter |
 
 ### 评论（comments）
 
@@ -132,14 +130,8 @@
 | get_live_by_sec_uid | web_fetch_user_live_videos_by_sec_uid | live.md | 直播 | low | ✓ | ✗ | starter |
 | get_live_status | web_fetch_user_live_info_by_uid | live.md | 直播 | low | ✓ | ✗ | starter |
 | webcast_to_room | web_webcast_id_2_room_id | live.md | 直播 | low | ✓ | ✗ | relay |
-| get_live_room | web_douyin_live_room | live.md | 直播 | low | ✓ | ✗ | relay |
 | get_live_im | web_fetch_live_im_fetch | live.md | 直播 | low | ✓ | ✗ | relay |
 | get_live_gift_rank | web_fetch_live_gift_ranking | live.md | 直播 | low | ✓ | ✗ | terminal |
-| get_live_products | web_fetch_live_room_product_result | live.md | 直播 | low | ✓ | ✗ | starter |
-| get_product_sku | web_fetch_product_sku_list | live.md | 直播 | low | ✓ | ✗ | terminal |
-| get_product_coupon | web_fetch_product_coupon | live.md | 直播 | low | ✓ | ✗ | terminal |
-| get_product_review_score | web_fetch_product_review_score | live.md | 直播 | low | ✓ | ✗ | terminal |
-| get_product_reviews | web_fetch_product_review_list | live.md | 直播 | low | ✓ | ✗ | terminal |
 
 ### 创作者（creator）
 
@@ -299,7 +291,6 @@
 | get_kol_daily_fans | xingtu_kol_daily_fans_v1 | xingtu/kol-info-v1.md | 星图 | low | ✓ | ✗ | terminal |
 | get_kol_comment_tokens | xingtu_author_hot_comment_tokens_v1 | xingtu/kol-info-v1.md | 星图 | low | ✓ | ✗ | terminal |
 | get_kol_content_keywords | xingtu_author_content_hot_comment_keywords_v1 | xingtu/kol-info-v1.md | 星图 | low | ✓ | ✗ | terminal |
-| search_kol | xingtu_search_kol_v1 | xingtu/search-rank.md | 星图 | low | ✓ | ✗ | starter |
 | search_kol_v2 | xingtu_search_kol_v2 | xingtu/search-rank.md | 星图 | low | ✓ | ✗ | starter |
 | get_rank_catalog | xingtu_v2_get_ranking_list_catalog | xingtu/search-rank.md | 星图 | low | ✓ | ✗ | starter |
 | get_rank_data | xingtu_v2_get_ranking_list_data | xingtu/search-rank.md | 星图 | low | ✓ | ✗ | relay |

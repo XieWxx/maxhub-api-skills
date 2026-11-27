@@ -5,38 +5,6 @@
 
 ---
 
-### xingtu_search_kol_v1 — 基础关键词搜索 KOL
-
-**Full path:** `/api/v1/douyin/xingtu/search_kol_v1`
-**Method:** GET · **Risk:** low
-
-#### 用途
-基础关键词搜索 KOL，返回匹配的 KOL 列表。
-
-#### 何时使用 / 不使用
-- ✅ 简单关键词搜索 KOL
-- ❌ 需要粉丝范围/内容标签筛选 → 用 `xingtu_search_kol_v2`
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| keyword | string | yes | — | 搜索关键词 |
-| platformSource | string | yes | enum: _1=抖音, _2=头条, _3=西瓜 | 平台来源 |
-| page | integer | yes | — | 页码 |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| list[].kolId | `$.data.list[].kolId` | 星图 KOL ID | xingtu_kol_*_v1 系列端点 |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 400 | 必填参数缺失 | 补全参数重试 | ≤1 次 | — |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | — |
-
----
-
 ### xingtu_search_kol_v2 — 高级搜索 KOL
 
 **Full path:** `/api/v1/douyin/xingtu/search_kol_v2`
@@ -48,7 +16,6 @@
 #### 何时使用 / 不使用
 - ✅ 需要按粉丝范围/内容标签筛选 KOL
 - ✅ 链式起点：搜索结果 → kolId → KOL 分析
-- ❌ 简单搜索 → 用 `xingtu_search_kol_v1`
 
 #### 输入 (IN)
 | name | type | required | constraints | 说明 |

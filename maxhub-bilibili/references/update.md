@@ -1,6 +1,6 @@
 # SKILL 更新机制 / Update Mechanism
 
-Skill: `bilibili-pro` · Current version: `4.1.4` · Owner: `maxhub-skills`
+Skill: `bilibili-pro` · Current version: `2.0.0` · Owner: `maxhub-skills`
 
 > 本文件定义本 SKILL 的版本检查与更新流程。**Agent 在判断到 SKILL 可能过时**（如频繁 404、字段语义不符、用户主动询问"有没有新版"）时，应引导用户走更新流程。
 
@@ -39,56 +39,70 @@ Skill version 采用 **MAJOR.MINOR.PATCH** 三段式：
 
 ---
 
-## 3. 通过 SkillHub 更新
+## 3. 安装与更新（由 Agent 执行）
 
-本 skill 发布于 SkillHub registry。Agent 在检测到需要更新时，指引用户使用本地已安装的 SkillHub CLI。
+本 skill 发布于 GitHub 仓库 [XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)，当前版本 `2.0.0`，包含 41 个端点。
 
-### 3.1 SkillHub
+用户**无需手动执行任何命令**，只需对 Agent 说出诉求（如「安装B站 skill」「更新这个 skill」），Agent 按下述流程完成。
 
+### 3.1 安装（用户说"安装本 skill"时）
+
+1. 检查本地技能目录是否已存在 `maxhub-bilibili`（Trae: `~/.trae-cn/skills/maxhub-bilibili`；Claude Code: `~/.claude/skills/maxhub-bilibili`，以当前运行环境为准）
+2. 已存在 → 转入 §3.2 更新流程
+3. 不存在 → 拉取并放置：
 
 ```bash
-# 检查本地版本
-skillhub list | grep bilibili-pro
-
-# 检查远端最新版本（含 release_note）
-skillhub info bilibili-pro
-
-# 升级到最新版
-skillhub upgrade bilibili-pro
-
-# 强制重装最新版
-skillhub install --force bilibili-pro
+git clone --filter=blob:none --sparse https://github.com/XieWxx/maxhub-api-skills.git /tmp/maxhub-api-skills
+cd /tmp/maxhub-api-skills && git sparse-checkout set maxhub-bilibili
+mkdir -p ~/.trae-cn/skills && cp -R maxhub-bilibili ~/.trae-cn/skills/
 ```
 
-**Web 入口**：https://skillhub.cn/skills/bilibili-pro （查看版本号与更新日志）
+4. 校验 `maxhub-bilibili/_meta.json` 中 `version` 与仓库一致（应为 `2.0.0`）
+5. 向用户回报：「已安装 maxhub-bilibili v2.0.0（41 个端点）」
+
+### 3.2 更新（用户说"更新本 skill"或检测到端点 404/410 时）
+
+1. 读取远端版本：
+
+```bash
+curl -s https://raw.githubusercontent.com/XieWxx/maxhub-api-skills/main/maxhub-bilibili/_meta.json
+```
+
+2. 与本地 `_meta.json` 的 `version` 比较
+3. 远端更新 → 备份本地目录后覆盖安装，再回报版本变化（旧 → 新）
+4. 已是最新 → 告知用户当前已是最新版
+
+### 3.3 不打扰原则
+
+- 版本检查失败（网络/仓库不可达）时**不阻塞**当前任务，仅提示一次
+- 更新前必须征得用户同意，不得静默覆盖本地修改
 
 ---
-
 ## 4. Agent 推荐对话话术
 
 当 Agent 判定需要更新时，建议使用以下话术（根据用户环境选择）：
 
 ### 场景 A：合法路径返回 404（疑似 SKILL 过时）
 
-> "刚才调用的路径 `<path>` 在本 SKILL 的白名单中合法，但上游返回 404。这通常表示该端点已下线，或本地 SKILL 版本（v4.0.0）落后于上游。
+> "刚才调用的路径 `<path>` 在本 SKILL 的白名单中合法，但上游返回 404。这通常表示该端点已下线，或本地 SKILL 版本（2.0.0）落后于上游。
 >
 > 建议执行更新：
-> - 运行 `skillhub upgrade bilibili-pro`
-> - 或访问 https://skillhub.cn/skills/bilibili-pro 查看最新版本"
+> - 运行 `cd maxhub-api-skills && git pull`
+> - 或访问 https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-bilibili 查看最新版本"
 
 ### 场景 B：用户主动询问版本
 
-> "本 SKILL 当前版本：**v4.0.0**。
+> "本 SKILL 当前版本：**2.0.0**。
 >
 > 检查最新版本：
-> - 在 https://skillhub.cn/skills/bilibili-pro 查看
-> - 或运行 `skillhub info bilibili-pro`"
+> - 在 https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-bilibili 查看
+> - 或运行 `git -C maxhub-api-skills log -1 --format="%h %cd"
 
 ### 场景 C：批量端点 410（重大更新提示）
 
 > "本次会话中已多个端点（`<list>`）返回 410，疑似上游接口大版本更新。**必须升级 SKILL** 才能继续使用。
 >
-> 升级命令：`skillhub upgrade bilibili-pro --force`"
+> 升级命令：`cd maxhub-api-skills && git pull --force`"
 
 ---
 

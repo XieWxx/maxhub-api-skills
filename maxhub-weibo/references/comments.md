@@ -9,8 +9,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | ID | 推荐度 | 一句话用途 | Method | Path | Risk |
 |----|-------|----------|--------|------|------|
 | app_fetch_status_comments | ⭐⭐⭐ 首选 | 用 status_id 取微博评论（App 端，**支持排序**） | GET | /api/v1/weibo/app/fetch_status_comments | low |
-| web_fetch_post_comments | ⭐⭐ 条件 | 用 post_id + mid 取微博评论（Web 端） | GET | /api/v1/weibo/web/fetch_post_comments | low |
-| web_fetch_comment_replies | ⭐⭐ 条件 | 用 cid 取评论子评论（Web 端） | GET | /api/v1/weibo/web/fetch_comment_replies | low |
 | web_v2_fetch_post_comments | ⭐⭐⭐ 首选 | 用 id 取微博评论（Web V2 端） | GET | /api/v1/weibo/web_v2/fetch_post_comments | low |
 | web_v2_fetch_post_sub_comments | ⭐⭐ 条件 | 用 id 取微博子评论（Web V2 端） | GET | /api/v1/weibo/web_v2/fetch_post_sub_comments | low |
 
@@ -20,13 +18,11 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 |---------|------|-------|-------------------|
 | 看微博评论 | post.md → app_fetch_status_comments | `$.data.idstr` → `status_id` | 第 1 步失败：STOP |
 | 看评论 + 回复 (App/Web) | app_fetch_status_comments → user.md | `$.data.list[].user.id` → `uid` | 跨文件链路 |
-| 看评论 + 回复 (Web) | web_fetch_post_comments → web_fetch_comment_replies | `$.data.list[].id` → `cid` | 第 2 步空：返回评论 + "暂无回复" |
 | 看评论 + 回复 (Web V2) | web_v2_fetch_post_comments → web_v2_fetch_post_sub_comments | `$.data.list[].id` → `id` | 第 2 步空：返回评论 + "暂无回复" |
 | 看视频评论 | post.md app_fetch_video_detail → app_fetch_status_comments | `$.data.items[0].data.idstr` → `status_id` | **必须先取真实视频 ID** |
 
 ## 跨 reference 链路 (In-Chain)
 - **流入本文件**：`post.md` 的 app_fetch_status_detail 输出 `$.data.idstr` → app_fetch_status_comments 的 `status_id`
-- **流入本文件**：`post.md` 的 web_fetch_post_detail 输出 `$.data.id` → web_fetch_post_comments 的 `post_id`
 - **流入本文件**：`post.md` 的 web_v2_fetch_post_detail 输出 `$.data.id` → web_v2_fetch_post_comments 的 `id`
 - **流入本文件**：`post.md` 的 app_fetch_video_detail 输出 `$.data.items[0].data.idstr` → app_fetch_status_comments 的 `status_id`（视频评论）
 - **流出本文件**：`$.data.list[].user.id`（评论者 uid）→ `user.md` 全部 user 系端点
@@ -44,7 +40,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 ### 参数错误（400 / 422）⚠️ 防臆造前置自检
 - **第 1 步：必须先做防臆造自检**（详见 [`param-mappings.md` § 3.1 (B)](./param-mappings.md#b-收到-400--422-时的自检清单-️-防参数与传参方式臆造)）
 - **特别注意**：App 端 `status_id` ≠ Web 端 `post_id` ≠ Web V2 端 `id`，禁止跨端混用
-- **Web 端评论需要 mid 参数**：web_fetch_post_comments 必须同时传 post_id 和 mid
 - **第 2 步：自检通过后**才能修正参数重试 → 最多重试 1 次 → 仍失败 STOP
 
 ### 鉴权错误（401）
@@ -105,74 +100,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 |------|------|------|------|----------|
 | 404 | 微博不存在 | STOP | 0 | 无替代 |
 | 空数据 | 暂无评论 | 返回"暂无评论" | 0 | — |
-
----
-
-### web_fetch_post_comments — 获取微博评论 (Web)
-
-**Full path:** `/api/v1/weibo/web/fetch_post_comments`
-**Method:** GET · **Risk:** low
-
-#### 用途
-获取指定微博的热门评论流（Web 端）。
-
-#### 何时使用 / 不使用
-- ✅ 已知 post_id 和 mid
-- ❌ 不知道 mid → 优先使用 App 端或 Web V2 端（不需要 mid）
-- ❌ 想看子评论 → web_fetch_comment_replies
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| post_id | string | yes | — | 微博 ID |
-| mid | string | yes | — | 微博 MID |
-| max_id | string | no | — | 翻页 ID |
-| max_id_type | integer | no | — | 翻页 ID 类型 (default: 0) |
-
-> **注意**：Web 端评论需要同时传 post_id 和 mid，缺一不可。如无法获取 mid，建议改用 App 端或 Web V2 端。
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| list[].id | `$.data.list[].id` | 评论 ID | web_fetch_comment_replies.cid |
-| list[].user.id | `$.data.list[].user.id` | 评论者 uid | user.md |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 400 | 缺少 mid | 改用 web_v2_fetch_post_comments | 0 | web_v2_fetch_post_comments |
-| 404 | 微博不存在 | STOP | 0 | 无替代 |
-
----
-
-### web_fetch_comment_replies — 获取评论子评论 (Web)
-
-**Full path:** `/api/v1/weibo/web/fetch_comment_replies`
-**Method:** GET · **Risk:** low
-
-#### 用途
-获取指定一级评论下的子评论（回复）列表。
-
-#### 何时使用 / 不使用
-- ✅ 已通过 web_fetch_post_comments 取得 cid
-- ❌ 不要传微博 ID（参数名是 cid，不是 post_id）
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| cid | string | yes | — | 根评论 ID（从 web_fetch_post_comments 返回获取） |
-| max_id | string | no | — | 翻页 ID，默认 0 为第一页 (default: 0) |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| list[].user.id | `$.data.list[].user.id` | 回复者 uid | user.md |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 404 | 评论不存在 | STOP | 0 | 无替代 |
-| 空数据 | 暂无回复 | 返回"暂无回复" | 0 | — |
 
 ---
 

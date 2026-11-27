@@ -12,7 +12,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | web_get_channel_id_v2 | ⭐⭐⭐ 首选 | 用频道 URL 获取频道 ID（支持多种 URL 格式） | GET | /api/v1/youtube/web/get_channel_id_v2 | low |
 | web_get_channel_url | ⭐⭐ 条件 | 用频道 ID 获取频道 URL（反向操作） | GET | /api/v1/youtube/web/get_channel_url | low |
 | web_get_channel_info | ⭐⭐ 降级 | 获取频道信息（Web V1） | GET | /api/v1/youtube/web/get_channel_info | low |
-| web_get_channel_videos_v2 | ⭐⭐ 条件 | 获取频道视频列表（支持排序/类型筛选） | GET | /api/v1/youtube/web/get_channel_videos_v2 | low |
 | web_get_channel_short_videos | ⭐⭐ 降级 | 获取频道短视频（Web V1） | GET | /api/v1/youtube/web/get_channel_short_videos | low |
 | web_v2_get_channel_description | ⭐⭐⭐ 首选 | 获取频道描述信息（**链式起点**，需两次请求取完整数据） | GET | /api/v1/youtube/web_v2/get_channel_description | low |
 | web_v2_get_channel_id | ⭐⭐⭐ 首选 | 用频道 URL 获取频道 ID（Web V2） | GET | /api/v1/youtube/web_v2/get_channel_id | low |
@@ -27,7 +26,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 |---------|------|-------|-------------------|
 | URL → 频道信息 | web_v2_get_channel_id → web_v2_get_channel_description | `$.data.channel_id` → `channel_id` | 第 1 步失败：STOP；第 2 步失败：降级到 web_get_channel_info |
 | 频道信息（完整） | web_v2_get_channel_description（第 1 次）→ web_v2_get_channel_description（第 2 次，用 continuation_token） | `$.data.continuation_token` → `continuation_token` | 第 2 步失败：返回基本信息 + "高级信息暂不可取" |
-| 频道信息 + 视频 | web_v2_get_channel_description → web_v2_get_channel_videos | `$.data.channel_id` → `channel_id` | 第 2 步失败：降级到 web_get_channel_videos_v2 |
 | 频道信息 + Shorts | web_v2_get_channel_description → web_v2_get_channel_shorts | `$.data.channel_id` → `channel_id` | 第 2 步失败：降级到 web_get_channel_short_videos |
 | 频道信息 + 帖子 | web_v2_get_channel_description → web_v2_get_channel_community_posts | `$.data.channel_id` → `channel_id` | 第 2 步空数据：返回频道信息 + "该频道暂无社区帖子" |
 | 频道视频 → 视频详情 | web_v2_get_channel_videos → 跳到 `video.md` web_v2_get_video_info_v2 | `$.data.videos[].video_id` → `video_id` | 跨文件链路 |
@@ -185,43 +183,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 |------|------|------|------|----------|
 | 404 | 频道不存在 | STOP | 0 | — |
 | 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 降级到 web_v2_get_channel_description |
-
----
-
-### web_get_channel_videos_v2 — 获取频道视频 V2 (Web)
-
-**Full path:** `/api/v1/youtube/web/get_channel_videos_v2`
-**Method:** GET · **Risk:** low
-
-#### 用途
-获取频道视频列表，支持排序和内容类型筛选。channel_id 支持频道 ID 或 @频道名称。
-
-#### 何时使用 / 不使用
-- ✅ 需要按排序/类型筛选频道视频
-- ✅ Web V2 频道视频端点不可用时的降级方案
-- ❌ 优先使用 `web_v2_get_channel_videos`（结构化数据）
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| channel_id | string | yes | — | 频道 ID 或 @频道名称，如 `UCXuqSBlHAE6Xw-yeJA0Tunw` 或 `@LinusTechTips` |
-| lang | string | no | — | 视频结果语言代码，默认 en-US |
-| sortBy | string | no | enum=`newest,oldest,mostPopular` | 排序方式（默认 newest） |
-| contentType | string | no | enum=`videos,shorts,live` | 内容类型（默认 videos） |
-| nextToken | string | no | — | 翻页令牌 |
-
-> **注意**：Web 端翻页参数名为 `nextToken`，Web V2 端为 `continuation_token`，禁止混用。
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| 视频列表中 video_id | — | 视频 ID | video.md 多端点 |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 404 | 频道不存在 | STOP | 0 | — |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 降级到 web_v2_get_channel_videos |
 
 ---
 
@@ -391,7 +352,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | code | 含义 | 行动 | 重试 | 降级/替换 |
 |------|------|------|------|----------|
 | 404 | 频道不存在 | STOP | 0 | — |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 降级到 web_get_channel_videos_v2 |
 
 ---
 

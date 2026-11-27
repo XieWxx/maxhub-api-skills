@@ -14,10 +14,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | app_fetch_video_detail | ⭐⭐⭐ 条件 | 用 mid 取视频详情（**视频评论前置步**） | GET | /api/v1/weibo/app/fetch_video_detail | low |
 | app_fetch_video_featured_feed | ⭐⭐ 条件 | 取短视频精选 Feed 流 | GET | /api/v1/weibo/app/fetch_video_featured_feed | low |
 | app_fetch_home_recommend_feed | ⭐⭐ 降级 | 取首页推荐 Feed 流（内容冷启动入口） | GET | /api/v1/weibo/app/fetch_home_recommend_feed | low |
-| web_fetch_post_detail | ⭐⭐⭐ 首选 | 用 post_id 取微博详情（Web 端） | GET | /api/v1/weibo/web/fetch_post_detail | low |
-| web_fetch_config_list | ⭐⭐⭐ 条件 | 取频道配置列表（频道入口） | GET | /api/v1/weibo/web/fetch_config_list | low |
-| web_fetch_trend_top | ⭐⭐ 条件 | 用 containerid 取频道热门趋势 | GET | /api/v1/weibo/web/fetch_trend_top | low |
-| web_fetch_channel_feed | ⭐⭐ 条件 | 用频道名取热门内容 | GET | /api/v1/weibo/web/fetch_channel_feed | low |
 | web_v2_fetch_post_detail | ⭐⭐⭐ 首选 | 用 id 取微博详情（Web V2 端，**支持长文**） | GET | /api/v1/weibo/web_v2/fetch_post_detail | low |
 | web_v2_check_allow_comment_with_pic | ⭐ 条件 | 检查微博是否允许带图评论 | GET | /api/v1/weibo/web_v2/check_allow_comment_with_pic | low |
 | web_v2_fetch_user_recommend_timeline | ⭐⭐ 条件 | 取微博主页推荐时间轴 | GET | /api/v1/weibo/web_v2/fetch_user_recommend_timeline | low |
@@ -33,14 +29,12 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | 看微博 + 转发 | app_fetch_status_detail → app_fetch_status_reposts | `$.data.idstr` → `status_id` | 第 2 步空数据：返回详情 + "暂无转发" |
 | 看微博 + 点赞 | app_fetch_status_detail → app_fetch_status_likes | `$.data.idstr` → `status_id` | 同上 |
 | 看视频微博 + 评论 | app_fetch_video_detail → comments.md app_fetch_status_comments | `$.data.items[0].data.idstr` → `status_id` | **视频评论必须先取真实视频 ID** |
-| 看频道热门 | web_fetch_config_list → web_fetch_trend_top | `$.data[].containerid` → `containerid` | 第 1 步失败：改用 web_fetch_channel_feed（按频道名） |
 | 看微博 + 作者主页 | app_fetch_status_detail → user.md app_fetch_user_info | `$.data.user.id` → `uid` | 跨文件链路，详见 user.md |
 | 看推荐 Feed + 详情 | app_fetch_home_recommend_feed → app_fetch_status_detail | `$.data.list[].idstr` → `status_id` | 第 2 步失败：返回 Feed 概要 |
 | 看热门榜单 + 详情 | web_v2_fetch_hot_ranking_timeline → web_v2_fetch_post_detail | `$.data.list[].id` → `id` | 第 2 步失败：返回榜单概要 |
 
 ## 跨 reference 链路 (In-Chain)
 - **流入本文件**：`user.md` 的 `app_fetch_user_timeline` / `web_v2_fetch_user_posts` 等输出微博 ID → 本文件多个端点
-- **流入本文件**：`search.md` 的 `app_fetch_search_all` / `web_fetch_search` 等输出微博 ID → 本文件多个端点
 - **流出本文件**：`$.data.user.id`（作者 uid）→ `user.md` 全部 user 系端点的 `uid`
 - **流出本文件**：`$.data.idstr` / `$.data.id`（微博 ID）→ `comments.md` 全部评论端点
 
@@ -127,7 +121,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | code | 含义 | 行动 | 重试 | 降级/替换 |
 |------|------|------|------|----------|
 | 404 | 微博不存在/已删除 | STOP | 0 | 无替代 |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 仍失败 → web_v2_fetch_post_detail 或 web_fetch_post_detail |
 
 ---
 
@@ -285,131 +278,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 
 ---
 
-### web_fetch_post_detail — 获取微博详情 (Web)
-
-**Full path:** `/api/v1/weibo/web/fetch_post_detail`
-**Method:** GET · **Risk:** low
-
-#### 用途
-Web 端获取微博详情。
-
-#### 何时使用 / 不使用
-- ✅ 用户明确使用 Web 端接口
-- ❌ 需要长文全文 → web_v2_fetch_post_detail（支持 is_get_long_text）
-- ❌ App 端场景 → app_fetch_status_detail
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| post_id | string | yes | — | 微博 ID |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| id | `$.data.id` | 微博 ID | comments.md web_fetch_post_comments |
-| user.id | `$.data.user.id` | 作者 uid | user.md |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 404 | 微博不存在 | STOP | 0 | 无替代 |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | app_fetch_status_detail 或 web_v2_fetch_post_detail |
-
----
-
-### web_fetch_config_list — 获取频道配置列表
-
-**Full path:** `/api/v1/weibo/web/fetch_config_list`
-**Method:** GET · **Risk:** low
-
-#### 用途
-获取频道列表（含频道名称和 containerid）。**频道入口**——为 web_fetch_trend_top 提供 containerid。
-
-#### 何时使用 / 不使用
-- ✅ 用户想浏览频道热门，需要先获取频道列表
-- ✅ 链式前置：为 web_fetch_trend_top 提供 containerid
-- ❌ 已知频道名 → 可直接用 web_fetch_channel_feed
-
-#### 输入 (IN)
-无参数
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| [].containerid | `$.data[].containerid` | 频道容器 ID | web_fetch_trend_top |
-| [].name | `$.data[].name` | 频道名称 | 仅展示 |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 改用 web_fetch_channel_feed（按频道名） |
-
----
-
-### web_fetch_trend_top — 获取频道热门趋势
-
-**Full path:** `/api/v1/weibo/web/fetch_trend_top`
-**Method:** GET · **Risk:** low
-
-#### 用途
-根据频道容器 ID 获取热门微博列表。
-
-#### 何时使用 / 不使用
-- ✅ 已通过 web_fetch_config_list 取得 containerid
-- ❌ 不知道 containerid → 先调 web_fetch_config_list，或改用 web_fetch_channel_feed
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| containerid | string | yes | — | 频道容器 ID（从 web_fetch_config_list 获取） |
-| page | integer | no | min=1 | 页码 (default: 1) |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| list[].id | `$.data.list[].id` | 微博 ID | web_fetch_post_detail |
-| list[].user.id | `$.data.list[].user.id` | 作者 uid | user.md |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 400 | containerid 无效 | 检查是否来自 config_list | ≤1 次 | — |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | web_fetch_channel_feed |
-
----
-
-### web_fetch_channel_feed — 根据频道名称获取热门内容
-
-**Full path:** `/api/v1/weibo/web/fetch_channel_feed`
-**Method:** GET · **Risk:** low
-
-#### 用途
-根据频道名称获取热门微博列表（自动调用 config_list 获取频道配置）。
-
-#### 何时使用 / 不使用
-- ✅ 用户想看某频道热门（如"科技"、"明星"）
-- ✅ web_fetch_config_list / web_fetch_trend_top 失败时的降级方案
-- ❌ 需要精确 containerid 控制 → web_fetch_trend_top
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| channel_name | string | no | enum=`["热门","榜单","同城","社会","科技","明星","电影","音乐","数码","汽车","游戏"]` | 频道名称（不传则用默认频道） |
-| page | integer | no | min=1 | 页码 (default: 1) |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| list[].id | `$.data.list[].id` | 微博 ID | web_fetch_post_detail |
-| list[].user.id | `$.data.list[].user.id` | 作者 uid | user.md |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | 无替代 |
-
----
-
 ### web_v2_fetch_post_detail — 获取微博详情 (Web V2)
 
 **Full path:** `/api/v1/weibo/web_v2/fetch_post_detail`
@@ -439,7 +307,6 @@ Web V2 端获取微博详情，**支持长微博全文获取**（is_get_long_tex
 | code | 含义 | 行动 | 重试 | 降级/替换 |
 |------|------|------|------|----------|
 | 404 | 微博不存在 | STOP | 0 | 无替代 |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | app_fetch_status_detail 或 web_fetch_post_detail |
 
 ---
 

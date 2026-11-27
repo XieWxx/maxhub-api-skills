@@ -1,7 +1,8 @@
 {
   "ownerId": "maxhub-skills",
   "slug": "douyin-pro",
-  "version": "4.1.4",
+  "version": "2.0.0",
   "publishedAt": 0,
-  "homepage": "https://skillhub.cn/skills/douyin-pro"
+  "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-douyin",
+  "repository": "https://github.com/XieWxx/maxhub-api-skills"
 }

@@ -8,7 +8,7 @@ Skill: `xiaohongshu-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.
 > 3. **字段流字典**：跨端点链式调用的字段索引
 > 4. **错误处理总览 + 端点替换矩阵**：全 skill 共享的错误策略
 > 5. **路径合法性硬校验**：以 `endpoints_whitelist.yaml` 为唯一可信源
-> 6. **SKILL 更新机制**：版本检查 + SkillHub 更新，详见 [`update.md`](./update.md)
+> 6. **SKILL 更新机制**：版本检查 + GitHub 更新，详见 [`update.md`](./update.md)
 
 ---
 
@@ -106,32 +106,18 @@ Skill: `xiaohongshu-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.
 | get_video_note_detail | 用 note_id/分享链接 取视频笔记详情 | note.md | GET | low |
 | get_note_comments | 用 note_id/分享链接 取笔记一级评论（App V2） | note.md | GET | low |
 | get_note_sub_comments | 用 comment_id 取二级评论回复（App V2） | note.md | GET | low |
-| fetch_feed_notes | 用 note_id 取笔记详情 + 关联推荐（Web V2 V1） | note.md | GET | low |
-| fetch_feed_notes_v2 | 用 note_id 取笔记详情 + 关联推荐（Web V2 V2） | note.md | GET | low |
-| fetch_note_comments_web_v2 | 用 note_id 取笔记评论（Web V2） | note.md | GET | low |
-| fetch_sub_comments_web_v2 | 用 note_id+comment_id 取子评论（Web V2） | note.md | GET | low |
 | fetch_note_detail | 用 note_id+xsec_token 取笔记详情（Web V3） | note.md | GET | low |
-| fetch_note_comments_web_v3 | 用 note_id+xsec_token 取笔记评论（Web V3） | note.md | GET | low |
-| fetch_sub_comments_web_v3 | 用 note_id+root_comment_id+xsec_token 取子评论（Web V3） | note.md | GET | low |
 | **user.md** |||||
 | get_user_info | 用 user_id/分享链接 取用户信息（App V2） | user.md | GET | low |
 | get_user_posted_notes | 用 user_id/分享链接 取用户笔记列表（App V2） | user.md | GET | low |
 | get_user_faved_notes | 用 user_id/分享链接 取用户收藏列表（App V2） | user.md | GET | low |
-| fetch_home_notes_app | 用 user_id 取用户笔记列表（Web V2） | user.md | GET | low |
-| fetch_user_info_app | 用 user_id 取 App 用户信息（Web V2） | user.md | GET | low |
 | fetch_user_info | 用 user_id 取用户信息（Web V3） | user.md | GET | low |
-| fetch_user_notes | 用 user_id 取用户笔记列表（Web V3） | user.md | GET | low |
 | **search.md** |||||
 | search_notes | 用 keyword 搜索笔记（App V2） | search.md | GET | low |
 | search_users | 用 keyword 搜索用户（App V2） | search.md | GET | low |
 | search_images | 用 keyword 搜索图片（App V2） | search.md | GET | low |
 | search_products | 用 keyword 搜索商品（App V2） | search.md | GET | low |
 | search_groups | 用 keyword 搜索群聊（App V2） | search.md | GET | low |
-| fetch_hot_list | 取小红书热榜（Web V2，无参数） | search.md | GET | low |
-| web_v3_fetch_hot_list | 取小红书热榜（Web V3，无参数） | search.md | GET | low |
-| fetch_search_notes | 用 keyword 搜索笔记（Web V3） | search.md | GET | low |
-| fetch_search_users | 用 keyword 搜索用户（Web V3） | search.md | GET | low |
-| fetch_trending | 取热搜词（Web V3，无参数） | search.md | GET | low |
 | fetch_search_suggest | 取搜索联想词（Web V3） | search.md | GET | low |
 | fetch_homefeed | 取首页推荐 Feed（Web V3） | search.md | GET | low |
 | fetch_homefeed_categories | 取首页分类列表（Web V3，无参数） | search.md | GET | low |
@@ -165,20 +151,14 @@ Skill: `xiaohongshu-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.
 ### `note_id` — 笔记 ID（24 位 hex 字符串）
 - **可从这些端点产出（OUT）**：
   - `search_notes` → `$.data.items[].note_id` / `$.data.notes[].id`
-  - `fetch_search_notes` → `$.data.items[].note_id`
   - `fetch_homefeed` → `$.data.items[].note_id`
   - `get_user_posted_notes` → `$.data.data.notes[].note_id`
-  - `fetch_user_notes` → `$.data.notes[].note_id`
-  - `fetch_home_notes_app` → `$.data.notes[].note_id`
   - `get_topic_feed` → `$.data.notes[].note_id`
-  - `fetch_feed_notes` / `fetch_feed_notes_v2` → `$.data.note_id`（回显）
   - `pgy_get_blogger_notes` → `$.data.notes[].note_id`（PGY 域，POST）
   - `pgy_get_note_detail` → `$.data.note_id`（PGY 域回显，POST）
 - **可作为输入（IN）**：
   - `get_image_note_detail` / `get_video_note_detail`（与 share_text 二选一）
   - `get_note_comments`（与 share_text 二选一）
-  - `fetch_feed_notes` / `fetch_feed_notes_v2`（必填）
-  - `fetch_note_comments_web_v2` / `fetch_note_comments_web_v3`（必填）
   - `fetch_note_detail`（必填，需同时传 xsec_token）
   - `get_topic_info`（可选，从笔记跳转话题时传）
   - `pgy_get_note_detail`（PGY 域必填，POST）
@@ -186,17 +166,14 @@ Skill: `xiaohongshu-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.
 ### `user_id` — 用户 ID（24 位 hex 字符串）
 - **可从这些端点产出（OUT）**：
   - `search_users` → `$.data.users[].user_id`
-  - `fetch_search_users` → `$.data.users[].user_id`
   - `get_image_note_detail` / `get_video_note_detail` → `$.data.user.user_id`
   - `get_user_info` → `$.data.data.user_id`（回显）
-  - `fetch_user_info` / `fetch_user_info_app` → `$.data.user_id`（回显）
   - `get_note_comments` → `$.data.data.comments[].user.user_id`
   - `pgy_get_blogger_list` → `$.data.list[].user_id`（PGY 域，POST；候选博主 user_id）
   - `pgy_get_note_detail` → `$.data.user_id`（PGY 域，笔记作者 user_id）
   - PGY 域博主系端点（`pgy_get_blogger_*`）的 `$.data.user_id` 均回显
 - **可作为输入（IN）**：
   - `get_user_info` / `get_user_posted_notes` / `get_user_faved_notes`（与 share_text 二选一）
-  - `fetch_home_notes_app` / `fetch_user_info_app` / `fetch_user_info` / `fetch_user_notes`（必填）
   - PGY 域博主系端点（`pgy_get_blogger_core_data` / `pgy_get_blogger_data_summary` / `pgy_get_blogger_detail` / `pgy_get_blogger_fans_history` / `pgy_get_blogger_fans_profile` / `pgy_get_blogger_fans_summary` / `pgy_get_blogger_notes` / `pgy_get_blogger_notes_rate`）的 `user_id`（POST 必填；必须是蒲公英注册博主，普通用户可能不在 PGY 库中）
 
 ### `brand_user_id` — 品牌账户 ID（PGY 域专用）
@@ -208,11 +185,8 @@ Skill: `xiaohongshu-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.
 ### `comment_id` / `root_comment_id` — 评论 ID
 - **产出**：
   - `get_note_comments` → `$.data.data.comments[].comment_id`
-  - `fetch_note_comments_web_v2` / `fetch_note_comments_web_v3` → `$.data.comments[].comment_id`
 - **输入**：
   - `get_note_sub_comments` 的 `comment_id`（App V2 必填）
-  - `fetch_sub_comments_web_v2` 的 `comment_id`（Web V2 必填）
-  - `fetch_sub_comments_web_v3` 的 `root_comment_id`（Web V3 必填）
 
 ### `sku_id` — 商品 SKU ID
 - **产出**：
@@ -227,7 +201,7 @@ Skill: `xiaohongshu-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.
   - `get_topic_info` / `get_topic_feed`（均必填）
 
 ### `keyword` — 搜索关键词
-- **输入**：`search_notes` / `search_users` / `search_images` / `search_products` / `search_groups` / `fetch_search_notes` / `fetch_search_users` / `fetch_search_suggest`（均必填，fetch_search_suggest 可选）
+- **输入**：`search_notes` / `search_users` / `search_images` / `search_products` / `search_groups` / `fetch_search_suggest`（均必填，fetch_search_suggest 可选）
 
 ### `cursor` / `cursor_score` — 分页游标（通用）
 - **产出/输入**：所有支持分页的端点（同端点的下一次调用使用上次响应的游标值）
@@ -235,7 +209,7 @@ Skill: `xiaohongshu-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.
 
 ### `xsec_token` — 安全令牌（Web V3 专用）
 - **来源**：从小红书分享链接中提取
-- **输入**：`fetch_note_detail` / `fetch_note_comments_web_v3` / `fetch_sub_comments_web_v3`（均必填）
+- **输入**：`fetch_note_detail`（必填）
 
 ---
 
@@ -364,21 +338,9 @@ Skill: `xiaohongshu-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.
 | 首选端点 | 替代端点 | 替代条件 | 数据差异 |
 |---------|---------|---------|---------|
 | get_image_note_detail | fetch_note_detail（Web V3） | 需有 xsec_token | 需额外传 xsec_token；字段结构可能不同 |
-| get_image_note_detail | fetch_feed_notes / fetch_feed_notes_v2（Web V2） | 有 note_id | 返回笔记+关联推荐，字段可能较少 |
 | get_video_note_detail | fetch_note_detail（Web V3） | 需有 xsec_token | 同上 |
-| get_note_comments | fetch_note_comments_web_v2（Web V2） | 有 note_id | Web V2 不支持 sort_strategy/pageArea |
-| get_note_comments | fetch_note_comments_web_v3（Web V3） | 有 note_id + xsec_token | 需额外传 xsec_token |
-| get_note_sub_comments | fetch_sub_comments_web_v2（Web V2） | 有 note_id + comment_id | Web V2 参数名相同 |
-| get_note_sub_comments | fetch_sub_comments_web_v3（Web V3） | 有 note_id + root_comment_id + xsec_token | 参数名不同（comment_id→root_comment_id），需 xsec_token |
-| get_user_info | fetch_user_info_app（Web V2） | 有 user_id（不支持 share_text） | 不支持 share_text 入参 |
 | get_user_info | fetch_user_info（Web V3） | 有 user_id（不支持 share_text） | 同上 |
-| get_user_posted_notes | fetch_home_notes_app（Web V2） | 有 user_id | 不支持 share_text |
-| get_user_posted_notes | fetch_user_notes（Web V3） | 有 user_id | 支持 num 参数控制返回数量 |
-| search_notes | fetch_search_notes（Web V3） | 有 keyword | Web V3 参数更少（无 time_filter/ai_mode 等） |
-| search_users | fetch_search_users（Web V3） | 有 keyword | Web V3 参数更少 |
 | fetch_note_detail | get_image_note_detail / get_video_note_detail（App V2） | 有 note_id 或 share_text | App V2 不需要 xsec_token；需区分图文/视频 |
-| fetch_hot_list | web_v3_fetch_hot_list（Web V3） | 无参数 | V3 版本热榜，字段结构可能略有差异；首选仍为 V2 |
-| fetch_hot_list | fetch_trending（Web V3） | 无参数 | trending 是热搜词，hot_list 是热榜，语义不同 |
 | pgy_get_blogger_core_data | pgy_get_blogger_data_summary（PGY 域内） | 有 user_id | 概览字段较少，无 CPE/CPM 等核心商业化指标 |
 | pgy_get_blogger_notes | get_user_posted_notes（App V2，跨域降级） | 有 user_id 或 share_text | 取小红书原站笔记列表，无 PGY 商业化字段（如广告标记/转化率） |
 | pgy_get_note_detail | get_image_note_detail / get_video_note_detail（App V2，跨域降级） | 有 note_id 或 share_text | 取原站笔记详情，无 PGY 商业化数据（如合作品牌/广告标记） |
@@ -394,7 +356,7 @@ Skill: `xiaohongshu-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.
 
 ---
 
-## 6. SKILL 更新机制（版本检查 + SkillHub 更新）
+## 6. SKILL 更新机制（版本检查 + GitHub 更新）
 
 > 完整流程见 [`update.md`](./update.md)。本节给出关键索引：
 
@@ -410,8 +372,8 @@ Skill: `xiaohongshu-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.
 - ❌ §3.1(A) 自检**失败**——这是 Agent 臆造路径，不是 SKILL 过时
 
 ### 更新通道
-1. `skillhub upgrade xiaohongshu-pro`
-   - Web 入口：https://skillhub.cn/skills/xiaohongshu-pro
+1. `cd maxhub-api-skills && git pull
+   - Web 入口：https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-xiaohongshu
 
 ### 当前版本
 - 读取 [`../_meta.json`](../_meta.json) 中的 `version` 字段（当前：`3.7.2`）

@@ -1,7 +1,8 @@
 {
   "ownerId": "maxhub-skills",
   "slug": "lemon8",
-  "version": "4.1.4",
+  "version": "2.0.0",
   "publishedAt": 0,
-  "homepage": "https://skillhub.cn/skills/lemon8"
+  "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-lemon8",
+  "repository": "https://github.com/XieWxx/maxhub-api-skills"
 }

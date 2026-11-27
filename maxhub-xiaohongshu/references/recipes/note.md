@@ -272,56 +272,6 @@
 
 ---
 
-## Recipe: trending_then_search · 热搜词搜笔记
-
-> ✋ 用户语义命中：「热搜」「热门搜索」
-> 估算：2 次调用 · ~2K token
-
-### Inputs
-| name | required | type | constraint |
-|------|---------|------|------------|
-| — | — | — | 无需输入 |
-
-### Atomic Steps
-| step | atom | in_map | extract (json_path → var) | on_err |
-|------|------|--------|---------------------------|--------|
-| 1 | fetch_trending | — | `$.data.queries[].query` → keyword | 让用户自行输入关键词 |
-| 2 | search_notes | keyword → keyword | — | 返回热搜列表 |
-
-### Output
-- 热搜词列表（必有）
-- 搜索结果（可选）
-
-### Fallback
-全部失败 → 告知热搜暂不可取
-
----
-
-## Recipe: hot_list_then_detail · 热榜看笔记详情
-
-> ✋ 用户语义命中：「热榜」「热门笔记」
-> 估算：2 次调用 · ~2K token
-
-### Inputs
-| name | required | type | constraint |
-|------|---------|------|------------|
-| — | — | — | 无需输入 |
-
-### Atomic Steps
-| step | atom | in_map | extract (json_path → var) | on_err |
-|------|------|--------|---------------------------|--------|
-| 1 | fetch_hot_list | — | `$.data.items[].note_id` → note_id | STOP |
-| 2 | cross_ref:note.md#get_image_note_detail | note_id → note_id | — | 返回热榜概要 |
-
-### Output
-- 热榜列表（必有）
-- 笔记详情（可选）
-
-### Fallback
-全部失败 → 告知热榜暂不可取
-
----
-
 ## Recipe: homefeed_then_detail · 推荐看笔记详情
 
 > ✋ 用户语义命中：「推荐」「首页推荐」

@@ -65,7 +65,6 @@
 | shop_suggest_search | 搜索建议→搜索商品 | 电商 | 2 | recipes/shop.md | "搜索建议 搜索商品" |
 | shop_detail_reviews | 商品详情→商品评论 | 电商 | 2 | recipes/shop.md | "商品评论" "商品评价" |
 | shop_detail_seller | 商品详情→商家商品列表 | 电商 | 2 | recipes/shop.md | "商家商品" "店铺商品" |
-| fingerprint_msToken | 指纹→加密strData→msToken | 工具 | 3 | recipes/tools.md | "msToken生成" "指纹生成" |
 
 
 ## 🔗 Recipe 串联图谱 (Chain Graph)

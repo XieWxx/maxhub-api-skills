@@ -12,9 +12,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | app_fetch_ai_smart_search | ⭐⭐ 条件 | 用 query AI 智搜（App 端） | GET | /api/v1/weibo/app/fetch_ai_smart_search | low |
 | app_fetch_hot_search | ⭐⭐⭐ 首选 | 取热搜榜（App 端，**支持分类**） | GET | /api/v1/weibo/app/fetch_hot_search | low |
 | app_fetch_hot_search_categories | ⭐⭐ 条件 | 取热搜分类列表 | GET | /api/v1/weibo/app/fetch_hot_search_categories | low |
-| web_fetch_search | ⭐⭐⭐ 首选 | 用 keyword 搜索微博（Web 端，**支持时间范围**） | GET | /api/v1/weibo/web/fetch_search | low |
-| web_fetch_hot_search | ⭐⭐ 条件 | 取热搜榜（Web 端，Top 50） | GET | /api/v1/weibo/web/fetch_hot_search | low |
-| web_fetch_search_topics | ⭐⭐ 条件 | 取搜索页热搜词 | GET | /api/v1/weibo/web/fetch_search_topics | low |
 | web_v2_fetch_hot_search_index | ⭐⭐ 条件 | 取热搜词条前 10 条 | GET | /api/v1/weibo/web_v2/fetch_hot_search_index | low |
 | web_v2_fetch_hot_search_summary | ⭐⭐⭐ 首选 | 取完整热搜 50 条（**含标签**） | GET | /api/v1/weibo/web_v2/fetch_hot_search_summary | low |
 | web_v2_fetch_hot_search | ⭐⭐ 条件 | 取热搜数据（多板块） | GET | /api/v1/weibo/web_v2/fetch_hot_search | low |
@@ -46,7 +43,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 
 ## 跨 reference 链路 (In-Chain)
 - **流出本文件**：`app_fetch_search_all` 的 `$.data.list[].idstr` → `post.md` 微博详情端点
-- **流出本文件**：`web_fetch_search` 的 `$.data.list[].id` → `post.md` Web 端详情端点
 - **流出本文件**：`web_v2_fetch_advanced_search` / `web_v2_fetch_realtime_search` 的 `$.data.list[].id` → `post.md` Web V2 端详情端点
 - **流出本文件**：`web_v2_fetch_user_search` 的 `$.data.list[].uid` → `user.md` 全部 user 系端点
 - **流出本文件**：`web_v2_fetch_video_search` 的 `$.data.list[].id` → `post.md` 视频详情端点
@@ -103,7 +99,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | code | 含义 | 行动 | 重试 | 降级/替换 |
 |------|------|------|------|----------|
 | 空结果 | 关键词未命中 | 告知用户 | 0 | — |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | web_fetch_search 或 web_v2_fetch_advanced_search |
 
 ---
 
@@ -158,52 +153,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 
 ---
 
-### web_fetch_search — 搜索微博 (Web)
-
-**Full path:** `/api/v1/weibo/web/fetch_search`
-**Method:** GET · **Risk:** low
-
-#### 用途
-搜索微博内容（Web 端），支持话题搜索和时间范围筛选。
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| keyword | string | yes | — | 搜索关键词，支持话题搜索如 #话题名# |
-| page | integer | no | min=1 | 页码 (default: 1, 约 10-20 条/页) |
-| search_type | string | no | enum=`["1","61","3","60","64","63","21"]` | 类型: 1=综合, 61=实时, 3=用户, 60=热门, 64=视频, 63=图片, 21=文章 (default: 1) |
-| time_scope | string | no | enum=`["hour","day","week","month"]` | 时间范围 |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| list[].id | `$.data.list[].id` | 微博 ID | post.md web_fetch_post_detail |
-
----
-
-### web_fetch_hot_search — 获取热搜榜 (Web)
-
-**Full path:** `/api/v1/weibo/web/fetch_hot_search`
-**Method:** GET · **Risk:** low
-
-#### 输入 (IN)
-无参数
-
-#### 输出可链式字段 (OUT)
-返回实时热搜榜 Top 50 + 实时上升热点。
-
----
-
-### web_fetch_search_topics — 获取搜索页热搜词
-
-**Full path:** `/api/v1/weibo/web/fetch_search_topics`
-**Method:** GET · **Risk:** low
-
-#### 输入 (IN)
-无参数
-
----
-
 ### web_v2_fetch_hot_search_index — 获取热搜词条 (10 条)
 
 **Full path:** `/api/v1/weibo/web_v2/fetch_hot_search_index`
@@ -231,7 +180,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 #### 输出可链式字段 (OUT)
 | 字段 | json_path | 语义 | 下游端点 |
 |------|-----------|------|---------|
-| list[].word | `$.data.list[].word` | 热搜关键词 | app_fetch_search_all.query / web_fetch_search.keyword |
 
 ---
 
@@ -357,7 +305,6 @@ HTML 格式扩展内容（含相关问题、博主推荐、参考博文，需 HT
 #### 错误处理 (ERR)
 | code | 含义 | 行动 | 重试 | 降级/替换 |
 |------|------|------|------|----------|
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | app_fetch_search_all 或 web_fetch_search |
 
 ---
 

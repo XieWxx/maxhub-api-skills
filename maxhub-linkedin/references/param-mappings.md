@@ -8,7 +8,7 @@ Skill: `linkedin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 > 3. **字段流字典**：跨端点链式调用的字段索引
 > 4. **错误处理总览 + 端点替换矩阵**：全 skill 共享的错误策略
 > 5. **路径合法性硬校验**：以 `endpoints_whitelist.yaml` 为唯一可信源
-> 6. **SKILL 更新机制**：版本检查 + SkillHub 更新，详见 [`update.md`](./update.md)
+> 6. **SKILL 更新机制**：版本检查 + GitHub 更新，详见 [`update.md`](./update.md)
 
 ---
 
@@ -95,47 +95,7 @@ Skill: `linkedin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 | ID | 一句话用途 | Reference File | Method | Risk |
 |----|----------|---------------|--------|------|
-| web_get_user_profile | 用 username 取用户资料（**链式起点**） | user.md | GET | low |
-| web_get_user_posts | 用 urn 取用户帖子 | user.md | GET | low |
-| web_get_user_comments | 用 urn 取用户评论 | user.md | GET | low |
-| web_get_user_recommendations | 用 urn 取推荐信 | user.md | GET | low |
-| web_get_user_videos | 用 urn 取用户视频 | user.md | GET | low |
-| web_get_user_images | 用 urn 取用户图片 | user.md | GET | low |
-| web_get_user_about | 用 urn 取用户简介 | user.md | GET | low |
-| web_get_user_follower_and_connection | 用 username 取粉丝/连接数 | user.md | GET | low |
-| web_get_user_experience | 用 urn 取工作经历 | user.md | GET | low |
-| web_get_user_skills | 用 urn 取技能 | user.md | GET | low |
-| web_get_user_educations | 用 urn 取教育背景 | user.md | GET | low |
-| web_get_user_publications | 用 urn 取出版物 | user.md | GET | low |
-| web_get_user_certifications | 用 urn 取认证 | user.md | GET | low |
-| web_get_user_honors | 用 urn 取荣誉奖项 | user.md | GET | low |
-| web_get_user_interests_groups | 用 urn 取感兴趣的群组 | user.md | GET | low |
-| web_get_user_interests_companies | 用 urn 取感兴趣的公司 | user.md | GET | low |
-| web_get_user_reactions | 用 urn 取点赞反应 | user.md | GET | low |
-| web_get_user_volunteers | 用 urn 取志愿者经历 | user.md | GET | low |
-| web_search_people | 搜索用户（**username→urn 入口**） | user.md | GET | low |
-| web_search_location | 搜索地理位置（辅助搜索） | user.md | GET | low |
-| web_search_schools | 搜索学校（辅助搜索） | user.md | GET | low |
-| web_get_company_profile | 用 company/company_id 取公司资料 | company.md | GET | low |
-| web_get_company_people | 用 company_id 取公司员工 | company.md | GET | low |
-| web_get_company_posts | 用 company_id 取公司帖子 | company.md | GET | low |
-| web_get_company_jobs | 用 company_id 取公司职位 | company.md | GET | low |
-| web_get_company_job_count | 用 company_id 取职位数量 | company.md | GET | low |
-| web_get_company_affiliated_pages | 用 company_id 取关联页面 | company.md | GET | low |
-| web_get_company_associated_member_insights | 用 company_id 取成员洞察 | company.md | GET | low |
-| web_search_suggestion_industry | 搜索行业建议（辅助搜索） | company.md | GET | low |
-| web_get_post_detail | 用 post_id 取帖子详情（**链式起点**） | content.md | GET | low |
 | web_get_post_comments | 用 post_id 取帖子评论 | content.md | GET | low |
-| web_get_post_reactions | 用 post_id 取点赞反应 | content.md | GET | low |
-| web_get_post_reposts | 用 post_id 取转发 | content.md | GET | low |
-| web_get_comments_replies | 用 post_id+comment_id 取回复 | content.md | GET | low |
-| web_search_posts | 搜索帖子（**内容冷启动入口**） | content.md | GET | low |
-| web_get_group_info | 用 group_id 取群组信息 | content.md | GET | low |
-| web_get_group_posts | 用 group_id 取群组帖子 | content.md | GET | low |
-| web_search_ads | 搜索广告 | content.md | GET | low |
-| web_get_ad_detail | 用 ad_id 取广告详情 | content.md | GET | low |
-| web_get_job_detail | 用 job_id 取职位详情 | jobs.md | GET | low |
-| web_search_jobs | 搜索职位（**职位冷启动入口**） | jobs.md | GET | low |
 
 ### Web V2 API 端点
 
@@ -148,7 +108,6 @@ Skill: `linkedin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | v2_get_post_detail | 用 url 取帖子详情（V2，**推荐**） | content.md | GET | low |
 | v2_get_job_detail | 用 url 取职位详情（V2） | jobs.md | GET | low |
 | v2_search_jobs | 用 keywords 搜索职位（V2） | jobs.md | GET | low |
-| v2_search_jobs_by_url | 用 url 搜索职位（V2） | jobs.md | GET | low |
 
 ---
 
@@ -157,43 +116,26 @@ Skill: `linkedin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 > 当用户需要的数据需要"先 A 再 B"才能取到时，查此表确认字段如何在端点间传递。
 
 ### `username` — LinkedIn 用户名（URL slug）
-- **产出**：用户直接提供 / `web_search_people` → `$.data.people[].public_identifier`
 
 ### `urn` — 用户 URN（形如 `ACoA...`）
-- **产出**：`web_get_user_profile` → `$.data.urn`
-- **输入**：Web 版 `web_get_user_posts` / `web_get_user_comments` / `web_get_user_recommendations` / `web_get_user_videos` / `web_get_user_images` / `web_get_user_about` / `web_get_user_experience` / `web_get_user_skills` / `web_get_user_educations` / `web_get_user_publications` / `web_get_user_certifications` / `web_get_user_honors` / `web_get_user_interests_groups` / `web_get_user_interests_companies` / `web_get_user_reactions` / `web_get_user_volunteers`
 
 ### `url` — LinkedIn 资源 URL（V2 通用参数）
 - **产出**：用户直接提供（用户主页 URL / 公司主页 URL / 帖子 URL / 职位 URL）
-- **输入**：V2 版全部端点（`v2_get_user_profile` / `v2_get_user_posts` / `v2_get_company_profile` / `v2_get_company_posts` / `v2_get_post_detail` / `v2_get_job_detail` / `v2_search_jobs_by_url`）
 
 ### `company_id` — 公司数字 ID
-- **产出**：`web_get_company_profile` → `$.data.company_id`
-- **输入**：Web 版 `web_get_company_people` / `web_get_company_posts` / `web_get_company_jobs` / `web_get_company_job_count` / `web_get_company_affiliated_pages` / `web_get_company_associated_member_insights`
 
 ### `post_id` — 帖子数字 ID（Web 版）
-- **产出**：`web_search_posts` → `$.data.posts[].post_id` / `web_get_user_posts` → `$.data.posts[].post_id` / `web_get_company_posts` → `$.data.posts[].post_id`
-- **输入**：Web 版 `web_get_post_detail` / `web_get_post_comments` / `web_get_post_reactions` / `web_get_post_reposts` / `web_get_comments_replies`
 
 ### `comment_id` / `comment_urn` — 评论 ID / URN
 - **产出**：`web_get_post_comments` → `$.data.comments[].comment_id`
-- **输入**：`web_get_comments_replies`
 
 ### `job_id` — 职位数字 ID
-- **产出**：`web_search_jobs` → `$.data.jobs[].job_id` / `v2_search_jobs` → `$.data.elements[].job_id` / `web_get_company_jobs` → `$.data.jobs[].job_id`
-- **输入**：`web_get_job_detail`
 
 ### `geocode` — 地理位置代码
-- **产出**：`web_search_location` → `$.data.locations[].geocode`
-- **输入**：`web_search_people` 的 `geocode_location` / `web_search_jobs` 的 `geocode`
 
 ### `group_id` — 群组 ID
-- **产出**：`web_get_user_interests_groups` → `$.data.groups[].group_id`
-- **输入**：`web_get_group_info` / `web_get_group_posts`
 
 ### `ad_id` — 广告 ID
-- **产出**：`web_search_ads` → `$.data.ads[].ad_id`
-- **输入**：`web_get_ad_detail`
 
 ---
 
@@ -286,15 +228,6 @@ Skill: `linkedin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 | 首选端点 | 替代端点 | 替代条件 | 数据差异 |
 |---------|---------|---------|---------|
-| v2_get_user_profile | web_get_user_profile | V2 失败时 | V2 字段更丰富；Web 版需 urn 做后续调用 |
-| v2_get_user_posts | web_get_user_posts | V2 失败且已有 urn | Web 版需 urn 非 url；分页方式不同 |
-| v2_get_post_detail | web_get_post_detail | V2 失败且已有 post_id | V2 支持 URL 多格式；Web 版仅支持数字 ID |
-| v2_get_company_profile | web_get_company_profile | V2 失败时 | V2 用 url；Web 用 company/company_id |
-| v2_search_jobs | web_search_jobs | V2 失败时 | Web 版过滤参数更多 |
-| v2_get_job_detail | web_get_job_detail | V2 失败时 | V2 字段更丰富 |
-| web_get_user_profile | v2_get_user_profile | Web 版失败时 | V2 用 url，字段更丰富 |
-| web_get_post_detail | v2_get_post_detail | Web 版失败且已有帖子 URL | V2 需 url |
-| web_get_company_profile | v2_get_company_profile | Web 版失败时 | 需先取得公司 URL |
 
 ---
 
@@ -305,7 +238,7 @@ Skill: `linkedin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 ---
 
-## 6. SKILL 更新机制（版本检查 + SkillHub 更新）
+## 6. SKILL 更新机制（版本检查 + GitHub 更新）
 
 > 完整流程见 [`update.md`](./update.md)。本节给出关键索引：
 
@@ -321,7 +254,7 @@ Skill: `linkedin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 - ❌ §3.1(A) 自检**失败**
 
 ### 更新通道（按优先级）
-1. **国内首选 ⭐⭐⭐**：`skillhub upgrade linkedin-pro`
+1. **国内首选 ⭐⭐⭐**：`cd maxhub-api-skills && git pull
 
 ### 当前版本
 - 读取 [`../_meta.json`](../_meta.json) 中的 `version` 字段（当前：`3.7.2`）

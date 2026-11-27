@@ -17,7 +17,7 @@
 # ║    476–482    调用前校验协议                                   (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
 skill: weibo-pro
-version: "4.0.0"
+version: "2.0.0"
 base_url: https://www.aconfig.cn
 
 endpoints:
@@ -25,6 +25,7 @@ endpoints:
   - id: app_fetch_status_detail
     method: GET
     path: /api/v1/weibo/app/fetch_status_detail
+    summary: "获取微博详情/Get post detail"
     risk: low
     required: [status_id]
     optional: []
@@ -32,6 +33,7 @@ endpoints:
   - id: app_fetch_status_reposts
     method: GET
     path: /api/v1/weibo/app/fetch_status_reposts
+    summary: "获取微博转发列表/Get post reposts"
     risk: low
     required: [status_id]
     optional: [max_id]
@@ -39,13 +41,16 @@ endpoints:
   - id: app_fetch_status_likes
     method: GET
     path: /api/v1/weibo/app/fetch_status_likes
+    summary: "获取微博点赞列表/Get post likes"
     risk: low
     required: [status_id]
+    defaults: {attitude_type: "0"}
     optional: [attitude_type]
 
   - id: app_fetch_video_detail
     method: GET
     path: /api/v1/weibo/app/fetch_video_detail
+    summary: "获取视频详情/Get video detail"
     risk: low
     required: [mid]
     optional: []
@@ -53,6 +58,7 @@ endpoints:
   - id: app_fetch_video_featured_feed
     method: GET
     path: /api/v1/weibo/app/fetch_video_featured_feed
+    summary: "获取短视频精选Feed流/Get video featured feed"
     risk: low
     required: []
     optional: [page]
@@ -60,48 +66,26 @@ endpoints:
   - id: app_fetch_home_recommend_feed
     method: GET
     path: /api/v1/weibo/app/fetch_home_recommend_feed
+    summary: "获取首页推荐Feed流/Get home recommend feed"
     risk: low
     required: []
+    defaults: {count: 15}
+    limits: {count: 50}
     optional: [page, count]
-
-  - id: web_fetch_post_detail
-    method: GET
-    path: /api/v1/weibo/web/fetch_post_detail
-    risk: low
-    required: [post_id]
-    optional: []
-
-  - id: web_fetch_config_list
-    method: GET
-    path: /api/v1/weibo/web/fetch_config_list
-    risk: low
-    required: []
-    optional: []
-
-  - id: web_fetch_trend_top
-    method: GET
-    path: /api/v1/weibo/web/fetch_trend_top
-    risk: low
-    required: [containerid]
-    optional: [page]
-
-  - id: web_fetch_channel_feed
-    method: GET
-    path: /api/v1/weibo/web/fetch_channel_feed
-    risk: low
-    required: []
-    optional: [channel_name, page]
 
   - id: web_v2_fetch_post_detail
     method: GET
     path: /api/v1/weibo/web_v2/fetch_post_detail
+    summary: "获取单个作品数据/Get single post data"
     risk: low
     required: [id]
+    defaults: {is_get_long_text: "true"}
     optional: [is_get_long_text]
 
   - id: web_v2_check_allow_comment_with_pic
     method: GET
     path: /api/v1/weibo/web_v2/check_allow_comment_with_pic
+    summary: "检查微博是否允许带图评论/Check if Weibo allows image comments"
     risk: low
     required: [id]
     optional: []
@@ -109,21 +93,26 @@ endpoints:
   - id: web_v2_fetch_user_recommend_timeline
     method: GET
     path: /api/v1/weibo/web_v2/fetch_user_recommend_timeline
+    summary: "获取微博主页推荐时间轴/Get user recommend timeline"
     risk: low
     required: []
+    defaults: {refresh: 0, group_id: "102803", containerid: "102803", extparam: "discover|new_feed", max_id: "0", count: 10}
     optional: [refresh, group_id, containerid, extparam, max_id, count]
 
   - id: web_v2_fetch_hot_ranking_timeline
     method: GET
     path: /api/v1/weibo/web_v2/fetch_hot_ranking_timeline
+    summary: "获取微博热门榜单时间轴/Get hot ranking timeline"
     risk: low
     required: [ranking_type]
+    defaults: {since_id: "0", max_id: "0", count: 10}
     optional: [since_id, max_id, count]
 
   # ========== Users / 微博用户 (user.md) ==========
   - id: app_fetch_user_info
     method: GET
     path: /api/v1/weibo/app/fetch_user_info
+    summary: "获取用户信息/Get user information"
     risk: low
     required: [uid]
     optional: []
@@ -131,6 +120,7 @@ endpoints:
   - id: app_fetch_user_info_detail
     method: GET
     path: /api/v1/weibo/app/fetch_user_info_detail
+    summary: "获取用户详细信息/Get user detail information"
     risk: low
     required: [uid]
     optional: []
@@ -138,13 +128,16 @@ endpoints:
   - id: app_fetch_user_timeline
     method: GET
     path: /api/v1/weibo/app/fetch_user_timeline
+    summary: "获取用户发布的微博/Get user timeline"
     risk: low
     required: [uid]
+    defaults: {page: 1, filter_type: "all"}
     optional: [page, filter_type, month]
 
   - id: app_fetch_user_videos
     method: GET
     path: /api/v1/weibo/app/fetch_user_videos
+    summary: "获取用户视频列表/Get user videos"
     risk: low
     required: [uid]
     optional: [since_id]
@@ -152,13 +145,16 @@ endpoints:
   - id: app_fetch_user_super_topics
     method: GET
     path: /api/v1/weibo/app/fetch_user_super_topics
+    summary: "获取用户参与的超话列表/Get user super topics"
     risk: low
     required: [uid]
+    defaults: {page: 1}
     optional: [page]
 
   - id: app_fetch_user_album
     method: GET
     path: /api/v1/weibo/app/fetch_user_album
+    summary: "获取用户相册/Get user album"
     risk: low
     required: [uid]
     optional: [since_id]
@@ -166,6 +162,7 @@ endpoints:
   - id: app_fetch_user_articles
     method: GET
     path: /api/v1/weibo/app/fetch_user_articles
+    summary: "获取用户文章列表/Get user articles"
     risk: low
     required: [uid]
     optional: [since_id]
@@ -173,6 +170,7 @@ endpoints:
   - id: app_fetch_user_audios
     method: GET
     path: /api/v1/weibo/app/fetch_user_audios
+    summary: "获取用户音频列表/Get user audios"
     risk: low
     required: [uid]
     optional: [since_id]
@@ -180,34 +178,24 @@ endpoints:
   - id: app_fetch_user_profile_feed
     method: GET
     path: /api/v1/weibo/app/fetch_user_profile_feed
+    summary: "获取用户主页动态/Get user profile feed"
     risk: low
     required: [uid]
     optional: [since_id]
 
-  - id: web_fetch_user_info
-    method: GET
-    path: /api/v1/weibo/web/fetch_user_info
-    risk: low
-    required: [uid]
-    optional: []
-
-  - id: web_fetch_user_posts
-    method: GET
-    path: /api/v1/weibo/web/fetch_user_posts
-    risk: low
-    required: [uid]
-    optional: [page, since_id]
-
   - id: web_v2_fetch_user_info
     method: GET
     path: /api/v1/weibo/web_v2/fetch_user_info
+    summary: "获取用户信息/Get user information"
     risk: low
     required: { oneOf: [uid, custom] }
-    optional: []
+    defaults: {uid: "", custom: ""}
+    optional: [custom, uid]
 
   - id: web_v2_fetch_user_basic_info
     method: GET
     path: /api/v1/weibo/web_v2/fetch_user_basic_info
+    summary: "获取用户基本信息/Get user basic information"
     risk: low
     required: [uid]
     optional: []
@@ -215,27 +203,34 @@ endpoints:
   - id: web_v2_fetch_user_posts
     method: GET
     path: /api/v1/weibo/web_v2/fetch_user_posts
+    summary: "获取微博用户文章数据/Get Weibo user posts"
     risk: low
     required: [uid]
+    defaults: {page: 1, feature: 0, since_id: ""}
     optional: [page, feature, since_id]
 
   - id: web_v2_fetch_user_original_posts
     method: GET
     path: /api/v1/weibo/web_v2/fetch_user_original_posts
+    summary: "获取微博用户原创微博数据/Get Weibo user original posts"
     risk: low
     required: [uid]
+    defaults: {page: 1, since_id: ""}
     optional: [page, since_id]
 
   - id: web_v2_search_user_posts
     method: GET
     path: /api/v1/weibo/web_v2/search_user_posts
+    summary: "搜索用户微博/Search user posts"
     risk: low
     required: [uid]
+    defaults: {q: "", page: 1, starttime: 1772294400, endtime: 1772294400, hasori: 1, hasret: 1, hastext: 1, haspic: 1, hasvideo: 1, hasmusic: 1}
     optional: [q, page, starttime, endtime, hasori, hasret, hastext, haspic, hasvideo, hasmusic]
 
   - id: web_v2_fetch_user_video_collection_list
     method: GET
     path: /api/v1/weibo/web_v2/fetch_user_video_collection_list
+    summary: "获取用户微博视频收藏夹列表/Get user video collection list"
     risk: low
     required: [uid]
     optional: []
@@ -243,34 +238,43 @@ endpoints:
   - id: web_v2_fetch_user_video_collection_detail
     method: GET
     path: /api/v1/weibo/web_v2/fetch_user_video_collection_detail
+    summary: "获取用户微博视频收藏夹详情/Get user video collection detail"
     risk: low
     required: [cid]
+    defaults: {cursor: "", tab_code: 0}
     optional: [cursor, tab_code]
 
   - id: web_v2_fetch_user_video_list
     method: GET
     path: /api/v1/weibo/web_v2/fetch_user_video_list
+    summary: "获取微博用户全部视频/Get user all videos"
     risk: low
     required: [uid]
+    defaults: {cursor: "0"}
     optional: [cursor]
 
   - id: web_v2_fetch_user_following
     method: GET
     path: /api/v1/weibo/web_v2/fetch_user_following
+    summary: "获取用户关注列表/Get user following list"
     risk: low
     required: [uid]
+    defaults: {page: 0}
     optional: [page]
 
   - id: web_v2_fetch_user_fans
     method: GET
     path: /api/v1/weibo/web_v2/fetch_user_fans
+    summary: "获取用户粉丝列表/Get user fans list"
     risk: low
     required: [uid]
+    defaults: {page: 0}
     optional: [page]
 
   - id: web_v2_fetch_all_groups
     method: GET
     path: /api/v1/weibo/web_v2/fetch_all_groups
+    summary: "获取所有分组信息/Get all groups information"
     risk: low
     required: []
     optional: []
@@ -279,84 +283,63 @@ endpoints:
   - id: app_fetch_status_comments
     method: GET
     path: /api/v1/weibo/app/fetch_status_comments
+    summary: "获取微博评论/Get post comments"
     risk: low
     required: [status_id]
+    defaults: {sort_type: "0"}
     optional: [max_id, sort_type]
-
-  - id: web_fetch_post_comments
-    method: GET
-    path: /api/v1/weibo/web/fetch_post_comments
-    risk: low
-    required: [post_id, mid]
-    optional: [max_id, max_id_type]
-
-  - id: web_fetch_comment_replies
-    method: GET
-    path: /api/v1/weibo/web/fetch_comment_replies
-    risk: low
-    required: [cid]
-    optional: [max_id]
 
   - id: web_v2_fetch_post_comments
     method: GET
     path: /api/v1/weibo/web_v2/fetch_post_comments
+    summary: "获取微博评论/Get Weibo comments"
     risk: low
     required: [id]
+    defaults: {count: 10, max_id: ""}
     optional: [count, max_id]
 
   - id: web_v2_fetch_post_sub_comments
     method: GET
     path: /api/v1/weibo/web_v2/fetch_post_sub_comments
+    summary: "获取微博子评论/Get Weibo sub-comments"
     risk: low
     required: [id]
+    defaults: {count: 10, max_id: ""}
     optional: [count, max_id]
 
   # ========== Search & Discovery / 搜索与发现 (search.md) ==========
   - id: app_fetch_search_all
     method: GET
     path: /api/v1/weibo/app/fetch_search_all
+    summary: "综合搜索/Comprehensive search"
     risk: low
     required: [query]
+    defaults: {page: 1, search_type: 1}
     optional: [page, search_type]
 
   - id: app_fetch_ai_smart_search
     method: GET
     path: /api/v1/weibo/app/fetch_ai_smart_search
+    summary: "AI智搜/AI Smart Search"
     risk: low
     required: [query]
+    defaults: {page: 1}
     optional: [page]
 
   - id: app_fetch_hot_search
     method: GET
     path: /api/v1/weibo/app/fetch_hot_search
+    summary: "获取热搜榜/Get hot search"
     risk: low
     required: []
+    defaults: {category: "realtimehot", page: 1, count: 20}
+    limits: {count: 50}
     optional: [category, page, count, region_name]
 
   - id: app_fetch_hot_search_categories
     method: GET
     path: /api/v1/weibo/app/fetch_hot_search_categories
-    risk: low
-    required: []
-    optional: []
-
-  - id: web_fetch_search
-    method: GET
-    path: /api/v1/weibo/web/fetch_search
-    risk: low
-    required: [keyword]
-    optional: [page, search_type, time_scope]
-
-  - id: web_fetch_hot_search
-    method: GET
-    path: /api/v1/weibo/web/fetch_hot_search
-    risk: low
-    required: []
-    optional: []
-
-  - id: web_fetch_search_topics
-    method: GET
-    path: /api/v1/weibo/web/fetch_search_topics
+    summary: "获取热搜分类列表/Get hot search categories"
     risk: low
     required: []
     optional: []
@@ -364,6 +347,7 @@ endpoints:
   - id: web_v2_fetch_hot_search_index
     method: GET
     path: /api/v1/weibo/web_v2/fetch_hot_search_index
+    summary: "获取微博热搜词条(10条)/Get Weibo hot search index (10 items)"
     risk: low
     required: []
     optional: []
@@ -371,6 +355,7 @@ endpoints:
   - id: web_v2_fetch_hot_search_summary
     method: GET
     path: /api/v1/weibo/web_v2/fetch_hot_search_summary
+    summary: "获取微博完整热搜榜单(50条)/Get Weibo complete hot search ranking (50 items)"
     risk: low
     required: []
     optional: []
@@ -378,6 +363,7 @@ endpoints:
   - id: web_v2_fetch_hot_search
     method: GET
     path: /api/v1/weibo/web_v2/fetch_hot_search
+    summary: "获取微博热搜榜单/Get Weibo hot search ranking"
     risk: low
     required: []
     optional: []
@@ -385,6 +371,7 @@ endpoints:
   - id: web_v2_fetch_entertainment_ranking
     method: GET
     path: /api/v1/weibo/web_v2/fetch_entertainment_ranking
+    summary: "获取微博文娱榜单/Get Weibo entertainment ranking"
     risk: low
     required: []
     optional: []
@@ -392,6 +379,7 @@ endpoints:
   - id: web_v2_fetch_life_ranking
     method: GET
     path: /api/v1/weibo/web_v2/fetch_life_ranking
+    summary: "获取微博生活榜单/Get Weibo life ranking"
     risk: low
     required: []
     optional: []
@@ -399,6 +387,7 @@ endpoints:
   - id: web_v2_fetch_social_ranking
     method: GET
     path: /api/v1/weibo/web_v2/fetch_social_ranking
+    summary: "获取微博社会榜单/Get Weibo social ranking"
     risk: low
     required: []
     optional: []
@@ -406,6 +395,7 @@ endpoints:
   - id: web_v2_fetch_similar_search
     method: GET
     path: /api/v1/weibo/web_v2/fetch_similar_search
+    summary: "获取微博相似搜索词推荐/Get Weibo similar search recommendations"
     risk: low
     required: [keyword]
     optional: []
@@ -413,6 +403,7 @@ endpoints:
   - id: web_v2_fetch_ai_search
     method: GET
     path: /api/v1/weibo/web_v2/fetch_ai_search
+    summary: "微博智能搜索/Weibo AI Search"
     risk: low
     required: [query]
     optional: []
@@ -420,6 +411,7 @@ endpoints:
   - id: web_v2_fetch_ai_related_search
     method: GET
     path: /api/v1/weibo/web_v2/fetch_ai_related_search
+    summary: "微博AI搜索内容扩展/Weibo AI Search Content Extension"
     risk: low
     required: [keyword]
     optional: []
@@ -427,50 +419,64 @@ endpoints:
   - id: web_v2_fetch_advanced_search
     method: GET
     path: /api/v1/weibo/web_v2/fetch_advanced_search
+    summary: "微博高级搜索/Weibo Advanced Search"
     risk: low
     required: [q]
+    defaults: {page: 1}
     optional: [search_type, include_type, timescope, page]
 
   - id: web_v2_fetch_city_list
     method: GET
     path: /api/v1/weibo/web_v2/fetch_city_list
+    summary: "地区省市映射/Region City List"
     risk: low
     required: []
+    defaults: {normalized: true}
     optional: [normalized]
 
   - id: web_v2_fetch_realtime_search
     method: GET
     path: /api/v1/weibo/web_v2/fetch_realtime_search
+    summary: "实时搜索/Weibo Realtime Search"
     risk: low
     required: [query]
+    defaults: {page: 1}
     optional: [page]
 
   - id: web_v2_fetch_user_search
     method: GET
     path: /api/v1/weibo/web_v2/fetch_user_search
+    summary: "用户搜索/User search"
     risk: low
     required: []
+    defaults: {page: 1}
     optional: [query, page, region, auth, gender, age, nickname, tag, school, work]
 
   - id: web_v2_fetch_video_search
     method: GET
     path: /api/v1/weibo/web_v2/fetch_video_search
+    summary: "视频搜索（热门/全部）/Weibo video search (hot/all)"
     risk: low
     required: [query]
+    defaults: {mode: "hot", page: 1}
     optional: [mode, page]
 
   - id: web_v2_fetch_pic_search
     method: GET
     path: /api/v1/weibo/web_v2/fetch_pic_search
+    summary: "图片搜索/Weibo picture search"
     risk: low
     required: [query]
+    defaults: {page: 1}
     optional: [page]
 
   - id: web_v2_fetch_topic_search
     method: GET
     path: /api/v1/weibo/web_v2/fetch_topic_search
+    summary: "话题搜索/Weibo topic search"
     risk: low
     required: [query]
+    defaults: {page: 1}
     optional: [page]
 
   # ========== MaxHub Meta API ==========

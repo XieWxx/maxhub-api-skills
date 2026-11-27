@@ -34,7 +34,7 @@
 ### Atomic Steps
 | step | atom | in_map | extract (json_path → var) | on_err |
 |------|------|--------|--------------------------|--------|
-| 1 | v2_search_channels | keyword → keyword | $.data.channels[].channel_id → cid | 空结果：STOP |
+| 1 | search_channels | keyword → keyword | $.data.channels[].channel_id → cid | 空结果：STOP |
 | 2 | cross_ref:channel.md#v2_get_channel_description | cid → channel_id | — | 返回搜索列表 |
 
 ### Output

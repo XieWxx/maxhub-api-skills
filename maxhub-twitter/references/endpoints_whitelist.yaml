@@ -14,7 +14,7 @@
 # ║    114–120    调用前验证协议                                   (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
 skill: x-pro
-version: "4.0.0"
+version: "2.0.0"
 base_url: https://www.aconfig.cn
 
 endpoints:
@@ -22,6 +22,7 @@ endpoints:
   - id: fetch_tweet_detail
     method: GET
     path: /api/v1/twitter/web/fetch_tweet_detail
+    summary: "获取单个推文数据/Get single tweet data"
     risk: low
     required: [tweet_id]
     optional: []
@@ -29,6 +30,7 @@ endpoints:
   - id: fetch_post_comments
     method: GET
     path: /api/v1/twitter/web/fetch_post_comments
+    summary: "获取评论/Get comments"
     risk: low
     required: [tweet_id]
     optional: [cursor]
@@ -36,6 +38,7 @@ endpoints:
   - id: fetch_latest_post_comments
     method: GET
     path: /api/v1/twitter/web/fetch_latest_post_comments
+    summary: "获取最新的推文评论/Get the latest tweet comments"
     risk: low
     required: [tweet_id]
     optional: [cursor]
@@ -43,6 +46,7 @@ endpoints:
   - id: fetch_retweet_user_list
     method: GET
     path: /api/v1/twitter/web/fetch_retweet_user_list
+    summary: "转推用户列表/ReTweet User list"
     risk: low
     required: [tweet_id]
     optional: [cursor]
@@ -50,35 +54,42 @@ endpoints:
   - id: fetch_search_timeline
     method: GET
     path: /api/v1/twitter/web/fetch_search_timeline
+    summary: "搜索/Search"
     risk: low
     required: [keyword]
+    defaults: {search_type: "Top"}
     optional: [search_type, cursor]
 
   - id: fetch_trending
     method: GET
     path: /api/v1/twitter/web/fetch_trending
+    summary: "趋势/Trending"
     risk: low
     required: []
+    defaults: {country: "UnitedStates"}
     optional: [country]
 
   # ========== 用户 (user.md) ==========
   - id: fetch_user_profile
     method: GET
     path: /api/v1/twitter/web/fetch_user_profile
+    summary: "获取用户资料/Get user profile"
     risk: low
     required: { oneOf: [screen_name, rest_id] }
-    optional: []
+    optional: [rest_id, screen_name]
 
   - id: fetch_user_post_tweet
     method: GET
     path: /api/v1/twitter/web/fetch_user_post_tweet
+    summary: "获取用户发帖/Get user post"
     risk: low
     required: { oneOf: [screen_name, rest_id] }
-    optional: [cursor]
+    optional: [cursor, rest_id, screen_name]
 
   - id: fetch_user_tweet_replies
     method: GET
     path: /api/v1/twitter/web/fetch_user_tweet_replies
+    summary: "获取用户推文回复/Get user tweet replies"
     risk: low
     required: [screen_name]
     optional: [cursor]
@@ -86,6 +97,7 @@ endpoints:
   - id: fetch_user_media
     method: GET
     path: /api/v1/twitter/web/fetch_user_media
+    summary: "获取用户媒体/Get user media"
     risk: low
     required: [screen_name]
     optional: [rest_id, cursor]
@@ -93,6 +105,7 @@ endpoints:
   - id: fetch_user_followings
     method: GET
     path: /api/v1/twitter/web/fetch_user_followings
+    summary: "用户关注/User Followings"
     risk: low
     required: [screen_name]
     optional: [cursor]
@@ -100,6 +113,7 @@ endpoints:
   - id: fetch_user_followers
     method: GET
     path: /api/v1/twitter/web/fetch_user_followers
+    summary: "用户粉丝/User Followers"
     risk: low
     required: [screen_name]
     optional: [cursor]

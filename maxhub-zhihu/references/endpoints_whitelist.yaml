@@ -16,7 +16,7 @@
 # ║    307–313    调用前验证协议                                   (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
 skill: zhihu-pro
-version: "4.0.0"
+version: "2.0.0"
 base_url: https://www.aconfig.cn
 
 endpoints:
@@ -24,13 +24,16 @@ endpoints:
   - id: fetch_column_articles
     method: GET
     path: /api/v1/zhihu/web/fetch_column_articles
+    summary: "获取知乎专栏文章列表/Get Zhihu Column Articles"
     risk: low
     required: [column_id]
+    defaults: {limit: "10", offset: "0"}
     optional: [limit, offset]
 
   - id: fetch_column_article_detail
     method: GET
     path: /api/v1/zhihu/web/fetch_column_article_detail
+    summary: "获取知乎专栏文章详情/Get Zhihu Column Article Detail"
     risk: low
     required: [article_id]
     optional: []
@@ -38,13 +41,16 @@ endpoints:
   - id: fetch_column_recommend
     method: GET
     path: /api/v1/zhihu/web/fetch_column_recommend
+    summary: "获取知乎相似专栏推荐/Get Zhihu Similar Column Recommend"
     risk: low
     required: [article_id]
+    defaults: {limit: "12", offset: "0"}
     optional: [limit, offset]
 
   - id: fetch_column_relationship
     method: GET
     path: /api/v1/zhihu/web/fetch_column_relationship
+    summary: "获取知乎专栏文章互动关系/Get Zhihu Column Article Relationship"
     risk: low
     required: [article_id]
     optional: []
@@ -52,6 +58,7 @@ endpoints:
   - id: fetch_column_comment_config
     method: GET
     path: /api/v1/zhihu/web/fetch_column_comment_config
+    summary: "获取知乎专栏评论区配置/Get Zhihu Column Comment Config"
     risk: low
     required: [article_id]
     optional: []
@@ -59,105 +66,135 @@ endpoints:
   - id: fetch_comment_v5
     method: GET
     path: /api/v1/zhihu/web/fetch_comment_v5
+    summary: "获取知乎评论区V5/Get Zhihu Comment V5"
     risk: low
     required: [answer_id]
+    defaults: {order_by: "score", limit: "20", offset: ""}
     optional: [order_by, limit, offset]
 
   - id: fetch_sub_comment_v5
     method: GET
     path: /api/v1/zhihu/web/fetch_sub_comment_v5
+    summary: "获取知乎子评论区V5/Get Zhihu Sub Comment V5"
     risk: low
     required: [comment_id]
+    defaults: {order_by: "score", limit: "20", offset: ""}
     optional: [order_by, limit, offset]
 
   - id: fetch_question_answers
     method: GET
     path: /api/v1/zhihu/web/fetch_question_answers
+    summary: "获取知乎问题回答列表/Get Zhihu Question Answers"
     risk: low
     required: [question_id]
+    defaults: {cursor: "", limit: 5, offset: 0, order: "default", session_id: ""}
     optional: [cursor, limit, offset, order, session_id]
 
   - id: fetch_hot_recommend
     method: GET
     path: /api/v1/zhihu/web/fetch_hot_recommend
+    summary: "获取知乎首页推荐/Get Zhihu Hot Recommend"
     risk: low
     required: []
+    defaults: {offset: "0", page_number: "1", session_token: ""}
     optional: [offset, page_number, session_token]
 
   - id: fetch_hot_list
     method: GET
     path: /api/v1/zhihu/web/fetch_hot_list
+    summary: "获取知乎首页热榜/Get Zhihu Hot List"
     risk: low
     required: []
+    defaults: {limit: "50", desktop: "true"}
     optional: [limit, desktop]
 
   - id: fetch_video_list
     method: GET
     path: /api/v1/zhihu/web/fetch_video_list
+    summary: "获取知乎首页视频榜/Get Zhihu Video List"
     risk: low
     required: []
+    defaults: {offset: "0", limit: "12"}
     optional: [offset, limit]
 
   # ========== Search (search.md) ==========
   - id: fetch_article_search_v3
     method: GET
     path: /api/v1/zhihu/web/fetch_article_search_v3
+    summary: "获取知乎文章搜索V3/Get Zhihu Article Search V3"
     risk: low
     required: [keyword]
+    defaults: {offset: "0", limit: "20", show_all_topics: 0, search_source: "Normal", search_hash_id: "", vertical: "", sort: "", time_interval: "", vertical_info: ""}
     optional: [offset, limit, show_all_topics, search_source, search_hash_id, vertical, sort, time_interval, vertical_info]
 
   - id: fetch_user_search_v3
     method: GET
     path: /api/v1/zhihu/web/fetch_user_search_v3
+    summary: "获取知乎用户搜索V3/Get Zhihu User Search V3"
     risk: low
     required: [keyword]
+    defaults: {offset: "0", limit: "25"}
     optional: [offset, limit]
 
   - id: fetch_topic_search_v3
     method: GET
     path: /api/v1/zhihu/web/fetch_topic_search_v3
+    summary: "获取知乎话题搜索V3/Get Zhihu Topic Search V3"
     risk: low
     required: [keyword]
+    defaults: {offset: "0", limit: "25"}
     optional: [offset, limit]
 
   - id: fetch_scholar_search_v3
     method: POST
     path: /api/v1/zhihu/web/fetch_scholar_search_v3
+    summary: "获取知乎论文搜索V3/Get Zhihu Scholar Search V3"
     risk: low
     required: [keyword]
+    defaults: {offset: "0", limit: "25"}
+    method_semantics: bulk_query
     optional: [offset, limit]
 
   - id: fetch_video_search_v3
     method: GET
     path: /api/v1/zhihu/web/fetch_video_search_v3
+    summary: "获取知乎视频搜索V3/Get Zhihu Video Search V3"
     risk: low
     required: [keyword]
+    defaults: {limit: "20", offset: "0", search_hash_id: ""}
     optional: [limit, offset, search_hash_id]
 
   - id: fetch_column_search_v3
     method: GET
     path: /api/v1/zhihu/web/fetch_column_search_v3
+    summary: "获取知乎专栏搜索V3/Get Zhihu Column Search V3"
     risk: low
     required: [keyword]
+    defaults: {offset: "0", limit: "20", search_hash_id: ""}
     optional: [offset, limit, search_hash_id]
 
   - id: fetch_salt_search_v3
     method: GET
     path: /api/v1/zhihu/web/fetch_salt_search_v3
+    summary: "获取知乎盐选内容搜索V3/Get Zhihu Salt Search V3"
     risk: low
     required: [keyword]
+    defaults: {offset: "0", limit: "20", search_hash_id: ""}
     optional: [offset, limit, search_hash_id]
 
   - id: fetch_ebook_search_v3
     method: GET
     path: /api/v1/zhihu/web/fetch_ebook_search_v3
+    summary: "获取知乎电子书搜索V3/Get Zhihu Ebook Search V3"
     risk: low
     required: [keyword]
+    defaults: {offset: "0", limit: "20", search_hash_id: ""}
     optional: [offset, limit, search_hash_id]
 
   - id: fetch_preset_search
     method: GET
     path: /api/v1/zhihu/web/fetch_preset_search
+    summary: "获取知乎搜索预设词/Get Zhihu Preset Search"
     risk: low
     required: []
     optional: []
@@ -165,6 +202,7 @@ endpoints:
   - id: fetch_search_recommend
     method: GET
     path: /api/v1/zhihu/web/fetch_search_recommend
+    summary: "获取知乎搜索发现/Get Zhihu Search Recommend"
     risk: low
     required: []
     optional: []
@@ -172,6 +210,7 @@ endpoints:
   - id: fetch_search_suggest
     method: GET
     path: /api/v1/zhihu/web/fetch_search_suggest
+    summary: "知乎搜索预测词/Get Zhihu Search Suggest"
     risk: low
     required: [keyword]
     optional: []
@@ -180,6 +219,7 @@ endpoints:
   - id: fetch_user_info
     method: GET
     path: /api/v1/zhihu/web/fetch_user_info
+    summary: "获取知乎用户信息/Get Zhihu User Info"
     risk: low
     required: [user_url_token]
     optional: []
@@ -187,62 +227,81 @@ endpoints:
   - id: fetch_user_followees
     method: GET
     path: /api/v1/zhihu/web/fetch_user_followees
+    summary: "获取知乎用户关注列表/Get Zhihu User Following"
     risk: low
     required: [user_url_token]
+    defaults: {offset: "0", limit: "20"}
     optional: [offset, limit]
 
   - id: fetch_user_followers
     method: GET
     path: /api/v1/zhihu/web/fetch_user_followers
+    summary: "获取知乎用户粉丝列表/Get Zhihu User Followers"
     risk: low
     required: [user_url_token]
+    defaults: {offset: "0", limit: "20"}
     optional: [offset, limit]
 
   - id: fetch_user_articles
     method: GET
     path: /api/v1/zhihu/web/fetch_user_articles
+    summary: "获取知乎用户的文章列表/Get Zhihu User Articles"
     risk: low
     required: [user_url_token]
+    enums: {sort_type: ["created", "voteups"]}
+    enum_notes: {sort_type: "排序类型/Sort Type"}
+    defaults: {offset: "0", limit: "20", sort_type: "created"}
     optional: [offset, limit, sort_type]
 
   - id: fetch_user_included_articles
     method: GET
     path: /api/v1/zhihu/web/fetch_user_included_articles
+    summary: "获取知乎用户的被收录文章列表/Get Zhihu User Included Articles"
     risk: low
     required: [user_url_token]
+    defaults: {offset: "0", limit: "20"}
     optional: [offset, limit]
 
   - id: fetch_user_follow_columns
     method: GET
     path: /api/v1/zhihu/web/fetch_user_follow_columns
+    summary: "获取知乎用户订阅的专栏/Get Zhihu User Columns"
     risk: low
     required: [user_url_token]
+    defaults: {offset: "0", limit: "20"}
     optional: [offset, limit]
 
   - id: fetch_user_follow_questions
     method: GET
     path: /api/v1/zhihu/web/fetch_user_follow_questions
+    summary: "获取知乎用户关注的问题/Get Zhihu User Follow Questions"
     risk: low
     required: [user_url_token]
+    defaults: {offset: "0", limit: "20"}
     optional: [offset, limit]
 
   - id: fetch_user_follow_collections
     method: GET
     path: /api/v1/zhihu/web/fetch_user_follow_collections
+    summary: "获取知乎用户关注的收藏/Get Zhihu User Follow Collections"
     risk: low
     required: [user_url_token]
+    defaults: {offset: "0", limit: "20"}
     optional: [offset, limit]
 
   - id: fetch_user_follow_topics
     method: GET
     path: /api/v1/zhihu/web/fetch_user_follow_topics
+    summary: "获取知乎用户关注的话题/Get Zhihu User Follow Topics"
     risk: low
     required: [user_url_token]
+    defaults: {offset: "0", limit: "20"}
     optional: [offset, limit]
 
   - id: fetch_recommend_followees
     method: GET
     path: /api/v1/zhihu/web/fetch_recommend_followees
+    summary: "获取知乎推荐关注列表/Get Zhihu Recommend Followees"
     risk: low
     required: []
     optional: []
@@ -251,20 +310,27 @@ endpoints:
   - id: web_fetch_ai_search_stream
     method: GET
     path: /api/v1/zhihu/web/fetch_ai_search_stream
+    summary: "获取知乎AI搜索(新版)/Get Zhihu AI Search (v2)"
     risk: low
     required: [message_content]
+    defaults: {chat_mode: "FAST", session_id: ""}
     optional: [chat_mode, session_id]
 
   - id: web_fetch_pin_comments
     method: GET
     path: /api/v1/zhihu/web/fetch_pin_comments
+    summary: "获取知乎想法评论区/Get Zhihu Pin Comments"
     risk: low
     required: [pin_id]
+    enums: {order_by: ["score", "ts"]}
+    enum_notes: {order_by: "排序方式：score=默认，ts=最新/Sort: score=default, ts=newest"}
+    defaults: {order_by: "score", limit: "20", offset: ""}
     optional: [order_by, limit, offset]
 
   - id: web_fetch_pin_detail
     method: GET
     path: /api/v1/zhihu/web/fetch_pin_detail
+    summary: "获取知乎想法详情/Get Zhihu Pin Detail"
     risk: low
     required: [pin_id]
     optional: []
@@ -272,6 +338,7 @@ endpoints:
   - id: web_fetch_question_detail
     method: GET
     path: /api/v1/zhihu/web/fetch_question_detail
+    summary: "获取知乎问题详情/Get Zhihu Question Detail"
     risk: low
     required: [question_id]
     optional: []
@@ -279,29 +346,39 @@ endpoints:
   - id: web_fetch_user_answers
     method: GET
     path: /api/v1/zhihu/web/fetch_user_answers
+    summary: "获取知乎用户的回答列表/Get Zhihu User Answers"
     risk: low
     required: [user_url_token]
+    enums: {sort_type: ["created", "voteups"]}
+    enum_notes: {sort_type: "排序类型/Sort Type"}
+    defaults: {offset: "0", limit: "20", sort_type: "created"}
     optional: [offset, limit, sort_type]
 
   - id: web_fetch_user_collections
     method: GET
     path: /api/v1/zhihu/web/fetch_user_collections
+    summary: "获取知乎用户创建的收藏夹列表/Get Zhihu User Created Collections"
     risk: low
     required: [user_url_token]
+    defaults: {offset: "0", limit: "20"}
     optional: [offset, limit]
 
   - id: web_fetch_user_pins
     method: GET
     path: /api/v1/zhihu/web/fetch_user_pins
+    summary: "获取知乎用户的想法列表/Get Zhihu User Pins"
     risk: low
     required: [user_url_token]
+    defaults: {offset: "0", limit: "20"}
     optional: [offset, limit]
 
   - id: web_fetch_user_segments
     method: GET
     path: /api/v1/zhihu/web/fetch_user_segments
+    summary: "获取知乎用户的划线列表/Get Zhihu User Segments"
     risk: low
     required: [user_url_token]
+    defaults: {content_type: "all", offset: "0", limit: "20"}
     optional: [content_type, offset, limit]
 
   # ========== MaxHub Meta API ==========

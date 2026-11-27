@@ -8,7 +8,7 @@ Skill: `weibo-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 > 3. **字段流字典**：跨端点链式调用的字段索引
 > 4. **错误处理总览 + 端点替换矩阵**：全 skill 共享的错误策略
 > 5. **路径合法性硬校验**：以 `endpoints_whitelist.yaml` 为唯一可信源
-> 6. **SKILL 更新机制**：版本检查 + SkillHub 更新，详见 [`update.md`](./update.md)
+> 6. **SKILL 更新机制**：版本检查 + GitHub 更新，详见 [`update.md`](./update.md)
 
 ---
 
@@ -101,10 +101,6 @@ Skill: `weibo-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | app_fetch_video_detail | 用 mid 取视频详情（视频评论前置步） | post.md | GET | low |
 | app_fetch_video_featured_feed | 取短视频精选 Feed 流 | post.md | GET | low |
 | app_fetch_home_recommend_feed | 取首页推荐 Feed 流 | post.md | GET | low |
-| web_fetch_post_detail | 用 post_id 取微博详情（Web 端） | post.md | GET | low |
-| web_fetch_config_list | 取频道配置列表（频道入口） | post.md | GET | low |
-| web_fetch_trend_top | 用 containerid 取频道热门趋势 | post.md | GET | low |
-| web_fetch_channel_feed | 用频道名取热门内容 | post.md | GET | low |
 | web_v2_fetch_post_detail | 用 id 取微博详情（Web V2 端，支持长文） | post.md | GET | low |
 | web_v2_check_allow_comment_with_pic | 检查微博是否允许带图评论 | post.md | GET | low |
 | web_v2_fetch_user_recommend_timeline | 取微博主页推荐时间轴 | post.md | GET | low |
@@ -123,8 +119,6 @@ Skill: `weibo-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | app_fetch_user_articles | 用 uid 取用户文章列表 | user.md | GET | low |
 | app_fetch_user_audios | 用 uid 取用户音频列表 | user.md | GET | low |
 | app_fetch_user_profile_feed | 用 uid 取用户主页动态 | user.md | GET | low |
-| web_fetch_user_info | 用 uid 取用户信息（Web 端） | user.md | GET | low |
-| web_fetch_user_posts | 用 uid 取用户微博列表（Web 端） | user.md | GET | low |
 | web_v2_fetch_user_info | 用 uid/custom 取用户信息（Web V2 端，支持用户名） | user.md | GET | low |
 | web_v2_fetch_user_basic_info | 用 uid 取用户基本信息（Web V2 端，轻量级） | user.md | GET | low |
 | web_v2_fetch_user_posts | 用 uid 取用户微博（Web V2 端，feature 控制） | user.md | GET | low |
@@ -142,8 +136,6 @@ Skill: `weibo-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | ID | 一句话用途 | Reference File | Method | Risk |
 |----|----------|---------------|--------|------|
 | app_fetch_status_comments | 用 status_id 取微博评论（App 端） | comments.md | GET | low |
-| web_fetch_post_comments | 用 post_id + mid 取微博评论（Web 端） | comments.md | GET | low |
-| web_fetch_comment_replies | 用 cid 取评论子评论（Web 端） | comments.md | GET | low |
 | web_v2_fetch_post_comments | 用 id 取微博评论（Web V2 端） | comments.md | GET | low |
 | web_v2_fetch_post_sub_comments | 用 id 取微博子评论（Web V2 端） | comments.md | GET | low |
 
@@ -155,9 +147,6 @@ Skill: `weibo-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | app_fetch_ai_smart_search | 用 query AI 智搜（App 端） | search.md | GET | low |
 | app_fetch_hot_search | 取热搜榜（App 端，支持分类） | search.md | GET | low |
 | app_fetch_hot_search_categories | 取热搜分类列表 | search.md | GET | low |
-| web_fetch_search | 用 keyword 搜索微博（Web 端） | search.md | GET | low |
-| web_fetch_hot_search | 取热搜榜（Web 端，Top 50） | search.md | GET | low |
-| web_fetch_search_topics | 取搜索页热搜词 | search.md | GET | low |
 | web_v2_fetch_hot_search_index | 取热搜词条前 10 条 | search.md | GET | low |
 | web_v2_fetch_hot_search_summary | 取完整热搜 50 条 | search.md | GET | low |
 | web_v2_fetch_hot_search | 取热搜数据（多板块） | search.md | GET | low |
@@ -198,14 +187,7 @@ Skill: `weibo-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 ### `post_id` — 微博 ID（Web 端参数名）
 
 - **可从这些端点产出（OUT）**：
-  - `web_fetch_post_detail` → `$.data.id`
-  - `web_fetch_user_posts` → `$.data.list[].id`
-  - `web_fetch_search` → `$.data.list[].id`
-  - `web_fetch_trend_top` → `$.data.list[].id`
-  - `web_fetch_channel_feed` → `$.data.list[].id`
 - **可作为输入（IN）**：
-  - `web_fetch_post_detail.post_id`
-  - `web_fetch_post_comments.post_id`
 
 ### `id` — 微博 ID（Web V2 端参数名）
 
@@ -240,8 +222,6 @@ Skill: `weibo-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
   - `web_v2_fetch_user_fans` → `$.data.list[].uid`
 - **可作为输入（IN）**：
   - 全部 `app_fetch_user_*` 端点的 `uid`
-  - `web_fetch_user_info.uid`
-  - `web_fetch_user_posts.uid`
   - `web_v2_fetch_user_info.uid`（与 custom 二选一）
   - `web_v2_fetch_user_basic_info.uid`
   - `web_v2_fetch_user_posts.uid`
@@ -263,10 +243,8 @@ Skill: `weibo-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 ### `cid` — 评论 ID / 收藏夹 ID
 
 - **评论 ID 产出**：
-  - `web_fetch_post_comments` → `$.data.list[].id`
   - `web_v2_fetch_post_comments` → `$.data.list[].id`
 - **评论 ID 输入**：
-  - `web_fetch_comment_replies.cid`
   - `web_v2_fetch_post_sub_comments.id`（注意：Web V2 子评论用 `id` 而非 `cid`）
 - **收藏夹 ID 产出**：
   - `web_v2_fetch_user_video_collection_list` → `$.data.list[].id`
@@ -276,9 +254,7 @@ Skill: `weibo-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 ### `containerid` — 频道容器 ID
 
 - **可从这些端点产出（OUT）**：
-  - `web_fetch_config_list` → `$.data[].containerid`
 - **可作为输入（IN）**：
-  - `web_fetch_trend_top.containerid`
   - `web_v2_fetch_user_recommend_timeline.containerid`
 
 ### `mid` — 视频/微博 MID
@@ -287,7 +263,6 @@ Skill: `weibo-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
   - `app_fetch_video_detail` → `$.data.items[0].data.idstr`（真实视频 ID）
 - **可作为输入（IN）**：
   - `app_fetch_video_detail.mid`（视频微博 ID）
-  - `web_fetch_post_comments.mid`
 
 ### `max_id` / `since_id` / `cursor` — 分页游标（通用）
 
@@ -429,24 +404,16 @@ Skill: `weibo-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | 首选端点 | 替代端点 | 替代条件 | 数据差异 |
 |---------|---------|---------|---------|
 | app_fetch_status_detail | web_v2_fetch_post_detail | 同一微博 ID 可复用 | Web V2 支持长文，字段结构可能不同 |
-| app_fetch_status_detail | web_fetch_post_detail | 同一微博 ID 可复用 | Web 端字段较少 |
 | web_v2_fetch_post_detail | app_fetch_status_detail | 同一微博 ID 可复用 | App 端不支持长文获取参数 |
 | web_v2_fetch_user_info | app_fetch_user_info | 同一 uid | App 端不支持 custom 参数 |
 | web_v2_fetch_user_info | web_v2_fetch_user_basic_info | 同一 uid | basic_info 字段更少，响应更快 |
 | app_fetch_user_info | app_fetch_user_info_detail | 同一 uid | detail 字段更完整（认证、标签、等级） |
 | app_fetch_user_timeline | web_v2_fetch_user_posts | 同一 uid | 参数名不同，Web V2 支持 feature 控制 |
-| app_fetch_user_timeline | web_fetch_user_posts | 同一 uid | Web 端字段较少 |
 | app_fetch_status_comments | web_v2_fetch_post_comments | 同一微博 ID | 参数名不同（status_id → id） |
-| app_fetch_status_comments | web_fetch_post_comments | 同一微博 ID | Web 端需要 mid 参数 |
-| web_v2_fetch_post_comments | web_fetch_post_comments | 同一微博 ID | Web 端需要 mid 参数 |
-| web_fetch_comment_replies | web_v2_fetch_post_sub_comments | 同一评论 ID | 参数名不同（cid → id） |
-| app_fetch_search_all | web_fetch_search | 同一关键词 | 参数名不同（query → keyword），Web 端支持 time_scope |
 | app_fetch_search_all | web_v2_fetch_advanced_search | 同一关键词 | Web V2 支持更多筛选维度 |
 | app_fetch_hot_search | web_v2_fetch_hot_search_summary | — | Web V2 无分类参数，但返回 50 条完整数据 |
-| app_fetch_hot_search | web_fetch_hot_search | — | Web 端无分类参数 |
 | web_v2_fetch_hot_search_index | web_v2_fetch_hot_search_summary | — | summary 更完整（50 条 vs 10 条） |
 | app_fetch_home_recommend_feed | web_v2_fetch_user_recommend_timeline | — | Web V2 支持更多翻页参数 |
-| web_fetch_channel_feed | web_fetch_trend_top | 需要 containerid | trend_top 需先调 config_list 获取 containerid |
 | web_v2_fetch_user_posts | web_v2_fetch_user_original_posts | 同一 uid | original 仅返回原创，排除转发 |
 
 ---
@@ -465,7 +432,7 @@ Skill: `weibo-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 ---
 
-## 6. SKILL 更新机制（版本检查 + SkillHub 更新）
+## 6. SKILL 更新机制（版本检查 + GitHub 更新）
 
 > 完整流程见 [`update.md`](./update.md)。本节给出关键索引：
 
@@ -481,8 +448,8 @@ Skill: `weibo-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 - ❌ §3.1(A) 自检**失败**——这是 Agent 臆造路径，不是 SKILL 过时
 
 ### 更新通道
-1. `skillhub upgrade weibo-pro`
-   - Web 入口：https://skillhub.cn/skills/weibo-pro
+1. `cd maxhub-api-skills && git pull
+   - Web 入口：https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-weibo
 
 ### 当前版本
 - 读取 [`../_meta.json`](../_meta.json) 中的 `version` 字段（当前：`3.7.2`）

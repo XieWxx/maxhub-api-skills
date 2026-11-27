@@ -16,7 +16,6 @@
 | video_detail_with_related | 视频详情+推荐 | "相关视频" "类似视频" | 2 | 2 | recipes/video.md |
 | video_stream_one_step | 获取视频流（一步法） | "下载视频" "播放链接" "视频地址" | 1 | 1 | recipes/video.md |
 | video_stream_two_step | 获取视频流（两步法） | "指定格式下载" "选清晰度" | 2 | 2 | recipes/video.md |
-| trending_to_detail | 趋势视频→详情 | "热门视频" "趋势" "YouTube热门" | 2 | 2 | recipes/video.md |
 | channel_url_to_info | URL→频道信息 | "频道信息" "频道详情" "看看这个频道" | 2 | 2 | recipes/channel.md |
 | channel_info_with_videos | 频道信息+视频 | "频道视频" "频道的视频" | 2 | 2 | recipes/channel.md |
 | channel_info_with_shorts | 频道信息+Shorts | "频道短视频" "Shorts" | 2 | 2 | recipes/channel.md |
@@ -59,13 +58,7 @@
 | `search_video_to_detail` (搜索视频→详情) | `vid`, `video_id` | 🔀 `video_detail_with_comments` (视频详情+评论) | `vid`, `video_id` |
 | `search_video_to_detail` (搜索视频→详情) | `vid`, `video_id` | 🔀 `video_detail_with_captions` (视频详情+字幕) | `vid`, `video_id` |
 | `search_video_to_detail` (搜索视频→详情) | `vid`, `video_id` | 🔀 `video_detail_with_related` (视频详情+推荐) | `vid`, `video_id` |
-| `search_video_to_detail` (搜索视频→详情) | `vid`, `video_id` | 🔀 `trending_to_detail` (趋势视频→详情) | `vid`, `video_id` |
 | `search_video_to_detail` (搜索视频→详情) | `video_id` | 🔀 `video_comments_with_replies` (视频评论+回复) | `video_id` |
-| `trending_to_detail` (趋势视频→详情) | `vid`, `video_id` | 🔀 `search_video_to_detail` (搜索视频→详情) | `vid`, `video_id` |
-| `trending_to_detail` (趋势视频→详情) | `video_id` | 🔀 `video_comments_with_replies` (视频评论+回复) | `video_id` |
-| `trending_to_detail` (趋势视频→详情) | `vid`, `video_id` | `video_detail_with_comments` (视频详情+评论) | `vid`, `video_id` |
-| `trending_to_detail` (趋势视频→详情) | `vid`, `video_id` | `video_detail_with_captions` (视频详情+字幕) | `vid`, `video_id` |
-| `trending_to_detail` (趋势视频→详情) | `vid`, `video_id` | `video_detail_with_related` (视频详情+推荐) | `vid`, `video_id` |
 | `video_comments_with_replies` (视频评论+回复) | `video_id` | 🔀 `search_video_to_detail` (搜索视频→详情) | `video_id` |
 | `video_comments_with_replies` (视频评论+回复) | `video_id` | 🔀 `video_detail_with_comments` (视频详情+评论) | `video_id` |
 | `video_comments_with_replies` (视频评论+回复) | `video_id` | 🔀 `video_detail_with_captions` (视频详情+字幕) | `video_id` |
@@ -75,17 +68,14 @@
 | `video_detail_with_captions` (视频详情+字幕) | `video_id` | 🔀 `video_comments_with_replies` (视频评论+回复) | `video_id` |
 | `video_detail_with_captions` (视频详情+字幕) | `vid`, `video_id` | `video_detail_with_comments` (视频详情+评论) | `vid`, `video_id` |
 | `video_detail_with_captions` (视频详情+字幕) | `vid`, `video_id` | `video_detail_with_related` (视频详情+推荐) | `vid`, `video_id` |
-| `video_detail_with_captions` (视频详情+字幕) | `vid`, `video_id` | `trending_to_detail` (趋势视频→详情) | `vid`, `video_id` |
 | `video_detail_with_comments` (视频详情+评论) | `vid`, `video_id` | 🔀 `search_video_to_detail` (搜索视频→详情) | `vid`, `video_id` |
 | `video_detail_with_comments` (视频详情+评论) | `video_id` | 🔀 `video_comments_with_replies` (视频评论+回复) | `video_id` |
 | `video_detail_with_comments` (视频详情+评论) | `vid`, `video_id` | `video_detail_with_captions` (视频详情+字幕) | `vid`, `video_id` |
 | `video_detail_with_comments` (视频详情+评论) | `vid`, `video_id` | `video_detail_with_related` (视频详情+推荐) | `vid`, `video_id` |
-| `video_detail_with_comments` (视频详情+评论) | `vid`, `video_id` | `trending_to_detail` (趋势视频→详情) | `vid`, `video_id` |
 | `video_detail_with_related` (视频详情+推荐) | `vid`, `video_id` | 🔀 `search_video_to_detail` (搜索视频→详情) | `vid`, `video_id` |
 | `video_detail_with_related` (视频详情+推荐) | `video_id` | 🔀 `video_comments_with_replies` (视频评论+回复) | `video_id` |
 | `video_detail_with_related` (视频详情+推荐) | `vid`, `video_id` | `video_detail_with_comments` (视频详情+评论) | `vid`, `video_id` |
 | `video_detail_with_related` (视频详情+推荐) | `vid`, `video_id` | `video_detail_with_captions` (视频详情+字幕) | `vid`, `video_id` |
-| `video_detail_with_related` (视频详情+推荐) | `vid`, `video_id` | `trending_to_detail` (趋势视频→详情) | `vid`, `video_id` |
 | `video_stream_one_step` (获取视频流（一步法）) | `video_id` | 🔀 `video_comments_with_replies` (视频评论+回复) | `video_id` |
 | `video_stream_one_step` (获取视频流（一步法）) | `video_id` | 🔀 `search_video_to_detail` (搜索视频→详情) | `video_id` |
 | `video_stream_one_step` (获取视频流（一步法）) | `video_id` | `video_detail_with_comments` (视频详情+评论) | `video_id` |

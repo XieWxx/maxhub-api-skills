@@ -20,12 +20,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | web_fetch_user_live_info_by_uid | ⭐⭐⭐ 首选 | 用 uid 查用户直播状态（**链式起点**） | GET | /api/v1/douyin/web/fetch_user_live_info_by_uid | low |
 | web_webcast_id_2_room_id | ⭐⭐⭐ 首选 | webcast_id 转 room_id（**链式关键**） | GET | /api/v1/douyin/web/webcast_id_2_room_id | low |
 | web_fetch_live_gift_ranking | ⭐⭐ 条件 | 取直播间送礼排行 | GET | /api/v1/douyin/web/fetch_live_gift_ranking | low |
-| web_fetch_live_room_product_result | ⭐⭐ 条件 | 取直播间商品列表 | GET | /api/v1/douyin/web/fetch_live_room_product_result | low |
-| web_fetch_product_sku_list | ⭐⭐ 条件 | 取商品 SKU 列表 | GET | /api/v1/douyin/web/fetch_product_sku_list | low |
-| web_fetch_product_review_score | ⭐⭐ 条件 | 取商品评价评分 | GET | /api/v1/douyin/web/fetch_product_review_score | low |
-| web_fetch_product_review_list | ⭐⭐ 条件 | 取商品评价列表 | GET | /api/v1/douyin/web/fetch_product_review_list | low |
-| web_fetch_product_coupon | ⭐ 条件 | 取商品优惠券（参数最多，需 5 个必填） | GET | /api/v1/douyin/web/fetch_product_coupon | low |
-| web_douyin_live_room | ⭐⭐ 条件 | 取直播间弹幕 WebSocket 连接信息 | GET | /api/v1/douyin/web/douyin_live_room | low |
 | web_fetch_live_im_fetch | ⭐ 条件 | 取直播 IM 弹幕参数（需 user_unique_id） | GET | /api/v1/douyin/web/fetch_live_im_fetch | low |
 
 ---
@@ -37,15 +31,9 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | 用户目标 | 链路 | 字段流 (json_path → 下游参数) | 中间步失败时的容错 |
 |---------|------|-------|-------------------|
 | 看直播 + 送礼排行 | web_fetch_user_live_videos → web_fetch_live_gift_ranking | `$.data.room_id` → `room_id` | 第 1 步失败：STOP；第 2 步失败：返回直播流 + "排行暂不可取" |
-| 看直播 + 商品列表 | web_fetch_user_live_videos → web_fetch_live_room_product_result | `$.data.room_id` → `room_id`；`$.data.author.id` → `author_id` | 第 1 步失败：STOP；第 2 步失败：返回直播流 + "商品暂不可取" |
-| 看直播 + 弹幕 | web_fetch_user_live_videos → web_douyin_live_room | `$.data.room_id` → 拼接 `live_room_url` | 第 2 步失败：返回直播流 + "弹幕暂不可取" |
 | webcast_id → room_id → 直播流 | web_webcast_id_2_room_id → web_fetch_user_live_videos_by_room_id_v2 | `$.data.room_id` → `room_id` | 第 1 步失败：STOP |
 | uid → 直播状态 + 直播流 | web_fetch_user_live_info_by_uid → web_fetch_user_live_videos_by_room_id_v2 | `$.data.room_id` → `room_id` | 第 1 步返回未开播：STOP，告知用户 |
 | sec_uid → 直播流 | web_fetch_user_live_videos_by_sec_uid（直接调用） | — | 单步即可 |
-| 商品列表 → SKU | web_fetch_live_room_product_result → web_fetch_product_sku_list | `$.data.product_id` → `product_id`；`$.data.author_id` → `author_id` | 第 1 步失败：STOP |
-| 商品列表 → 评价评分 | web_fetch_live_room_product_result → web_fetch_product_review_score | `$.data.product_id` → `product_id`；`$.data.shop_id` → `shop_id` | 第 2 步失败：返回商品列表 + "评价暂不可取" |
-| 商品列表 → 评价列表 | web_fetch_live_room_product_result → web_fetch_product_review_list | `$.data.product_id` → `product_id`；`$.data.shop_id` → `shop_id` | 第 2 步失败：返回商品列表 + "评价暂不可取" |
-| 商品列表 → 优惠券 | web_fetch_live_room_product_result → web_fetch_product_coupon | `$.data.product_id` → `product_id`；`$.data.shop_id` → `shop_id`；`$.data.price` → `price`；`$.data.author_id` → `author_id`；需额外 sec_user_id | 需从 user.md 获取 sec_user_id |
 | 用户主页 → 直播状态 | user.md → web_fetch_user_live_info_by_uid | `$.data.user.uid` → `uid` | 跨文件链路，详见 user.md |
 | URL → webcast_id → room_id | tools.md → web_webcast_id_2_room_id | `$.data.webcast_id` → `webcast_id` | 跨文件链路，详见 tools.md |
 
@@ -56,10 +44,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 - **流入本文件**：`user.md` 的 `web_handler_user_profile` / `web_fetch_user_profile_by_uid` 输出 `$.data.user.uid` → 本文件 `web_fetch_user_live_info_by_uid` 的 `uid`
 - **流入本文件**：`user.md` 的多个端点输出 `$.data.user.sec_uid` → 本文件 `web_fetch_user_live_videos_by_sec_uid` 的 `sec_uid`
 - **流入本文件**：`tools.md` 的 `web_get_webcast_id` 输出 `$.data.webcast_id` → 本文件 `web_fetch_user_live_videos` 的 `webcast_id` / `web_webcast_id_2_room_id` 的 `webcast_id`
-- **流入本文件**：`search.md` 的 `search_fetch_live_search_v1` 可能输出直播相关 ID → 本文件各端点
-- **流出本文件**：`$.data.room_id` → 本文件 `web_fetch_user_live_videos_by_room_id_v2` / `web_fetch_live_gift_ranking` / `web_fetch_live_room_product_result` / `web_fetch_live_im_fetch` 的 `room_id`
-- **流出本文件**：`$.data.author.id` / `$.data.author_id` → 本文件 `web_fetch_live_room_product_result` / `web_fetch_product_sku_list` 的 `author_id`
-- **流出本文件**：`$.data.product_id` → 本文件 `web_fetch_product_sku_list` / `web_fetch_product_coupon` / `web_fetch_product_review_score` / `web_fetch_product_review_list` 的 `product_id`
 
 ---
 
@@ -115,15 +99,12 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 - 两者可通过 `web_webcast_id_2_room_id` 互转
 
 ### 直播特有：cookie 参数规则
-- `web_fetch_live_room_product_result` 旧版文档提到可选 `cookie` 参数，如获取失败需手动过验证码
 - cookie 仅限用户明确授权后才可传递，禁止 Agent 自行构造或缓存
 
 ### 直播特有：弹幕端点说明
-- `web_douyin_live_room`：返回弹幕数据的 WebSocket 连接信息，**此接口不直接返回弹幕数据**，需使用 WebSocket 连接获取
 - 本 skill **不支持**实时直播推流 / WebSocket 长连接（详见 [`param-mappings.md` § 0.1](./param-mappings.md#01-本-skill-不支持的能力-out-of-scope)）
 
 ### 直播特有：商品评价翻页
-- `web_fetch_product_review_list`：`cursor` 首次为 0，后续使用上次响应中的 `cursor` 值
 - `count` 建议保持默认值 20
 - `sort_type`：0 = 默认，1 = 最新
 
@@ -156,9 +137,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 #### 输出可链式字段 (OUT)
 | 字段 | json_path | 语义 | 下游端点 |
 |------|-----------|------|---------|
-| room_id | `$.data.room_id` | 直播间房间号 | web_fetch_user_live_videos_by_room_id_v2 / web_fetch_live_gift_ranking / web_fetch_live_room_product_result / web_fetch_live_im_fetch |
-| author.id | `$.data.author.id` | 主播用户 ID | web_fetch_live_room_product_result / web_fetch_product_sku_list |
-| author.sec_uid | `$.data.author.sec_uid` | 主播加密 ID | user.md 各端点 / web_fetch_product_coupon |
 | webcast_id | `$.data.webcast_id` | 直播间号 | web_webcast_id_2_room_id |
 
 #### 错误处理 (ERR)
@@ -192,9 +170,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 #### 输出可链式字段 (OUT)
 | 字段 | json_path | 语义 | 下游端点 |
 |------|-----------|------|---------|
-| room_id | `$.data.room_id` | 直播间房间号 | web_fetch_live_gift_ranking / web_fetch_live_room_product_result / web_fetch_live_im_fetch |
-| author.id | `$.data.author.id` | 主播用户 ID | web_fetch_live_room_product_result / web_fetch_product_sku_list |
-| author.sec_uid | `$.data.author.sec_uid` | 主播加密 ID | user.md 各端点 / web_fetch_product_coupon |
 | modify_time | `$.data.modify_time` | 最后更新时间（≈开播时间） | 仅展示用，下播后不会重置为 0 |
 
 #### 错误处理 (ERR)
@@ -229,8 +204,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 #### 输出可链式字段 (OUT)
 | 字段 | json_path | 语义 | 下游端点 |
 |------|-----------|------|---------|
-| room_id | `$.data.room_id` | 直播间房间号 | web_fetch_user_live_videos_by_room_id_v2 / web_fetch_live_gift_ranking / web_fetch_live_room_product_result |
-| author.id | `$.data.author.id` | 主播用户 ID | web_fetch_live_room_product_result / web_fetch_product_sku_list |
 | webcast_id | `$.data.webcast_id` | 直播间号 | web_fetch_user_live_videos / web_webcast_id_2_room_id |
 
 #### 错误处理 (ERR)
@@ -265,7 +238,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 #### 输出可链式字段 (OUT)
 | 字段 | json_path | 语义 | 下游端点 |
 |------|-----------|------|---------|
-| room_id | `$.data.room_id` | 直播间房间号（未开播时为空） | web_fetch_user_live_videos_by_room_id_v2 / web_fetch_live_gift_ranking / web_fetch_live_room_product_result |
 
 #### 错误处理 (ERR)
 | code | 含义 | 行动 | 重试 | 降级/替换 |
@@ -298,68 +270,11 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 #### 输出可链式字段 (OUT)
 | 字段 | json_path | 语义 | 下游端点 |
 |------|-----------|------|---------|
-| room_id | `$.data.room_id` | 直播间房间号 | web_fetch_user_live_videos_by_room_id_v2 / web_fetch_live_gift_ranking / web_fetch_live_room_product_result / web_fetch_live_im_fetch |
 
 #### 错误处理 (ERR)
 | code | 含义 | 行动 | 重试 | 降级/替换 |
 |------|------|------|------|----------|
 | 404 | webcast_id 不存在 | STOP，告知用户 | 0 | 无替代 |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | — |
-
----
-
-### web_douyin_live_room — 获取直播间弹幕 WebSocket 连接信息
-
-**Full path:** `/api/v1/douyin/web/douyin_live_room`
-**Method:** GET · **Risk:** low
-
-#### 用途
-获取直播间弹幕的 WebSocket 连接信息。**注意：此接口不直接返回弹幕数据**，返回的是建立 WebSocket 连接所需的参数，需要使用 WebSocket 客户端连接后才能获取实时弹幕。
-
-#### 何时使用 / 不使用
-- ✅ 需要获取直播间弹幕连接信息
-- ❌ 想直接获取弹幕文本 → 本 skill 不支持实时弹幕流（见 param-mappings.md § 0.1）
-- ❌ 想获取视频弹幕 → 用 `comments.md` 的 `web_fetch_one_video_danmaku`
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| live_room_url | string | yes | 合法直播链接 | 直播间链接，如 `https://live.douyin.com/834624950943` |
-| danmaku_type | string | yes | 枚举值（见下） | 消息类型 |
-
-**danmaku_type 支持的消息类型枚举**：
-- `WebcastRoomMessage` — 房间消息
-- `WebcastLikeMessage` — 点赞消息
-- `WebcastMemberMessage` — 成员进入
-- `WebcastChatMessage` — 聊天消息
-- `WebcastGiftMessage` — 礼物消息
-- `WebcastSocialMessage` — 社交消息
-- `WebcastRoomUserSeqMessage` — 用户序列
-- `WebcastUpdateFanTicketMessage` — 粉丝票更新
-- `WebcastCommonTextMessage` — 通用文本
-- `WebcastMatchAgainstScoreMessage` — 对战分数
-- `WebcastFansclubMessage` — 粉丝团消息
-- `WebcastRanklistHourEntranceMessage` — 排行入口
-- `WebcastRoomStatsMessage` — 房间统计
-- `WebcastLiveShoppingMessage` — 购物消息
-- `WebcastLiveEcomGeneralMessage` — 电商通用消息
-- `WebcastProductChangeMessage` — 商品变更
-- `WebcastRoomStreamAdaptationMessage` — 流适配
-- `WebcastNotifyEffectMessage` — 通知特效
-- `WebcastLightGiftMessage` — 轻礼物
-- `WebcastProfitInteractionScoreMessage` — 互动积分
-- `WebcastRoomRankMessage` — 房间排名
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| WebSocket 连接参数 | 响应数据 | 建立 WebSocket 连接所需参数 | 需配合 WebSocket 客户端使用 |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 400 | live_room_url 格式错误或 danmaku_type 无效 | STOP，检查参数 | 0 | — |
-| 404 | 直播间不存在 | STOP，告知用户 | 0 | — |
 | 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | — |
 
 ---
@@ -408,7 +323,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 - ✅ 想查看直播间送礼排行
 - ✅ 已有 room_id（从直播流端点获取）
 - ❌ 没有 room_id → 先通过直播流端点或 `web_webcast_id_2_room_id` 获取
-- ❌ 想看直播间商品 → 用 `web_fetch_live_room_product_result`
 
 #### 输入 (IN)
 | name | type | required | constraints | 说明 |
@@ -428,183 +342,3 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | — |
 
 ---
-
-### web_fetch_live_room_product_result — 获取直播间商品信息
-
-**Full path:** `/api/v1/douyin/web/fetch_live_room_product_result`
-**Method:** GET · **Risk:** low
-
-#### 用途
-获取直播间商品列表。**商品链式调用的起点**——返回的 product_id / shop_id 是 SKU、优惠券、评价等下游端点的必要输入。
-
-#### 何时使用 / 不使用
-- ✅ 想查看直播间在售商品
-- ✅ 链式起点：取 product_id / shop_id / author_id
-- ❌ 没有 room_id 和 author_id → 先通过直播流端点获取
-- ❌ 已有 product_id 想查 SKU → 直接用 `web_fetch_product_sku_list`
-- ❌ 想查送礼排行 → 用 `web_fetch_live_gift_ranking`
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| room_id | string | yes | 纯数字字符串 | 直播间 room_id |
-| author_id | string | yes | 纯数字字符串 | 主播用户 ID。获取方法：1. 通过 user.md 获取 uid 即为 author_id；2. 通过直播流端点获取 author.id 字段 |
-| offset | integer | no | 默认 0 | 偏移量 |
-| limit | integer | no | 默认 20 | 每页数量 |
-
-> **注意**：旧版文档提到可选 `cookie` 参数（如获取失败需手动过验证码）。cookie 仅限用户明确授权后才可传递。
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| product_id | `$.data.product_id` | 商品 ID | web_fetch_product_sku_list / web_fetch_product_coupon / web_fetch_product_review_score / web_fetch_product_review_list |
-| shop_id | `$.data.shop_id` | 店铺 ID | web_fetch_product_coupon / web_fetch_product_review_score / web_fetch_product_review_list |
-| price | `$.data.price` | 商品价格 | web_fetch_product_coupon |
-| author_id | `$.data.author_id` | 主播 ID | web_fetch_product_sku_list / web_fetch_product_coupon |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 404 | 直播间不存在或无商品 | STOP，告知用户 | 0 | — |
-| 400 | author_id 获取方式错误 | 检查 author_id 来源 | ≤1 次 | — |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | — |
-
----
-
-### web_fetch_product_sku_list — 获取商品 SKU 列表
-
-**Full path:** `/api/v1/douyin/web/fetch_product_sku_list`
-**Method:** GET · **Risk:** low
-
-#### 用途
-获取商品 SKU 列表。需要 product_id 和 author_id，通常从 `web_fetch_live_room_product_result` 链式获取。
-
-#### 何时使用 / 不使用
-- ✅ 已有 product_id 和 author_id，想查看商品 SKU 规格
-- ✅ 从商品列表端点链式获取
-- ❌ 没有 product_id → 先用 `web_fetch_live_room_product_result` 获取
-- ❌ 想查商品评价 → 用 `web_fetch_product_review_score` / `web_fetch_product_review_list`
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| product_id | string | yes | 纯数字字符串 | 商品 ID，如 `3770337983790711029` |
-| author_id | string | yes | 纯数字字符串 | 作者 ID，如 `3109048548866375` |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| SKU 列表 | `$.data.sku_list` | 商品规格列表 | 仅展示用 |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 404 | 商品不存在 | STOP，告知用户 | 0 | — |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | — |
-
----
-
-### web_fetch_product_coupon — 获取商品优惠券信息
-
-**Full path:** `/api/v1/douyin/web/fetch_product_coupon`
-**Method:** GET · **Risk:** low
-
-#### 用途
-获取商品优惠券信息。**参数最多的直播端点**——需要 5 个必填参数，其中 sec_user_id 需从 user.md 获取。
-
-#### 何时使用 / 不使用
-- ✅ 已有全部 5 个必填参数，想查看商品优惠券
-- ❌ 缺少 sec_user_id → 先从 user.md 获取
-- ❌ 缺少 product_id / shop_id → 先从 `web_fetch_live_room_product_result` 获取
-- ❌ 只想查商品价格/SKU → 用更简单的端点
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| product_id | string | yes | 纯数字字符串 | 商品 ID |
-| shop_id | string | yes | 纯数字字符串 | 店铺 ID |
-| price | string | yes | 数字字符串 | 商品价格，如 `"1490"` |
-| author_id | string | yes | 纯数字字符串 | 作者 ID |
-| sec_user_id | string | yes | Base64 格式长字符串 | 作者安全 ID，需从 user.md 获取 |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| 优惠券信息 | `$.data` | 优惠券详情 | 仅展示用 |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 400 | 参数缺失或格式错误 | 检查 5 个必填参数 | ≤1 次 | — |
-| 404 | 商品/店铺不存在 | STOP，告知用户 | 0 | — |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | — |
-
----
-
-### web_fetch_product_review_score — 获取商品评价评分
-
-**Full path:** `/api/v1/douyin/web/fetch_product_review_score`
-**Method:** GET · **Risk:** low
-
-#### 用途
-获取商品评价评分汇总。只需 product_id 和 shop_id 两个参数，是商品评价端点中最简单的。
-
-#### 何时使用 / 不使用
-- ✅ 想查看商品评分概览
-- ✅ 已有 product_id 和 shop_id
-- ❌ 想看评价详情列表 → 用 `web_fetch_product_review_list`
-- ❌ 想查 SKU → 用 `web_fetch_product_sku_list`
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| product_id | string | yes | 纯数字字符串 | 商品 ID |
-| shop_id | string | yes | 纯数字字符串 | 店铺 ID |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| 评分数据 | `$.data` | 评价评分汇总 | 仅展示用 |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 404 | 商品/店铺不存在 | STOP，告知用户 | 0 | — |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | — |
-
----
-
-### web_fetch_product_review_list — 获取商品评价列表
-
-**Full path:** `/api/v1/douyin/web/fetch_product_review_list`
-**Method:** GET · **Risk:** low
-
-#### 用途
-获取商品评价列表，支持翻页和排序。需要 product_id 和 shop_id。
-
-#### 何时使用 / 不使用
-- ✅ 想查看商品评价详情列表
-- ✅ 已有 product_id 和 shop_id
-- ❌ 只想看评分概览 → 用更简单的 `web_fetch_product_review_score`
-- ❌ 想查 SKU → 用 `web_fetch_product_sku_list`
-
-#### 输入 (IN)
-| name | type | required | constraints | 说明 |
-|------|------|----------|-------------|------|
-| product_id | string | yes | 纯数字字符串 | 商品 ID |
-| shop_id | string | yes | 纯数字字符串 | 店铺 ID |
-| cursor | integer | no | 默认 0 | 翻页游标，首次为 0，后续使用上次响应的 cursor |
-| count | integer | no | 默认 20 | 每页数量，建议保持默认 |
-| sort_type | integer | no | 枚举：0/1，默认 0 | 排序方式：0 = 默认，1 = 最新 |
-
-#### 输出可链式字段 (OUT)
-| 字段 | json_path | 语义 | 下游端点 |
-|------|-----------|------|---------|
-| cursor | `$.data.cursor` | 下一页游标 | 本端点翻页 |
-| has_more | `$.data.has_more` | 是否有更多 | 判断是否继续翻页 |
-
-#### 错误处理 (ERR)
-| code | 含义 | 行动 | 重试 | 降级/替换 |
-|------|------|------|------|----------|
-| 404 | 商品/店铺不存在 | STOP，告知用户 | 0 | — |
-| 5xx | 上游故障 | 等 3s 重试 | ≤1 次 | — |

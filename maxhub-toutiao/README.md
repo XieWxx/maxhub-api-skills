@@ -3,7 +3,7 @@
 今日头条数据查询 Skill，通过 MaxHub API 接入字节跳动旗下资讯聚合平台今日头条。覆盖 App 端文章详情/视频详情/评论列表/用户资料/用户 ID 解析，以及 Web 端文章详情/视频详情两类入口，共 **8 个端点**。专注服务于头条内容采集、用户画像研究、文章/视频爬取与跨端数据对齐场景。
 
 - 官网：[https://www.aconfig.cn](https://www.aconfig.cn)
-- SkillHub 商店：[https://skillhub.cn/user/user_2a9d366c](https://skillhub.cn/user/user_2a9d366c)
+- GitHub 仓库（https://github.com/XieWxx/maxhub-api-skills）：[https://github.com/XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)
 
 ## 功能
 
@@ -30,11 +30,20 @@
 - 内置 App 与 Web 端点替换矩阵，单端不可用时自动降级兜底
 - App 端 group_id 与 Web 端 aweme_id 主键互斥，不可混用
 
-## 安装
+## 安装（由 Agent 执行）
+
+对 Agent 说「安装 maxhub-toutiao skill」，Agent 会从 GitHub 拉取并安装到技能目录，无需手动操作。
+
+<details><summary>手动安装（备用）</summary>
 
 ```bash
-npx skillhub install toutiao-pro
+git clone https://github.com/XieWxx/maxhub-api-skills.git
+# 本 skill 位于仓库的 maxhub-toutiao/ 目录
 ```
+
+更新：`cd maxhub-api-skills && git pull`
+
+</details>
 
 ## 配置
 

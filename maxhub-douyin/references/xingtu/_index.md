@@ -46,7 +46,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 
 | ID | 推荐度 | 一句话用途 | Method | Path | Risk |
 |----|-------|----------|--------|------|------|
-| xingtu_search_kol_v1 | ⭐⭐ 条件 | 基础关键词搜索 KOL | GET | /api/v1/douyin/xingtu/search_kol_v1 | low |
 | xingtu_search_kol_v2 | ⭐⭐⭐ 首选 | 高级搜索 KOL（支持粉丝范围/内容标签筛选） | GET | /api/v1/douyin/xingtu/search_kol_v2 | low |
 
 ### 星图 V2 排行榜

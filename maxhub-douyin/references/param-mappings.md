@@ -8,7 +8,7 @@ Skill: `douyin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 > 3. **字段流字典**：跨端点链式调用的字段索引
 > 4. **错误处理总览 + 端点替换矩阵**：全 skill 共享的错误策略
 > 5. **路径合法性硬校验**：以 `endpoints_whitelist.yaml` 为唯一可信源
-> 6. **SKILL 更新机制**：版本检查 + SkillHub 更新，详见 [`update.md`](./update.md)
+> 6. **SKILL 更新机制**：版本检查 + GitHub 更新，详见 [`update.md`](./update.md)
 
 ---
 
@@ -189,7 +189,6 @@ Skill: `douyin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | search_fetch_user_search_v2 | 用户搜索 V2 | search.md | POST | **high** |
 | search_fetch_image_search | 图片搜索 | search.md | POST | **high** |
 | search_fetch_image_search_v3 | 图片搜索 V3 | search.md | POST | **high** |
-| search_fetch_live_search_v1 | 直播搜索 | search.md | POST | **high** |
 | search_fetch_challenge_search_v1 | 话题搜索 V1 | search.md | POST | **high** |
 | search_fetch_challenge_search_v2 | 话题搜索 V2 | search.md | POST | **high** |
 | search_fetch_challenge_suggest | 话题搜索建议 | search.md | POST | **high** |
@@ -197,7 +196,6 @@ Skill: `douyin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | search_fetch_music_search | 音乐搜索 | search.md | POST | **high** |
 | search_fetch_discuss_search | 讨论搜索 | search.md | POST | **high** |
 | search_fetch_school_search | 学校搜索 | search.md | POST | **high** |
-| search_fetch_vision_search | 图像识别搜索 | search.md | POST | **high** |
 
 ### creator.md — 创作者中心
 
@@ -242,12 +240,6 @@ Skill: `douyin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | web_fetch_user_live_videos_by_sec_uid | 用 sec_uid 取直播回放 | live.md | GET | low |
 | web_fetch_user_live_videos_by_room_id_v2 | 用 room_id 取直播回放 V2 | live.md | GET | low |
 | web_fetch_live_gift_ranking | 取直播送礼排行 | live.md | GET | low |
-| web_fetch_live_room_product_result | 取直播间商品列表 | live.md | GET | low |
-| web_fetch_product_sku_list | 取商品 SKU 列表 | live.md | GET | low |
-| web_fetch_product_coupon | 取商品优惠券 | live.md | GET | low |
-| web_fetch_product_review_score | 取商品评价评分 | live.md | GET | low |
-| web_fetch_product_review_list | 取商品评价列表 | live.md | GET | low |
-| web_douyin_live_room | 取直播间弹幕数据 | live.md | GET | low |
 | web_fetch_live_im_fetch | 取直播 IM 消息 | live.md | GET | low |
 | web_webcast_id_2_room_id | webcast_id 转 room_id | live.md | GET | low |
 | web_fetch_user_live_info_by_uid | 用 uid 取直播信息 | live.md | GET | low |
@@ -363,7 +355,6 @@ Skill: `douyin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | xingtu_kol_fans_portrait_v1 | 取 KOL 粉丝画像 | xingtu/_index.md | GET | low |
 | xingtu_kol_service_price_v1 | 取 KOL 服务报价 | xingtu/_index.md | GET | low |
 | xingtu_kol_data_overview_v1 | 取 KOL 数据概览 | xingtu/_index.md | GET | low |
-| xingtu_search_kol_v1 | 搜索 KOL V1 | xingtu/_index.md | GET | low |
 | xingtu_search_kol_v2 | 搜索 KOL V2（含筛选） | xingtu/_index.md | GET | low |
 | xingtu_kol_conversion_ability_analysis_v1 | 取 KOL 转化能力分析 | xingtu/_index.md | GET | low |
 | xingtu_kol_video_performance_v1 | 取 KOL 视频表现 | xingtu/_index.md | GET | low |
@@ -465,7 +456,6 @@ Skill: `douyin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
   - `app_v3_fetch_user_fans_list` / `web_fetch_user_fans_list`
   - `web_fetch_user_like_videos` / `web_fetch_user_collection_videos` / `web_fetch_user_collects`
   - `web_fetch_user_live_videos_by_sec_uid`
-  - `web_fetch_product_coupon`
   - `xingtu_get_xingtu_kolid_by_sec_user_id`
   - `xingtu_v2_get_user_profile_qrcode`（与 core_user_id 二选一）
 
@@ -497,14 +487,12 @@ Skill: `douyin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
   - `xingtu_get_xingtu_kolid_by_uid` → `$.data.kolId`
   - `xingtu_get_xingtu_kolid_by_sec_user_id` → `$.data.kolId`
   - `xingtu_get_xingtu_kolid_by_unique_id` → `$.data.kolId`
-  - `xingtu_search_kol_v1` → `$.data.data[].kolId`
   - `xingtu_search_kol_v2` → `$.data.data[].kolId`
 - **可作为输入（IN）**：所有 `xingtu_kol_*` 端点
 
 ### `o_author_id` — 星图 V2 创作者 ID
 - **可从这些端点产出（OUT）**：
   - `xingtu_v2_get_author_base_info` → `$.data.o_author_id`
-  - `xingtu_search_kol_v1` / `xingtu_search_kol_v2` → `$.data.data[].o_author_id`
 - **可作为输入（IN）**：
   - `xingtu_v2_get_author_base_info` / `xingtu_v2_get_author_business_card_info`
   - `xingtu_v2_get_author_local_info` / `xingtu_v2_get_author_show_items`
@@ -515,11 +503,8 @@ Skill: `douyin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 - **产出**：`web_fetch_user_live_info_by_uid` → `$.data.room_id`
 - **输入**：`web_fetch_user_live_videos_by_room_id_v2`（room_id）
 - **输入**：`web_fetch_user_live_videos`（webcast_id）
-- **输入**：`web_fetch_live_gift_ranking` / `web_fetch_live_room_product_result`（room_id）
-- **输入**：`web_douyin_live_room` / `web_fetch_live_im_fetch`（room_id）
 
 ### `keyword` — 搜索关键词
-- **输入**：所有 search 端点、`index_fetch_multi_keyword_hot_trend` 等、`xingtu_search_kol_v1/v2`
 - **产出**：`index_fetch_content_creative_keywords` → `$.data.keywords[]`（可作为下游 keyword）
 
 ### `tag_id` / `category_id` — 垂类/分类 ID
@@ -655,7 +640,6 @@ Skill: `douyin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 | web_fetch_video_high_quality_play_url | app_v3_fetch_one_video（取视频链接） | 高清链接失败 | 可能非高清/带水印 |
 | search_fetch_video_search_v1 | search_fetch_video_search_v2 | V1 失败时用 V2 | — |
 | search_fetch_general_search_v1 | search_fetch_general_search_v2 | V1 失败时用 V2 | — |
-| xingtu_search_kol_v1 | xingtu_search_kol_v2 | V1 失败时用 V2 | V2 支持更多筛选 |
 | xingtu_kol_* (V1) | xingtu_v2_get_author_* (V2) | V1 失败时切 V2 | V2 字段更丰富，但需 o_author_id |
 | index_fetch_daren_* | xingtu_kol_* | 指数达人数据失败切星图 | 数据来源不同，字段差异大 |
 
@@ -670,7 +654,7 @@ Skill: `douyin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 
 ---
 
-## 6. SKILL 更新机制（版本检查 + SkillHub 更新）
+## 6. SKILL 更新机制（版本检查 + GitHub 更新）
 
 > 完整流程见 [`update.md`](./update.md)。本节给出关键索引：
 
@@ -686,8 +670,8 @@ Skill: `douyin-pro` · Base URL: `https://www.aconfig.cn` · Version: `3.7.2`
 - §3.1(A) 自检**失败**——这是 Agent 臆造路径，不是 SKILL 过时
 
 ### 更新通道（按优先级）
-1. **国内首选**：`skillhub upgrade douyin-pro`（腾讯云 CDN 加速 + 安全审计）
-   - Web 入口：https://skillhub.cn/skills/douyin-pro
+1. **国内首选**：`cd maxhub-api-skills && git pull CDN 加速 + 安全审计）
+   - Web 入口：https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-douyin
 
 ### 当前版本
 - 读取 [`../_meta.json`](../_meta.json) 中的 `version` 字段（当前：`3.7.2`）

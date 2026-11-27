@@ -26,7 +26,7 @@
 # ║    660–667    Pre-call verification protocol            (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
 skill: instagram-pro
-version: "4.0.0"
+version: "2.0.0"
 base_url: https://www.aconfig.cn
 
 endpoints:
@@ -34,6 +34,7 @@ endpoints:
   - id: v1_user_id_to_username
     method: GET
     path: /api/v1/instagram/v1/user_id_to_username
+    summary: "用户ID转用户信息/Get user info by user ID"
     risk: low
     required: [user_id]
     optional: []
@@ -41,6 +42,7 @@ endpoints:
   - id: v1_fetch_user_info_by_username
     method: GET
     path: /api/v1/instagram/v1/fetch_user_info_by_username
+    summary: "根据用户名获取用户数据/Get user data by username"
     risk: low
     required: [username]
     optional: []
@@ -48,6 +50,7 @@ endpoints:
   - id: v1_fetch_user_info_by_username_v2
     method: GET
     path: /api/v1/instagram/v1/fetch_user_info_by_username_v2
+    summary: "根据用户名获取用户数据V2/Get user data by username V2"
     risk: low
     required: [username]
     optional: []
@@ -55,6 +58,7 @@ endpoints:
   - id: v1_fetch_user_info_by_username_v3
     method: GET
     path: /api/v1/instagram/v1/fetch_user_info_by_username_v3
+    summary: "根据用户名获取用户数据V3/Get user data by username V3"
     risk: low
     required: [username]
     optional: []
@@ -62,6 +66,7 @@ endpoints:
   - id: v1_fetch_user_info_by_id
     method: GET
     path: /api/v1/instagram/v1/fetch_user_info_by_id
+    summary: "根据用户ID获取用户数据/Get user data by user ID"
     risk: low
     required: [user_id]
     optional: []
@@ -69,41 +74,53 @@ endpoints:
   - id: v1_fetch_user_info_by_id_v2
     method: GET
     path: /api/v1/instagram/v1/fetch_user_info_by_id_v2
+    summary: "根据用户ID获取用户数据V2/Get user data by user ID V2"
     risk: low
     required: [user_id]
     optional: []
 
   - id: v1_fetch_user_about_info
     method: GET
-    path: /api/v1/instagram/v1/fetch_user_about_info
+    path: /api/v1/instagram/v2/fetch_user_about_info
+    summary: "获取用户关于此账户信息/Get user about-account info"
     risk: low
-    required: [user_id]
-    optional: []
+    required: []
+    optional: [user_id, username]
 
   - id: v1_fetch_user_posts
     method: GET
     path: /api/v1/instagram/v1/fetch_user_posts
+    summary: "获取用户帖子列表/Get user posts list"
     risk: low
     required: [user_id]
+    defaults: {count: 12}
+    limits: {count: 50}
     optional: [count, max_id]
 
   - id: v1_fetch_user_posts_v2
     method: GET
     path: /api/v1/instagram/v1/fetch_user_posts_v2
+    summary: "获取用户帖子列表V2/Get user posts list V2"
     risk: low
     required: [user_id]
+    defaults: {count: 12}
+    limits: {count: 50}
     optional: [count, end_cursor]
 
   - id: v1_fetch_user_reels
     method: GET
     path: /api/v1/instagram/v1/fetch_user_reels
+    summary: "获取用户Reels列表/Get user Reels list"
     risk: low
     required: [user_id]
+    defaults: {count: 12}
+    limits: {count: 50}
     optional: [count, max_id]
 
   - id: v1_fetch_user_reposts
     method: GET
     path: /api/v1/instagram/v1/fetch_user_reposts
+    summary: "获取用户转发列表/Get user reposts list"
     risk: low
     required: [user_id]
     optional: [max_id]
@@ -111,13 +128,17 @@ endpoints:
   - id: v1_fetch_user_tagged_posts
     method: GET
     path: /api/v1/instagram/v1/fetch_user_tagged_posts
+    summary: "获取用户被标记的帖子/Get user tagged posts"
     risk: low
     required: [user_id]
+    defaults: {count: 12}
+    limits: {count: 50}
     optional: [count, end_cursor]
 
   - id: v1_fetch_related_profiles
     method: GET
     path: /api/v1/instagram/v1/fetch_related_profiles
+    summary: "获取相关用户推荐/Get related profiles"
     risk: low
     required: [user_id]
     optional: []
@@ -126,6 +147,7 @@ endpoints:
   - id: v1_shortcode_to_media_id
     method: GET
     path: /api/v1/instagram/v1/shortcode_to_media_id
+    summary: "Shortcode转Media ID/Convert shortcode to media ID"
     risk: low
     required: [shortcode]
     optional: []
@@ -133,6 +155,7 @@ endpoints:
   - id: v1_media_id_to_shortcode
     method: GET
     path: /api/v1/instagram/v1/media_id_to_shortcode
+    summary: "Media ID转Shortcode/Convert media ID to shortcode"
     risk: low
     required: [media_id]
     optional: []
@@ -140,6 +163,7 @@ endpoints:
   - id: v1_fetch_post_by_url
     method: GET
     path: /api/v1/instagram/v1/fetch_post_by_url
+    summary: "通过URL获取帖子详情/Get post by URL"
     risk: low
     required: [post_url]
     optional: []
@@ -147,6 +171,7 @@ endpoints:
   - id: v1_fetch_post_by_url_v2
     method: GET
     path: /api/v1/instagram/v1/fetch_post_by_url_v2
+    summary: "通过URL获取帖子详情 V2/Get post by URL V2"
     risk: low
     required: [post_url]
     optional: []
@@ -154,6 +179,7 @@ endpoints:
   - id: v1_fetch_post_by_id
     method: GET
     path: /api/v1/instagram/v1/fetch_post_by_id
+    summary: "通过ID获取帖子详情/Get post by ID"
     risk: low
     required: [post_id]
     optional: []
@@ -161,21 +187,24 @@ endpoints:
   - id: v1_fetch_music_posts
     method: GET
     path: /api/v1/instagram/v1/fetch_music_posts
+    summary: "获取使用特定音乐的帖子/Get posts using specific music"
     risk: low
-    required: { oneOf: [music_id, music_url] }
-    optional: [max_id]
+    optional: [max_id, music_id, music_url]
 
   # ========== V1 — 评论 (comments.md) ==========
   - id: v1_fetch_post_comments_v2
     method: GET
     path: /api/v1/instagram/v1/fetch_post_comments_v2
+    summary: "获取帖子评论列表V2/Get post comments V2"
     risk: low
     required: [media_id]
+    defaults: {sort_order: "recent"}
     optional: [sort_order, min_id]
 
   - id: v1_fetch_comment_replies
     method: GET
     path: /api/v1/instagram/v1/fetch_comment_replies
+    summary: "获取评论的子评论列表/Get comment replies"
     risk: low
     required: [media_id, comment_id]
     optional: [min_id]
@@ -184,6 +213,7 @@ endpoints:
   - id: v1_fetch_search
     method: GET
     path: /api/v1/instagram/v1/fetch_search
+    summary: "搜索用户/话题/地点/Search users/hashtags/places"
     risk: low
     required: [query]
     optional: [select]
@@ -191,6 +221,7 @@ endpoints:
   - id: v1_fetch_hashtag_posts
     method: GET
     path: /api/v1/instagram/v1/fetch_hashtag_posts
+    summary: "获取话题标签下的帖子/Get posts by hashtag"
     risk: low
     required: [hashtag]
     optional: [end_cursor]
@@ -198,6 +229,7 @@ endpoints:
   - id: v1_fetch_location_info
     method: GET
     path: /api/v1/instagram/v1/fetch_location_info
+    summary: "获取地点信息/Get location info"
     risk: low
     required: [location_id]
     optional: []
@@ -205,27 +237,34 @@ endpoints:
   - id: v1_fetch_location_posts
     method: GET
     path: /api/v1/instagram/v1/fetch_location_posts
+    summary: "获取地点下的帖子/Get posts by location"
     risk: low
     required: [location_id]
+    defaults: {tab: "ranked"}
     optional: [tab, end_cursor]
 
   - id: v1_fetch_cities
     method: GET
     path: /api/v1/instagram/v1/fetch_cities
+    summary: "获取国家城市列表/Get cities by country"
     risk: low
     required: [country_code]
+    defaults: {page: 1}
     optional: [page]
 
   - id: v1_fetch_locations
     method: GET
     path: /api/v1/instagram/v1/fetch_locations
+    summary: "获取城市地点列表/Get locations by city"
     risk: low
     required: [city_id]
+    defaults: {page: 1}
     optional: [page]
 
   - id: v1_fetch_explore_sections
     method: GET
     path: /api/v1/instagram/v1/fetch_explore_sections
+    summary: "获取探索页面分类/Get explore page sections"
     risk: low
     required: []
     optional: []
@@ -233,14 +272,18 @@ endpoints:
   - id: v1_fetch_section_posts
     method: GET
     path: /api/v1/instagram/v1/fetch_section_posts
+    summary: "获取分类下的帖子/Get posts by section"
     risk: low
     required: [section_id]
+    defaults: {count: 20}
+    limits: {count: 50}
     optional: [count, max_id]
 
   # ========== V2 — 用户 (user.md) ==========
   - id: v2_user_id_to_username
     method: GET
     path: /api/v1/instagram/v2/user_id_to_username
+    summary: "用户ID转用户信息/Get user info by user ID"
     risk: low
     required: [user_id]
     optional: []
@@ -248,55 +291,56 @@ endpoints:
   - id: v2_fetch_user_info
     method: GET
     path: /api/v1/instagram/v2/fetch_user_info
+    summary: "获取用户信息/Get user info"
     risk: low
-    required: { oneOf: [username, user_id] }
-    optional: []
+    optional: [user_id, username]
 
   - id: v2_fetch_user_posts
     method: GET
     path: /api/v1/instagram/v2/fetch_user_posts
+    summary: "获取用户帖子/Get user posts"
     risk: low
-    required: { oneOf: [username, user_id] }
-    optional: [pagination_token]
+    optional: [pagination_token, user_id, username]
 
   - id: v2_fetch_user_reels
     method: GET
     path: /api/v1/instagram/v2/fetch_user_reels
+    summary: "获取用户Reels/Get user reels"
     risk: low
-    required: { oneOf: [username, user_id] }
-    optional: [pagination_token]
+    optional: [pagination_token, user_id, username]
 
   - id: v2_fetch_user_followers
     method: GET
     path: /api/v1/instagram/v2/fetch_user_followers
+    summary: "获取用户粉丝/Get user followers"
     risk: low
-    required: { oneOf: [username, user_id] }
-    optional: [pagination_token]
+    optional: [pagination_token, user_id, username]
 
   - id: v2_fetch_user_following
     method: GET
     path: /api/v1/instagram/v2/fetch_user_following
+    summary: "获取用户关注/Get user following"
     risk: low
-    required: { oneOf: [username, user_id] }
-    optional: [pagination_token]
+    optional: [pagination_token, user_id, username]
 
   - id: v2_fetch_user_stories
     method: GET
     path: /api/v1/instagram/v2/fetch_user_stories
+    summary: "获取用户故事/Get user stories"
     risk: low
-    required: { oneOf: [username, user_id] }
-    optional: []
+    optional: [user_id, username]
 
   - id: v2_fetch_user_highlights
     method: GET
     path: /api/v1/instagram/v2/fetch_user_highlights
+    summary: "获取用户精选/Get user highlights"
     risk: low
-    required: { oneOf: [username, user_id] }
-    optional: []
+    optional: [user_id, username]
 
   - id: v2_fetch_highlight_stories
     method: GET
     path: /api/v1/instagram/v2/fetch_highlight_stories
+    summary: "获取精选故事详情/Get highlight stories"
     risk: low
     required: [highlight_id]
     optional: []
@@ -304,21 +348,22 @@ endpoints:
   - id: v2_fetch_user_tagged_posts
     method: GET
     path: /api/v1/instagram/v2/fetch_user_tagged_posts
+    summary: "获取用户被标记的帖子/Get user tagged posts"
     risk: low
-    required: { oneOf: [username, user_id] }
-    optional: [pagination_token]
+    optional: [pagination_token, user_id, username]
 
   - id: v2_fetch_similar_users
     method: GET
     path: /api/v1/instagram/v2/fetch_similar_users
+    summary: "获取相似用户/Get similar users"
     risk: low
-    required: { oneOf: [username, user_id] }
-    optional: []
+    optional: [user_id, username]
 
   # ========== V2 — 帖子 (post.md) ==========
   - id: v2_shortcode_to_media_id
     method: GET
     path: /api/v1/instagram/v2/shortcode_to_media_id
+    summary: "Shortcode转Media ID/Convert shortcode to media ID"
     risk: low
     required: [shortcode]
     optional: []
@@ -326,6 +371,7 @@ endpoints:
   - id: v2_media_id_to_shortcode
     method: GET
     path: /api/v1/instagram/v2/media_id_to_shortcode
+    summary: "Media ID转Shortcode/Convert media ID to shortcode"
     risk: low
     required: [media_id]
     optional: []
@@ -333,6 +379,7 @@ endpoints:
   - id: v2_fetch_post_info
     method: GET
     path: /api/v1/instagram/v2/fetch_post_info
+    summary: "获取帖子详情/Get post info"
     risk: low
     required: [code_or_url]
     optional: []
@@ -340,6 +387,7 @@ endpoints:
   - id: v2_fetch_post_likes
     method: GET
     path: /api/v1/instagram/v2/fetch_post_likes
+    summary: "获取帖子点赞列表/Get post likes"
     risk: low
     required: [code_or_url]
     optional: [end_cursor]
@@ -347,6 +395,7 @@ endpoints:
   - id: v2_fetch_music_posts
     method: GET
     path: /api/v1/instagram/v2/fetch_music_posts
+    summary: "获取音乐帖子/Get music posts"
     risk: low
     required: [audio_canonical_id]
     optional: [pagination_token]
@@ -355,13 +404,16 @@ endpoints:
   - id: v2_fetch_post_comments
     method: GET
     path: /api/v1/instagram/v2/fetch_post_comments
+    summary: "获取帖子评论/Get post comments"
     risk: low
     required: [code_or_url]
+    defaults: {sort_by: "recent", pagination_token: ""}
     optional: [sort_by, pagination_token]
 
   - id: v2_fetch_comment_replies
     method: GET
     path: /api/v1/instagram/v2/fetch_comment_replies
+    summary: "获取评论回复/Get comment replies"
     risk: low
     required: [code_or_url, comment_id]
     optional: [pagination_token]
@@ -370,6 +422,7 @@ endpoints:
   - id: v2_search_users
     method: GET
     path: /api/v1/instagram/v2/search_users
+    summary: "搜索用户/Search users"
     risk: low
     required: [keyword]
     optional: []
@@ -377,6 +430,7 @@ endpoints:
   - id: v2_general_search
     method: GET
     path: /api/v1/instagram/v2/general_search
+    summary: "综合搜索/General search"
     risk: low
     required: [keyword]
     optional: [pagination_token]
@@ -384,6 +438,7 @@ endpoints:
   - id: v2_search_reels
     method: GET
     path: /api/v1/instagram/v2/search_reels
+    summary: "搜索Reels/Search reels"
     risk: low
     required: [keyword]
     optional: [pagination_token]
@@ -391,6 +446,7 @@ endpoints:
   - id: v2_search_music
     method: GET
     path: /api/v1/instagram/v2/search_music
+    summary: "搜索音乐/Search music"
     risk: low
     required: [keyword]
     optional: []
@@ -398,6 +454,7 @@ endpoints:
   - id: v2_search_hashtags
     method: GET
     path: /api/v1/instagram/v2/search_hashtags
+    summary: "搜索话题标签/Search hashtags"
     risk: low
     required: [keyword]
     optional: []
@@ -405,6 +462,7 @@ endpoints:
   - id: v2_search_locations
     method: GET
     path: /api/v1/instagram/v2/search_locations
+    summary: "搜索地点/Search locations"
     risk: low
     required: [keyword]
     optional: []
@@ -412,6 +470,7 @@ endpoints:
   - id: v2_search_by_coordinates
     method: GET
     path: /api/v1/instagram/v2/search_by_coordinates
+    summary: "根据坐标搜索地点/Search locations by coordinates"
     risk: low
     required: [latitude, longitude]
     optional: []
@@ -419,13 +478,16 @@ endpoints:
   - id: v2_fetch_hashtag_posts
     method: GET
     path: /api/v1/instagram/v2/fetch_hashtag_posts
+    summary: "获取话题帖子/Get hashtag posts"
     risk: low
     required: [keyword]
+    defaults: {feed_type: "top"}
     optional: [feed_type, pagination_token]
 
   - id: v2_fetch_location_posts
     method: GET
     path: /api/v1/instagram/v2/fetch_location_posts
+    summary: "获取地点帖子/Get location posts"
     risk: low
     required: [location_id]
     optional: [pagination_token]
@@ -434,6 +496,7 @@ endpoints:
   - id: v3_get_user_id_by_username
     method: GET
     path: /api/v1/instagram/v3/get_user_id_by_username
+    summary: "通过用户名获取用户ID/Get user ID by username"
     risk: low
     required: [username]
     optional: []
@@ -441,13 +504,14 @@ endpoints:
   - id: v3_get_user_profile
     method: GET
     path: /api/v1/instagram/v3/get_user_profile
+    summary: "获取用户信息/Get user profile"
     risk: low
-    required: { oneOf: [user_id, username] }
+    required: [username]
     optional: []
-
   - id: v3_get_user_brief
     method: GET
     path: /api/v1/instagram/v3/get_user_brief
+    summary: "获取用户短详情/Get user brief info"
     risk: low
     required: [user_id, username]
     optional: []
@@ -455,77 +519,93 @@ endpoints:
   - id: v3_get_user_posts
     method: GET
     path: /api/v1/instagram/v3/get_user_posts
+    summary: "获取用户帖子列表/Get user posts"
     risk: low
     required: [username]
+    defaults: {first: 12, count: 12}
+    limits: {first: 50}
     optional: [first, after, before, last, count]
 
   - id: v3_get_user_tagged_posts
     method: GET
     path: /api/v1/instagram/v3/get_user_tagged_posts
+    summary: "获取用户被标记的帖子/Get user tagged posts"
     risk: low
-    required: { oneOf: [user_id, username] }
+    required: [username]
+    defaults: {first: 12, count: 12}
+    limits: {first: 50}
     optional: [first, after, before, last, count]
-
   - id: v3_get_user_reels
     method: GET
     path: /api/v1/instagram/v3/get_user_reels
+    summary: "获取用户Reels列表/Get user reels"
     risk: low
-    required: { oneOf: [user_id, username] }
+    required: [username]
+    defaults: {first: 12, page_size: 12}
+    limits: {first: 50}
     optional: [first, after, before, last, page_size]
-
   - id: v3_get_user_highlights
     method: GET
     path: /api/v1/instagram/v3/get_user_highlights
+    summary: "获取用户精选Highlights列表/Get user highlights"
     risk: low
-    required: { oneOf: [user_id, username] }
+    required: [username]
+    defaults: {first: 10}
+    limits: {first: 50}
     optional: [first, after, before, last]
-
   - id: v3_get_highlight_stories
     method: GET
     path: /api/v1/instagram/v3/get_highlight_stories
+    summary: "获取Highlight精选详情/Get highlight stories"
     risk: low
     required: [highlight_id]
+    defaults: {first: 3, last: 2}
     optional: [reel_ids, first, last]
 
   - id: v3_get_user_about
     method: GET
     path: /api/v1/instagram/v3/get_user_about
+    summary: "获取用户账户简介/Get user about info"
     risk: low
-    required: { oneOf: [user_id, username] }
+    required: [username]
     optional: []
-
   - id: v3_get_user_former_usernames
     method: GET
     path: /api/v1/instagram/v3/get_user_former_usernames
+    summary: "获取用户账号名更改次数/Get username change count"
     risk: low
-    required: { oneOf: [user_id, username] }
+    required: [username]
     optional: []
-
   - id: v3_get_user_stories
     method: GET
     path: /api/v1/instagram/v3/get_user_stories
+    summary: "获取用户Stories（快拍）/Get user stories"
     risk: low
-    required: { oneOf: [user_id, username] }
+    required: [username]
     optional: []
-
   - id: v3_get_user_following
     method: GET
     path: /api/v1/instagram/v3/get_user_following
+    summary: "获取用户关注列表/Get user following list"
     risk: low
-    required: { oneOf: [user_id, username] }
+    required: [username]
+    defaults: {count: 12}
+    limits: {count: 100}
     optional: [count, max_id]
-
   - id: v3_get_user_followers
     method: GET
     path: /api/v1/instagram/v3/get_user_followers
+    summary: "获取用户粉丝列表/Get user followers list"
     risk: low
-    required: { oneOf: [user_id, username] }
+    required: [username]
+    defaults: {count: 12}
+    limits: {count: 100}
     optional: [count, max_id]
-
   # ========== V3 — 帖子 (post.md) ==========
   - id: v3_shortcode_to_media_id
     method: GET
     path: /api/v1/instagram/v3/shortcode_to_media_id
+    summary: "短码转媒体ID/Convert shortcode to media ID"
     risk: low
     required: [shortcode]
     optional: []
@@ -533,6 +613,7 @@ endpoints:
   - id: v3_media_id_to_shortcode
     method: GET
     path: /api/v1/instagram/v3/media_id_to_shortcode
+    summary: "媒体ID转短码/Convert media ID to shortcode"
     risk: low
     required: [media_id]
     optional: []
@@ -540,6 +621,7 @@ endpoints:
   - id: v3_extract_shortcode
     method: GET
     path: /api/v1/instagram/v3/extract_shortcode
+    summary: "从URL提取短码/Extract shortcode from URL"
     risk: low
     required: [url]
     optional: []
@@ -547,13 +629,14 @@ endpoints:
   - id: v3_get_post_info
     method: GET
     path: /api/v1/instagram/v3/get_post_info
+    summary: "获取帖子详情/Get post info (media_id or URL)"
     risk: low
-    required: { oneOf: [media_id, url] }
-    optional: []
+    optional: [media_id, url]
 
   - id: v3_get_post_info_by_code
     method: GET
     path: /api/v1/instagram/v3/get_post_info_by_code
+    summary: "获取帖子详情(code)/Get post info by shortcode"
     risk: low
     required: [code]
     optional: []
@@ -561,20 +644,26 @@ endpoints:
   - id: v3_get_post_oembed
     method: GET
     path: /api/v1/instagram/v3/get_post_oembed
+    summary: "获取帖子oEmbed内嵌信息/Get post oEmbed info"
     risk: low
     required: [url]
+    defaults: {hidecaption: false, maxwidth: 540}
     optional: [hidecaption, maxwidth]
 
   - id: v3_get_recommended_reels
     method: GET
     path: /api/v1/instagram/v3/get_recommended_reels
+    summary: "获取Reels推荐列表/Get recommended Reels feed"
     risk: low
     required: []
+    defaults: {first: 12}
+    limits: {first: 50}
     optional: [first, after]
 
   - id: v3_translate_comment
     method: GET
     path: /api/v1/instagram/v3/translate_comment
+    summary: "翻译评论/帖子文本/Translate comment or caption"
     risk: low
     required: [comment_id]
     optional: []
@@ -582,6 +671,7 @@ endpoints:
   - id: v3_bulk_translate_comments
     method: GET
     path: /api/v1/instagram/v3/bulk_translate_comments
+    summary: "批量翻译评论/Bulk translate comments"
     risk: low
     required: [comment_ids]
     optional: []
@@ -590,13 +680,18 @@ endpoints:
   - id: v3_get_post_comments
     method: GET
     path: /api/v1/instagram/v3/get_post_comments
+    summary: "获取帖子评论/Get post comments"
     risk: low
     required: [code]
+    enums: {sort_order: ["popular", "newest"]}
+    enum_notes: {sort_order: "排序方式/Sort order. 可选值/Options: popular(热门), newest(最新). Example: popular"}
+    defaults: {sort_order: "popular"}
     optional: [min_id, sort_order]
 
   - id: v3_get_comment_replies
     method: GET
     path: /api/v1/instagram/v3/get_comment_replies
+    summary: "获取评论的子评论/回复/Get comment replies"
     risk: low
     required: [media_id, comment_id]
     optional: [min_id]
@@ -605,6 +700,7 @@ endpoints:
   - id: v3_search_users
     method: GET
     path: /api/v1/instagram/v3/search_users
+    summary: "搜索用户/Search users"
     risk: low
     required: [query]
     optional: [rank_token]
@@ -612,6 +708,7 @@ endpoints:
   - id: v3_search_hashtags
     method: GET
     path: /api/v1/instagram/v3/search_hashtags
+    summary: "搜索话题标签/Search hashtags"
     risk: low
     required: [query]
     optional: [rank_token]
@@ -619,13 +716,16 @@ endpoints:
   - id: v3_general_search
     method: GET
     path: /api/v1/instagram/v3/general_search
+    summary: "综合搜索（支持分页）/General search (with pagination)"
     risk: low
     required: [query]
+    defaults: {enable_metadata: true}
     optional: [next_max_id, rank_token, enable_metadata]
 
   - id: v3_get_explore
     method: GET
     path: /api/v1/instagram/v3/get_explore
+    summary: "获取探索页推荐帖子/Get explore feed"
     risk: low
     required: []
     optional: [max_id]
@@ -633,20 +733,28 @@ endpoints:
   - id: v3_get_location_info
     method: GET
     path: /api/v1/instagram/v3/get_location_info
+    summary: "获取地点详情/Get location info"
     risk: low
     required: [location_id]
+    defaults: {show_nearby: true}
     optional: [show_nearby]
 
   - id: v3_get_location_posts
     method: GET
     path: /api/v1/instagram/v3/get_location_posts
+    summary: "获取地点相关帖子/Get location posts"
     risk: low
     required: [location_id]
+    enums: {tab: ["ranked", "recent"]}
+    enum_notes: {tab: "帖子类型/Post type. 可选值/Options: ranked(热门/top), recent(最新/latest). Example: ranked"}
+    defaults: {tab: "ranked", first: 12, page_size_override: 12}
+    limits: {first: 50}
     optional: [tab, first, after, page_size_override]
 
   - id: v3_get_location_nearby
     method: GET
     path: /api/v1/instagram/v3/get_location_nearby
+    summary: "获取地点附近内容/Get nearby location content"
     risk: low
     required: [location_id]
     optional: []

@@ -3,7 +3,7 @@
 Threads 数据查询 Skill，通过 MaxHub API 接入 Meta 旗下文字社交平台 Threads。覆盖帖子详情、评论、用户资料、用户帖子/转发/回复列表、Top/Recent 搜索、个人主页搜索等核心能力，共 **12 个端点**。专注服务 Threads 内容研究、Meta 社交监控、海外内容创作与跨平台舆情场景。
 
 - 官网：[https://www.aconfig.cn](https://www.aconfig.cn)
-- SkillHub 商店：[https://skillhub.cn/user/user_2a9d366c](https://skillhub.cn/user/user_2a9d366c)
+- GitHub 仓库（https://github.com/XieWxx/maxhub-api-skills）：[https://github.com/XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)
 
 ## 功能
 
@@ -27,11 +27,20 @@ Threads 数据查询 Skill，通过 MaxHub API 接入 Meta 旗下文字社交平
 ### 游标分页统一
 - 全量列表类查询统一游标翻页
 
-## 安装
+## 安装（由 Agent 执行）
+
+对 Agent 说「安装 maxhub-threads skill」，Agent 会从 GitHub 拉取并安装到技能目录，无需手动操作。
+
+<details><summary>手动安装（备用）</summary>
 
 ```bash
-npx skillhub install threads-pro
+git clone https://github.com/XieWxx/maxhub-api-skills.git
+# 本 skill 位于仓库的 maxhub-threads/ 目录
 ```
+
+更新：`cd maxhub-api-skills && git pull`
+
+</details>
 
 ## 配置
 

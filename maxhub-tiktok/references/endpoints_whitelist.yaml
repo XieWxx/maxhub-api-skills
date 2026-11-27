@@ -27,7 +27,7 @@
 # ║   1342–1349   Pre-call verification protocol            (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
 skill: tiktok-pro
-version: "4.0.0"
+version: "2.0.0"
 base_url: https://www.aconfig.cn
 
 endpoints:
@@ -35,6 +35,7 @@ endpoints:
   - id: fetch_one_video
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_one_video
+    summary: "获取单个作品数据/Get single video data"
     risk: low
     required: [aweme_id]
     optional: []
@@ -42,6 +43,7 @@ endpoints:
   - id: fetch_one_video_v2
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_one_video_v2
+    summary: "获取单个作品数据 V2/Get single video data V2"
     risk: low
     required: [aweme_id]
     optional: []
@@ -49,27 +51,34 @@ endpoints:
   - id: fetch_one_video_v3
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_one_video_v3
+    summary: "获取单个作品数据 V3(支持国家参数)/Get single video data V3 (support country parameter)"
     risk: low
     required: [aweme_id]
+    defaults: {region: "US"}
     optional: [region]
 
   - id: fetch_multi_video
     method: POST
     path: /api/v1/tiktok/app/v3/fetch_multi_video
+    summary: "批量获取视频信息/Batch Get Video Information"
     risk: low
     required: [aweme_ids]
+    method_semantics: bulk_query
     optional: []
 
   - id: fetch_multi_video_v2
     method: POST
     path: /api/v1/tiktok/app/v3/fetch_multi_video_v2
+    summary: "批量获取视频信息 V2/Batch Get Video Information V2"
     risk: low
     required: [aweme_ids]
+    method_semantics: bulk_query
     optional: []
 
   - id: fetch_one_video_by_share_url_v2
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_one_video_by_share_url_v2
+    summary: "根据分享链接获取单个作品数据/Get single video data by sharing link"
     risk: low
     required: [share_url]
     optional: []
@@ -77,6 +86,7 @@ endpoints:
   - id: fetch_one_video_by_share_url
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_one_video_by_share_url
+    summary: "根据分享链接获取单个作品数据/Get single video data by sharing link"
     risk: low
     required: [share_url]
     optional: []
@@ -84,20 +94,26 @@ endpoints:
   - id: fetch_creator_search_insights_videos
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_creator_search_insights_videos
+    summary: "创作者搜索洞察相关视频/Creator Search Insights Videos"
     risk: low
     required: [keyword]
+    defaults: {offset: 0, count: 20}
     optional: [offset, count]
 
   - id: fetch_home_feed_app_v3
     method: POST
     path: /api/v1/tiktok/app/v3/fetch_home_feed
+    summary: "获取主页视频推荐数据/Get home feed(recommend) video data"
     risk: low
     required: []
+    defaults: {cookie: ""}
+    method_semantics: bulk_query
     optional: [cookie]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
   - id: open_tiktok_app_to_video_detail
     method: GET
     path: /api/v1/tiktok/app/v3/open_tiktok_app_to_video_detail
+    summary: "生成TikTok分享链接，唤起TikTok APP，跳转指定作品详情页/Generate TikTok share link, call TikTok APP, and jump to the specified video details page"
     risk: low
     required: [aweme_id]
     optional: []
@@ -106,55 +122,70 @@ endpoints:
   - id: fetch_post_detail
     method: GET
     path: /api/v1/tiktok/web/fetch_post_detail
+    summary: "获取单个作品数据/Get single video data"
     risk: low
     required: [itemId]
-    optional: []
+    defaults: {region: "US"}
+    optional: [region]
 
   - id: fetch_post_detail_v2
     method: GET
     path: /api/v1/tiktok/web/fetch_post_detail_v2
+    summary: "获取单个作品数据 V2/Get single video data V2"
     risk: low
     required: [itemId]
-    optional: []
+    defaults: {region: "US"}
+    optional: [region]
 
   - id: fetch_explore_post
     method: GET
     path: /api/v1/tiktok/web/fetch_explore_post
+    summary: "获取探索作品数据/Get explore video data"
     risk: low
     required: []
+    defaults: {categoryType: "120", count: 16}
     optional: [categoryType, count]
 
   - id: fetch_home_feed_web
     method: POST
     path: /api/v1/tiktok/web/fetch_home_feed
+    summary: "首页推荐作品/Home Feed"
     risk: low
     required: []
-    optional: [count, cookie]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    defaults: {count: 15, region: "US"}
+    method_semantics: bulk_query
+    optional: [count, cookie, region]
+    credential: cookie
 
   - id: fetch_tag_post
     method: GET
     path: /api/v1/tiktok/web/fetch_tag_post
+    summary: "Tag作品/Tag Post"
     risk: low
     required: [challengeID]
+    defaults: {count: 30, cursor: 0}
     optional: [count, cursor]
 
   - id: fetch_user_mix
     method: GET
     path: /api/v1/tiktok/web/fetch_user_mix
+    summary: "获取用户的合辑列表/Get user mix list"
     risk: low
     required: [mixId]
+    defaults: {cursor: 0, count: 30}
     optional: [cursor, count]
 
   - id: get_aweme_id
     method: GET
     path: /api/v1/tiktok/web/get_aweme_id
+    summary: "提取单个作品id/Extract single video id"
     risk: low
     required: [url]
     optional: []
   - id: get_user_id_and_sec_user_id_by_username
     method: GET
     path: /api/v1/tiktok/app/v3/get_user_id_and_sec_user_id_by_username
+    summary: "使用用户名获取用户 user_id 和 sec_user_id/Get user_id and sec_user_id by Username"
     risk: low
     required: [username]
     optional: []
@@ -162,20 +193,25 @@ endpoints:
   - id: handler_user_profile
     method: GET
     path: /api/v1/tiktok/app/v3/handler_user_profile
+    summary: "获取指定用户的信息/Get information of specified user"
     risk: low
     required: { oneOf: [user_id, sec_user_id, unique_id] }
-    optional: []
+    defaults: {user_id: "", sec_user_id: "", unique_id: ""}
+    optional: [sec_user_id, unique_id, user_id]
 
   - id: fetch_webcast_user_info
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_webcast_user_info
+    summary: "获取指定 Webcast 用户的信息/Get information of specified Webcast user"
     risk: low
     required: { oneOf: [user_id, sec_user_id] }
-    optional: []
+    defaults: {user_id: "", sec_user_id: ""}
+    optional: [sec_user_id, user_id]
 
   - id: fetch_user_country_by_username
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_user_country_by_username
+    summary: "通过用户名获取用户账号国家地区/Get user account country by username"
     risk: low
     required: [username]
     optional: []
@@ -183,62 +219,79 @@ endpoints:
   - id: fetch_similar_user_recommendations
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_similar_user_recommendations
+    summary: "获取类似用户推荐/Similar User Recommendations"
     risk: low
     required: [sec_uid]
+    defaults: {page_token: ""}
     optional: [page_token]
 
   - id: fetch_user_repost_videos
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_user_repost_videos
+    summary: "获取用户转发的作品数据/Get user repost video data"
     risk: low
     required: [user_id]
+    defaults: {offset: 0, count: 21}
     optional: [offset, count]
 
   - id: fetch_user_post_videos
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_user_post_videos
+    summary: "获取用户主页作品数据 V1/Get user homepage video data V1"
     risk: low
     required: { oneOf: [sec_user_id, unique_id] }
-    optional: [max_cursor, count, sort_type, region]
+    defaults: {sec_user_id: "", unique_id: "", max_cursor: 0, count: 20, sort_type: 0, region: ""}
+    optional: [max_cursor, count, sort_type, region, sec_user_id, unique_id]
 
   - id: fetch_user_post_videos_v2
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_user_post_videos_v2
+    summary: "获取用户主页作品数据 V2/Get user homepage video data V2"
     risk: low
     required: { oneOf: [sec_user_id, unique_id] }
-    optional: [max_cursor, count, sort_type]
+    defaults: {sec_user_id: "", unique_id: "", max_cursor: 0, count: 20, sort_type: 0}
+    optional: [max_cursor, count, sort_type, sec_user_id, unique_id]
 
   - id: fetch_user_post_videos_v3
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_user_post_videos_v3
+    summary: "获取用户主页作品数据 V3（精简数据-更快速）/Get user homepage video data V3 (simplified data - faster)"
     risk: low
     required: { oneOf: [sec_user_id, unique_id] }
-    optional: [max_cursor, count, sort_type]
+    defaults: {sec_user_id: "", unique_id: "", max_cursor: 0, count: 20, sort_type: 0}
+    optional: [max_cursor, count, sort_type, sec_user_id, unique_id]
 
   - id: fetch_user_like_videos
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_user_like_videos
+    summary: "获取用户喜欢作品数据/Get user like video data"
     risk: low
     required: [sec_user_id]
+    defaults: {max_cursor: 0, counts: 20}
     optional: [max_cursor, counts]
 
   - id: fetch_user_follower_list
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_user_follower_list
+    summary: "获取指定用户的粉丝列表数据/Get follower list of specified user"
     risk: low
     required: { oneOf: [user_id, sec_user_id] }
-    optional: [count, min_time, page_token]
+    defaults: {user_id: "", sec_user_id: "", count: 20, min_time: 0, page_token: ""}
+    optional: [count, min_time, page_token, sec_user_id, user_id]
 
   - id: fetch_user_following_list
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_user_following_list
+    summary: "获取指定用户的关注列表数据/Get following list of specified user"
     risk: low
     required: { oneOf: [user_id, sec_user_id] }
-    optional: [count, min_time, page_token]
+    defaults: {user_id: "", sec_user_id: "", count: 20, min_time: 0, page_token: ""}
+    optional: [count, min_time, page_token, sec_user_id, user_id]
 
   - id: search_follower_list
     method: GET
     path: /api/v1/tiktok/app/v3/search_follower_list
+    summary: "搜索粉丝列表/Search follower list"
     risk: low
     required: [user_id, keyword]
     optional: []
@@ -246,6 +299,7 @@ endpoints:
   - id: search_following_list
     method: GET
     path: /api/v1/tiktok/app/v3/search_following_list
+    summary: "搜索关注列表/Search following list"
     risk: low
     required: [user_id, keyword]
     optional: []
@@ -253,99 +307,114 @@ endpoints:
   - id: fetch_user_music_list
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_user_music_list
+    summary: "获取用户音乐列表数据/Get user music list data"
     risk: low
     required: [sec_uid]
+    defaults: {cursor: 0, count: 10}
     optional: [cursor, count]
 
   - id: fetch_share_qr_code
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_share_qr_code
+    summary: "获取分享二维码/Get share QR code"
     risk: low
     required: [object_id]
+    defaults: {schema_type: 4}
     optional: [schema_type]
 
   - id: open_tiktok_app_to_user_profile
     method: GET
     path: /api/v1/tiktok/app/v3/open_tiktok_app_to_user_profile
+    summary: "生成TikTok分享链接，唤起TikTok APP，跳转指定用户主页/Generate TikTok share link, call TikTok APP, and jump to the specified user profile"
     risk: low
     required: [uid]
     optional: []
   - id: fetch_creator_info
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_creator_info
+    summary: "获取带货创作者信息/Get shopping creator information"
     risk: low
     required: [creator_uid]
     optional: []
-
-  - id: fetch_creator_showcase_product_list
-    method: GET
-    path: /api/v1/tiktok/app/v3/fetch_creator_showcase_product_list
-    risk: low
-    required: [kol_id]
-    optional: [count, next_scroll_param]
 
   # ========== User — Web API (user.md) ==========
   - id: fetch_user_profile
     method: GET
     path: /api/v1/tiktok/web/fetch_user_profile
+    summary: "获取用户的个人信息/Get user profile"
     risk: low
     required: { oneOf: [uniqueId, secUid] }
-    optional: []
+    defaults: {uniqueId: "", secUid: ""}
+    optional: [secUid, uniqueId]
 
   - id: fetch_user_post
     method: GET
     path: /api/v1/tiktok/web/fetch_user_post
+    summary: "获取用户的作品列表/Get user posts"
     risk: low
     required: [secUid]
+    defaults: {cursor: 0, count: 15, coverFormat: 2, post_item_list_request_type: 0}
     optional: [cursor, count, coverFormat, post_item_list_request_type]
 
   - id: fetch_user_repost
     method: GET
     path: /api/v1/tiktok/web/fetch_user_repost
+    summary: "获取用户的转发作品列表/Get user reposts"
     risk: low
     required: [secUid]
+    defaults: {cursor: 0, count: 20, coverFormat: 2}
     optional: [cursor, count, coverFormat]
 
   - id: fetch_user_like
     method: GET
     path: /api/v1/tiktok/web/fetch_user_like
+    summary: "获取用户的点赞列表/Get user likes"
     risk: low
     required: [secUid]
+    defaults: {cursor: 0, count: 20, coverFormat: 2, post_item_list_request_type: 0}
     optional: [cursor, count, coverFormat, post_item_list_request_type]
 
   - id: fetch_user_collect
     method: GET
     path: /api/v1/tiktok/web/fetch_user_collect
+    summary: "获取用户的收藏列表/Get user favorites"
     risk: low
     required: [cookie, secUid]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    defaults: {cursor: 0, count: 30, coverFormat: 2}
+    credential: cookie
     optional: [cursor, count, coverFormat]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
 
   - id: fetch_user_play_list
     method: GET
     path: /api/v1/tiktok/web/fetch_user_play_list
+    summary: "获取用户的播放列表/Get user play list"
     risk: low
     required: [secUid]
+    defaults: {cursor: 0, count: 30}
     optional: [cursor, count]
 
   - id: fetch_user_fans
     method: GET
     path: /api/v1/tiktok/web/fetch_user_fans
+    summary: "获取用户的粉丝列表/Get user followers"
     risk: low
     required: [secUid]
+    defaults: {count: 30, maxCursor: 0, minCursor: 0}
     optional: [count, maxCursor, minCursor]
 
   - id: fetch_user_follow
     method: GET
     path: /api/v1/tiktok/web/fetch_user_follow
+    summary: "获取用户的关注列表/Get user followings"
     risk: low
     required: [secUid]
+    defaults: {count: 30, maxCursor: 0, minCursor: 0}
     optional: [count, maxCursor, minCursor]
 
   - id: fetch_user_live_detail
     method: GET
     path: /api/v1/tiktok/web/fetch_user_live_detail
+    summary: "获取用户的直播详情/Get user live details"
     risk: low
     required: [uniqueId]
     optional: []
@@ -353,6 +422,7 @@ endpoints:
   - id: get_user_id
     method: GET
     path: /api/v1/tiktok/web/get_user_id
+    summary: "提取用户user_id/Extract user user_id"
     risk: low
     required: [url]
     optional: []
@@ -360,48 +430,59 @@ endpoints:
   - id: get_sec_user_id
     method: GET
     path: /api/v1/tiktok/web/get_sec_user_id
+    summary: "提取用户sec_user_id/Extract user sec_user_id"
     risk: low
     required: [url]
     optional: []
   - id: get_unique_id
     method: GET
     path: /api/v1/tiktok/web/get_unique_id
+    summary: "获取用户unique_id/Get user unique_id"
     risk: low
     required: [url]
     optional: []
   - id: fetch_video_comments
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_video_comments
+    summary: "获取单个视频评论数据/Get single video comments data"
     risk: low
     required: [aweme_id]
+    defaults: {cursor: 0, count: 20}
     optional: [cursor, count]
 
   - id: fetch_video_comment_replies
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_video_comment_replies
+    summary: "获取指定视频的评论回复数据/Get comment replies data of specified video"
     risk: low
     required: [item_id, comment_id]
+    defaults: {cursor: 0, count: 20}
     optional: [cursor, count]
 
   # ========== Comments — Web API (comments.md) ==========
   - id: fetch_post_comment
     method: GET
     path: /api/v1/tiktok/web/fetch_post_comment
+    summary: "获取作品的评论列表/Get video comments"
     risk: low
     required: [aweme_id]
+    defaults: {cursor: 0, count: 20, current_region: ""}
     optional: [cursor, count, current_region]
 
   - id: fetch_post_comment_reply
     method: GET
     path: /api/v1/tiktok/web/fetch_post_comment_reply
+    summary: "获取作品的评论回复列表/Get video comment replies"
     risk: low
     required: [item_id, comment_id]
+    defaults: {cursor: 0, count: 20, current_region: ""}
     optional: [cursor, count, current_region]
 
   # ========== Live — App V3 (comments.md) ==========
   - id: fetch_live_room_info
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_live_room_info
+    summary: "获取指定直播间的数据/Get data of specified live room"
     risk: low
     required: [room_id]
     optional: []
@@ -409,6 +490,7 @@ endpoints:
   - id: fetch_tiktok_live_data
     method: GET
     path: /api/v1/tiktok/web/fetch_tiktok_live_data
+    summary: "通过直播链接获取直播间信息/Get live room information via live link"
     risk: low
     required: [live_room_url]
     optional: []
@@ -416,6 +498,7 @@ endpoints:
   - id: check_live_room_online
     method: GET
     path: /api/v1/tiktok/app/v3/check_live_room_online
+    summary: "检测直播间是否在线/Check if live room is online"
     risk: low
     required: [room_id]
     optional: []
@@ -423,13 +506,17 @@ endpoints:
   - id: check_live_room_online_batch
     method: POST
     path: /api/v1/tiktok/app/v3/check_live_room_online_batch
+    summary: "批量检测直播间是否在线/Batch check if live rooms are online"
     risk: low
     required: [room_ids]
+    defaults: {room_ids: ["7494491933781003054", "7494514925034113835", "7494520590523517739"]}
+    method_semantics: bulk_query
     optional: []
 
   - id: fetch_check_live_alive
     method: GET
     path: /api/v1/tiktok/web/fetch_check_live_alive
+    summary: "直播间开播状态检测/Live room start status check"
     risk: low
     required: [room_id]
     optional: []
@@ -437,6 +524,7 @@ endpoints:
   - id: fetch_batch_check_live_alive
     method: GET
     path: /api/v1/tiktok/web/fetch_batch_check_live_alive
+    summary: "批量直播间开播状态检测/Batch live room start status check"
     risk: low
     required: [room_ids]
     optional: []
@@ -444,6 +532,7 @@ endpoints:
   - id: fetch_live_ranking_list
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_live_ranking_list
+    summary: "获取直播间排行榜数据/Get live room ranking list"
     risk: low
     required: [room_id, anchor_id]
     optional: []
@@ -451,31 +540,38 @@ endpoints:
   - id: fetch_live_room_product_list
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_live_room_product_list
+    summary: "获取直播间商品列表数据/Get live room product list data"
     risk: low
     required: [room_id, author_id]
+    defaults: {page_size: 15, offset: 0, region: "US", cookie: ""}
     optional: [page_size, offset, region, cookie]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
 
   - id: fetch_live_room_product_list_v2
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_live_room_product_list_v2
+    summary: "获取直播间商品列表数据 V2 /Get live room product list data V2"
     risk: low
     required: [room_id, author_id]
+    defaults: {page_size: 15, offset: 0, region: "US", cookie: ""}
     optional: [page_size, offset, region, cookie]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
 
   - id: fetch_live_daily_rank
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_live_daily_rank
+    summary: "获取直播每日榜单数据/Get live daily rank data"
     risk: low
     required: []
+    defaults: {anchor_id: "6952422426752205830", room_id: "7380221319910312750", rank_type: 8, region_type: 1, gap_interval: 0, cookie: ""}
     optional: [anchor_id, room_id, rank_type, region_type, gap_interval, cookie]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
 
   # ========== Live — Web API (comments.md) ==========
   - id: tiktok_live_room
     method: GET
     path: /api/v1/tiktok/web/tiktok_live_room
+    summary: "提取直播间弹幕/Extract live room danmaku"
     risk: low
     required: [live_room_url, danmaku_type]
     optional: []
@@ -483,12 +579,15 @@ endpoints:
   - id: fetch_live_im_fetch
     method: GET
     path: /api/v1/tiktok/web/fetch_live_im_fetch
+    summary: "TikTok直播间弹幕参数获取/tiktok live room danmaku parameters"
     risk: low
     required: [room_id]
+    defaults: {resp_content_type: "protobuf"}
     optional: [user_unique_id, resp_content_type]
   - id: get_live_room_id
     method: GET
     path: /api/v1/tiktok/web/get_live_room_id
+    summary: "根据直播间链接提取直播间ID/Extract live room ID from live room link"
     risk: low
     required: [live_room_url]
     optional: []
@@ -496,77 +595,98 @@ endpoints:
   - id: fetch_live_gift_list
     method: GET
     path: /api/v1/tiktok/web/fetch_live_gift_list
+    summary: "获取直播间礼物列表/Get live room gift list"
     risk: low
     required: []
+    defaults: {room_id: ""}
     optional: [room_id]
 
   - id: fetch_gift_name_by_id
     method: POST
     path: /api/v1/tiktok/web/fetch_gift_name_by_id
+    summary: "根据Gift ID查询礼物名称/Get gift name by gift ID"
     risk: low
     required: [gift_id]
+    method_semantics: bulk_query
     optional: []
 
   - id: fetch_gift_names_by_ids
     method: POST
     path: /api/v1/tiktok/web/fetch_gift_names_by_ids
+    summary: "批量查询Gift ID对应的礼物名称($0.025/次,建议50个)/Batch get gift names by gift IDs ($0.025/call, suggest 50)"
     risk: low
     required: [gift_ids]
+    method_semantics: bulk_query
     optional: []
 
   # ========== Search — App V3 (search.md) ==========
   - id: fetch_general_search_result
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_general_search_result
+    summary: "获取指定关键词的综合搜索结果/Get comprehensive search results of specified keywords"
     risk: low
     required: [keyword]
+    defaults: {offset: 0, count: 20, sort_type: 0, publish_time: 0}
     optional: [offset, count, sort_type, publish_time]
 
   - id: fetch_video_search_result
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_video_search_result
+    summary: "获取指定关键词的视频搜索结果/Get video search results of specified keywords"
     risk: low
     required: [keyword]
+    defaults: {offset: 0, count: 20, sort_type: 0, publish_time: 0, region: "US"}
     optional: [offset, count, sort_type, publish_time, region]
 
   - id: fetch_user_search_result
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_user_search_result
+    summary: "获取指定关键词的用户搜索结果/Get user search results of specified keywords"
     risk: low
     required: [keyword]
+    defaults: {offset: 0, count: 20, user_search_follower_count: "", user_search_profile_type: "", user_search_other_pref: ""}
     optional: [offset, count, user_search_follower_count, user_search_profile_type, user_search_other_pref]
 
   - id: fetch_music_search_result
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_music_search_result
+    summary: "获取指定关键词的音乐搜索结果/Get music search results of specified keywords"
     risk: low
     required: [keyword]
+    defaults: {offset: 0, count: 20, filter_by: 0, sort_type: 0, region: "US"}
     optional: [offset, count, filter_by, sort_type, region]
 
   - id: fetch_hashtag_search_result
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_hashtag_search_result
+    summary: "获取指定关键词的话题搜索结果/Get hashtag search results of specified keywords"
     risk: low
     required: [keyword]
+    defaults: {offset: 0, count: 20}
     optional: [offset, count]
 
   - id: fetch_live_search_result
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_live_search_result
+    summary: "获取指定关键词的直播搜索结果/Get live search results of specified keywords"
     risk: low
     required: [keyword]
+    defaults: {offset: 0, count: 20, region: "US"}
     optional: [offset, count, region]
 
   - id: fetch_location_search
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_location_search
+    summary: "获取地点搜索结果/Get location search results"
     risk: low
     required: [keyword]
+    defaults: {offset: 0, count: 20}
     optional: [offset, count]
 
   - id: fetch_music_detail
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_music_detail
+    summary: "获取指定音乐的详情数据/Get details of specified music"
     risk: low
     required: [music_id]
     optional: []
@@ -574,62 +694,70 @@ endpoints:
   - id: fetch_music_video_list
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_music_video_list
+    summary: "获取指定音乐的视频列表数据/Get video list of specified music"
     risk: low
     required: [music_id]
+    defaults: {cursor: 0, count: 10}
     optional: [cursor, count]
 
   - id: fetch_music_chart_list
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_music_chart_list
+    summary: "音乐排行榜/Music Chart List"
     risk: low
     required: []
+    defaults: {scene: 0, cursor: 0, count: 50}
     optional: [scene, cursor, count]
 
   - id: fetch_hashtag_detail
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_hashtag_detail
+    summary: "获取指定话题的详情数据/Get details of specified hashtag"
     risk: low
     required: [ch_id]
+    defaults: {region: "US"}
     optional: [region]
 
   - id: fetch_hashtag_video_list
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_hashtag_video_list
+    summary: "获取指定话题的作品数据/Get video list of specified hashtag"
     risk: low
     required: [ch_id]
+    defaults: {cursor: 0, count: 10, region: "US"}
     optional: [cursor, count, region]
 
   - id: fetch_creator_search_insights
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_creator_search_insights
+    summary: "创作者搜索洞察/Creator Search Insights"
     risk: low
     required: []
+    defaults: {offset: 0, limit: 20, tab: "all", language_filters: "en", category_filters: "", creator_source: "general_search", force_refresh: false}
     optional: [offset, limit, tab, language_filters, category_filters, creator_source, force_refresh]
 
   - id: fetch_creator_search_insights_detail
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_creator_search_insights_detail
+    summary: "创作者搜索洞察详情/Creator Search Insights Detail"
     risk: low
     required: [query_id_str]
+    defaults: {time_range: "past_30_days", dimension_list: "gender,age,country"}
     optional: [time_range, start_date, end_date, dimension_list]
 
   - id: fetch_creator_search_insights_trend
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_creator_search_insights_trend
+    summary: "创作者搜索洞察趋势/Creator Search Insights Trend"
     risk: low
     required: [query_id_str]
+    defaults: {from_tab_path: "TRENDING,TOPICS", query_analysis_required: true}
     optional: [from_tab_path, query_analysis_required]
-
-  - id: fetch_product_search
-    method: GET
-    path: /api/v1/tiktok/app/v3/fetch_product_search
-    risk: low
-    required: [keyword]
-    optional: [cursor, count, sort_type, customer_review_four_star, have_discount, min_price, max_price]
 
   - id: fetch_share_short_link
     method: GET
     path: /api/v1/tiktok/app/v3/fetch_share_short_link
+    summary: "获取分享短链接/Get share short link"
     risk: low
     required: [url]
     optional: []
@@ -637,13 +765,17 @@ endpoints:
   - id: fetch_content_translate
     method: POST
     path: /api/v1/tiktok/app/v3/fetch_content_translate
+    summary: "获取内容翻译数据/Get content translation data"
     risk: low
     required: []
-    optional: []
+    defaults: {trg_lang: "zh-Hans", src_content: "Hello, welcome to TikHub!"}
+    method_semantics: bulk_query
+    optional: [src_content, trg_lang]
 
   - id: open_tiktok_app_to_keyword_search
     method: GET
     path: /api/v1/tiktok/app/v3/open_tiktok_app_to_keyword_search
+    summary: "生成TikTok分享链接，唤起TikTok APP，跳转指定关键词搜索结果/Generate TikTok share link, call TikTok APP, and jump to the specified keyword search result"
     risk: low
     required: [keyword]
     optional: []
@@ -652,14 +784,17 @@ endpoints:
   - id: fetch_general_search
     method: GET
     path: /api/v1/tiktok/web/fetch_general_search
+    summary: "获取综合搜索列表/Get general search list"
     risk: low
     required: [keyword]
+    defaults: {offset: 0, search_id: ""}
     optional: [offset, search_id, cookie]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
 
   - id: fetch_search_keyword_suggest
     method: GET
     path: /api/v1/tiktok/web/fetch_search_keyword_suggest
+    summary: "搜索关键字推荐/Search keyword suggest"
     risk: low
     required: [keyword]
     optional: []
@@ -667,38 +802,47 @@ endpoints:
   - id: fetch_search_user
     method: GET
     path: /api/v1/tiktok/web/fetch_search_user
+    summary: "搜索用户/Search user"
     risk: low
     required: [keyword]
+    defaults: {cursor: 0, search_id: ""}
     optional: [cursor, search_id, cookie]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
 
   - id: fetch_search_video
     method: GET
     path: /api/v1/tiktok/web/fetch_search_video
+    summary: "搜索视频/Search video"
     risk: low
     required: [keyword]
+    defaults: {count: 20, offset: 0, search_id: ""}
     optional: [count, offset, search_id, cookie]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
 
   - id: fetch_search_live
     method: GET
     path: /api/v1/tiktok/web/fetch_search_live
+    summary: "搜索直播/Search live"
     risk: low
     required: [keyword]
+    defaults: {count: 20, offset: 0, search_id: ""}
     optional: [count, offset, search_id, cookie]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
 
   - id: fetch_search_photo
     method: GET
     path: /api/v1/tiktok/web/fetch_search_photo
+    summary: "搜索照片/Search photo"
     risk: low
     required: [keyword]
+    defaults: {count: 20, offset: 0, search_id: ""}
     optional: [count, offset, search_id, cookie]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    credential: cookie
 
   - id: fetch_tag_detail
     method: GET
     path: /api/v1/tiktok/web/fetch_tag_detail
+    summary: "Tag详情/Tag Detail"
     risk: low
     required: [tag_name]
     optional: []
@@ -706,6 +850,7 @@ endpoints:
   - id: fetch_trending_searchwords
     method: GET
     path: /api/v1/tiktok/web/fetch_trending_searchwords
+    summary: "获取每日趋势搜索关键词/Get daily trending search words"
     risk: low
     required: []
     optional: []
@@ -713,6 +858,7 @@ endpoints:
   - id: fetch_live_recommend
     method: GET
     path: /api/v1/tiktok/web/fetch_live_recommend
+    summary: "获取直播间首页推荐列表/Get live room homepage recommendation list"
     risk: low
     required: [related_live_tag]
     optional: []
@@ -720,99 +866,145 @@ endpoints:
   - id: fetch_live_recommend_tabs
     method: GET
     path: /api/v1/tiktok/web/fetch_live_recommend_tabs
+    summary: "获取直播间首页推荐可用标签/Get available tags for live room homepage recommendation"
     risk: low
     required: []
+    defaults: {logid: ""}
     optional: [logid]
 
   # ========== Ads (ads.md) ==========
   - id: get_ads_detail
-    method: GET
+    method: POST
     path: /api/v1/tiktok/ads/get_ads_detail
+    summary: "获取单个广告详情/Get single ad detail"
     risk: low
     required: [ads_id]
-    optional: []
+    method_semantics: bulk_query
+    optional: [cookie]
+    credential: cookie
 
   - id: search_ads
-    method: GET
+    method: POST
     path: /api/v1/tiktok/ads/search_ads
+    summary: "搜索广告/Search ads"
     risk: low
     required: []
-    optional: [objective, like, period, industry, keyword, page, limit, order_by, country_code, ad_format, ad_language, search_id]
+    defaults: {period: 180, page: 1, limit: 20, order_by: "for_you", country_code: "US"}
+    method_semantics: bulk_query
+    optional: [objective, like, period, industry, keyword, page, limit, order_by, country_code, ad_format, ad_language, search_id, cookie, duration, pattern_label]
+    credential: cookie
 
   - id: get_top_ads_spotlight
-    method: GET
+    method: POST
     path: /api/v1/tiktok/ads/get_top_ads_spotlight
+    summary: "获取热门广告聚光灯/Get top ads spotlight"
     risk: low
     required: []
-    optional: [industry, page, limit]
+    defaults: {page: 1, limit: 20}
+    method_semantics: bulk_query
+    optional: [industry, page, limit, cookie]
+    credential: cookie
 
   - id: get_ad_keyframe_analysis
-    method: GET
+    method: POST
     path: /api/v1/tiktok/ads/get_ad_keyframe_analysis
+    summary: "获取广告关键帧分析/Get ad keyframe analysis"
     risk: low
     required: [material_id]
-    optional: [metric]
+    defaults: {metric: "retain_ctr"}
+    method_semantics: bulk_query
+    optional: [metric, cookie]
+    credential: cookie
 
   - id: get_ad_percentile
-    method: GET
+    method: POST
     path: /api/v1/tiktok/ads/get_ad_percentile
+    summary: "获取广告百分位数据/Get ad percentile data"
     risk: low
     required: [material_id]
-    optional: [metric, period_type]
+    defaults: {metric: "ctr_percentile", period_type: 180}
+    method_semantics: bulk_query
+    optional: [metric, period_type, cookie]
+    credential: cookie
 
   - id: get_ad_interactive_analysis
-    method: GET
+    method: POST
     path: /api/v1/tiktok/ads/get_ad_interactive_analysis
+    summary: "获取广告互动分析/Get ad interactive analysis"
     risk: low
     required: [material_id]
-    optional: [metric_type, period_type]
+    defaults: {metric_type: "remain", period_type: 180}
+    method_semantics: bulk_query
+    optional: [metric_type, period_type, cookie]
+    credential: cookie
 
   - id: get_recommended_ads
-    method: GET
+    method: POST
     path: /api/v1/tiktok/ads/get_recommended_ads
+    summary: "获取推荐广告/Get recommended ads"
     risk: low
     required: [material_id]
-    optional: [industry, country_code]
+    defaults: {industry: "25308000000", country_code: "US"}
+    method_semantics: bulk_query
+    optional: [industry, country_code, cookie]
+    credential: cookie
 
   - id: get_query_suggestions
-    method: GET
+    method: POST
     path: /api/v1/tiktok/ads/get_query_suggestions
+    summary: "获取查询建议/Get query suggestions"
     risk: low
     required: []
-    optional: [query, count, scenario, country_code]
+    defaults: {count: 50, scenario: 1}
+    method_semantics: bulk_query
+    optional: [query, count, scenario, country_code, cookie]
+    credential: cookie
 
   - id: get_configure_safety
-    method: GET
+    method: POST
     path: /api/v1/tiktok/ads/get_configure_safety
+    summary: "获取搜索板块配置/Get search modules config"
     risk: low
     required: []
+    method_semantics: bulk_query
     optional: []
 
   - id: get_location_list
-    method: GET
+    method: POST
     path: /api/v1/tiktok/ads/get_location_list
+    summary: "获取支持的国家地区列表/Get supported location list"
     risk: low
     required: []
+    method_semantics: bulk_query
     optional: []
 
   - id: get_trends_hashtag_list
-    method: GET
+    method: POST
     path: /api/v1/tiktok/ads/get_trends_hashtag_list
+    summary: "获取热门标签榜单(趋势)/Get trending hashtag list"
     risk: low
     required: []
-    optional: [time_range, country_code, page, limit]
+    defaults: {time_range: 7, country_code: "US", page: 1, limit: 20}
+    method_semantics: bulk_query
+    optional: [time_range, country_code, page, limit, cookie, industry_id]
+    credential: cookie
 
   - id: get_trends_hashtag_detail
-    method: GET
+    method: POST
     path: /api/v1/tiktok/ads/get_trends_hashtag_detail
+    summary: "获取热门标签详情(趋势)/Get trending hashtag detail"
     risk: low
     required: [hashtag_id]
-    optional: [time_range, country_code]
+    defaults: {time_range: 90, country_code: "US"}
+    method_semantics: bulk_query
+    optional: [time_range, country_code, cookie]
+    credential: cookie
 
   # ========== Analytics (analytics.md) ==========
   - id: fetch_video_metrics
     method: GET
     path: /api/v1/tiktok/analytics/fetch_video_metrics
+    summary: "获取作品的统计数据/Get video metrics"
     risk: low
     required: [item_id]
     optional: []
@@ -820,13 +1012,16 @@ endpoints:
   - id: detect_fake_views
     method: GET
     path: /api/v1/tiktok/analytics/detect_fake_views
+    summary: "检测视频虚假流量分析/Detect fake views in video"
     risk: low
     required: [item_id]
+    defaults: {content_category: "default"}
     optional: [content_category]
 
   - id: fetch_comment_keywords
     method: GET
     path: /api/v1/tiktok/analytics/fetch_comment_keywords
+    summary: "获取视频评论关键词分析/Get comment keywords analysis"
     risk: low
     required: [item_id]
     optional: []
@@ -834,6 +1029,7 @@ endpoints:
   - id: fetch_creator_info_and_milestones
     method: GET
     path: /api/v1/tiktok/analytics/fetch_creator_info_and_milestones
+    summary: "获取创作者信息和里程碑数据/Get creator info and milestones"
     risk: low
     required: [user_id]
     optional: []
@@ -842,312 +1038,267 @@ endpoints:
   - id: get_account_health_status
     method: POST
     path: /api/v1/tiktok/creator/get_account_health_status
+    summary: "获取创作者账号健康状态/Get Creator Account Health Status"
     risk: low
-    required: [cookie]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
-    optional: []
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    required: []
+    defaults: {cookie: "Your_Cookie_String", proxy: ""}
+    method_semantics: bulk_query
+    credential: cookie
+    optional: [cookie, proxy]
 
   - id: get_account_violation_list
     method: POST
     path: /api/v1/tiktok/creator/get_account_violation_list
+    summary: "获取创作者账号违规记录列表/Get Creator Account Violation Record List"
     risk: low
-    required: [cookie]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
-    optional: []
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    required: []
+    defaults: {cookie: "Your_Cookie_String", proxy: "", page: 1}
+    method_semantics: bulk_query
+    credential: cookie
+    optional: [cookie, page, proxy]
 
   - id: get_account_insights_overview
     method: POST
     path: /api/v1/tiktok/creator/get_account_insights_overview
+    summary: "获取创作者账号概览/Get Creator Account Overview"
     risk: low
-    required: [cookie]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
-    optional: []
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    required: []
+    defaults: {cookie: "Your_Cookie_String", proxy: "", start_date: "04-01-2025"}
+    method_semantics: bulk_query
+    credential: cookie
+    optional: [cookie, proxy, start_date]
 
   - id: get_live_analytics_summary
     method: POST
     path: /api/v1/tiktok/creator/get_live_analytics_summary
+    summary: "获取创作者直播概览/Get Creator Live Overview"
     risk: low
-    required: [cookie]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
-    optional: []
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    required: []
+    defaults: {cookie: "Your_Cookie_String", proxy: "", start_date: "04-01-2025"}
+    method_semantics: bulk_query
+    credential: cookie
+    optional: [cookie, proxy, start_date]
 
   - id: get_video_analytics_summary
     method: POST
     path: /api/v1/tiktok/creator/get_video_analytics_summary
+    summary: "获取创作者视频概览/Get Creator Video Overview"
     risk: low
-    required: [cookie]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
-    optional: []
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    required: []
+    defaults: {cookie: "Your_Cookie_String", proxy: ""}
+    method_semantics: bulk_query
+    credential: cookie
+    optional: [cookie, proxy]
 
   - id: get_video_list_analytics
     method: POST
     path: /api/v1/tiktok/creator/get_video_list_analytics
+    summary: "获取创作者视频列表分析/Get Creator Video List Analytics"
     risk: low
-    required: [cookie]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
-    optional: []
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    required: []
+    defaults: {cookie: "Your_Cookie_String", proxy: "", start_date: "04-01-2025", page: 0, rules: "VIDEO_LIST_PUBLISH_TIME"}
+    method_semantics: bulk_query
+    credential: cookie
+    optional: [cookie, page, proxy, rules, start_date]
 
   - id: get_product_analytics_list
     method: POST
     path: /api/v1/tiktok/creator/get_product_analytics_list
+    summary: "获取创作者商品列表分析/Get Creator Product List Analytics"
     risk: low
-    required: [cookie]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
-    optional: []
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    required: []
+    defaults: {cookie: "Your_Cookie_String", proxy: "", start_date: "2025-04-01", end_date: "2025-05-01", page: 0}
+    method_semantics: bulk_query
+    credential: cookie
+    optional: [cookie, end_date, page, proxy, start_date]
 
   - id: get_creator_account_info
     method: POST
     path: /api/v1/tiktok/creator/get_creator_account_info
+    summary: "获取创作者账号信息/Get Creator Account Info"
     risk: low
-    required: [cookie]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
-    optional: []
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    required: []
+    defaults: {cookie: "Your_Cookie_String", proxy: ""}
+    method_semantics: bulk_query
+    credential: cookie
+    optional: [cookie, proxy]
 
   - id: get_showcase_product_list
     method: POST
     path: /api/v1/tiktok/creator/get_showcase_product_list
+    summary: "获取橱窗商品列表/Get Showcase Product List"
     risk: low
-    required: [cookie]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
-    optional: []
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    required: []
+    defaults: {cookie: "Your_Cookie_String", proxy: "", count: 20, offset: 0}
+    method_semantics: bulk_query
+    credential: cookie
+    optional: [cookie, count, offset, proxy]
 
   - id: get_video_associated_product_list
     method: POST
     path: /api/v1/tiktok/creator/get_video_associated_product_list
+    summary: "获取视频关联商品列表/Get Video Associated Product List"
     risk: low
-    required: [cookie, item_ids]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
-    optional: []
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    required: [item_ids]
+    defaults: {cookie: "Your_Cookie_String", proxy: "", start_date: "04-01-2025"}
+    method_semantics: bulk_query
+    credential: cookie
+    optional: [cookie, proxy, start_date]
 
   - id: get_video_detailed_stats
     method: POST
     path: /api/v1/tiktok/creator/get_video_detailed_stats
+    summary: "获取视频详细分段统计数据/Get Video Detailed Statistics"
     risk: low
-    required: [cookie, item_id]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
-    optional: []
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    required: [item_id]
+    defaults: {cookie: "Your_Cookie_String", proxy: "", start_date: "04-01-2025"}
+    method_semantics: bulk_query
+    credential: cookie
+    optional: [cookie, proxy, start_date]
 
   - id: get_video_to_product_stats
     method: POST
     path: /api/v1/tiktok/creator/get_video_to_product_stats
+    summary: "获取视频与商品关联统计数据/Get Video-Product Association Statistics"
     risk: low
-    required: [cookie, item_id, product_id]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
-    optional: []
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    required: [item_id, product_id]
+    defaults: {cookie: "Your_Cookie_String", proxy: "", start_date: "04-01-2025"}
+    method_semantics: bulk_query
+    credential: cookie
+    optional: [cookie, proxy, start_date]
 
   - id: get_product_related_videos
     method: POST
     path: /api/v1/tiktok/creator/get_product_related_videos
+    summary: "获取同款商品关联视频/Get Product Related Videos"
     risk: low
-    required: [cookie, item_id, product_id]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
-    optional: []
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    required: [item_id, product_id]
+    defaults: {cookie: "Your_Cookie_String", proxy: "", start_date: "04-01-2025"}
+    method_semantics: bulk_query
+    credential: cookie
+    optional: [cookie, proxy, start_date]
 
   - id: get_video_audience_stats
     method: POST
     path: /api/v1/tiktok/creator/get_video_audience_stats
+    summary: "获取视频受众分析数据/Get Video Audience Analysis Data"
     risk: low
-    required: [cookie, item_id]
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
-    optional: []
-    cookie_warning: "⚠️ 此端点要求传入用户 cookie，请确保仅在合法授权场景下使用。传入 cookie 等同于暴露登录凭证，可能被用于未授权操作。"
+    required: [item_id]
+    defaults: {cookie: "Your_Cookie_String", proxy: "", start_date: "04-01-2025"}
+    method_semantics: bulk_query
+    credential: cookie
+    optional: [cookie, proxy, start_date]
 
   # ========== Shop — App V3 (shop.md) ==========
-  - id: fetch_product_detail_app_v3
-    method: GET
-    path: /api/v1/tiktok/app/v3/fetch_product_detail
-    risk: low
-    required: [product_id]
-    optional: []
-
-  - id: fetch_product_detail_v2_app_v3
-    method: GET
-    path: /api/v1/tiktok/app/v3/fetch_product_detail_v2
-    risk: low
-    required: [product_id]
-    optional: []
-
-  - id: fetch_product_detail_v3_app_v3
-    method: GET
-    path: /api/v1/tiktok/app/v3/fetch_product_detail_v3
-    risk: low
-    required: [product_id]
-    optional: [region]
-
-  - id: fetch_product_detail_v4_app_v3
-    method: GET
-    path: /api/v1/tiktok/app/v3/fetch_product_detail_v4
-    risk: low
-    required: [product_id]
-    optional: [region]
-
-  - id: fetch_product_review_app_v3
-    method: GET
-    path: /api/v1/tiktok/app/v3/fetch_product_review
-    risk: low
-    required: [product_id]
-    optional: [cursor, size, filter_id, sort_type]
-
   - id: fetch_shop_id_by_share_link
     method: GET
-    path: /api/v1/tiktok/app/v3/fetch_shop_id_by_share_link
+    path: /api/v1/tiktok/shop/web/fetch_shop_id_by_share_link
+    summary: "通过分享链接获取店铺ID/Get Shop ID by Share Link"
     risk: low
     required: [share_link]
-    optional: []
-
-  - id: fetch_product_id_by_share_link
-    method: GET
-    path: /api/v1/tiktok/app/v3/fetch_product_id_by_share_link
-    risk: low
-    required: [share_link]
-    optional: []
-
-  - id: fetch_shop_home_page_list
-    method: GET
-    path: /api/v1/tiktok/app/v3/fetch_shop_home_page_list
-    risk: low
-    required: [seller_id]
-    optional: []
-
-  - id: fetch_shop_home
-    method: GET
-    path: /api/v1/tiktok/app/v3/fetch_shop_home
-    risk: low
-    required: [page_id, seller_id]
-    optional: []
-
-  - id: fetch_shop_product_recommend
-    method: GET
-    path: /api/v1/tiktok/app/v3/fetch_shop_product_recommend
-    risk: low
-    required: [seller_id]
-    optional: [scroll_param, page_size]
-
-  - id: fetch_shop_product_list
-    method: GET
-    path: /api/v1/tiktok/app/v3/fetch_shop_product_list
-    risk: low
-    required: [seller_id]
-    optional: [scroll_params, page_size, sort_field, sort_order]
-
-  - id: fetch_shop_product_list_v2
-    method: GET
-    path: /api/v1/tiktok/app/v3/fetch_shop_product_list_v2
-    risk: low
-    required: [seller_id]
-    optional: [scroll_params, page_size, sort_field, sort_order]
-
-  - id: fetch_shop_info
-    method: GET
-    path: /api/v1/tiktok/app/v3/fetch_shop_info
-    risk: low
-    required: [shop_id]
-    optional: []
-
-  - id: fetch_shop_product_category
-    method: GET
-    path: /api/v1/tiktok/app/v3/fetch_shop_product_category
-    risk: low
-    required: [seller_id]
-    optional: []
+    defaults: {region: "US"}
+    optional: [region]
 
   # ========== Shop — Web API (shop.md) ==========
   - id: fetch_product_detail_shop_web
     method: GET
     path: /api/v1/tiktok/shop/web/fetch_product_detail
+    summary: "获取商品详情V1/Get product detail V1"
     risk: low
     required: [product_id]
-    optional: [seller_id, region]
-
-  - id: fetch_product_detail_v2_shop_web
-    method: GET
-    path: /api/v1/tiktok/shop/web/fetch_product_detail_v2
-    risk: low
-    required: [product_id]
+    defaults: {seller_id: "", region: "MY"}
     optional: [seller_id, region]
 
   - id: fetch_product_detail_v3_shop_web
     method: GET
     path: /api/v1/tiktok/shop/web/fetch_product_detail_v3
+    summary: "获取商品详情V3(移动端-数据完整)/Get product detail V3 (Full Data)"
     risk: low
     required: [product_id]
+    defaults: {region: "SG"}
     optional: [region]
 
   - id: fetch_product_reviews_v2
     method: GET
     path: /api/v1/tiktok/shop/web/fetch_product_reviews_v2
+    summary: "获取商品评论V2/Get product reviews V2"
     risk: low
     required: [product_id]
+    defaults: {page_start: 1, sort_rule: 2, filter_type: 1, filter_value: 6, region: "US"}
     optional: [page_start, sort_rule, filter_type, filter_value, region]
 
   - id: fetch_seller_products_list
     method: GET
     path: /api/v1/tiktok/shop/web/fetch_seller_products_list
+    summary: "获取商家商品列表V1/Get seller products list V1"
     risk: low
     required: [seller_id]
+    defaults: {search_params: "", region: "US"}
     optional: [search_params, region]
 
   - id: fetch_seller_products_list_v2
     method: GET
     path: /api/v1/tiktok/shop/web/fetch_seller_products_list_v2
+    summary: "获取商家商品列表V2(移动端，仅 US)/Get seller products list V2 (Mobile, US only)"
     risk: low
     required: [seller_id]
+    defaults: {searchParams: "", region: "US"}
     optional: [searchParams, region]
 
   - id: fetch_search_word_suggestion_v2
     method: GET
     path: /api/v1/tiktok/shop/web/fetch_search_word_suggestion_v2
+    summary: "获取搜索关键词建议V2(移动端)/Get search keyword suggestions V2 (Mobile)"
     risk: low
     required: [search_word]
+    defaults: {lang: "en-US", region: "US"}
     optional: [lang, region]
 
   - id: fetch_search_products_list
     method: GET
     path: /api/v1/tiktok/shop/web/fetch_search_products_list
+    summary: "搜索商品列表V1/Search products list V1"
     risk: low
     required: [search_word]
+    defaults: {offset: 0, page_token: "", region: "US"}
     optional: [offset, page_token, region]
 
   - id: fetch_search_products_list_v2
     method: GET
     path: /api/v1/tiktok/shop/web/fetch_search_products_list_v2
+    summary: "搜索商品列表V2(移动端，仅 US)/Search products list V2 (Mobile, US only)"
     risk: low
     required: [search_word]
+    defaults: {offset: 0, page_token: "", region: "US"}
     optional: [offset, page_token, region]
 
   - id: fetch_products_category_list
     method: GET
     path: /api/v1/tiktok/shop/web/fetch_products_category_list
+    summary: "获取商品分类列表/Get product category list"
     risk: low
     required: []
+    defaults: {region: "US"}
     optional: [region]
 
   - id: fetch_products_by_category_id
     method: GET
     path: /api/v1/tiktok/shop/web/fetch_products_by_category_id
+    summary: "根据分类ID获取商品列表/Get products by category ID"
     risk: low
     required: [category_id]
+    defaults: {offset: 0, region: "US"}
     optional: [offset, region]
 
   - id: fetch_hot_selling_products_list
     method: GET
     path: /api/v1/tiktok/shop/web/fetch_hot_selling_products_list
+    summary: "获取热卖商品列表/Get hot selling products list"
     risk: low
     required: []
-    optional: [region, count]
+    defaults: {region: "MY", count: 20, exclude_product_ids: ""}
+    limits: {count: 100}
+    optional: [region, count, exclude_product_ids]
   - id: maxhub_get_balance
     method: GET
     path: /api/maxhub/balance

@@ -123,31 +123,6 @@
 
 ---
 
-## Recipe: channel_config_then_trend · 频道看热门
-
-> ✋ 用户语义命中：「频道热门」「频道内容」
-> 估算：2 次调用 · ~2K token
-
-### Inputs
-| name | required | type | constraint |
-|------|---------|------|------------|
-| — | — | — | 无需输入 |
-
-### Atomic Steps
-| step | atom | in_map | extract (json_path → var) | on_err |
-|------|------|--------|---------------------------|--------|
-| 1 | web_fetch_config_list | — | `$.data[].containerid` → containerid | 降级：web_fetch_channel_feed |
-| 2 | web_fetch_trend_top | containerid → containerid | — | 返回频道列表 + "热门暂不可取" |
-
-### Output
-- 频道热门列表（必有）
-- 频道配置（可选）
-
-### Fallback
-全部失败 → 告知频道数据暂不可取
-
----
-
 ## Recipe: recommend_feed_then_detail · 推荐看微博详情
 
 > ✋ 用户语义命中：「推荐」「首页推荐」

@@ -22,30 +22,6 @@
 
 ---
 
-## Recipe: search_people_to_profile · 搜索人→资料
-
-> ✋ 用户语义命中：「搜索人」「找人」「领英找人」
-
-### Inputs
-| name | required | type | constraint |
-|------|----------|------|-----------|
-| keyword | yes | string | — |
-
-### Atomic Steps
-| step | atom | in_map | extract (json_path → var) | on_err |
-|------|------|--------|--------------------------|--------|
-| 1 | web_search_people | keyword → name | $.data.people[].public_identifier → uname | STOP |
-| 2 | v2_get_user_profile | uname → url | — | 返回搜索列表+"资料暂不可取" |
-
-### Output
-- 搜索结果列表（必有）
-- 用户资料（可选）
-
-### Fallback
-全部失败 → STOP
-
----
-
 ## Recipe: user_top_card · 用户顶部卡片
 
 > ✋ 用户语义命中：「用户概览」「用户简介」「快速了解」

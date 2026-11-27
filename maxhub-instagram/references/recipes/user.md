@@ -11,8 +11,8 @@
 ### Atomic Steps
 | step | atom | in_map | extract (json_path → var) | on_err |
 |------|------|--------|---------------------------|--------|
-| 1 | cross_ref:search.md#v3_search_users | keyword → query | `$.data.users[].pk` → user_id | STOP，告知未找到 |
-| 2 | v3_get_user_profile | user_id → user_id | — | 返回搜索概要 |
+| 1 | cross_ref:search.md#v3_search_users | keyword → query | `$.data.users[].username` → username | STOP，告知未找到 |
+| 2 | v3_get_user_profile | username → username | — | 返回搜索概要 |
 
 ### Output
 - 用户资料（必有）
@@ -62,7 +62,7 @@
 | step | atom | in_map | extract (json_path → var) | on_err |
 |------|------|--------|---------------------------|--------|
 | 1 | v3_get_user_id_by_username | username → username | `$.data.user_id` → user_id | STOP，告知用户名未命中 |
-| 2 | v3_get_user_profile | user_id → user_id | — | 返回 user_id |
+| 2 | v3_get_user_profile | username → username | — | 返回资料 |
 
 ### Output
 - 用户资料（必有）
