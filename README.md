@@ -1,14 +1,13 @@
 <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=180&section=header&text=MaxHub%20Skills&fontSize=48&fontColor=fff&animation=fadeIn&fontAlignY=38&desc=18%20Platforms%20%C2%B7%20864%20Endpoints%20%C2%B7%20One%20API%20Key&descAlignY=58&descSize=16" width="100%"/>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&duration=3000&pause=1000&color=6366F1&center=true&vCenter=true&width=700&lines=Douyin+%C2%B7+Bilibili+%C2%B7+Xiaohongshu+%C2%B7+TikTok;YouTube+%C2%B7+Instagram+%C2%B7+Weibo+%C2%B7+Zhihu;One+API+Key%2C+All+Platforms" alt="Typing SVG"/>
+  <img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&size=13&duration=3000&pause=1000&color=9D84E8&center=true&vCenter=true&width=700&lines=Douyin+%C2%B7+Bilibili+%C2%B7+Xiaohongshu+%C2%B7+TikTok;YouTube+%C2%B7+Instagram+%C2%B7+Weibo+%C2%B7+Zhihu;One+API+Key%2C+All+Platforms" alt="Typing SVG"/>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/skills-18-6366f1?style=for-the-badge&logo=robotframework&logoColor=white" alt="18 Skills">
   <img src="https://img.shields.io/badge/endpoints-864-22c55e?style=for-the-badge&logo=fastapi&logoColor=white" alt="864 Endpoints">
-  <img src="https://img.shields.io/badge/license-MIT--0-f59e0b?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="MIT-0 License">
-  <img src="https://img.shields.io/github/stars/XieWxx/maxhub-api-skills?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Stars">
+  <img src="https://img.shields.io/badge/license-MIT--0-f59e0b?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="MIT-0 License">  <img src="https://img.shields.io/github/stars/XieWxx/maxhub-api-skills?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Stars">
 </p>
 
 <h1 align="center">🌐 MaxHub Skills</h1>
@@ -43,7 +42,7 @@
 
 <a id="why"></a>
 
-## ✨ 为什么选择 MaxHub Skills？
+### `> why` // 为什么选择 MaxHub Skills?
 
 | 特性 | 说明 |
 | --- | --- |
@@ -58,7 +57,7 @@
 
 <a id="quick-start"></a>
 
-## 🚀 快速开始
+### `> quick_start` // 快速开始
 
 ```bash
 # 1. 获取 API Key
@@ -104,7 +103,7 @@ Agent 会自动激活 maxhub-douyin Skill 并调用对应 API。
 
 <a id="examples"></a>
 
-## 💡 使用示例
+### `> examples` // 使用示例
 
 安装对应 Skill 后，用自然语言向 Agent 提问即可，例如：
 
@@ -116,8 +115,9 @@ Agent 会自动激活 maxhub-douyin Skill 并调用对应 API。
 ***
 
 <a id="skills"></a>
+<p align="center"><img src="https://img.shields.io/badge/抖音-000000?style=flat-square&logo=tiktok"> <img src="https://img.shields.io/badge/B站-FB7299?style=flat-square&logo=bilibili"> <img src="https://img.shields.io/badge/小红书-FF2442?style=flat-square&logo=xiaohongshu"> <img src="https://img.shields.io/badge/TikTok-25F4EE?style=flat-square&logo=tiktok&logoColor=black"> <img src="https://img.shields.io/badge/YouTube-FF0000?style=flat-square&logo=youtube"> <img src="https://img.shields.io/badge/Instagram-E4405F?style=flat-square&logo=instagram"> <img src="https://img.shields.io/badge/微博-F26522?style=flat-square&logo=sinaweibo"> <img src="https://img.shields.io/badge/知乎-0084FF?style=flat-square&logo=zhihu"></p>
 
-## 📦 技能矩阵
+### `> skill_matrix` // 技能矩阵
 
 ### 🎬 短视频 & 视频
 
@@ -156,7 +156,7 @@ Agent 会自动激活 maxhub-douyin Skill 并调用对应 API。
 
 <a id="compliance"></a>
 
-## ⚖️ 法律合规
+### `> compliance` // 法律合规
 
 > **使用本项目前，请务必阅读以下文件：**
 
@@ -176,7 +176,7 @@ Agent 会自动激活 maxhub-douyin Skill 并调用对应 API。
 
 <a id="structure"></a>
 
-## 🏗️ 项目结构
+### `> structure` // 项目结构
 
 ```
 maxhub-api-skills/
@@ -214,7 +214,7 @@ maxhub-api-skills/
 
 <a id="development"></a>
 
-## 🔧 开发
+### `> dev` // 开发
 
 ### 新增 Skill
 
@@ -243,7 +243,7 @@ cp -r maxhub-bilibili maxhub-new-platform
 
 <a id="contributing"></a>
 
-## 🤝 贡献
+### `> contribute` // 贡献
 
 欢迎提交 Issue 和 Pull Request。
 
@@ -251,7 +251,7 @@ cp -r maxhub-bilibili maxhub-new-platform
 
 <a id="license"></a>
 
-## 📄 许可
+### `> license` // 许可
 
 MIT-0 © 2026 MaxHub API
 
