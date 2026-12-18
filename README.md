@@ -1,3 +1,9 @@
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=180&section=header&text=MaxHub%20Skills&fontSize=48&fontColor=fff&animation=fadeIn&fontAlignY=38&desc=18%20Platforms%20%C2%B7%20864%20Endpoints%20%C2%B7%20One%20API%20Key&descAlignY=58&descSize=16" width="100%"/>
+
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&duration=3000&pause=1000&color=6366F1&center=true&vCenter=true&width=700&lines=Douyin+%C2%B7+Bilibili+%C2%B7+Xiaohongshu+%C2%B7+TikTok;YouTube+%C2%B7+Instagram+%C2%B7+Weibo+%C2%B7+Zhihu;One+API+Key%2C+All+Platforms" alt="Typing SVG"/>
+</p>
+
 <p align="center">
   <img src="https://img.shields.io/badge/skills-18-6366f1?style=for-the-badge&logo=robotframework&logoColor=white" alt="18 Skills">
   <img src="https://img.shields.io/badge/endpoints-864-22c55e?style=for-the-badge&logo=fastapi&logoColor=white" alt="864 Endpoints">
@@ -250,6 +256,8 @@ cp -r maxhub-bilibili maxhub-new-platform
 MIT-0 © 2026 MaxHub API
 
 ***
+
+<p align="center"><a href="https://star-history.com/#XieWxx/maxhub-api-skills&Date"><img src="https://api.star-history.com/svg?repos=XieWxx/maxhub-api-skills&type=Date" width="600"/></a></p>
 
 <p align="center">
   Made with ❤️ by MaxHub Team · Powered by <a href="https://www.aconfig.cn">aconfig.cn</a>
