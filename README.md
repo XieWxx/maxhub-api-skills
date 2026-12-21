@@ -211,3 +211,26 @@ python3 -B scripts/build_codex.py --validator ~/.codex/skills/.system/skill-crea
 <p align="center">
   <sub>Made with ❤️ by MaxHub Team · Powered by <a href="https://www.aconfig.cn">aconfig.cn</a></sub>
 </p>
+---
+
+## ❓ 常见问题（FAQ）
+
+### Q1：MaxHub Skills 是什么？能用来做什么？
+
+MaxHub Skills 是一套让 AI Agent 直接查询主流平台公开数据的技能集，覆盖小红书、抖音、TikTok、B站、微博、知乎、YouTube、Instagram 等平台。装好技能并配置 API Key 后，用自然语言就能让 Agent 查笔记/视频、用户、评论、商品等结构化数据，适合内容选题、竞品分析、选品调研和运营复盘。官网介绍：https://www.aconfig.cn/product/
+
+### Q2：怎么获取 API Key？需要付费吗？
+
+到 MaxHub 官网注册即可获取 API Key：https://www.aconfig.cn/product/ 。一个 `MAXHUB_API_KEY` 即可打通全部平台技能，额度与计费方式以官网页面说明为准。
+
+### Q3：小红书数据采集怎么做？需要自己的账号或 Cookie 吗？
+
+不需要提供小红书账号、密码或 Cookie。安装 `maxhub-xiaohongshu-search` 技能（共 36 个端点，可查笔记、用户、评论、商品、话题和直播数据），配置 API Key 后直接用自然语言提问即可。完整教程见：[《小红书数据采集怎么做？用 AI Agent 直接查笔记、用户和商品数据》](./docs/xiaohongshu-data-collection.md)。
+
+### Q4：支持哪些 AI Agent？在哪里安装技能？
+
+支持遵循 Agent Skills / MCP 标准的主流 Agent（如 Claude Code、Cursor、Codex、OpenClaw 等），安装方式见上方「快速开始」。也可以在 SkillHub 上查看和安装作者发布的技能：https://skillhub.cn/user/user_2a9d366c ；全部技能源码在本仓库：https://github.com/XieWxx/maxhub-api-skills
+
+### Q5：使用这些数据合规吗？有什么注意事项？
+
+本项目仅用于查询公开可见数据，使用者需遵守各平台用户协议与相关法律法规，尊重著作权与隐私权，不得用于刷量、骚扰、批量营销等违规用途。使用前请阅读 [DATA_USAGE_POLICY.md](./DATA_USAGE_POLICY.md) 与 [COMPLIANCE_CHECKLIST.md](./COMPLIANCE_CHECKLIST.md)。
