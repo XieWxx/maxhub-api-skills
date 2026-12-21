@@ -26,6 +26,8 @@
 
 SkillHub 上也可安装：https://skillhub.cn/user/user_2a9d366c （八戒发布的12个数据助手Skill）
 
+MaxHub 官网：https://www.aconfig.cn/product/
+
 ***
 
 ## ✨ 为什么选择 MaxHub Skills？
