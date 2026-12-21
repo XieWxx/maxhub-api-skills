@@ -1,0 +1,11 @@
+{
+  "servers": {
+    "maxhub": {
+      "transport": "streamableHttp",
+      "url": "https://www.aconfig.cn/mcp",
+      "headers": {
+        "x-api-key": "$YOUR_API_KEY"
+      }
+    }
+  }
+}

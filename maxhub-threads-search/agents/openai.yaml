@@ -1,0 +1,4 @@
+interface:
+  display_name: "Threads · 帖子与回复分析"
+  short_description: "按关键词查 Threads 热门或最新帖子，阅读评论和作者回复。"
+  default_prompt: "请使用 $maxhub-threads-search，对比 Threads 上关于远程办公的热门帖子和最新帖子，大家关心的问题有哪些不同？"

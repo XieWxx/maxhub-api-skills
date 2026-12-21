@@ -1,0 +1,4 @@
+interface:
+  display_name: "抖音 · 热榜与视频分析"
+  short_description: "查抖音热榜，搜索同类短视频，对比播放、点赞和评论表现。"
+  default_prompt: "请使用 $maxhub-douyin-search，看看抖音上关于露营的热门视频，大家在评论里最常问什么？"

@@ -1,19 +1,19 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=180&section=header&text=MaxHub%20Skills&fontSize=48&fontColor=fff&animation=fadeIn&fontAlignY=38&desc=18%20Platforms%20%C2%B7%20864%20Endpoints%20%C2%B7%20One%20API%20Key&descAlignY=58&descSize=16" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=180&section=header&text=MaxHub%20Skills&fontSize=48&fontColor=fff&animation=fadeIn&fontAlignY=38&desc=19%20Platforms%20%C2%B7%20866%20Endpoints%20%C2%B7%20One%20API%20Key&descAlignY=58&descSize=16" width="100%"/>
 
 <p align="center">
   <img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&size=13&duration=3000&pause=1000&color=9D84E8&center=true&vCenter=true&width=700&lines=Douyin+%C2%B7+Bilibili+%C2%B7+Xiaohongshu+%C2%B7+TikTok;YouTube+%C2%B7+Instagram+%C2%B7+Weibo+%C2%B7+Zhihu;One+API+Key%2C+All+Platforms" alt="Typing SVG"/>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/skills-18-6366f1?style=for-the-badge&logo=robotframework&logoColor=white" alt="18 Skills">
-  <img src="https://img.shields.io/badge/endpoints-864-22c55e?style=for-the-badge&logo=fastapi&logoColor=white" alt="864 Endpoints">
+  <img src="https://img.shields.io/badge/skills-19-6366f1?style=for-the-badge&logo=robotframework&logoColor=white" alt="19 Skills">
+  <img src="https://img.shields.io/badge/endpoints-866-22c55e?style=for-the-badge&logo=fastapi&logoColor=white" alt="866 Endpoints">
   <img src="https://img.shields.io/badge/license-MIT--0-f59e0b?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="MIT-0 License">  <img src="https://img.shields.io/github/stars/XieWxx/maxhub-api-skills?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Stars">
 </p>
 
 <h1 align="center">🌐 MaxHub Skills</h1>
 
 <p align="center">
-  <strong>让 AI Agent 轻松接入 18 个主流平台数据 - 一行指令，数据直达</strong>
+  <strong>让 AI Agent 轻松接入 19 个主流平台数据 - 一行指令，数据直达</strong>
 </p>
 
 <br />
@@ -26,239 +26,184 @@
 
 ***
 
-## 📑 目录
+## ✨ 为什么选择 MaxHub Skills？
 
-- [✨ 为什么选择 MaxHub Skills？](#why)
-- [🚀 快速开始](#quick-start)
-- [💡 使用示例](#examples)
-- [📦 技能矩阵](#skills)
-- [⚖️ 法律合规](#compliance)
-- [🏗️ 项目结构](#structure)
-- [🔧 开发](#development)
-- [🤝 贡献](#contributing)
-- [📄 许可](#license)
-
-***
-
-<a id="why"></a>
-
-### `> why` // 为什么选择 MaxHub Skills?
-
-| 特性 | 说明 |
-| --- | --- |
-| 🎯 **开箱即用** | 18 个 Skill 覆盖国内外主流平台，安装即用 |
-| 🔗 **统一 API** | 一套 `MAXHUB_API_KEY` 打通所有平台，无需逐个对接 |
-| 🧠 **AI 原生** | 遵循 [Agent Skills](https://agentskills.io) 标准，渐进式加载，语义路由 |
-| 📡 **864 端点** | 覆盖视频、用户、搜索、直播、评论、创作者等全场景 |
-| 🌍 **全球覆盖** | 国内（抖音/B站/小红书）+ 海外（TikTok/YouTube/Instagram）全覆盖 |
-| 🔒 **安全合规** | 每个引用文件附带安全声明，高风险端点已移除 |
+| 特性             | 说明                                                      |
+| -------------- | ------------------------------------------------------- |
+| 🎯 **开箱即用**    | 19 个 Skill 覆盖国内外主流平台，安装即用                               |
+| 🔗 **统一 API**  | 一套 `MAXHUB_API_KEY` 打通所有平台，无需逐个对接                       |
+| 🧠 **AI 原生**   | 遵循 [Agent Skills](https://agentskills.io) 标准，渐进式加载，语义路由 |
+| 📡 **866 端点** | 覆盖视频、用户、搜索、直播、评论、创作者等全场景                                |
+| 🌍 **全球覆盖**    | 国内（抖音/B站/小红书）+ 海外（TikTok/YouTube/Instagram）全覆盖           |
+| 🔒 **安全合规**    | 查询前核对权限、范围和预算，敏感操作单独确认                              |
 
 ***
 
-<a id="quick-start"></a>
-
-### `> quick_start` // 快速开始
-
-```bash
-# 1. 获取 API Key
-open https://www.aconfig.cn
-
-# 2. 设置环境变量（macOS / Linux）
-export MAXHUB_API_KEY="your-api-key"
-
-# 3. 在 AI Agent 中安装 Skill
-# 让 Agent 完成：对 Agent 说「安装抖音 skill」
-# Agent 会自动从 GitHub 拉取对应目录并安装到技能目录
-```
-
-Windows PowerShell 设置环境变量：
-
-```powershell
-$env:MAXHUB_API_KEY = "your-api-key"
-```
-
-> ⚠️ 上述环境变量仅对当前终端会话有效，关闭终端后失效；如需长期使用，请将其写入 shell 配置文件（如 `~/.zshrc`、`~/.bashrc`）或系统环境变量中。
-
-手动安装（备用）：
-
-```bash
-git clone https://github.com/XieWxx/maxhub-api-skills.git
-```
-
-克隆后，将需要的平台目录（如 `maxhub-douyin`）复制到你的 AI Agent 技能目录中，例如：
-
-```bash
-cp -r maxhub-api-skills/maxhub-douyin <你的 Agent 技能目录>/
-```
-
-Windows PowerShell 可使用 `Copy-Item -Recurse maxhub-api-skills\maxhub-douyin <你的 Agent 技能目录>\`。按需复制对应的 `maxhub-*` 目录即可，无需全部复制。
-
-安装后，直接对 Agent 说：
-
-> "帮我分析这个抖音账号最近 30 天的粉丝增长趋势"
-
-Agent 会自动激活 maxhub-douyin Skill 并调用对应 API。
-
-***
-
-<a id="examples"></a>
-
-### `> examples` // 使用示例
-
-安装对应 Skill 后，用自然语言向 Agent 提问即可，例如：
-
-- "帮我分析这个抖音账号最近 30 天的粉丝增长趋势"
-- "看看这个 B 站 UP 主最近 10 条视频的播放量和弹幕热点"
-- "在小红书搜索露营装备的热门笔记，总结主要卖点和价格带"
-- "对比 TikTok 和 YouTube 上同一话题近 7 天的热度变化"
-
-***
-
-<a id="skills"></a>
-<p align="center"><img src="https://img.shields.io/badge/抖音-000000?style=flat-square&logo=tiktok"> <img src="https://img.shields.io/badge/B站-FB7299?style=flat-square&logo=bilibili"> <img src="https://img.shields.io/badge/小红书-FF2442?style=flat-square&logo=xiaohongshu"> <img src="https://img.shields.io/badge/TikTok-25F4EE?style=flat-square&logo=tiktok&logoColor=black"> <img src="https://img.shields.io/badge/YouTube-FF0000?style=flat-square&logo=youtube"> <img src="https://img.shields.io/badge/Instagram-E4405F?style=flat-square&logo=instagram"> <img src="https://img.shields.io/badge/微博-F26522?style=flat-square&logo=sinaweibo"> <img src="https://img.shields.io/badge/知乎-0084FF?style=flat-square&logo=zhihu"></p>
-
-### `> skill_matrix` // 技能矩阵
-
-### 🎬 短视频 & 视频
-
-| Skill | 平台 | 端点 | 核心能力 |
-| --- | --- | --- | --- |
-| 📺 maxhub-bilibili | B站 | 41 | 视频详情、弹幕、直播、UP主画像 |
-| 🎵 maxhub-douyin | 抖音 | 259 | 视频/用户/搜索/热榜/直播/星图/创作者 |
-| 🎬 maxhub-kuaishou | 快手 | 39 | 视频、用户、直播、评论 |
-| 🎶 maxhub-tiktok | TikTok | 138 | 视频/用户/广告/电商/创作者 |
-| ▶️ maxhub-youtube | YouTube | 33 | 视频、频道、搜索、评论 |
-| 🍉 maxhub-xigua | 西瓜视频 | 8 | 视频、用户 |
-
-### 📱 社交媒体 & 社区
-
-| Skill | 平台 | 端点 | 核心能力 |
-| --- | --- | --- | --- |
-| 📕 maxhub-xiaohongshu | 小红书 | 36 | 笔记、用户、搜索、商品 |
-| 🐦 maxhub-weibo | 微博 | 54 | 博文、用户、热搜、评论 |
-| 💡 maxhub-zhihu | 知乎 | 41 | 内容、用户、搜索、热榜 |
-| 📰 maxhub-toutiao | 今日头条 | 8 | 内容、用户 |
-| 💬 maxhub-wechat | 微信 | 24 | 视频号、公众号、搜索 |
-| 🦐 maxhub-pipixia | 皮皮虾 | 17 | 内容、用户、热榜 |
-| 📸 maxhub-instagram | Instagram | 88 | 帖子、用户、搜索、评论 |
-| 𝕏 maxhub-twitter | Twitter/X | 13 | 推文、搜索、趋势 |
-| 🤖 maxhub-reddit | Reddit | 29 | 帖子、用户、Subreddit |
-| 🧵 maxhub-threads | Threads | 12 | 帖子、用户 |
-| 🍋 maxhub-lemon8 | Lemon8 | 15 | 内容、用户、发现 |
-
-### 💼 职场 & 工具
-
-| Skill | 平台 | 端点 | 核心能力 |
-| --- | --- | --- | --- |
-| 💼 maxhub-linkedin | LinkedIn | 9 | 用户、公司、职位、内容 |
-
-***
-
-<a id="compliance"></a>
-
-### `> compliance` // 法律合规
+## ⚖️ 法律合规
 
 > **使用本项目前，请务必阅读以下文件：**
 
 | 文档 | 说明 |
-| --- | --- |
+|---|---|
 | 📋 [DATA_USAGE_POLICY.md](./DATA_USAGE_POLICY.md) | 数据使用政策：合法/禁止场景、平台 ToS 冲突提示、PIPL/GDPR 合规指引 |
 | ✅ [COMPLIANCE_CHECKLIST.md](./COMPLIANCE_CHECKLIST.md) | 合规审查清单：使用前必检的合法性、数据保护、平台授权检查项 |
 
 **关键提示**：
-
 - 本项目通过第三方数据服务（MaxHub API）获取平台数据，**未获得各平台官方授权**
 - 所有合规责任由使用者自行承担，使用前请完成合规审查清单
 - 抖音/TikTok 的高风险端点（刷量操控、反爬绕过、会话伪造等）已从本项目中**移除**
-- LinkedIn、微信、Instagram/Meta 为**高风险平台**，存在显著法律风险
 
 ***
 
-<a id="structure"></a>
+## 🚀 快速开始
 
-### `> structure` // 项目结构
+### MCP 连接
 
-```
-maxhub-api-skills/
-├── README.md                   # 本文件
-├── LICENSE                     # MIT-0
-├── DATA_USAGE_POLICY.md        # 数据使用政策
-├── COMPLIANCE_CHECKLIST.md     # 合规审查清单
-│
-├── maxhub-bilibili/            # 每个平台一个独立 Skill
-│   ├── SKILL.md                #   技能入口：路由表、交互流程
-│   ├── README.md               #   英文文档
-│   ├── README_CN.md            #   中文文档
-│   ├── DATA_USAGE_POLICY.md    #   平台专属数据使用政策
-│   ├── _meta.json              #   发布元数据
-│   └── references/             #   按需加载的 API 引用
-│       ├── api-video.md
-│       ├── api-user.md
-│       ├── api-search.md
-│       └── param-mappings.md
-│
-├── maxhub-douyin/
-│   └── ...                     # 同上结构
-│
-└── maxhub-zhihu/
-    └── ...
+19 个 Skill 共用一个 `maxhub` 服务，配置一次即可。以下示例适用于支持 `servers` 和 `streamableHttp` 的客户端。已有其他服务时，仅合并 `servers.maxhub`，保留原有配置。
+
+```json title="请自行校验 JSON 合法性"
+{
+  "servers": {
+    "maxhub": {
+      "transport": "streamableHttp",
+      "url": "https://www.aconfig.cn/mcp",
+      "headers": {
+        "x-api-key": "$YOUR_API_KEY"
+      }
+    }
+  }
+}
 ```
 
-### 🎨 设计原则
+`$YOUR_API_KEY` 是占位符。请按客户端的密钥引用语法绑定 MaxHub API Key，确保实际发送的 `x-api-key` 为密钥值。不要把密钥写入仓库或对话。连接后，在客户端查看 `maxhub` 提供的工具列表。
 
-- **渐进式披露** — Agent 只加载当前任务需要的引用文件，避免上下文污染
-- **语义路由** — 文件名即语义（api-video.md = 视频接口），无需全文扫描
-- **链式引导** — 常见多步操作（如「搜用户 → 查作品 → 分析评论」）已文档化
+[查看可复制的 MCP 配置文件](./mcp.example.json)
+
+### 安装后怎么用
+
+1. 选择需要的平台，安装完整技能目录。若使用独立上传包，先解压合集，再上传所选平台的压缩包。
+2. 已连接 MaxHub 的用户可以直接提问。仅使用 HTTP 直连时，按技能目录中的 `GUIDE.md` 在本地配置 `MAXHUB_API_KEY`。
+3. 提供关键词、账号或作品链接和你希望看到的结果。例如“看看抖音上关于露营的热门视频，大家在评论里最常问什么？”
+
+只需要整理已有材料时，直接贴出内容并说明要求即可。需要查询时，助手会根据你提供的信息选择步骤，遇到需要额外授权的操作会先确认。
 
 ***
 
-<a id="development"></a>
+## 📦 技能矩阵
 
-### `> dev` // 开发
+### 🎬 短视频 & 视频
 
-### 新增 Skill
+| Skill                                    | 平台      |  端点 | 核心能力                  |
+| ---------------------------------------- | ------- | :-: | --------------------- |
+| 📺 [maxhub-bilibili-search](./maxhub-bilibili-search/) | B站      |  41 | 视频详情、弹幕、直播、UP主画像      |
+| 🎵 [maxhub-douyin-search](./maxhub-douyin-search/)     | 抖音      | 259 | 视频/用户/搜索/热榜/直播/星图/创作者 |
+| 🎬 [maxhub-kuaishou-search](./maxhub-kuaishou-search/) | 快手      |  39 | 视频、用户、直播、评论           |
+| 🎶 [maxhub-tiktok-search](./maxhub-tiktok-search/)     | TikTok  | 138 | 视频/用户/广告/电商/创作者       |
+| ▶️ [maxhub-youtube-search](./maxhub-youtube-search/)   | YouTube |  33 | 视频、频道、搜索、评论           |
+| 🍉 [maxhub-xigua-search](./maxhub-xigua-search/)       | 西瓜视频    |  8  | 视频、用户                 |
+
+### 📱 社交媒体 & 社区
+
+| Skill                                          | 平台        |  端点 | 核心能力            |
+| ---------------------------------------------- | --------- | :-: | --------------- |
+| 📕 [maxhub-xiaohongshu-search](./maxhub-xiaohongshu-search/) | 小红书       |  36 | 笔记、用户、搜索、商品     |
+| 🐦 [maxhub-weibo-search](./maxhub-weibo-search/)             | 微博        |  54 | 博文、用户、热搜、评论     |
+| 💡 [maxhub-zhihu-search](./maxhub-zhihu-search/)             | 知乎        |  41 | 内容、用户、搜索、热榜     |
+| 📰 [maxhub-toutiao-search](./maxhub-toutiao-search/)         | 今日头条      |  8  | 内容、用户           |
+| 📰 [maxhub-wechat-mp-search](./maxhub-wechat-mp-search/)     | 微信公众号     |  11 | 文章、评论、账号、搜索     |
+| 🎬 [maxhub-wechat-channels-search](./maxhub-wechat-channels-search/) | 微信视频号 |  15 | 视频、账号、合集、直播、搜索  |
+| 🦐 [maxhub-pipixia-search](./maxhub-pipixia-search/)         | 皮皮虾       |  17 | 内容、用户、热榜        |
+| 📸 [maxhub-instagram-search](./maxhub-instagram-search/)     | Instagram |  88 | 帖子、用户、搜索、评论     |
+| 𝕏 [maxhub-twitter-search](./maxhub-twitter-search/)         | Twitter/X |  13 | 推文、搜索、趋势        |
+| 🤖 [maxhub-reddit-search](./maxhub-reddit-search/)           | Reddit    |  29 | 帖子、用户、Subreddit |
+| 🧵 [maxhub-threads-search](./maxhub-threads-search/)         | Threads   |  12 | 帖子、用户           |
+| 🍋 [maxhub-lemon8-search](./maxhub-lemon8-search/)           | Lemon8    |  15 | 内容、用户、发现        |
+
+### 💼 职场 & 工具
+
+| Skill                                      | 平台       |  端点 | 核心能力        |
+| ------------------------------------------ | -------- | :-: | ----------- |
+| 💼 [maxhub-linkedin-search](./maxhub-linkedin-search/)   | LinkedIn |   9 | 用户、公司、职位、内容 |
+
+### 中英文展示名与安装标识
+
+点击中文名可打开对应的技能目录。名称用于展示，技能目录、安装标识和调用名称统一为 `maxhub-平台名-search`。
+
+| 中文展示名 | 英文展示名 | 安装标识 |
+|---|---|---|
+| [B站 · 视频与弹幕分析](https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-bilibili-search) | MaxHub Bilibili · Video and Danmaku Analysis | `maxhub-bilibili-search` |
+| [抖音 · 热榜与视频分析](https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-douyin-search) | MaxHub Douyin · Trend and Video Analysis | `maxhub-douyin-search` |
+| [快手 · 作品与主播分析](https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-kuaishou-search) | MaxHub Kuaishou · Video and Host Analysis | `maxhub-kuaishou-search` |
+| [TikTok · 趋势与达人分析](https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-tiktok-search) | MaxHub TikTok · Trend and Creator Analysis | `maxhub-tiktok-search` |
+| [YouTube · 字幕与频道分析](https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-youtube-search) | MaxHub YouTube · Transcript and Channel Analysis | `maxhub-youtube-search` |
+| [西瓜视频 · 作品与评论分析](https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-xigua-search) | MaxHub Xigua Video · Video and Comment Analysis | `maxhub-xigua-search` |
+| [小红书 · 笔记与种草分析](https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-xiaohongshu-search) | MaxHub Xiaohongshu · Post and Product Recommendation Analysis | `maxhub-xiaohongshu-search` |
+| [微博 · 热搜与舆情分析](https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-weibo-search) | MaxHub Weibo · Trend and Sentiment Analysis | `maxhub-weibo-search` |
+| [知乎 · 问答与观点分析](https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-zhihu-search) | MaxHub Zhihu · Q&A and Opinion Analysis | `maxhub-zhihu-search` |
+| [今日头条 · 内容与评论分析](https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-toutiao-search) | MaxHub Toutiao · Content and Comment Analysis | `maxhub-toutiao-search` |
+| [微信公众号 · 文章与阅读量分析](https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-wechat-mp-search) | MaxHub WeChat Official Accounts · Article and Readership Analysis | `maxhub-wechat-mp-search` |
+| [微信视频号 · 作品与直播分析](https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-wechat-channels-search) | MaxHub WeChat Channels · Video and Livestream Analysis | `maxhub-wechat-channels-search` |
+| [皮皮虾 · 热榜与评论分析](https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-pipixia-search) | MaxHub Pipixia · Trend and Comment Analysis | `maxhub-pipixia-search` |
+| [Instagram · 图文与短视频分析](https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-instagram-search) | MaxHub Instagram · Post and Reels Analysis | `maxhub-instagram-search` |
+| [X（推特） · 趋势与推文分析](https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-twitter-search) | MaxHub X (Twitter) · Trend and Post Analysis | `maxhub-twitter-search` |
+| [Reddit · 社区与讨论分析](https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-reddit-search) | MaxHub Reddit · Community and Discussion Analysis | `maxhub-reddit-search` |
+| [Threads · 帖子与回复分析](https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-threads-search) | MaxHub Threads · Post and Reply Analysis | `maxhub-threads-search` |
+| [Lemon8 · 话题与笔记分析](https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-lemon8-search) | MaxHub Lemon8 · Topic and Post Analysis | `maxhub-lemon8-search` |
+| [LinkedIn · 公司与职位分析](https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-linkedin-search) | MaxHub LinkedIn · Company and Job Analysis | `maxhub-linkedin-search` |
+
+***
+
+## 🏗️ 项目结构
+
+每个 `maxhub-*-search` 目录可独立安装。根目录的 `skills.json` 收录所有平台的名称和版本。
+
+| 文件 | 用途 |
+|---|---|
+| `SKILL.md` 和 `README.md` | 用户能做什么、怎样提问、需要提供哪些信息 |
+| `_meta.json` 和 `agents/openai.yaml` | 发布信息及客户端显示名称、简介和默认提问 |
+| `GUIDE.md` | 助手先读执行入口，再按需查找连接和操作说明 |
+| `COMPLIANCE_GATE.md` 和 `risk_rules.yaml` | 查询范围、授权和确认 |
+| `references/recipes/` 和 `references/atoms/` | 组合流程与单项查询 |
+| `references/endpoints_whitelist.yaml` 和 `references/param-mappings.md` | 允许的请求和步骤之间的字段映射 |
+| `scripts/request.py` | 可选的 HTTP 直连助手，默认只做本地预检 |
+
+## 🔧 开发与验证
+
+中文展示名以平台名开头，英文展示名保留 MaxHub 前缀。所有技能版本统一为 `1.0.0`。维护 `SKILL.md` 时保留顶层的 `version`、`display_name`、`display_name_en`、`description_zh`、`description_en`，版本与 `metadata.version` 和发布信息一致。
+
+调整首页示例时，同步更新仓库根目录下 `scripts/routes.tsv` 中对应平台的三条查询计划，顺序与示例一致。共用执行说明和直连助手分别维护在 `scripts/quickstart.md` 与 `scripts/request.py`。运行 `python3 -B scripts/sync_skills.py` 同步到各技能，自动生成客户端展示信息。
+
+使用 Python 3.9 或更高版本及 PyYAML，在仓库根目录执行以下命令。离线测试使用模拟响应，不消耗查询额度。
 
 ```bash
-# 1. 复制现有 Skill 作为模板
-cp -r maxhub-bilibili maxhub-new-platform
-
-# 2. 编辑 SKILL.md（frontmatter + 路由表）
-# 3. 添加 references/ 下的 API 引用文件
-# 4. 更新 _meta.json 版本号
-# 5. 提交 PR
+python3 -B scripts/sync_skills.py --check
+python3 -B scripts/validate.py --strict
+python3 -B -m unittest discover -s scripts -p 'test_*.py'
+python3 -B scripts/eval_cases.py
+python3 -B scripts/build_upload.py
+python3 -B scripts/build_codex.py --validator ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py
 ```
 
-### 文件规范
-
-| 文件 | 必需 | 说明 |
-| --- | --- | --- |
-| SKILL.md | ✅ | 技能入口，含 frontmatter、路由表、交互协议 |
-| _meta.json | ✅ | 发布元数据（ownerId, slug, version） |
-| README.md | ✅ | 英文说明 |
-| README_CN.md | ✅ | 中文说明 |
-| references/param-mappings.md | ✅ | 参数映射规则 |
-| references/api-*.md | ✅ | 按功能分类的 API 引用 |
+- `dist/MaxHub-evaluations.md` 每个平台含 20 条待测用例。用模拟工具在客户端检查技能选择、实际调用和最终回答。生成清单不会执行模型评测。
+- `dist/maxhub-upload.zip` 包含各平台独立上传包，也可从 `dist/upload/` 直接选取。该版本保留顶层发布字段。
+- `dist/maxhub-codex.zip` 保留原技能名和默认提问，将发布字段移到 `metadata`。未安装 Codex 校验器时可省略 `--validator` 及路径。解压后保留完整的平台目录。
 
 ***
 
-<a id="contributing"></a>
-
-### `> contribute` // 贡献
+## 🤝 贡献
 
 欢迎提交 Issue 和 Pull Request。
 
-- 📖 **贡献指南**：遵循现有 Skill 目录结构，确保 SKILL.md frontmatter 完整
-
-<a id="license"></a>
-
-### `> license` // 许可
-
-MIT-0 © 2026 MaxHub API
+- 📖 贡献指南：遵循现有 Skill 目录结构，确保 `SKILL.md` frontmatter 完整
 
 ***
 
-<p align="center"><a href="https://star-history.com/#XieWxx/maxhub-api-skills&Date"><img src="https://api.star-history.com/svg?repos=XieWxx/maxhub-api-skills&type=Date" width="600"/></a></p>
+## 📄 许可
+
+[MIT-0](./LICENSE) © 2026 MaxHub API
+
+***
 
 <p align="center">
-  Made with ❤️ by MaxHub Team · Powered by <a href="https://www.aconfig.cn">aconfig.cn</a>
+  <sub>Made with ❤️ by MaxHub Team · Powered by <a href="https://www.aconfig.cn">aconfig.cn</a></sub>
 </p>

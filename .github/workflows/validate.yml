@@ -26,6 +26,18 @@ jobs:
       - name: Validate
         run: python scripts/validate.py --strict
 
+      - name: Check generated files
+        run: python -B scripts/sync_skills.py --check
+
+      - name: Offline regression tests
+        run: python -B -m unittest discover -s scripts -p 'test_*.py'
+
+      - name: Check unpacked skills
+        run: python scripts/build_upload.py
+
+      - name: Build Codex archive
+        run: python scripts/build_codex.py
+
       # 失败时输出结构化结果，便于在日志中定位
       - name: Report (on failure)
         if: failure()

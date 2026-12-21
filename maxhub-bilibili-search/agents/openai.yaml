@@ -1,0 +1,4 @@
+interface:
+  display_name: "B站 · 视频与弹幕分析"
+  short_description: "查 B 站（哔哩哔哩）视频详情、字幕和弹幕，对照评论找出观众最关心的片段。"
+  default_prompt: "请使用 $maxhub-bilibili-search，结合这条视频的弹幕和评论，找出观众最想听 UP 主展开讲的三个问题。"

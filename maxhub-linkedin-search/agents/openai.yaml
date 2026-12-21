@@ -1,0 +1,4 @@
+interface:
+  display_name: "LinkedIn · 公司与职位分析"
+  short_description: "按关键词搜索 LinkedIn 职位，查看岗位要求、公司资料和公开动态。"
+  default_prompt: "请使用 $maxhub-linkedin-search，找几个产品经理职位，按职责、经验和技能要求做一张对照表。"

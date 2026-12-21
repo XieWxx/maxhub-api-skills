@@ -113,7 +113,7 @@ echo '{"timestamp":"'$(date -u +%Y-%m-%dT%H:%M:%SZ)'","skill":"<slug>","event":"
 | 类别 | 描述 | 适用 skill |
 |------|------|-----------|
 | `cross_border` | 跨境数据访问 | 仅国外平台（instagram/tiktok/linkedin/twitter/reddit/youtube/threads/lemon8） |
-| `social_graph` | 微信社交关系链数据采集 | 仅 wechat-pro |
+| `social_graph` | 微信社交关系链数据采集 | 仅 maxhub-wechat-mp-search / maxhub-wechat-channels-search |
 
 > 各 skill 的具体风险规则见各自目录下的 `risk_rules.yaml`，根目录的 `risk_rules.yaml` 仅作为参考模板。
 
@@ -193,7 +193,7 @@ echo '{"timestamp":"'$(date -u +%Y-%m-%dT%H:%M:%SZ)'","skill":"<slug>","event":"
 | 字段 | 类型 | 说明 |
 |------|------|------|
 | `timestamp` | string | ISO 8601 UTC 时间戳 |
-| `skill` | string | skill slug（如 `douyin-pro`） |
+| `skill` | string | skill slug（如 `maxhub-douyin-search`） |
 | `event` | string | 事件类型（见下表） |
 | `risk_type` | string | 命中的风险类别（仅 risk_reminder 事件） |
 | `legal_version` | string | 当时的法律内容版本 |

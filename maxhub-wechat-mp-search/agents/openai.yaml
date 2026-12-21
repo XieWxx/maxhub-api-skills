@@ -1,0 +1,4 @@
+interface:
+  display_name: "微信公众号 · 文章与阅读量分析"
+  short_description: "输入微信公众号文章链接，查看正文、阅读量、点赞、在看和精选评论。"
+  default_prompt: "请使用 $maxhub-wechat-mp-search，查这篇公众号文章的阅读量和在看数，再从精选评论里整理读者最想了解的问题。"

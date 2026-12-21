@@ -1,0 +1,4 @@
+interface:
+  display_name: "TikTok · 趋势与达人分析"
+  short_description: "搜索 TikTok 视频，比较创作者作品和评论反馈，找出热门内容的共同点。"
+  default_prompt: "请使用 $maxhub-tiktok-search，找几条 TikTok 上的咖啡机测评，总结常用的开场方式和观众疑问。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "X（推特） · 趋势与推文分析"
+  short_description: "查 X（Twitter）热门趋势，按关键词搜索推文，查看回复、转发用户和账号动态。"
+  default_prompt: "请使用 $maxhub-twitter-search，查一下这条推文的最新评论，归纳支持和反对的主要理由。"

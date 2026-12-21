@@ -1,0 +1,4 @@
+interface:
+  display_name: "微信视频号 · 作品与直播分析"
+  short_description: "搜索微信视频号作品，查看视频互动、评论和作者主页。"
+  default_prompt: "请使用 $maxhub-wechat-channels-search，用这个视频号短号找到账号，列出它的合集和最近的直播回放。"

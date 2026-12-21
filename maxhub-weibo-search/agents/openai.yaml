@@ -1,0 +1,4 @@
+interface:
+  display_name: "微博 · 热搜与舆情分析"
+  short_description: "查看微博热搜，搜索相关博文，梳理评论和转发中的主要观点。"
+  default_prompt: "请使用 $maxhub-weibo-search，查这个热搜下的相关微博，区分原帖信息和评论里的猜测。"

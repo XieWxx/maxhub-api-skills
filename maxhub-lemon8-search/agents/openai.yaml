@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lemon8 · 话题与笔记分析"
+  short_description: "从 Lemon8 热搜词和话题页找笔记，查看正文、评论和作者资料。"
+  default_prompt: "请使用 $maxhub-lemon8-search，搜一下 Lemon8 上的通勤包笔记，总结读者最在意的三个细节。"

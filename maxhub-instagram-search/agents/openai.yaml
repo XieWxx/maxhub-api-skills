@@ -1,0 +1,4 @@
+interface:
+  display_name: "Instagram · 图文与短视频分析"
+  short_description: "查看 Instagram 公开账号的图文帖子和 Reels，比较不同形式的互动表现。"
+  default_prompt: "请使用 $maxhub-instagram-search，对比这个账号最近的图文和 Reels，哪种内容更容易引发讨论？"

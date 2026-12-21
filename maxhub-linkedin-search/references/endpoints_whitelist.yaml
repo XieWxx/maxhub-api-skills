@@ -1,0 +1,117 @@
+# Hard whitelist for path validation.
+# Agent MUST verify the requested path against this file BYTE-BY-BYTE before calling.
+# Any path NOT listed here is INVALID — STOP and report "Unknown API path".
+# Do NOT mutate version segments, append paths, or invent new endpoints from patterns.
+
+
+# ╔══════════════════════════════════════════════════════════════════╗
+# ║  📍 LOADING MAP — 393 lines total. Agent: load by section.  ║
+# ║  Use:  sed -n '<from>,<to>p' references/endpoints_whitelist.yaml  ║
+# ╠══════════════════════════════════════════════════════════════════╣
+# ║     28–182    Web API — User (user.md)                  ( 22 endpoints)
+# ║    183–239    Web API — Company (company.md)            (  8 endpoints)
+# ║    240–310    Web API — Content (content.md)            ( 10 endpoints)
+# ║    311–325    Web API — Jobs (jobs.md)                  (  2 endpoints)
+# ║    326–340    Web V2 API — User (user.md)               (  2 endpoints)
+# ║    341–355    Web V2 API — Company (company.md)         (  2 endpoints)
+# ║    356–363    Web V2 API — Content (content.md)         (  1 endpoints)
+# ║    364–385    Web V2 API — Jobs (jobs.md)               (  3 endpoints)
+# ║    386–392    MaxHub Meta API                           (  1 endpoint)
+# ║    393–400    Pre-call verification protocol            (  0 endpoints)
+# ╚══════════════════════════════════════════════════════════════════╝
+skill: maxhub-linkedin-search
+version: "1.0.0"
+base_url: https://www.aconfig.cn
+
+endpoints:
+  # ========== Web API — User (user.md) ==========
+  # ========== Web API — Company (company.md) ==========
+  # ========== Web API — Content (content.md) ==========
+  - id: web_get_post_comments
+    method: GET
+    path: /api/v1/linkedin/web_v2/get_post_comments
+    summary: "获取帖子评论/Get post comments"
+    risk: low
+    required: [urn]
+    optional: [page, sort_order, post_type, post_id, pagination_token, share_urn, sort_by]
+
+  # ========== Web API — Jobs (jobs.md) ==========
+  # ========== Web V2 API — User (user.md) ==========
+  - id: v2_get_user_profile
+    method: GET
+    path: /api/v1/linkedin/web_v2/get_user_profile
+    summary: "获取用户主页信息/Get user profile"
+    risk: low
+    required: [url]
+    optional: []
+
+  - id: v2_get_user_posts
+    method: GET
+    path: /api/v1/linkedin/web_v2/get_user_posts
+    summary: "获取用户帖子/Get user's posts"
+    risk: low
+    required: [url]
+    defaults: {type: "posts"}
+    optional: [pagination_token, start, type]
+
+  # ========== Web V2 API — Company (company.md) ==========
+  - id: v2_get_company_profile
+    method: GET
+    path: /api/v1/linkedin/web_v2/get_company_profile
+    summary: "获取公司主页资料/Get company profile"
+    risk: low
+    required: [url]
+    optional: []
+
+  - id: v2_get_company_posts
+    method: GET
+    path: /api/v1/linkedin/web_v2/get_company_posts
+    summary: "获取公司帖子/Get company's posts"
+    risk: low
+    required: [url]
+    optional: [pagination_token, sort_by, start]
+
+  # ========== Web V2 API — Content (content.md) ==========
+  - id: v2_get_post_detail
+    method: GET
+    path: /api/v1/linkedin/web_v2/get_post_detail
+    summary: "获取帖子或文章详情/Get post or article detail"
+    risk: low
+    required: [url]
+    optional: []
+
+  # ========== Web V2 API — Jobs (jobs.md) ==========
+  - id: v2_get_job_detail
+    method: GET
+    path: /api/v1/linkedin/web_v2/get_job_detail
+    summary: "获取职位详情/Get job detail"
+    risk: low
+    required: [url]
+    defaults: {include_skills: false, include_hiring_team: false}
+    optional: [include_hiring_team, include_skills]
+
+  - id: v2_search_jobs
+    method: GET
+    path: /api/v1/linkedin/web_v2/search_jobs
+    summary: "搜索职位/Search jobs"
+    risk: low
+    required: []
+    defaults: {geo_code: 92000000, easy_apply: false, under_10_applicants: false}
+    optional: [location, start, count, keywords, company_ids, date_posted, easy_apply, experience_levels, functions, geo_code, industries, job_types, onsite_remotes, sort_by, title_ids, under_10_applicants]
+
+  # ========== MaxHub Meta API ==========
+  - id: maxhub_get_balance
+    method: GET
+    path: /api/maxhub/balance
+    risk: low
+    required: []
+    optional: []
+
+# ===== Pre-call verification protocol =====
+# Before EVERY API call, the assistant MUST silently verify:
+# 1. Does the exact path string equal one of `endpoints[].path`? If NO → STOP.
+# 2. Does the HTTP method match the matching entry's `method`? If NO → STOP.
+# 3. Are all `required` params present? If NO → STOP, ask user / reread reference.
+# 4. If `risk: high` or `requires_user_confirmation: true`, has user explicitly
+#    confirmed all params? If NO → STOP, ask user to confirm.
+# Only proceed when ALL 4 checks pass.

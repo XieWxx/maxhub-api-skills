@@ -1,131 +1,138 @@
 {
-  "total": 18,
+  "total": 19,
   "skills": [
     {
-      "name": "maxhub-bilibili",
-      "slug": "bilibili-pro",
-      "version": "2.0.0",
-      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-bilibili",
-      "directory": "maxhub-bilibili"
+      "name": "maxhub-bilibili-search",
+      "slug": "maxhub-bilibili-search",
+      "version": "1.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-bilibili-search",
+      "directory": "maxhub-bilibili-search"
     },
     {
-      "name": "maxhub-douyin",
-      "slug": "douyin-pro",
-      "version": "2.0.0",
-      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-douyin",
-      "directory": "maxhub-douyin"
+      "name": "maxhub-douyin-search",
+      "slug": "maxhub-douyin-search",
+      "version": "1.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-douyin-search",
+      "directory": "maxhub-douyin-search"
     },
     {
-      "name": "maxhub-instagram",
-      "slug": "instagram-pro",
-      "version": "2.0.0",
-      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-instagram",
-      "directory": "maxhub-instagram"
+      "name": "maxhub-instagram-search",
+      "slug": "maxhub-instagram-search",
+      "version": "1.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-instagram-search",
+      "directory": "maxhub-instagram-search"
     },
     {
-      "name": "maxhub-kuaishou",
-      "slug": "kuaishou-pro",
-      "version": "2.0.0",
-      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-kuaishou",
-      "directory": "maxhub-kuaishou"
+      "name": "maxhub-kuaishou-search",
+      "slug": "maxhub-kuaishou-search",
+      "version": "1.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-kuaishou-search",
+      "directory": "maxhub-kuaishou-search"
     },
     {
-      "name": "maxhub-lemon8",
-      "slug": "lemon8",
-      "version": "2.0.0",
-      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-lemon8",
-      "directory": "maxhub-lemon8"
+      "name": "maxhub-lemon8-search",
+      "slug": "maxhub-lemon8-search",
+      "version": "1.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-lemon8-search",
+      "directory": "maxhub-lemon8-search"
     },
     {
-      "name": "maxhub-linkedin",
-      "slug": "linkedin-pro",
-      "version": "2.0.0",
-      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-linkedin",
-      "directory": "maxhub-linkedin"
+      "name": "maxhub-linkedin-search",
+      "slug": "maxhub-linkedin-search",
+      "version": "1.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-linkedin-search",
+      "directory": "maxhub-linkedin-search"
     },
     {
-      "name": "maxhub-pipixia",
-      "slug": "pipixia-pro",
-      "version": "2.0.0",
-      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-pipixia",
-      "directory": "maxhub-pipixia"
+      "name": "maxhub-pipixia-search",
+      "slug": "maxhub-pipixia-search",
+      "version": "1.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-pipixia-search",
+      "directory": "maxhub-pipixia-search"
     },
     {
-      "name": "maxhub-reddit",
-      "slug": "reddit-pro",
-      "version": "2.0.0",
-      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-reddit",
-      "directory": "maxhub-reddit"
+      "name": "maxhub-reddit-search",
+      "slug": "maxhub-reddit-search",
+      "version": "1.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-reddit-search",
+      "directory": "maxhub-reddit-search"
     },
     {
-      "name": "threads-pro",
-      "slug": "threads-pro",
-      "version": "2.0.0",
-      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-threads",
-      "directory": "maxhub-threads"
+      "name": "maxhub-threads-search",
+      "slug": "maxhub-threads-search",
+      "version": "1.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-threads-search",
+      "directory": "maxhub-threads-search"
     },
     {
-      "name": "tiktok-pro",
-      "slug": "tiktok-pro",
-      "version": "2.0.0",
-      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-tiktok",
-      "directory": "maxhub-tiktok"
+      "name": "maxhub-tiktok-search",
+      "slug": "maxhub-tiktok-search",
+      "version": "1.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-tiktok-search",
+      "directory": "maxhub-tiktok-search"
     },
     {
-      "name": "toutiao-pro",
-      "slug": "toutiao-pro",
-      "version": "2.0.0",
-      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-toutiao",
-      "directory": "maxhub-toutiao"
+      "name": "maxhub-toutiao-search",
+      "slug": "maxhub-toutiao-search",
+      "version": "1.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-toutiao-search",
+      "directory": "maxhub-toutiao-search"
     },
     {
-      "name": "x-pro",
-      "slug": "x-pro",
-      "version": "2.0.0",
-      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-twitter",
-      "directory": "maxhub-twitter"
+      "name": "maxhub-twitter-search",
+      "slug": "maxhub-twitter-search",
+      "version": "1.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-twitter-search",
+      "directory": "maxhub-twitter-search"
     },
     {
-      "name": "wechat-pro",
-      "slug": "wechat-pro",
-      "version": "2.0.0",
-      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-wechat",
-      "directory": "maxhub-wechat"
+      "name": "maxhub-wechat-mp-search",
+      "slug": "maxhub-wechat-mp-search",
+      "version": "1.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-wechat-mp-search",
+      "directory": "maxhub-wechat-mp-search"
     },
     {
-      "name": "weibo-pro",
-      "slug": "weibo-pro",
-      "version": "2.0.0",
-      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-weibo",
-      "directory": "maxhub-weibo"
+      "name": "maxhub-wechat-channels-search",
+      "slug": "maxhub-wechat-channels-search",
+      "version": "1.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-wechat-channels-search",
+      "directory": "maxhub-wechat-channels-search"
     },
     {
-      "name": "xiaohongshu-pro",
-      "slug": "xiaohongshu-pro",
-      "version": "2.0.0",
-      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-xiaohongshu",
-      "directory": "maxhub-xiaohongshu"
+      "name": "maxhub-weibo-search",
+      "slug": "maxhub-weibo-search",
+      "version": "1.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-weibo-search",
+      "directory": "maxhub-weibo-search"
     },
     {
-      "name": "xigua-pro",
-      "slug": "xigua-pro",
-      "version": "2.0.0",
-      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-xigua",
-      "directory": "maxhub-xigua"
+      "name": "maxhub-xiaohongshu-search",
+      "slug": "maxhub-xiaohongshu-search",
+      "version": "1.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-xiaohongshu-search",
+      "directory": "maxhub-xiaohongshu-search"
     },
     {
-      "name": "youtube-pro",
-      "slug": "youtube-pro",
-      "version": "2.0.0",
-      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-youtube",
-      "directory": "maxhub-youtube"
+      "name": "maxhub-xigua-search",
+      "slug": "maxhub-xigua-search",
+      "version": "1.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-xigua-search",
+      "directory": "maxhub-xigua-search"
     },
     {
-      "name": "zhihu-pro",
-      "slug": "zhihu-pro",
-      "version": "2.0.0",
-      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-zhihu",
-      "directory": "maxhub-zhihu"
+      "name": "maxhub-youtube-search",
+      "slug": "maxhub-youtube-search",
+      "version": "1.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-youtube-search",
+      "directory": "maxhub-youtube-search"
+    },
+    {
+      "name": "maxhub-zhihu-search",
+      "slug": "maxhub-zhihu-search",
+      "version": "1.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-zhihu-search",
+      "directory": "maxhub-zhihu-search"
     }
   ],
   "repository": "https://github.com/XieWxx/maxhub-api-skills"

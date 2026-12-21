@@ -28,3 +28,10 @@ tools/
 # 合规审计日志和确认状态（用户私有，不纳入版本控制）
 .compliance/audit_log.jsonl
 .compliance/confirmed_*.txt
+
+/dist/maxhub-codex.zip
+/dist/maxhub-upload.zip
+/dist/upload/maxhub-*.zip
+/dist/MaxHub-evaluations.md
+
+/local-backups/

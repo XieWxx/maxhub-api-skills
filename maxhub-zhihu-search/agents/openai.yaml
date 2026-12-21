@@ -1,0 +1,4 @@
+interface:
+  display_name: "知乎 · 问答与观点分析"
+  short_description: "查看知乎问题和回答，搜索专栏文章，梳理不同作者的论点和依据。"
+  default_prompt: "请使用 $maxhub-zhihu-search，对比这个知乎问题下的几个回答，分别列出结论、依据和分歧。"

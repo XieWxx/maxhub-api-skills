@@ -1,0 +1,98 @@
+---
+slug: maxhub-threads-search
+displayName: Threads · 帖子与回复分析
+name: maxhub-threads-search
+version: 1.0.0
+display_name: Threads · 帖子与回复分析
+display_name_en: MaxHub Threads · Post and Reply Analysis
+description_zh: 按关键词查 Threads 热门或最新帖子，阅读评论和作者回复。对比热门讨论与最新反馈，了解一个话题的关注点如何变化。
+description_en: Search top and recent public Threads posts. Compare comments and creator replies to see how discussion of a topic is changing.
+description: 按关键词查 Threads 热门或最新帖子，阅读评论和作者回复。对比热门讨论与最新反馈，了解一个话题的关注点如何变化。仅需改写、创作或分析已提供的内容时无需联网。
+license: MIT-0
+metadata:
+  author: maxhub
+  version: 1.0.0
+  openclaw:
+    capability: read_only
+    requires_confirmation:
+    - non_idempotent
+    - cookie_input
+    emoji: 🧵
+    primaryEnv: MAXHUB_API_KEY
+    env:
+    - name: MAXHUB_API_KEY
+      description: MaxHub 直连密钥，仅 HTTP 方式需要，MCP 由客户端鉴权。
+      required: false
+      sensitive: true
+    network:
+    - https://www.aconfig.cn
+    riskLevel: low
+    defaultMode: read_only
+    skillClass: maxhub-api-skill
+    platform: threads
+    authType: bearer_env
+    dataSource: MaxHub API via https://www.aconfig.cn
+    agentUse:
+      entrypoint: GUIDE.md 执行入口
+      intentIndex: references/recipes/_index.md
+      chainDetails: references/recipes/<domain>.md
+      fieldFlow: references/param-mappings.md
+      endpointWhitelist: references/endpoints_whitelist.yaml
+      selectionPolicy: goal_and_inputs_first; reuse_results; ask_if_ambiguous
+      parameterPolicy: use recipe extract/in_map and field-flow dictionary; never invent path or parameters
+    privacy:
+      thirdParty: https://www.aconfig.cn
+      transmits:
+      - MAXHUB_API_KEY
+      - user_supplied_ids
+      - keywords
+      - urls
+      - optional_cookies_or_tokens
+      guidance: Use only for authorized data processing; minimize personal data; do not expose secrets in logs or prompts.
+  hermes:
+    tags:
+    - threads
+    - 帖子
+    - 评论
+    - 用户资料
+    - 时间线
+    - 搜索
+    - 社交媒体
+    category: data-analysis
+    intents:
+    - query
+    - analyze
+    - search
+    - chain
+    - report
+    locale:
+    - zh-CN
+    - en
+---
+
+# Threads · 帖子与回复分析
+
+按关键词查 Threads 热门或最新帖子，阅读评论和作者回复。对比热门讨论与最新反馈，了解一个话题的关注点如何变化。
+
+## 详细功能
+
+- **搜索话题**　用同一关键词分别查热门帖和最新帖，比较讨论焦点。
+- **阅读帖子**　查看原帖和评论，分清作者的主张与其他人的回应。
+- **查看作者动态**　搜索公开账号，分别整理原创帖、转发和回复。
+- **梳理讨论进展**　按时间整理相关发言，找出作者补充了什么、哪些疑问仍未解决。
+
+## 可以这样问
+
+- 对比 Threads 上关于远程办公的热门帖子和最新帖子，大家关心的问题有哪些不同？
+- 这条帖子下面，作者具体回复了哪些问题？
+- 看看这个账号最近发的帖子，归纳它最常聊的三个主题。
+
+## 怎么开始
+
+告诉我关键词、公开账号或帖子，再说说你想了解什么。你可以指定结果形式，比如“只列三个要点”或“做成对比表”。
+
+想了解剩余额度时，可以直接问“我的 MaxHub 账户还剩多少余额？”
+
+只查询公开内容，不会替你发帖、点赞或私信。
+
+查询前，助手须先阅读[使用说明](GUIDE.md)开头的执行步骤，核对权限和查询范围。需要你确认时，助手会先说明原因。

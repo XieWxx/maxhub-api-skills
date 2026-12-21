@@ -97,14 +97,14 @@ risk_categories:
     description: "涉及境外平台数据访问"
     # 按平台 slug 匹配
     platforms:
-      - instagram-pro
-      - tiktok-pro
-      - linkedin-pro
-      - x-pro
-      - reddit-pro
-      - youtube-pro
-      - threads-pro
-      - lemon8
+      - maxhub-instagram-search
+      - maxhub-tiktok-search
+      - maxhub-linkedin-search
+      - maxhub-twitter-search
+      - maxhub-reddit-search
+      - maxhub-youtube-search
+      - maxhub-threads-search
+      - maxhub-lemon8-search
     keywords: []
     endpoint_flags: []
     reminder: |

@@ -1,0 +1,4 @@
+interface:
+  display_name: "YouTube · 字幕与频道分析"
+  short_description: "搜索 YouTube 视频，提取可用字幕并整理内容要点。"
+  default_prompt: "请使用 $maxhub-youtube-search，用这条 YouTube 视频的字幕整理要点，再列出评论里还没得到解答的问题。"

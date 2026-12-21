@@ -9,17 +9,21 @@ Skill 仓库一致性校验脚本。
   python scripts/validate.py --only=yaml,atoms   # 只跑指定检查项
 
 检查项:
+  auth      curl 示例鉴权
+  routing   触发词、跨文件引用、结构化步骤和微信接力字段
   yaml      YAML 可解析 + 重复 key
+  listing   发布所需的顶层版本号和中英文名称、描述
   version   版本一致性（_meta / frontmatter / whitelist / skills.json / README）
   slug      slug 一致性（_meta / whitelist / 目录名）
   atoms     atoms.endpoint_id ⊆ whitelist.id，且端点 id 不重复
-  links     SKILL.md 引用的 references/*.md 是否存在（断链）
+  entrypoint 安装后的执行入口与依赖
+  links     SKILL.md 和 GUIDE.md 引用的 references/*.md 是否存在（断链）
   recipe    recipes 的 Atomic Steps 引用的 atom 是否存在
-  heading   SKILL.md 一级章节编号是否连续
+  heading   GUIDE.md 一级章节编号是否连续
   error     错误处理是否把 404 混入 401/402/403
   field     已合并字段（cookie_warning / cookie_required）是否残留
   params    required / optional 是否有重复或交集
-  domain    SKILL.md 分域端点数是否与路由表统计一致
+  domain    GUIDE.md 分域端点数是否与路由表统计一致
 
 退出码: 0 = 通过；1 = 存在 FAIL（strict 模式下 WARN 也算失败）
 """
@@ -113,6 +117,20 @@ def _dup_hook(pairs):
   return dict(pairs)
 
 
+LISTING_FIELDS = ("version", "display_name", "display_name_en", "description_zh", "description_en")
+
+
+def check_listing(skill):
+  fm, _ = parse_frontmatter(skill / "SKILL.md")
+  for field in LISTING_FIELDS:
+    value = fm.get(field)
+    if not isinstance(value, str) or not value.strip():
+      add(FAIL, skill.name, "listing", f"SKILL.md 顶层 {field} 必须是非空字符串")
+  nested = (fm.get("metadata") or {}).get("version")
+  if nested and nested != fm.get("version"):
+    add(FAIL, skill.name, "listing", "version 与 metadata.version 不一致")
+
+
 def check_version(skill):
   """版本号在多处元数据中应一致。"""
   versions = {}
@@ -123,6 +141,12 @@ def check_version(skill):
     except Exception:  # noqa: BLE001
       pass
   fm, _ = parse_frontmatter(skill / "SKILL.md")
+  registry = json.loads((ROOT / "skills.json").read_text(encoding="utf-8"))
+  matches = [row for row in registry["skills"] if row.get("directory") == skill.name]
+  if len(matches) != 1 or not matches[0].get("version"):
+    add(FAIL, skill.name, "version", "skills.json 需要唯一且带版本号的目录记录")
+  else:
+    versions["skills.json"] = matches[0]["version"]
   md_ver = (fm.get("metadata") or {}).get("version") or fm.get("version")
   if md_ver:
     versions["SKILL.md"] = str(md_ver)
@@ -138,23 +162,29 @@ def check_version(skill):
 
 
 def check_slug(skill):
-  """slug 应与目录名、白名单声明的 skill 对应。"""
-  meta = skill / "_meta.json"
-  slugs = {}
-  if meta.exists():
-    try:
-      slugs["_meta"] = json.loads(meta.read_text(encoding="utf-8")).get("slug", "")
-    except Exception:  # noqa: BLE001
-      pass
-  wl = skill / "references" / "endpoints_whitelist.yaml"
-  if wl.exists():
-    data, _ = load_yaml(wl)
-    if data and data.get("skill"):
-      slugs["whitelist"] = data["skill"]
-  dir_slug = skill.name.replace("maxhub-", "")
-  vals = {v for v in slugs.values() if v}
-  if len(vals) > 1:
-    add(WARN, skill.name, "slug", f"slug 不一致: {slugs}（目录={dir_slug}）")
+  """检查安装目录、展示入口和执行配置使用同一技能标识。"""
+  fm, _ = parse_frontmatter(skill / "SKILL.md")
+  platform = (fm.get("metadata") or {}).get("openclaw", {}).get("platform", "")
+  expected = f"maxhub-{platform}-search"
+  registry = json.loads((ROOT / "skills.json").read_text(encoding="utf-8"))
+  rows = [row for row in registry["skills"] if row.get("directory") == skill.name]
+  row = rows[0] if len(rows) == 1 else {}
+  try:
+    meta = json.loads((skill / "_meta.json").read_text(encoding="utf-8"))
+  except (OSError, ValueError):
+    meta = {}
+  whitelist, _ = load_yaml(skill / "references/endpoints_whitelist.yaml")
+  risk, _ = load_yaml(skill / "risk_rules.yaml")
+  ids = {
+    "目录": skill.name, "SKILL.name": fm.get("name"), "SKILL.slug": fm.get("slug"),
+    "_meta.slug": meta.get("slug"), "whitelist.skill": (whitelist or {}).get("skill"),
+    "risk_rules.platform": (risk or {}).get("platform"),
+    "skills.name": row.get("name"), "skills.slug": row.get("slug"),
+    "skills.directory": row.get("directory"),
+  }
+  mismatches = [key for key, value in ids.items() if value != expected]
+  if mismatches:
+    add(FAIL, skill.name, "slug", f"技能标识应为 {expected}，请检查 {', '.join(mismatches)}")
 
 
 def _whitelist_ids(skill):
@@ -188,9 +218,51 @@ def check_atoms(skill):
     add(FAIL, skill.name, "atoms", f"atoms 引用了白名单不存在的端点 {len(bad)} 处: {bad[:5]}")
 
 
+def guide_text(skill):
+  guide = skill / "GUIDE.md"
+  return guide.read_text(encoding="utf-8") if guide.is_file() else ""
+
+
+def check_entrypoint(skill):
+  fm, text = parse_frontmatter(skill / "SKILL.md")
+  body = text.split("---\n", 2)[-1]
+  entry = fm.get("metadata", {}).get("openclaw", {}).get("agentUse", {}).get("entrypoint", "")
+  if "(GUIDE.md)" not in body or not entry.startswith("GUIDE.md "):
+    add(FAIL, skill.name, "entrypoint", "入口未指向 GUIDE.md")
+  claw = fm.get("metadata", {}).get("openclaw", {})
+  if (claw.get("requires") or {}).get("env") or (claw.get("requires") or {}).get("bins"):
+    add(FAIL, skill.name, "entrypoint", "MCP 不应强制本地直连依赖")
+  guide = guide_text(skill)
+  ui = skill / "agents/openai.yaml"
+  config, error = load_yaml(ui)
+  interface = (config or {}).get("interface", {})
+  if (error or not 25 <= len(interface.get("short_description", "")) <= 64
+      or interface.get("display_name") != fm.get("display_name")
+      or "$" + fm.get("name", "") not in interface.get("default_prompt", "")):
+    add(FAIL, skill.name, "entrypoint", "展示信息或推荐提问不匹配")
+  intro = guide.split("## 0. 能力速览")[0]
+  routes = re.findall(r"(?m)^\| [^|]+ \| (`[^|]+`) \|", intro)
+  if len(routes) != 3:
+    add(FAIL, skill.name, "entrypoint", "首页三条示例缺少执行计划")
+  ids, _ = _whitelist_ids(skill)
+  for route in routes:
+    for ref in re.findall(r"`(\w+)`", route):
+      if ref not in ids:
+        add(FAIL, skill.name, "entrypoint", f"执行入口引用未登记端点 {ref}")
+  for marker in ("## 0. 能力速览", "## 3. 一键安装", "### MCP 连接", "## 4. 使用指南",
+                 "references/recipes/_index.md", "references/endpoints_whitelist.yaml", "curl -"):
+    if marker not in guide:
+      add(FAIL, skill.name, "entrypoint", f"GUIDE.md 缺少 {marker}")
+  for file in ("scripts/request.py", "COMPLIANCE_GATE.md", "risk_rules.yaml", "references/param-mappings.md",
+               "references/endpoints_whitelist.yaml", "references/atoms/_index.md",
+               "references/recipes/_index.md"):
+    if not (skill / file).is_file():
+      add(FAIL, skill.name, "entrypoint", f"缺少执行文件 {file}")
+
+
 def check_links(skill):
-  """SKILL.md 中引用的 references 文件必须存在。"""
-  text = (skill / "SKILL.md").read_text(encoding="utf-8")
+  """GUIDE.md 中引用的 references 文件必须存在。"""
+  text = guide_text(skill) + "\n" + (skill / "SKILL.md").read_text(encoding="utf-8")
   refs = set(re.findall(r"references/[\w\-/]+\.md", text))
   missing = [r for r in refs if not (skill / r).exists()]
   if missing:
@@ -231,8 +303,8 @@ def check_recipe(skill):
 
 
 def check_heading(skill):
-  """SKILL.md 的一级章节编号应从 0 或 1 开始连续递增。"""
-  nums = [int(m) for m in re.findall(r"(?m)^## (\d+)\.", (skill / "SKILL.md").read_text(encoding="utf-8"))]
+  """GUIDE.md 的一级章节编号应从 0 或 1 开始连续递增。"""
+  nums = [int(m) for m in re.findall(r"(?m)^## (\d+)\.", guide_text(skill))]
   if not nums:
     return
   start = nums[0]
@@ -242,7 +314,7 @@ def check_heading(skill):
 
 def check_error(skill):
   """404 不应与 401/402/403 归为同一处理组。"""
-  text = (skill / "SKILL.md").read_text(encoding="utf-8")
+  text = guide_text(skill)
   if re.search(r"401\s*/\s*402\s*/\s*404|404\s*/\s*410[^\n]*STOP\s*（认证|404[^\n]{0,20}额度", text):
     add(FAIL, skill.name, "error", "404 被错误归入认证/额度错误组")
   # 404 与 410 应走防臆造自检
@@ -277,7 +349,7 @@ def check_params(skill):
 
 
 def check_domain(skill):
-  """SKILL.md 中（N 端点）应与路由表统计一致。"""
+  """GUIDE.md 中（N 端点）应与路由表统计一致。"""
   pm = skill / "references" / "param-mappings.md"
   if not pm.exists():
     return
@@ -296,7 +368,7 @@ def check_domain(skill):
     return
   import collections
   dom = collections.Counter(f.split("/")[0].replace(".md", "") for _, f in pairs)
-  text = (skill / "SKILL.md").read_text(encoding="utf-8")
+  text = guide_text(skill)
   for line in text.splitlines():
     m = re.search(r"references/([a-z_]+)(?:\.md|/_index\.md)", line)
     if not m:
@@ -304,13 +376,13 @@ def check_domain(skill):
     key = m.group(1)
     nm = re.search(r"[（(]\s*(\d+)\s*个?端点\s*[)）]", line)
     if nm and key in dom and int(nm.group(1)) != dom[key]:
-      add(WARN, skill.name, "domain", f"{key}: SKILL.md 写 {nm.group(1)}，路由表实际 {dom[key]}")
+      add(WARN, skill.name, "domain", f"{key}: GUIDE.md 写 {nm.group(1)}，路由表实际 {dom[key]}")
 
 
-# 基准清单（TikHub marketplace 导出）索引：path -> {METHOD}，由 --baseline 注入
+# 基准清单索引：path -> {METHOD}，由 --baseline 注入
 BASELINE = {}
-# 非 TikHub 上游平台：其端点无法用 TikHub 清单校验，只报 WARN（当前无）
-NON_TIKHUB = set()
+# 基准清单未覆盖的平台仅报告 WARN（当前无）
+OUTSIDE_BASELINE = set()
 
 
 def check_baseline(skill):
@@ -326,20 +398,20 @@ def check_baseline(skill):
       continue
     path = pm.group(1).strip("\"' ").rstrip("/")
     method = mm.group(1).upper()
-    if "maxhub/balance" in path:  # 中转层自有端点，不在上游清单
+    if "maxhub/balance" in path:  # 自有端点，不在基准清单
       continue
     if path not in BASELINE:
       bad.append(f"{eid} 路径不存在 {path}")
     elif method not in BASELINE[path]:
       bad.append(f"{eid} method 不符 {method}（基准={sorted(BASELINE[path])}）")
   if bad:
-    level = WARN if skill.name in NON_TIKHUB else FAIL
+    level = WARN if skill.name in OUTSIDE_BASELINE else FAIL
     add(level, skill.name, "baseline", f"{len(bad)} 个端点不在基准: {bad[:3]}")
 
 
 def check_cap_count(skill):
   """§0 能力速览中的端点数应与白名单实际数量一致。"""
-  t = (skill / "SKILL.md").read_text(encoding="utf-8")
+  t = guide_text(skill)
   m = re.search(r"已接入\*\*：(\d+) 个端点", t)
   wl = skill / "references" / "endpoints_whitelist.yaml"
   if not m or not wl.exists():
@@ -349,7 +421,115 @@ def check_cap_count(skill):
     add(WARN, skill.name, "cap_count", f"§0 端点数 {m.group(1)} ≠ 白名单 {n}")
 
 
+def check_auth(skill):
+  for n, line in enumerate(guide_text(skill).splitlines(), 1):
+    if "curl " in line and "https://www.aconfig.cn/api/" in line:
+      if not re.search(r'-H "Authorization: Bearer \$\{MAXHUB_API_KEY:\?[^}]+\}"', line):
+        add(FAIL, skill.name, "auth", f"GUIDE.md:{n} curl 缺少带空值检查的 Bearer 鉴权")
+
+
+def check_routing(skill):
+  refs = skill / "references"
+  recipes = refs / "recipes"
+  index = recipes / "_index.md"
+  atoms = refs / "atoms/_index.md"
+  if not index.exists() or not atoms.exists():
+    add(FAIL, skill.name, "routing", "缺少 Recipe 或 Atom 索引")
+    return
+  triggers = {}
+  column = None
+  graph = []
+  listed = {}
+  definitions = {}
+  for line in index.read_text().splitlines():
+    cells = [x.strip() for x in line.strip("|").split("|")]
+    if cells[0] == "recipe_id" and "trigger_keywords" in cells:
+      column = cells.index("trigger_keywords")
+    elif column is not None and len(cells) > column and re.fullmatch(r"\w+", cells[0]):
+      destinations = [x for x in cells if x.startswith("recipes/")]
+      if len(destinations) != 1 or cells[0] in listed:
+        add(FAIL, skill.name, "routing", f"无效或重复任务索引 {cells[0]}")
+      else:
+        listed[cells[0]] = destinations[0]
+      for word in re.findall(r'"([^"]+)"', cells[column]):
+        other = triggers.setdefault(word.casefold(), cells[0])
+        if other != cells[0]:
+          add(FAIL, skill.name, "routing", f"触发词 {word} 重复: {other}, {cells[0]}")
+    elif len(cells) == 4 and cells[0].startswith("`"):
+      graph.append(cells)
+  if not triggers:
+    add(FAIL, skill.name, "routing", "未识别 trigger_keywords 表")
+
+  targets = set()
+  for line in atoms.read_text().splitlines():
+    cells = [x.strip(" `") for x in line.strip("|").split("|")]
+    if len(cells) >= 8:
+      targets.update((cells[2], name) for name in cells[:2])
+  atom_names = {name for _, name in targets}
+  inputs = {}
+  bindings = {}
+  for path in recipes.glob("*.md"):
+    text = path.read_text()
+    for file, name in re.findall(r"cross_ref:([\w/-]+\.md)(?:#([\w-]+))?", text):
+      if (name and (file, name) not in targets) or not (refs / file).is_file():
+        add(FAIL, skill.name, "routing", f"{path.name} 无效引用 {file}#{name}")
+    for key, part in re.findall(r"(?ms)^## (?:Recipe: )?([a-z0-9_]+) [^\n]+\n(.*?)(?=^## |\Z)", text):
+      if key in definitions:
+        add(FAIL, skill.name, "routing", f"重复任务定义 {key}")
+      definitions[key] = "recipes/" + path.name
+      for atom in re.findall(r"(?m)^\d+\. `(\w+)`", part):
+        if atom not in atom_names:
+          add(FAIL, skill.name, "routing", f"{key} 引用了未知步骤 {atom}")
+      table = part.partition("### Inputs")[2].partition("### ")[0]
+      inputs[key] = dict(re.findall(r"(?m)^\| (\w+) \| ([^|]+?) \|", table))
+      steps = re.findall(r"(?m)^\| s?\d+ \| ([^|]+) \| ([^|]+) \|", part)
+      bindings[key] = {arg for _, params in steps for arg in re.findall(r"\$inputs\.(\w+)", params)}
+      if len(steps) != len(set(steps)):
+        add(FAIL, skill.name, "routing", f"{key} 重复调用相同 atom 和参数")
+      for atom, params in steps:
+        if atom.strip(" `").split("#")[-1] not in atom_names:
+          add(FAIL, skill.name, "routing", f"{key} 引用了未知步骤 {atom}")
+        if skill.name in ("maxhub-wechat-mp-search", "maxhub-wechat-channels-search"):
+          simple = {
+            "search_wechat", "get_video_detail", "get_collections", "get_collection_videos",
+            "get_mp_profile", "get_mp_articles", "get_related", "get_channel_info",
+            "get_share_url", "get_live_history", "get_live_detail", "get_ch_profile",
+            "get_video_comments", "sph_to_username",
+          }
+          if atom.split("#")[-1] in simple and not re.search(r"\braw=false\b", params):
+            add(FAIL, skill.name, "routing", f"{key} 的 {atom} 读取精简字段时须传 raw=false")
+        for arg in re.findall(r"\$inputs\.(\w+)", params):
+          if arg not in inputs[key]:
+            add(FAIL, skill.name, "routing", f"{key} 未声明输入 {arg}")
+
+  for key in sorted(set(listed) | set(definitions)):
+    if listed.get(key) != definitions.get(key):
+      add(FAIL, skill.name, "routing",
+          f"索引与定义不符 {key}: {listed.get(key)} → {definitions.get(key)}")
+  for file, key in re.findall(r"references/(recipes/[\w-]+\.md)#(\w+)", guide_text(skill)):
+    if definitions.get(key) != file:
+      add(FAIL, skill.name, "routing", f"指南指向错误 {file}#{key}")
+
+  # 微信两包采用相同的 Inputs 表及接力图格式。其他平台的接力图含隐式转换。
+  if skill.name in ("maxhub-wechat-mp-search", "maxhub-wechat-channels-search"):
+    if not graph:
+      add(FAIL, skill.name, "routing", "缺少微信接力图")
+    for source, output, downstream, handoff in graph:
+      fields = set(re.findall(r"`(\w+)`", handoff))
+      available = set(re.findall(r"`(\w+)`", output))
+      if not fields <= available or source.split("`")[1] not in inputs:
+        add(FAIL, skill.name, "routing", f"{source} 未声明接力输出 {handoff}")
+      for dest in re.findall(r"`(\w+)`\s*\(", downstream):
+        args = inputs.get(dest, {})
+        required = {k for k, flag in args.items() if flag == "✓"}
+        used = fields.intersection(args)
+        if not used or not required <= fields or not used <= bindings.get(dest, set()):
+          add(FAIL, skill.name, "routing", f"{source} → {dest} 接力字段不匹配: {handoff}")
+
+
 CHECKS = {
+  "listing": check_listing, "entrypoint": check_entrypoint,
+  "auth": check_auth, "routing": check_routing,
   "yaml": check_yaml, "version": check_version, "slug": check_slug, "atoms": check_atoms,
   "links": check_links, "recipe": check_recipe, "heading": check_heading, "error": check_error,
   "field": check_field, "params": check_params, "domain": check_domain,

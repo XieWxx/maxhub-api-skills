@@ -1,0 +1,4 @@
+interface:
+  display_name: "小红书 · 笔记与种草分析"
+  short_description: "按关键词搜索小红书图文和视频笔记，分析评论里读者在意的卖点和顾虑。"
+  default_prompt: "请使用 $maxhub-xiaohongshu-search，搜小红书上的油皮防晒笔记，总结评论里最常问的问题，给我三个测评选题。"

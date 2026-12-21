@@ -1,0 +1,4 @@
+interface:
+  display_name: "快手 · 作品与主播分析"
+  short_description: "查快手热榜和创作者热门作品，了解哪些短视频正在引发讨论。"
+  default_prompt: "请使用 $maxhub-kuaishou-search，看看这位快手主播的热门作品，总结观众反复提到的卖点。"

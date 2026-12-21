@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reddit · 社区与讨论分析"
+  short_description: "搜索 Reddit 社区和帖子，展开评论与楼中楼，梳理不同观点和争议。"
+  default_prompt: "请使用 $maxhub-reddit-search，搜 Reddit 上关于降噪耳机的讨论，分别列出通勤和办公用户的主要抱怨。"

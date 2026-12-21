@@ -1,0 +1,386 @@
+# Hard whitelist for path validation.
+# Agent MUST verify the requested path against this file BYTE-BY-BYTE before calling.
+# Any path NOT listed here is INVALID — STOP and report "Unknown API path".
+# Do NOT mutate version segments, append paths, or invent new endpoints from patterns.
+
+
+
+
+# ╔══════════════════════════════════════════════════════════════════╗
+# ║  📍 LOADING MAP — 331 lines total. Agent: load by section.  ║
+# ║  Use:  sed -n '<from>,<to>p' references/endpoints_whitelist.yaml  ║
+# ╠══════════════════════════════════════════════════════════════════╣
+# ║     26–105    Video (video.md)                          ( 11 endpoints)
+# ║    106–176    User (user.md)                            ( 10 endpoints)
+# ║    177–240    Search (search.md)                        (  9 endpoints)
+# ║    241–276    Comments (comments.md)                    (  5 endpoints)
+# ║    277–305    Live (live.md)                            (  4 endpoints)
+# ║    306–320    Collections (collections.md)              (  2 endpoints)
+# ║    321–327    MaxHub Meta API                           (  1 endpoint)
+# ║    328–337    Pre-call verification protocol            (  0 endpoints)
+# ╚══════════════════════════════════════════════════════════════════╝
+skill: maxhub-bilibili-search
+version: "1.0.0"
+base_url: https://www.aconfig.cn
+
+endpoints:
+  # ========== Video (video.md) ==========
+  - id: fetch_one_video_app
+    method: GET
+    path: /api/v1/bilibili/app/fetch_one_video
+    summary: "获取单个视频详情信息/Get single video data"
+    risk: low
+    required: { oneOf: [av_id, bv_id] }
+    optional: [av_id, bv_id]
+
+  - id: fetch_one_video_web
+    method: GET
+    path: /api/v1/bilibili/web/fetch_one_video
+    summary: "获取单个视频详情信息/Get single video data"
+    risk: low
+    required: [bv_id]
+    optional: []
+
+  - id: fetch_one_video_v2
+    method: GET
+    path: /api/v1/bilibili/web/fetch_one_video_v2
+    summary: "获取单个视频详情信息V2/Get single video data V2"
+    risk: low
+    required: [a_id, c_id]
+    optional: []
+
+  - id: fetch_one_video_v3
+    method: GET
+    path: /api/v1/bilibili/web/fetch_one_video_v3
+    summary: "获取单个视频详情信息V3/Get single video data V3"
+    risk: low
+    required: [url]
+    optional: []
+
+  - id: fetch_video_detail
+    method: GET
+    path: /api/v1/bilibili/web/fetch_video_detail
+    summary: "获取单个视频详情/Get single video detail"
+    risk: low
+    required: [aid]
+    optional: []
+
+  - id: fetch_video_play_info
+    method: GET
+    path: /api/v1/bilibili/web/fetch_video_play_info
+    summary: "获取单个视频播放信息/Get single video play info"
+    risk: low
+    required: [url]
+    optional: []
+
+  - id: fetch_video_playurl
+    method: GET
+    path: /api/v1/bilibili/web/fetch_video_playurl
+    summary: "获取视频流地址/Get video playurl"
+    risk: low
+    required: [bv_id, cid]
+    optional: []
+
+  - id: fetch_video_subtitle
+    method: GET
+    path: /api/v1/bilibili/web/fetch_video_subtitle
+    summary: "获取视频字幕信息/Get video subtitle info"
+    risk: low
+    required: [a_id, c_id]
+    optional: []
+
+  - id: fetch_video_parts
+    method: GET
+    path: /api/v1/bilibili/web/fetch_video_parts
+    summary: "通过bv号获得视频分p信息/Get Video Parts By bvid"
+    risk: low
+    required: [bv_id]
+    optional: []
+
+  - id: bv_to_aid
+    method: GET
+    path: /api/v1/bilibili/web/bv_to_aid
+    summary: "通过bv号获得视频aid号/Generate aid by bvid"
+    risk: low
+    required: [bv_id]
+    optional: []
+
+  # ========== User (user.md) ==========
+  - id: fetch_user_info_app
+    method: GET
+    path: /api/v1/bilibili/app/fetch_user_info
+    summary: "获取用户信息/Get user info"
+    risk: low
+    required: [user_id]
+    optional: []
+
+  - id: fetch_user_videos_app
+    method: GET
+    path: /api/v1/bilibili/app/fetch_user_videos
+    summary: "获取用户投稿视频/Get user videos"
+    risk: low
+    required: [user_id]
+    defaults: {post_filter: "archive", page: 1, ps: 20}
+    optional: [post_filter, page, ps]
+
+  - id: fetch_user_profile
+    method: GET
+    path: /api/v1/bilibili/web/fetch_user_profile
+    summary: "获取指定用户的信息/Get information of specified user"
+    risk: low
+    required: [uid]
+    optional: []
+
+  - id: fetch_user_up_stat
+    method: GET
+    path: /api/v1/bilibili/web/fetch_user_up_stat
+    summary: "获取UP主状态统计/Get UP stat (total views and likes)"
+    risk: low
+    required: [uid]
+    optional: []
+
+  - id: fetch_user_relation_stat
+    method: GET
+    path: /api/v1/bilibili/web/fetch_user_relation_stat
+    summary: "获取用户关系状态统计/Get user relation stat (following and followers)"
+    risk: low
+    required: [uid]
+    optional: []
+
+  - id: fetch_user_post_videos
+    method: GET
+    path: /api/v1/bilibili/web/fetch_user_post_videos
+    summary: "获取用户主页作品数据/Get user homepage video data"
+    risk: low
+    required: [uid]
+    defaults: {pn: 1, ps: 25, order: "pubdate"}
+    limits: {pn: 100, ps: 50}
+    optional: [pn, order, ps]
+
+  - id: fetch_user_dynamic
+    method: GET
+    path: /api/v1/bilibili/web/fetch_user_dynamic
+    summary: "获取指定用户动态/Get dynamic information of specified user"
+    risk: low
+    required: [uid]
+    defaults: {offset: ""}
+    optional: [offset]
+
+  - id: fetch_dynamic_detail
+    method: GET
+    path: /api/v1/bilibili/web/fetch_dynamic_detail
+    summary: "获取动态详情/Get dynamic detail"
+    risk: low
+    required: [dynamic_id]
+    optional: []
+
+  - id: fetch_dynamic_detail_v2
+    method: GET
+    path: /api/v1/bilibili/web/fetch_dynamic_detail_v2
+    summary: "获取动态详情v2/Get dynamic detail v2"
+    risk: low
+    required: [dynamic_id]
+    optional: []
+
+  - id: fetch_get_user_id
+    method: GET
+    path: /api/v1/bilibili/web/fetch_get_user_id
+    summary: "提取用户ID/Extract user ID"
+    risk: low
+    required: [share_link]
+    optional: []
+
+  # ========== Search (search.md) ==========
+  - id: fetch_search_all
+    method: GET
+    path: /api/v1/bilibili/app/fetch_search_all
+    summary: "综合搜索/search all"
+    risk: low
+    required: [keyword]
+    defaults: {cursor: "", page_size: 20, order: 0}
+    optional: [cursor, page_size, order]
+
+  - id: fetch_search_by_type
+    method: GET
+    path: /api/v1/bilibili/app/fetch_search_by_type
+    summary: "分类搜索/ search by type"
+    risk: low
+    required: [keyword]
+    defaults: {search_type: "video", cursor: "", page_size: 20, order: 0}
+    optional: [search_type, cursor, page_size, order]
+
+  - id: fetch_home_feed
+    method: GET
+    path: /api/v1/bilibili/app/fetch_home_feed
+    summary: "获取主页推荐视频流/Get home feed"
+    risk: low
+    required: []
+    defaults: {flush: 0, pull: true}
+    optional: [idx, flush, pull]
+
+  - id: fetch_popular_feed
+    method: GET
+    path: /api/v1/bilibili/app/fetch_popular_feed
+    summary: "获取热门推荐/Get popular feed"
+    risk: low
+    required: []
+    defaults: {idx: 1}
+    optional: [idx, last_param]
+
+  - id: fetch_cinema_tab
+    method: GET
+    path: /api/v1/bilibili/app/fetch_cinema_tab
+    summary: "获取影视推荐/Get cinema tab"
+    risk: low
+    required: []
+    optional: []
+
+  - id: fetch_bangumi_tab
+    method: GET
+    path: /api/v1/bilibili/app/fetch_bangumi_tab
+    summary: "获取番剧推荐/Get bangumi tab"
+    risk: low
+    required: []
+    optional: []
+
+  - id: fetch_hot_search
+    method: GET
+    path: /api/v1/bilibili/web/fetch_hot_search
+    summary: "获取热门搜索信息/Get hot search data"
+    risk: low
+    required: [limit]
+    optional: []
+
+  - id: fetch_general_search
+    method: GET
+    path: /api/v1/bilibili/web/fetch_general_search
+    summary: "获取综合搜索信息/Get general search data"
+    risk: low
+    required: [keyword, order, page, page_size]
+    defaults: {duration: 0, pubtime_begin_s: 0, pubtime_end_s: 0}
+    optional: [duration, pubtime_begin_s, pubtime_end_s]
+
+  - id: fetch_com_popular
+    method: GET
+    path: /api/v1/bilibili/web/fetch_com_popular
+    summary: "获取综合热门视频信息/Get comprehensive popular video information"
+    risk: low
+    required: []
+    defaults: {pn: 1}
+    optional: [pn]
+
+  # ========== Comments (comments.md) ==========
+  - id: fetch_video_comments_app
+    method: GET
+    path: /api/v1/bilibili/app/fetch_video_comments
+    summary: "获取视频评论列表/Get video comments"
+    risk: low
+    required: { oneOf: [av_id, bv_id] }
+    defaults: {mode: 3, next_offset: 1}
+    optional: [mode, next_offset, av_id, bv_id]
+
+  - id: fetch_reply_detail
+    method: GET
+    path: /api/v1/bilibili/app/fetch_reply_detail
+    summary: "获取二级评论回复/Get reply detail"
+    risk: low
+    required: [root]
+    defaults: {next_offset: 0, ps: 20}
+    optional: [av_id, bv_id, next_offset, ps]
+
+  - id: fetch_video_comments_web
+    method: GET
+    path: /api/v1/bilibili/web/fetch_video_comments
+    summary: "获取指定视频的评论/Get comments on the specified video"
+    risk: low
+    required: [bv_id]
+    defaults: {pn: 1}
+    optional: [pn]
+
+  - id: fetch_comment_reply
+    method: GET
+    path: /api/v1/bilibili/web/fetch_comment_reply
+    summary: "获取视频下指定评论的回复/Get reply to the specified comment"
+    risk: low
+    required: [bv_id, rpid]
+    defaults: {pn: 1}
+    optional: [pn]
+
+  - id: fetch_video_danmaku
+    method: GET
+    path: /api/v1/bilibili/web/fetch_video_danmaku
+    summary: "获取视频实时弹幕/Get Video Danmaku"
+    risk: low
+    required: [cid]
+    optional: []
+
+  # ========== Live (live.md) ==========
+  - id: fetch_live_room_detail
+    method: GET
+    path: /api/v1/bilibili/web/fetch_live_room_detail
+    summary: "获取指定直播间信息/Get information of specified live room"
+    risk: low
+    required: [room_id]
+    optional: []
+
+  - id: fetch_live_videos
+    method: GET
+    path: /api/v1/bilibili/web/fetch_live_videos
+    summary: "获取直播间视频流/Get live video data of specified room"
+    risk: low
+    required: [room_id]
+    optional: []
+
+  - id: fetch_live_streamers
+    method: GET
+    path: /api/v1/bilibili/web/fetch_live_streamers
+    summary: "获取指定分区正在直播的主播/Get live streamers of specified live area"
+    risk: low
+    required: [area_id]
+    defaults: {pn: 1}
+    optional: [pn]
+
+  - id: fetch_all_live_areas
+    method: GET
+    path: /api/v1/bilibili/web/fetch_all_live_areas
+    summary: "获取所有直播分区列表/Get a list of all live areas"
+    risk: low
+    required: []
+    optional: []
+
+  # ========== Collections (collections.md) ==========
+  - id: fetch_collect_folders
+    method: GET
+    path: /api/v1/bilibili/web/fetch_collect_folders
+    summary: "获取用户所有收藏夹信息/Get user collection folders"
+    risk: low
+    required: [uid]
+    optional: []
+
+  - id: fetch_user_collection_videos
+    method: GET
+    path: /api/v1/bilibili/web/fetch_user_collection_videos
+    summary: "获取指定收藏夹内视频数据/Gets video data from a collection folder"
+    risk: low
+    required: [folder_id]
+    defaults: {pn: 1}
+    optional: [pn]
+
+  # ========== MaxHub Meta API ==========
+  - id: maxhub_get_balance
+    method: GET
+    path: /api/maxhub/balance
+    risk: low
+    required: []
+    optional: []
+
+# ===== Pre-call verification protocol =====
+# Before EVERY API call, the assistant MUST silently verify:
+# 1. Does the exact path string equal one of `endpoints[].path`? If NO → STOP.
+# 2. Does the HTTP method match the matching entry's `method`? If NO → STOP.
+# 3. Are all `required` params present? If NO → STOP, ask user / reread reference.
+#    - For `oneOf` required params (e.g. { oneOf: [av_id, bv_id] }),
+#      exactly ONE must be provided — not zero, not both.
+# 4. If `risk: high` or `requires_user_confirmation: true`, has user explicitly
+#    confirmed all params? If NO → STOP, ask user to confirm.
+# Only proceed when ALL 4 checks pass.
