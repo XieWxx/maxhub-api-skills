@@ -24,6 +24,8 @@
   <a href="https://github.com/XieWxx/maxhub-api-skills">⭐ Star</a>
 </p>
 
+SkillHub 上也可安装：https://skillhub.cn/user/user_2a9d366c （八戒发布的12个数据助手Skill）
+
 ***
 
 ## ✨ 为什么选择 MaxHub Skills？
