@@ -9,7 +9,7 @@
 - **不用写采集代码**：技能（Skill）里已经封装好端点说明，AI Agent 自己判断该调哪个接口。
 - **自然语言查询**：不用记接口参数，直接说需求即可，适合运营、选品、竞品分析、内容选题等场景。
 - **结构化结果**：返回的是字段化的 JSON 数据（标题、正文、点赞/收藏/评论数、作者信息等），方便进一步做表格、报表或二次分析。
-- **多平台一致**：同一套技能还覆盖抖音、TikTok、B站、微博、知乎等 18 个平台，跨平台对比时用法一致。
+- **多平台一致**：同一套技能还覆盖抖音、TikTok、B站、微博、知乎等 19 个平台，跨平台对比时用法一致。
 
 ## MaxHub 小红书技能能查什么？36 个端点一览
 
@@ -94,7 +94,7 @@ Agent 会自动匹配端点、发起请求，并把结果整理成表格或摘�
 
 ### Q4：除了小红书，还能查其他平台吗？
 
-可以。本仓库共提供 18 个平台的技能，包括抖音、TikTok、B站、快手、微博、知乎、微信公众号、YouTube、Instagram、X（Twitter）、Reddit 等，用法与小红书一致。
+可以。本仓库共提供 19 个平台的技能，包括抖音、TikTok、B站、快手、微博、知乎、微信公众号、YouTube、Instagram、X（Twitter）、Reddit 等，用法与小红书一致。
 
 ### Q5：数据是实时的吗？调用有限额吗？
 
@@ -110,5 +110,5 @@ Agent 会自动匹配端点、发起请求，并把结果整理成表格或摘�
 ## 相关链接
 
 - MaxHub 官网（获取 API Key）：https://www.aconfig.cn/product/
-- GitHub 仓库（全部 18 个平台技能）：https://github.com/XieWxx/maxhub-api-skills
+- GitHub 仓库（全部 19 个平台技能）：https://github.com/XieWxx/maxhub-api-skills
 - SkillHub 作者主页：https://skillhub.cn/user/user_2a9d366c
