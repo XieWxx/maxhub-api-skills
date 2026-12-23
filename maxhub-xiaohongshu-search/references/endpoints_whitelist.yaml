@@ -65,8 +65,9 @@ endpoints:
     path: /api/v1/xiaohongshu/web_v3/fetch_note_detail
     summary: "获取笔记详情/Fetch note detail"
     risk: low
-    required: [note_id, xsec_token]
-    optional: []
+    required: { oneOf: [note_id, share_text] }
+    defaults: {note_id: "", share_text: "", xsec_token: ""}
+    optional: [note_id, share_text, xsec_token]
 
   # ========== Users (user.md) — App V2 ==========
   - id: get_user_info

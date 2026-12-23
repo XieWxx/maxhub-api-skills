@@ -313,7 +313,7 @@ Skill: `maxhub-xiaohongshu-search` · Base URL: `https://www.aconfig.cn` · Vers
 
 ## 4. 端点替换矩阵 (Endpoint Substitution Matrix)
 
-> 当首选端点持续 5xx / 数据为空 / 验证失败时，按此表寻找语义相近的替代端点。
+> 当首选端点持续 5xx / 返回非参数错误的上游 400（如 `Request failed. Please retry`、`本次请求不会被扣费` 或含 `fallback_hint`） / 数据为空时，按此表寻找语义相近的替代端点。
 > **强约束**：
 > - 替换前必须**显式告知**用户："由于 X 失败，已切换到 Y，数据完整度可能下降"
 > - 替换次数 ≤ 1 次（禁止无限链式替换）
@@ -321,9 +321,10 @@ Skill: `maxhub-xiaohongshu-search` · Base URL: `https://www.aconfig.cn` · Vers
 
 | 首选端点 | 替代端点 | 替代条件 | 数据差异 |
 |---------|---------|---------|---------|
+| get_note_detail | fetch_note_detail（Web V3） | 参数合法但 App V2 返回非参数 400/5xx | 支持 note_id 或 share_text，xsec_token 可选（有则更稳）；字段结构略有差异 |
 | get_note_detail | get_image_note_detail / get_video_note_detail（App V2） | 已确认笔记类型且结果明确失败、可安全重试 | 专用端点字段可能不同；仅选一个 |
-| get_image_note_detail | fetch_note_detail（Web V3） | 需有 xsec_token | 需额外传 xsec_token；字段结构可能不同 |
-| get_video_note_detail | fetch_note_detail（Web V3） | 需有 xsec_token | 同上 |
+| get_image_note_detail | get_note_detail（App V2）→ fetch_note_detail（Web V3） | 参数合法但返回非参数 400/5xx | `fetch_note_detail` 支持 note_id/share_text，xsec_token 可选；字段结构略有差异 |
+| get_video_note_detail | get_note_detail（App V2）→ fetch_note_detail（Web V3） | 参数合法但返回非参数 400/5xx | 同上 |
 | get_user_info | fetch_user_info（Web V3） | 有 user_id（不支持 share_text） | 同上 |
 | fetch_note_detail | get_note_detail（App V2） | 有 note_id 或 share_text | App V2 不需要 xsec_token，也无需区分图文/视频 |
 | pgy_get_blogger_core_data | pgy_get_blogger_data_summary（PGY 域内） | 有 user_id | 概览字段较少，无 CPE/CPM 等核心商业化指标 |

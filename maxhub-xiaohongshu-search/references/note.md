@@ -14,7 +14,7 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | get_video_note_detail | ⭐⭐ 保留 | 视频专用详情（当前不稳定，若失败请改用 get_note_detail） | GET | /api/v1/xiaohongshu/app_v2/get_video_note_detail | low |
 | get_note_comments | ⭐⭐⭐ 首选 | 用 note_id/分享链接 取笔记一级评论（App V2，支持排序/折叠） | GET | /api/v1/xiaohongshu/app_v2/get_note_comments | low |
 | get_note_sub_comments | ⭐⭐ 条件 | 用 comment_id 取二级评论回复（App V2，仅当用户明确要"回复"） | GET | /api/v1/xiaohongshu/app_v2/get_note_sub_comments | low |
-| fetch_note_detail | ⭐⭐ 条件 | 用 note_id+xsec_token 取笔记详情（Web V3，需安全令牌） | GET | /api/v1/xiaohongshu/web_v3/fetch_note_detail | low |
+| fetch_note_detail | ⭐⭐ 降级 | 用 note_id/分享链接取笔记详情（Web V3，xsec_token 可选但建议传） | GET | /api/v1/xiaohongshu/web_v3/fetch_note_detail | low |
 
 ## 链式调用图谱 (Chain Recipes · 本文件内 + 跨文件)
 
@@ -56,8 +56,9 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
   - 类型 / pattern / enum 是否严格匹配？
   - 传参方式（query vs body）是否正确？Authorization 头是否正确？
   - **是否有 IN 表外的臆造参数**？
-- **第 2 步：自检通过后**才能修正参数重试 → 最多重试 1 次 → 仍失败 STOP
-- **禁止**：❌ 切换端点 ❌ 在 IN 表外凭空加参数
+- **第 2 步：自检通过后**
+  - 若确认是参数问题：修正参数重试 → 最多重试 1 次 → 仍失败 STOP，❌ 禁止在 IN 表外凭空加参数。
+  - 若参数完全合法，且上游返回**非参数错误**的服务端故障 400（如含 `Request failed. Please retry` / `You won't be charged` / `本次请求不会被扣费` 或响应附带 `fallback_hint`）：可按 `param-mappings.md` 的"端点替换矩阵"降级 1 次（如 App V2 → Web V3 `fetch_note_detail`），并在回复中说明。
 
 ### 鉴权错误（401）
 - **行动**：**STOP**，提示用户检查或更换 API Key（https://www.aconfig.cn）
@@ -262,19 +263,19 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 **Method:** GET · **Risk:** low
 
 #### 用途
-通过 Web V3 接口获取笔记详情（图文/视频通用）。需要 xsec_token 安全令牌。
+通过 Web V3 接口获取笔记详情（图文/视频通用）。`note_id` 与 `share_text` 二选一；`xsec_token` 为可选安全令牌（传入时成功率更高，不传也可获取大部分公开推荐笔记）。
 
 #### 何时使用 / 不使用
-- ✅ 有分享链接可提取 xsec_token 时使用
-- ✅ App V2 端点不可用时的降级选择
-- ❌ 没有 xsec_token → 用 App V2 端点（不需要 xsec_token）
+- ✅ 有分享链接（`share_text`）或已提取 `xsec_token` 时使用
+- ✅ App V2 端点（`get_note_detail` / `get_image_note_detail` / `get_video_note_detail`）不可用或返回非参数 400/5xx 时的降级选择
 - ❌ 不确定图文/视频类型 → 本端点通用，无需区分
 
 #### 输入 (IN)
 | name | type | required | constraints | 说明 |
 |------|------|----------|-------------|------|
-| note_id | string | yes | 24 位 hex | 笔记ID |
-| xsec_token | string | yes | — | 安全令牌，从小红书分享链接中获取 |
+| note_id | string | oneOf(note_id, share_text) | 24 位 hex | 笔记ID |
+| share_text | string | oneOf(note_id, share_text) | xhslink.com / xiaohongshu.com 链接 | 小红书分享链接或整段分享文案（自带 xsec_token，推荐） |
+| xsec_token | string | no | — | 安全令牌（可选，强烈建议有则传入；不传时部分非公开推荐笔记可能受限） |
 
 #### 输出可链式字段 (OUT)
 | 字段 | json_path | 语义 | 下游端点 |
