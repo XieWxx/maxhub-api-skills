@@ -44,7 +44,7 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 ### 参数错误（400 / 422）⚠️ 防臆造前置自检
 - **第 1 步：必须先做防臆造自检**（详见 [`param-mappings.md` § 3.1 (B)](./param-mappings.md#b-收到-400--422-时的自检清单-️-防参数与传参方式臆造)）
 - **第 2 步：自检通过后**才能修正参数重试 → 最多重试 1 次 → 仍失败 STOP
-- **禁止**：❌ 切换端点 ❌ 凭空加参数
+- **例外**：若参数完全合法，且上游返回**非参数错误**的服务端故障 400（如含 `Request failed. Please retry` / `本次请求不会被扣费` 或响应附带 `fallback_hint`），可按 `param-mappings.md` 的\"端点替换矩阵\"降级 1 次并在回复中说明；参数问题仍禁止凭空加参数或乱切端点。
 
 ### 鉴权错误（401）→ STOP，提示检查 API Key
 ### 余额 / 付费（402）→ STOP，告知充值

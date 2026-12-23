@@ -206,6 +206,8 @@ Skill: `maxhub-wechat-mp-search` · Base URL: `https://www.aconfig.cn` · Versio
 
 ## 4. 端点替换矩阵 (Endpoint Substitution Matrix)
 
+> 当首选端点持续 5xx / 返回非参数错误的上游 400（如 `Request failed. Please retry`、`本次请求不会被扣费` 或含 `fallback_hint`） / 数据为空时，按此表寻找语义相近的替代端点。
+
 | 首选端点 | 替代端点 | 替代条件 | 数据差异 |
 |---------|---------|---------|---------|
 | fetch_article_detail | fetch_account_articles（已知 gh_username） | 从文章列表中匹配 URL | 缺正文/作者详情，仅标题/摘要 |

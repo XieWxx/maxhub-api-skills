@@ -76,8 +76,9 @@ ID 提取工具（sec_user_id / aweme_id / webcast_id）、短链接转换。**�
   - 必填项是否齐全？
   - 传参方式（query vs body）是否正确？Authorization 头是否正确？
   - **是否有 IN 表外的臆造参数**？
-- **第 2 步：自检通过后**才能修正参数重试 → 最多重试 1 次 → 仍失败 STOP
-- **禁止**：❌ 切换端点 ❌ 在 IN 表外凭空加参数
+- **第 2 步：自检通过后**
+  - 若确认是参数问题：修正参数重试 → 最多重试 1 次 → 仍失败 STOP，❌ 禁止在 IN 表外凭空加参数。
+  - 若参数完全合法，且上游返回**非参数错误**的服务端故障 400（如含 `Request failed. Please retry` / `You won't be charged` / `本次请求不会被扣费` 或响应附带 `fallback_hint`）：可按 `param-mappings.md` 的"端点替换矩阵"降级 1 次，并在回复中说明。
 
 ### 工具类端点特化规则
 - **ID 提取端点**：输入的 `url` 必须是完整的抖音分享链接（含 `https://` 前缀），短链接需先通过 `web_handler_shorten_url` 还原

@@ -55,7 +55,7 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
   - 传参方式（query vs body）是否正确？Authorization 头是否正确？
   - **是否有 IN 表外的臆造参数**？
 - **第 2 步：自检通过后**才能修正参数重试 → 最多重试 1 次 → 仍失败 STOP
-- **禁止**：切换端点 在 IN 表外凭空加参数
+- **例外**：若参数完全合法，且上游返回**非参数错误**的服务端故障 400（如含 `Request failed. Please retry` / `本次请求不会被扣费` 或响应附带 `fallback_hint`），可按 `param-mappings.md` 的\"端点替换矩阵\"降级 1 次并在回复中说明；参数问题仍禁止凭空加参数或乱切端点。
 
 ### 鉴权错误（401）
 - **子场景**：API 令牌无效 / 缺失 / 过期 / 未激活 / 用户不存在

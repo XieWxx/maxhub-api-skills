@@ -268,7 +268,7 @@ Skill: `maxhub-lemon8-search` · Base URL: `https://www.aconfig.cn` · Version: 
 
 ## 4. 端点替换矩阵 (Endpoint Substitution Matrix)
 
-> 当首选端点持续 5xx / 数据为空时，按此表寻找替代。
+> 当首选端点持续 5xx / 返回非参数错误的上游 400（如 `Request failed. Please retry`、`本次请求不会被扣费` 或含 `fallback_hint`） / 数据为空时，按此表寻找语义相近的替代端点。
 > **强约束**：替换前必须显式告知用户；替换次数 ≤ 1 次
 
 | 首选端点 | 替代端点 | 替代条件 | 数据差异 |
