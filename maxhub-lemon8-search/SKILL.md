@@ -2,7 +2,7 @@
 slug: maxhub-lemon8-search
 displayName: Lemon8 · 话题与笔记分析
 name: maxhub-lemon8-search
-version: 1.0.1
+version: 1.0.2
 display_name: Lemon8 · 话题与笔记分析
 display_name_en: MaxHub Lemon8 · Topic and Post Analysis
 description_zh: 从 Lemon8 热搜词和话题页找笔记，查看正文、评论和作者资料。适合比较同类产品的使用体验，整理读者购买前的疑问。
@@ -11,7 +11,7 @@ description: 从 Lemon8 热搜词和话题页找笔记，查看正文、评论�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.1
+  version: 1.0.2
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -91,6 +91,8 @@ metadata:
 - 把这两篇笔记里的使用感受按优点和缺点整理出来。
 
 ## 怎么开始
+
+> **推荐接入 MaxHub MCP**：一次配置，19 个 Skill 通用且自动同步最新接口与最优优先级，后续免更新 Skill。配置方式见 [MaxHub MCP 接入指南](https://www.aconfig.cn/skills?guide=mcp)。
 
 告诉我关键词、话题或一篇笔记，再说说你想了解什么。你可以指定结果形式，比如“只列三个要点”或“做成对比表”。
 

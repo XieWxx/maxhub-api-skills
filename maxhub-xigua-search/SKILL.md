@@ -2,7 +2,7 @@
 slug: maxhub-xigua-search
 displayName: 西瓜视频 · 作品与评论分析
 name: maxhub-xigua-search
-version: 1.0.1
+version: 1.0.2
 display_name: 西瓜视频 · 作品与评论分析
 display_name_en: MaxHub Xigua Video · Video and Comment Analysis
 description_zh: 按关键词搜索西瓜视频，查看视频详情、评论和作者作品列表。对比同一主题下不同作者的内容，找出观众希望深入了解的问题。
@@ -11,7 +11,7 @@ description: 按关键词搜索西瓜视频，查看视频详情、评论和作�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.1
+  version: 1.0.2
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -89,6 +89,8 @@ metadata:
 - 看看这条教程的评论，整理观众遇到的操作难点。
 
 ## 怎么开始
+
+> **推荐接入 MaxHub MCP**：一次配置，19 个 Skill 通用且自动同步最新接口与最优优先级，后续免更新 Skill。配置方式见 [MaxHub MCP 接入指南](https://www.aconfig.cn/skills?guide=mcp)。
 
 告诉我视频主题、具体视频或作者主页，再说说你想了解什么。你可以指定结果形式，比如“只列三个要点”或“做成对比表”。
 

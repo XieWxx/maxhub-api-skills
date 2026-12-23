@@ -2,7 +2,7 @@
 slug: maxhub-wechat-mp-search
 displayName: 微信公众号 · 文章与阅读量分析
 name: maxhub-wechat-mp-search
-version: 1.0.1
+version: 1.0.2
 display_name: 微信公众号 · 文章与阅读量分析
 display_name_en: MaxHub WeChat Official Accounts · Article Analysis
 description_zh: 输入微信公众号文章链接，查看正文、阅读量、点赞、在看和精选评论。还可搜索公众号、浏览历史文章，比较不同选题的读者反馈。
@@ -11,7 +11,7 @@ description: 输入微信公众号文章链接，查看正文、阅读量、点�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.1
+  version: 1.0.2
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -88,6 +88,8 @@ metadata:
 - 对比这两篇文章的阅读量、点赞数和读者反馈。
 
 ## 怎么开始
+
+> **推荐接入 MaxHub MCP**：一次配置，19 个 Skill 通用且自动同步最新接口与最优优先级，后续免更新 Skill。配置方式见 [MaxHub MCP 接入指南](https://www.aconfig.cn/skills?guide=mcp)。
 
 告诉我公众号名称、文章或搜索关键词，再说说你想了解什么。你可以指定结果形式，比如“只列三个要点”或“做成对比表”。
 

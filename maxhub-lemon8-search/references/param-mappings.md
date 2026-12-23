@@ -16,7 +16,7 @@ Skill: `maxhub-lemon8-search` · Base URL: `https://www.aconfig.cn` · Version: 
 
 > 以下规则**最高优先级**，任何端点级 ERR 表都不得突破。
 
-1. **路径禁止臆造**：所有路径必须逐字符匹配 [`endpoints_whitelist.yaml`](./endpoints_whitelist.yaml)；不在清单中 → **STOP**，禁止"换一个版本试试"、"改一改路径段试试"、"把 app 改成 web 试探"。
+1. **路径禁止臆造**：所有路径必须逐字符匹配 [`endpoints_whitelist.yaml`](./endpoints_whitelist.yaml)；不在清单中 → **STOP**，禁止"换一个版本试试"、"改一改路径段试试"、"把 app 改成 web 试探"。（**两项可信例外**：① MCP 模式下以 `maxhub_list_endpoints` 实时返回为准，服务端 `priority` 高于本地星级；② HTTP 模式下若服务端返回 `fallback_hint` 或 `X-MaxHub-Fallback-Endpoint`，该替代路径视为可信，允许按提示调用 1 次。）
 2. **404 / 400 必须先做防臆造自检**：见 [§ 3.1](#-31-防臆造自检清单404--400-处理前置步骤)，绕过自检直接重试或改路径都属于违反防臆造红线。
 3. **读取端点 5xx 重试 ≤ 1 次**：避免重复扣配额。
 4. **找不到能力必须 STOP 并告知用户**：用户请求 Lemon8 不支持的能力（见下方"不支持能力清单"）→ 直接告知该 skill 不支持，**禁止**用其他端点拼凑伪造结果。

@@ -16,7 +16,7 @@
 # ║    307–313    调用前验证协议                                   (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
 skill: maxhub-zhihu-search
-version: "1.0.1"
+version: "1.0.2"
 base_url: https://www.aconfig.cn
 
 endpoints:

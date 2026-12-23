@@ -16,7 +16,7 @@ Skill: `maxhub-weibo-search` · Base URL: `https://www.aconfig.cn` · Version: `
 
 > 以下规则**最高优先级**，任何端点级 ERR 表都不得突破。
 
-1. **路径禁止臆造**：所有路径必须逐字符匹配 [`endpoints_whitelist.yaml`](./endpoints_whitelist.yaml)；不在清单中 → **STOP**，禁止"换一个版本试试"、"改一改路径段试试"、"把 app 改成 web_v2 试探"。
+1. **路径禁止臆造**：所有路径必须逐字符匹配 [`endpoints_whitelist.yaml`](./endpoints_whitelist.yaml)；不在清单中 → **STOP**，禁止"换一个版本试试"、"改一改路径段试试"、"把 app 改成 web_v2 试探"。（**两项可信例外**：① MCP 模式下以 `maxhub_list_endpoints` 实时返回为准，服务端 `priority` 高于本地星级；② HTTP 模式下若服务端返回 `fallback_hint` 或 `X-MaxHub-Fallback-Endpoint`，该替代路径视为可信，允许按提示调用 1 次。）
 2. **404 / 400 必须先做防臆造自检**：见 [§ 3.1](#-31-防臆造自检清单404--400-处理前置步骤)，绕过自检直接重试或改路径都属于违反防臆造红线。
 3. **三端路径不可混用**：`/api/v1/weibo/app/`、`/api/v1/weibo/web/`、`/api/v1/weibo/web_v2/` 是三个独立路径前缀，**禁止**把 app 端的端点名拼到 web 路径下，反之亦然。
 4. **同功能不同端的参数名不同**：App 端用 `status_id`，Web 端用 `post_id`，Web V2 端用 `id`——**禁止**跨端混用参数名。

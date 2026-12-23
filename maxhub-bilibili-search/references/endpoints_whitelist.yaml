@@ -20,7 +20,7 @@
 # ║    328–337    Pre-call verification protocol            (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
 skill: maxhub-bilibili-search
-version: "1.0.1"
+version: "1.0.2"
 base_url: https://www.aconfig.cn
 
 endpoints:

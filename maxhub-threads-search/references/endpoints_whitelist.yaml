@@ -4,7 +4,7 @@
 # Do NOT mutate version segments, append paths, or invent new endpoints from patterns.
 
 skill: maxhub-threads-search
-version: "1.0.1"
+version: "1.0.2"
 base_url: https://www.aconfig.cn
 
 endpoints:

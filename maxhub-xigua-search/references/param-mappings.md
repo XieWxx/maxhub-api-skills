@@ -14,7 +14,7 @@ Skill: `maxhub-xigua-search` · Base URL: `https://www.aconfig.cn` · Version: `
 
 ## 0. 🚨 全局红线 (Global Forbidden) — 强制约束
 
-1. **路径禁止臆造**：所有路径必须逐字符匹配 [`endpoints_whitelist.yaml`](./endpoints_whitelist.yaml)；不在清单中 → **STOP**。
+1. **路径禁止臆造**：所有路径必须逐字符匹配 [`endpoints_whitelist.yaml`](./endpoints_whitelist.yaml)；不在清单中 → **STOP**。（**两项可信例外**：① MCP 模式下以 `maxhub_list_endpoints` 实时返回为准，服务端 `priority` 高于本地星级；② HTTP 模式下若服务端返回 `fallback_hint` 或 `X-MaxHub-Fallback-Endpoint`，该替代路径视为可信，允许按提示调用 1 次。）
 2. **404 / 400 必须先做防臆造自检**：见 [§ 3.1](#-31-防臆造自检清单)。
 3. **找不到能力必须 STOP 并告知用户**：用户请求西瓜视频不支持的能力 → 直接告知。
 4. **替换/降级前必须显式告知用户**；禁止静默降级。

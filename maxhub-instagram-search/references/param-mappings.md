@@ -16,7 +16,7 @@ Skill: `maxhub-instagram-search` · Base URL: `https://www.aconfig.cn` · Versio
 
 > 以下规则**最高优先级**，任何端点级 ERR 表都不得突破。
 
-1. **路径禁止臆造**：所有路径必须逐字符匹配 [`endpoints_whitelist.yaml`](./endpoints_whitelist.yaml)；不在清单中 → **STOP**，禁止"换一个版本试试"、"改一改路径段试试"、"把 v1 改成 v2 试探"。
+1. **路径禁止臆造**：所有路径必须逐字符匹配 [`endpoints_whitelist.yaml`](./endpoints_whitelist.yaml)；不在清单中 → **STOP**，禁止"换一个版本试试"、"改一改路径段试试"、"把 v1 改成 v2 试探"。（**两项可信例外**：① MCP 模式下以 `maxhub_list_endpoints` 实时返回为准，服务端 `priority` 高于本地星级；② HTTP 模式下若服务端返回 `fallback_hint` 或 `X-MaxHub-Fallback-Endpoint`，该替代路径视为可信，允许按提示调用 1 次。）
 2. **404 / 400 必须先做防臆造自检**：见 [§ 3.1](#-31-防臆造自检清单404--400-处理前置步骤)，绕过自检直接重试或改路径都属于违反防臆造红线。
 3. **V1/V2/V3 同名端点不可混用参数**：如 `v1_fetch_post_comments_v2` 用 `media_id`，`v2_fetch_post_comments` 用 `code_or_url`，`v3_get_post_comments` 用 `code`——参数名不同，**禁止**跨版本套用参数。
 4. **读端点可重试 1 次**：5xx / 网络抖动等场景。本 skill 无写入端点，所有端点均为只读。

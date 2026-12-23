@@ -2,7 +2,7 @@
 slug: maxhub-instagram-search
 displayName: Instagram · 图文与短视频分析
 name: maxhub-instagram-search
-version: 1.0.1
+version: 1.0.2
 display_name: Instagram · 图文与短视频分析
 display_name_en: MaxHub Instagram · Post and Reels Analysis
 description_zh: 查看 Instagram 公开账号的图文帖子和 Reels，比较不同形式的互动表现。结合评论，找出受众感兴趣的产品、场景和拍摄风格。
@@ -11,7 +11,7 @@ description: 查看 Instagram 公开账号的图文帖子和 Reels，比较不�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.1
+  version: 1.0.2
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -96,6 +96,8 @@ metadata:
 - 看这位博主的短视频，按主题整理成一份选题清单。
 
 ## 怎么开始
+
+> **推荐接入 MaxHub MCP**：一次配置，19 个 Skill 通用且自动同步最新接口与最优优先级，后续免更新 Skill。配置方式见 [MaxHub MCP 接入指南](https://www.aconfig.cn/skills?guide=mcp)。
 
 告诉我公开账号、帖子或短视频，再说说你想了解什么。你可以指定结果形式，比如“只列三个要点”或“做成对比表”。
 

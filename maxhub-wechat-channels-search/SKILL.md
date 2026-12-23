@@ -2,7 +2,7 @@
 slug: maxhub-wechat-channels-search
 displayName: 微信视频号 · 作品与直播分析
 name: maxhub-wechat-channels-search
-version: 1.0.1
+version: 1.0.2
 display_name: 微信视频号 · 作品与直播分析
 display_name_en: MaxHub WeChat Channels · Video and Livestream Analysis
 description_zh: 搜索微信视频号作品，查看视频互动、评论和作者主页。还可通过视频号短号查账号，浏览作品合集和直播回放。
@@ -11,7 +11,7 @@ description: 搜索微信视频号作品，查看视频互动、评论和作者�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.1
+  version: 1.0.2
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -89,6 +89,8 @@ metadata:
 - 看这条视频的评论，整理观众想在下一场直播里问的问题。
 
 ## 怎么开始
+
+> **推荐接入 MaxHub MCP**：一次配置，19 个 Skill 通用且自动同步最新接口与最优优先级，后续免更新 Skill。配置方式见 [MaxHub MCP 接入指南](https://www.aconfig.cn/skills?guide=mcp)。
 
 告诉我视频号短号、作品或搜索关键词，再说说你想了解什么。你可以指定结果形式，比如“只列三个要点”或“做成对比表”。
 

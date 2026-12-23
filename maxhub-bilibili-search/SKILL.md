@@ -2,7 +2,7 @@
 slug: maxhub-bilibili-search
 displayName: B站 · 视频与弹幕分析
 name: maxhub-bilibili-search
-version: 1.0.1
+version: 1.0.2
 display_name: B站 · 视频与弹幕分析
 display_name_en: MaxHub Bilibili · Video and Danmaku Analysis
 description_zh: 查 B 站（哔哩哔哩）视频详情、字幕和弹幕，对照评论找出观众最关心的片段。还可查看 UP 主投稿、视频合集和直播信息。
@@ -11,7 +11,7 @@ description: 查 B 站（哔哩哔哩）视频详情、字幕和弹幕，对照�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.1
+  version: 1.0.2
   openclaw:
     capability: read_only
     emoji: 📺
@@ -92,6 +92,8 @@ metadata:
 - 看看这位 UP 主最近的投稿，按系列列一份观看顺序。
 
 ## 怎么开始
+
+> **推荐接入 MaxHub MCP**：一次配置，19 个 Skill 通用且自动同步最新接口与最优优先级，后续免更新 Skill。配置方式见 [MaxHub MCP 接入指南](https://www.aconfig.cn/skills?guide=mcp)。
 
 告诉我视频、UP 主或想研究的主题，再说说你想了解什么。你可以指定结果形式，比如“只列三个要点”或“做成对比表”。
 

@@ -2,7 +2,7 @@
 slug: maxhub-linkedin-search
 displayName: LinkedIn · 公司与职位分析
 name: maxhub-linkedin-search
-version: 1.0.1
+version: 1.0.2
 display_name: LinkedIn · 公司与职位分析
 display_name_en: MaxHub LinkedIn · Company and Job Analysis
 description_zh: 按关键词搜索 LinkedIn 职位，查看岗位要求、公司资料和公开动态。还可阅读职业主页、帖子及评论，了解团队关注的业务方向。
@@ -11,7 +11,7 @@ description: 按关键词搜索 LinkedIn 职位，查看岗位要求、公司资
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.1
+  version: 1.0.2
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -90,6 +90,8 @@ metadata:
 - 看看这篇招聘帖的评论，求职者最关心哪些问题？
 
 ## 怎么开始
+
+> **推荐接入 MaxHub MCP**：一次配置，19 个 Skill 通用且自动同步最新接口与最优优先级，后续免更新 Skill。配置方式见 [MaxHub MCP 接入指南](https://www.aconfig.cn/skills?guide=mcp)。
 
 告诉我职位关键词、公司主页或公开帖子，再说说你想了解什么。你可以指定结果形式，比如“只列三个要点”或“做成对比表”。
 

@@ -2,7 +2,7 @@
 slug: maxhub-xiaohongshu-search
 displayName: 小红书 · 笔记与种草分析
 name: maxhub-xiaohongshu-search
-version: 1.0.1
+version: 1.0.2
 display_name: 小红书 · 笔记与种草分析
 display_name_en: MaxHub Xiaohongshu · Post and Product Analysis
 description_zh: 按关键词搜索小红书图文和视频笔记，分析评论里读者在意的卖点和顾虑。还可查看博主主页、历史笔记和商品详情，为选题或达人合作提供依据。
@@ -11,7 +11,7 @@ description: 按关键词搜索小红书图文和视频笔记，分析评论里�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.1
+  version: 1.0.2
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -96,6 +96,8 @@ metadata:
 - 对比这两位博主最近的笔记，谁更常分享平价护肤品？
 
 ## 怎么开始
+
+> **推荐接入 MaxHub MCP**：一次配置，19 个 Skill 通用且自动同步最新接口与最优优先级，后续免更新 Skill。配置方式见 [MaxHub MCP 接入指南](https://www.aconfig.cn/skills?guide=mcp)。
 
 告诉我关键词、笔记或博主主页，再说说你想了解什么。你可以指定结果形式，比如“只列三个要点”或“做成对比表”。
 

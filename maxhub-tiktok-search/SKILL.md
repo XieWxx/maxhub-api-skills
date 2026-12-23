@@ -2,7 +2,7 @@
 slug: maxhub-tiktok-search
 displayName: TikTok · 趋势与达人分析
 name: maxhub-tiktok-search
-version: 1.0.1
+version: 1.0.2
 display_name: TikTok · 趋势与达人分析
 display_name_en: MaxHub TikTok · Trend and Creator Analysis
 description_zh: 搜索 TikTok 视频，比较创作者作品和评论反馈，找出热门内容的共同点。还可查询商品和广告素材，研究产品如何在短视频中展示。
@@ -11,7 +11,7 @@ description: 搜索 TikTok 视频，比较创作者作品和评论反馈，找�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.1
+  version: 1.0.2
   openclaw:
     capability: read_only_with_write
     requires_confirmation:
@@ -98,6 +98,8 @@ metadata:
 - 看看这条产品视频，评论里有哪些使用上的顾虑？
 
 ## 怎么开始
+
+> **推荐接入 MaxHub MCP**：一次配置，19 个 Skill 通用且自动同步最新接口与最优优先级，后续免更新 Skill。配置方式见 [MaxHub MCP 接入指南](https://www.aconfig.cn/skills?guide=mcp)。
 
 告诉我关键词、创作者或一条视频，再说说你想了解什么。你可以指定结果形式，比如“只列三个要点”或“做成对比表”。
 

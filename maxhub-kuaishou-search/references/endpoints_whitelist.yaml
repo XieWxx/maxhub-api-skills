@@ -17,7 +17,7 @@
 # ║    303–310    Pre-call verification protocol            (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
 skill: maxhub-kuaishou-search
-version: "1.0.1"
+version: "1.0.2"
 base_url: https://www.aconfig.cn
 
 endpoints:

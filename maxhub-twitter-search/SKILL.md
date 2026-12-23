@@ -2,7 +2,7 @@
 slug: maxhub-twitter-search
 displayName: X（推特） · 趋势与推文分析
 name: maxhub-twitter-search
-version: 1.0.1
+version: 1.0.2
 display_name: X（推特） · 趋势与推文分析
 display_name_en: MaxHub X (Twitter) · Trend and Post Analysis
 description_zh: 查 X（Twitter）热门趋势，按关键词搜索推文，查看回复、转发用户和账号动态。适合追踪事件进展，比较不同立场的讨论。
@@ -11,7 +11,7 @@ description: 查 X（Twitter）热门趋势，按关键词搜索推文，查看�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.1
+  version: 1.0.2
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -92,6 +92,8 @@ metadata:
 - 把这个账号最近发布的消息和回复分开整理。
 
 ## 怎么开始
+
+> **推荐接入 MaxHub MCP**：一次配置，19 个 Skill 通用且自动同步最新接口与最优优先级，后续免更新 Skill。配置方式见 [MaxHub MCP 接入指南](https://www.aconfig.cn/skills?guide=mcp)。
 
 告诉我话题、账号或推文，再说说你想了解什么。你可以指定结果形式，比如“只列三个要点”或“做成对比表”。
 

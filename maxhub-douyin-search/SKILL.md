@@ -2,7 +2,7 @@
 slug: maxhub-douyin-search
 displayName: 抖音 · 热榜与视频分析
 name: maxhub-douyin-search
-version: 1.0.1
+version: 1.0.2
 display_name: 抖音 · 热榜与视频分析
 display_name_en: MaxHub Douyin · Trend and Video Analysis
 description_zh: 查抖音热榜，搜索同类短视频，对比播放、点赞和评论表现。还可查看达人主页、近期作品和直播信息，寻找下一条视频的选题。
@@ -11,7 +11,7 @@ description: 查抖音热榜，搜索同类短视频，对比播放、点赞和�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.1
+  version: 1.0.2
   openclaw:
     capability: read_only_with_write
     requires_confirmation:
@@ -101,6 +101,8 @@ metadata:
 - 看看这个账号最近发了什么，哪些内容最能引起讨论？
 
 ## 怎么开始
+
+> **推荐接入 MaxHub MCP**：一次配置，19 个 Skill 通用且自动同步最新接口与最优优先级，后续免更新 Skill。配置方式见 [MaxHub MCP 接入指南](https://www.aconfig.cn/skills?guide=mcp)。
 
 告诉我关键词、抖音号或视频，再说说你想了解什么。你可以指定结果形式，比如“只列三个要点”或“做成对比表”。
 

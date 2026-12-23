@@ -14,7 +14,7 @@
 # ║    143–150    Pre-call verification protocol            (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
 skill: maxhub-lemon8-search
-version: "1.0.1"
+version: "1.0.2"
 base_url: https://www.aconfig.cn
 
 endpoints:

@@ -16,7 +16,7 @@ Skill: `maxhub-kuaishou-search` · Base URL: `https://www.aconfig.cn` · Version
 
 > 以下规则**最高优先级**，任何端点级 ERR 表都不得突破。
 
-1. **路径禁止臆造**：所有路径必须逐字符匹配 [`endpoints_whitelist.yaml`](./endpoints_whitelist.yaml)；不在清单中 → **STOP**，禁止"换一个版本试试"、"改一改路径段试试"、"把 v1 改成 v2 试探"。
+1. **路径禁止臆造**：所有路径必须逐字符匹配 [`endpoints_whitelist.yaml`](./endpoints_whitelist.yaml)；不在清单中 → **STOP**，禁止"换一个版本试试"、"改一改路径段试试"、"把 v1 改成 v2 试探"。（**两项可信例外**：① MCP 模式下以 `maxhub_list_endpoints` 实时返回为准，服务端 `priority` 高于本地星级；② HTTP 模式下若服务端返回 `fallback_hint` 或 `X-MaxHub-Fallback-Endpoint`，该替代路径视为可信，允许按提示调用 1 次。）
 2. **404 / 400 必须先做防臆造自检**：见 [§ 3.1](#-31-防臆造自检清单404--400-处理前置步骤)，绕过自检直接重试或改路径都属于违反防臆造红线。
 3. **App 端与 Web 端不可混用参数**：App 端路径含 `/kuaishou/app/`，Web 端含 `/kuaishou/web/`；参数名可能不同（如 App 端 `share_text` vs Web 端 `url`），必须严格按端点 IN 表传参。
 4. **user_id 格式差异**：快手存在两种用户 ID 格式——eid（如 `3xz63mn6fngqtiq`）和纯数字 userId（如 `228905802`）；部分端点仅支持其中一种，必须按端点 IN 表的 `constraints` 传参。

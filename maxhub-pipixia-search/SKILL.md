@@ -2,7 +2,7 @@
 slug: maxhub-pipixia-search
 displayName: 皮皮虾 · 热榜与评论分析
 name: maxhub-pipixia-search
-version: 1.0.1
+version: 1.0.2
 display_name: 皮皮虾 · 热榜与评论分析
 display_name_en: MaxHub Pipixia · Trend and Comment Analysis
 description_zh: 查皮皮虾热搜榜、话题和热门段子，查看帖子互动数据及评论。结合原帖和高频回复，解释一个梗为什么受欢迎。
@@ -11,7 +11,7 @@ description: 查皮皮虾热搜榜、话题和热门段子，查看帖子互动�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.1
+  version: 1.0.2
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -91,6 +91,8 @@ metadata:
 - 对比这两条帖子的互动情况，看看评论里大家都在接什么梗。
 
 ## 怎么开始
+
+> **推荐接入 MaxHub MCP**：一次配置，19 个 Skill 通用且自动同步最新接口与最优优先级，后续免更新 Skill。配置方式见 [MaxHub MCP 接入指南](https://www.aconfig.cn/skills?guide=mcp)。
 
 告诉我热搜词、话题或具体帖子，再说说你想了解什么。你可以指定结果形式，比如“只列三个要点”或“做成对比表”。
 

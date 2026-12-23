@@ -2,7 +2,7 @@
 slug: maxhub-weibo-search
 displayName: 微博 · 热搜与舆情分析
 name: maxhub-weibo-search
-version: 1.0.1
+version: 1.0.2
 display_name: 微博 · 热搜与舆情分析
 display_name_en: MaxHub Weibo · Trend and Sentiment Analysis
 description_zh: 查看微博热搜，搜索相关博文，梳理评论和转发中的主要观点。结合账号公开动态，追踪事件进展与用户反馈。
@@ -11,7 +11,7 @@ description: 查看微博热搜，搜索相关博文，梳理评论和转发中�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.1
+  version: 1.0.2
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -93,6 +93,8 @@ metadata:
 - 对比原帖评论和转发里的观点，看看大家的分歧在哪里。
 
 ## 怎么开始
+
+> **推荐接入 MaxHub MCP**：一次配置，19 个 Skill 通用且自动同步最新接口与最优优先级，后续免更新 Skill。配置方式见 [MaxHub MCP 接入指南](https://www.aconfig.cn/skills?guide=mcp)。
 
 告诉我热搜词、博主或一条微博，再说说你想了解什么。你可以指定结果形式，比如“只列三个要点”或“做成对比表”。
 

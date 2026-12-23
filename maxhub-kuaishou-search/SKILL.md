@@ -2,7 +2,7 @@
 slug: maxhub-kuaishou-search
 displayName: 快手 · 作品与主播分析
 name: maxhub-kuaishou-search
-version: 1.0.1
+version: 1.0.2
 display_name: 快手 · 作品与主播分析
 display_name_en: MaxHub Kuaishou · Video and Host Analysis
 description_zh: 查快手热榜和创作者热门作品，了解哪些短视频正在引发讨论。还可查看作品评论、主播资料和直播信息。
@@ -11,7 +11,7 @@ description: 查快手热榜和创作者热门作品，了解哪些短视频正�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.1
+  version: 1.0.2
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -92,6 +92,8 @@ metadata:
 - 看看这位主播最近在播什么，再找几条相关作品。
 
 ## 怎么开始
+
+> **推荐接入 MaxHub MCP**：一次配置，19 个 Skill 通用且自动同步最新接口与最优优先级，后续免更新 Skill。配置方式见 [MaxHub MCP 接入指南](https://www.aconfig.cn/skills?guide=mcp)。
 
 告诉我主播、作品或想看的热榜类别，再说说你想了解什么。你可以指定结果形式，比如“只列三个要点”或“做成对比表”。
 

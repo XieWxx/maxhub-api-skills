@@ -2,7 +2,7 @@
 slug: maxhub-zhihu-search
 displayName: 知乎 · 问答与观点分析
 name: maxhub-zhihu-search
-version: 1.0.1
+version: 1.0.2
 display_name: 知乎 · 问答与观点分析
 display_name_en: MaxHub Zhihu · Q&A and Opinion Analysis
 description_zh: 查看知乎问题和回答，搜索专栏文章，梳理不同作者的论点和依据。结合评论与热榜，找出争议点和读者追问。
@@ -11,7 +11,7 @@ description: 查看知乎问题和回答，搜索专栏文章，梳理不同作�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.1
+  version: 1.0.2
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -93,6 +93,8 @@ metadata:
 - 看看这条回答下的评论，哪些问题还没有得到解答？
 
 ## 怎么开始
+
+> **推荐接入 MaxHub MCP**：一次配置，19 个 Skill 通用且自动同步最新接口与最优优先级，后续免更新 Skill。配置方式见 [MaxHub MCP 接入指南](https://www.aconfig.cn/skills?guide=mcp)。
 
 告诉我问题、专栏文章或想了解的话题，再说说你想了解什么。你可以指定结果形式，比如“只列三个要点”或“做成对比表”。
 

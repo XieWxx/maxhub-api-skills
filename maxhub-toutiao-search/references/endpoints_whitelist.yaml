@@ -2,7 +2,7 @@
 # Agent 在调用 API 前必须逐字符核对本文件，不在清单中的路径禁止调用。
 
 skill: maxhub-toutiao-search
-version: "1.0.1"
+version: "1.0.2"
 base_url: https://www.aconfig.cn
 
 endpoints:

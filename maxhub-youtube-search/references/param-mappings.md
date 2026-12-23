@@ -16,7 +16,7 @@ Skill: `maxhub-youtube-search` · Base URL: `https://www.aconfig.cn` · Version:
 
 > 以下规则**最高优先级**，任何端点级 ERR 表都不得突破。
 
-1. **路径禁止臆造**：所有路径必须逐字符匹配 [`endpoints_whitelist.yaml`](./endpoints_whitelist.yaml)；不在清单中 → **STOP**，禁止"换一个版本试试"、"改一改路径段试试"、"把 web 改成 web_v2 试探"。
+1. **路径禁止臆造**：所有路径必须逐字符匹配 [`endpoints_whitelist.yaml`](./endpoints_whitelist.yaml)；不在清单中 → **STOP**，禁止"换一个版本试试"、"改一改路径段试试"、"把 web 改成 web_v2 试探"。（**两项可信例外**：① MCP 模式下以 `maxhub_list_endpoints` 实时返回为准，服务端 `priority` 高于本地星级；② HTTP 模式下若服务端返回 `fallback_hint` 或 `X-MaxHub-Fallback-Endpoint`，该替代路径视为可信，允许按提示调用 1 次。）
 2. **404 / 400 必须先做防臆造自检**：见 [§ 3.1](#-31-防臆造自检清单404--400-处理前置步骤)，绕过自检直接重试或改路径都属于违反防臆造红线。
 3. **Web 与 Web V2 端点禁止混用**：`/api/v1/youtube/web/` 与 `/api/v1/youtube/web_v2/` 是**两套独立端点**，参数名、返回结构均不同。禁止将 Web 端点的参数名用于 Web V2 端点，反之亦然。
 4. **读取端点 5xx 重试 ≤ 1 次**：避免过度请求。YouTube 数据获取均为只读操作。

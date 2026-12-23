@@ -2,7 +2,7 @@
 slug: maxhub-threads-search
 displayName: Threads · 帖子与回复分析
 name: maxhub-threads-search
-version: 1.0.1
+version: 1.0.2
 display_name: Threads · 帖子与回复分析
 display_name_en: MaxHub Threads · Post and Reply Analysis
 description_zh: 按关键词查 Threads 热门或最新帖子，阅读评论和作者回复。对比热门讨论与最新反馈，了解一个话题的关注点如何变化。
@@ -11,7 +11,7 @@ description: 按关键词查 Threads 热门或最新帖子，阅读评论和作�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.1
+  version: 1.0.2
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -88,6 +88,8 @@ metadata:
 - 看看这个账号最近发的帖子，归纳它最常聊的三个主题。
 
 ## 怎么开始
+
+> **推荐接入 MaxHub MCP**：一次配置，19 个 Skill 通用且自动同步最新接口与最优优先级，后续免更新 Skill。配置方式见 [MaxHub MCP 接入指南](https://www.aconfig.cn/skills?guide=mcp)。
 
 告诉我关键词、公开账号或帖子，再说说你想了解什么。你可以指定结果形式，比如“只列三个要点”或“做成对比表”。
 

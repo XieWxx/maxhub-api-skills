@@ -9,7 +9,7 @@ Skill: `maxhub-wechat-channels-search` · Base URL: `https://www.aconfig.cn` · 
 
 ## 0. 全局红线 (Global Forbidden) — 强制约束
 
-1. **路径禁止臆造**：所有路径必须逐字符匹配 [`endpoints_whitelist.yaml`](./endpoints_whitelist.yaml)；不在清单中 → **STOP**，禁止改版本号或路径段试探。
+1. **路径禁止臆造**：所有路径必须逐字符匹配 [`endpoints_whitelist.yaml`](./endpoints_whitelist.yaml)；不在清单中 → **STOP**，禁止改版本号或路径段试探。（**两项可信例外**：① MCP 模式下以 `maxhub_list_endpoints` 实时返回为准，服务端 `priority` 高于本地星级；② HTTP 模式下若服务端返回 `fallback_hint` 或 `X-MaxHub-Fallback-Endpoint`，该替代路径视为可信，允许按提示调用 1 次。）
 2. **404 / 400 必须先做防臆造自检**：见 § 3.1，绕过自检直接重试或改路径属于违反防臆造红线。
 3. **所有业务端点均为 POST**：参数放 request body（JSON），**禁止**放 query string。
 4. **所有业务端点 risk=high**：每次调用均消耗配额，调用前应确认参数正确。

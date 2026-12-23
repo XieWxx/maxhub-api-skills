@@ -2,7 +2,7 @@
 slug: maxhub-reddit-search
 displayName: Reddit · 社区与讨论分析
 name: maxhub-reddit-search
-version: 1.0.1
+version: 1.0.2
 display_name: Reddit · 社区与讨论分析
 display_name_en: MaxHub Reddit · Community and Discussion Analysis
 description_zh: 搜索 Reddit 社区和帖子，展开评论与楼中楼，梳理不同观点和争议。适合从真实讨论中提炼产品反馈、常见问题和使用场景。
@@ -11,7 +11,7 @@ description: 搜索 Reddit 社区和帖子，展开评论与楼中楼，梳理�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.1
+  version: 1.0.2
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -91,6 +91,8 @@ metadata:
 - 在这个社区里，找几条新手经常提到的问题。
 
 ## 怎么开始
+
+> **推荐接入 MaxHub MCP**：一次配置，19 个 Skill 通用且自动同步最新接口与最优优先级，后续免更新 Skill。配置方式见 [MaxHub MCP 接入指南](https://www.aconfig.cn/skills?guide=mcp)。
 
 告诉我产品名、社区名或讨论帖，再说说你想了解什么。你可以指定结果形式，比如“只列三个要点”或“做成对比表”。
 

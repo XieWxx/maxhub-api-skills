@@ -2,7 +2,7 @@
 slug: maxhub-youtube-search
 displayName: YouTube · 字幕与频道分析
 name: maxhub-youtube-search
-version: 1.0.1
+version: 1.0.2
 display_name: YouTube · 字幕与频道分析
 display_name_en: MaxHub YouTube · Transcript and Channel Analysis
 description_zh: 搜索 YouTube 视频，提取可用字幕并整理内容要点。结合观众评论、频道作品和相关视频，发现值得继续讲解的话题。
@@ -11,7 +11,7 @@ description: 搜索 YouTube 视频，提取可用字幕并整理内容要点。�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.1
+  version: 1.0.2
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -92,6 +92,8 @@ metadata:
 - 看看这个频道最近做了哪些系列，推荐从哪一期开始看。
 
 ## 怎么开始
+
+> **推荐接入 MaxHub MCP**：一次配置，19 个 Skill 通用且自动同步最新接口与最优优先级，后续免更新 Skill。配置方式见 [MaxHub MCP 接入指南](https://www.aconfig.cn/skills?guide=mcp)。
 
 告诉我视频、频道或搜索关键词，再说说你想了解什么。你可以指定结果形式，比如“只列三个要点”或“做成对比表”。
 

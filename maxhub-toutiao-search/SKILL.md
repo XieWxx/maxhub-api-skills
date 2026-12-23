@@ -2,7 +2,7 @@
 slug: maxhub-toutiao-search
 displayName: 今日头条 · 内容与评论分析
 name: maxhub-toutiao-search
-version: 1.0.1
+version: 1.0.2
 display_name: 今日头条 · 内容与评论分析
 display_name_en: MaxHub Toutiao · Content and Comment Analysis
 description_zh: 通过今日头条文章或视频 ID 查看内容详情、评论和作者资料。对照原文与读者反馈，归纳主要观点和争议。
@@ -11,7 +11,7 @@ description: 通过今日头条文章或视频 ID 查看内容详情、评论和
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.1
+  version: 1.0.2
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -90,6 +90,8 @@ metadata:
 - 看看这条视频的评论，列出观众希望作者补充的细节。
 
 ## 怎么开始
+
+> **推荐接入 MaxHub MCP**：一次配置，19 个 Skill 通用且自动同步最新接口与最优优先级，后续免更新 Skill。配置方式见 [MaxHub MCP 接入指南](https://www.aconfig.cn/skills?guide=mcp)。
 
 告诉我文章编号或视频编号，再说说你想了解什么。你可以指定结果形式，比如“只列三个要点”或“做成对比表”。
 

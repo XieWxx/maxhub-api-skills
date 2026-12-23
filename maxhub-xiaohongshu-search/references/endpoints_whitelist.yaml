@@ -8,7 +8,7 @@
 
 # 按需定位端点：rg -n 'get_note_detail|^  # =' references/endpoints_whitelist.yaml
 skill: maxhub-xiaohongshu-search
-version: "1.0.1"
+version: "1.0.2"
 base_url: https://www.aconfig.cn
 
 endpoints:
