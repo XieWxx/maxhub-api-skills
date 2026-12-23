@@ -20,7 +20,7 @@
 # ║    328–337    Pre-call verification protocol            (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
 skill: maxhub-bilibili-search
-version: "1.0.0"
+version: "1.0.1"
 base_url: https://www.aconfig.cn
 
 endpoints:
@@ -365,6 +365,15 @@ endpoints:
     required: [folder_id]
     defaults: {pn: 1}
     optional: [pn]
+
+  - id: fetch_game_comment_replies
+    method: GET
+    path: /api/v1/bilibili/web/fetch_game_comment_replies
+    summary: "获取游戏评价的回复/Get game comment replies"
+    risk: low
+    required: [game_base_id, comment_no]
+    defaults: {page_num: 1, page_size: 10}
+    optional: [page_num, page_size]
 
   # ========== MaxHub Meta API ==========
   - id: maxhub_get_balance

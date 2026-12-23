@@ -326,7 +326,7 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 - ✅ 已知 user_id，想看博主全部笔记的商业化数据
 - ✅ 链式起点：笔记明细 → 单篇笔记详情（pgy_get_note_detail）
 - ❌ 只想看转化率指标 → pgy_get_blogger_notes_rate
-- ❌ 想看小红书原站笔记详情 → note.md 的 get_image_note_detail / get_video_note_detail
+- ❌ 想看小红书原站笔记详情 → note.md 的 get_note_detail
 
 #### 输入 (IN)
 | name | type | required | constraints | 说明 |
@@ -400,7 +400,7 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 #### 何时使用 / 不使用
 - ✅ 已知 note_id，想看笔记在蒲公英侧的商业化数据
 - ✅ 链式终点：博主笔记明细 → 单篇笔记详情
-- ❌ 想看小红书原站笔记内容 → note.md 的 get_image_note_detail / get_video_note_detail / fetch_note_detail
+- ❌ 想看小红书原站笔记内容 → note.md 的 get_note_detail；有 xsec_token 时也可用 fetch_note_detail
 - ❌ 不知 note_id → 先用 pgy_get_blogger_notes 取博主笔记列表
 
 #### 输入 (IN)
@@ -419,5 +419,5 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 #### 错误处理 (ERR · 端点特化)
 | code | 含义 | 行动 | 重试 | 降级/替换 |
 |------|------|------|------|----------|
-| 404 | 笔记不在蒲公英库 | STOP | 0 | 改用 `note.md` get_image_note_detail 取原站详情 |
+| 404 | 笔记不在蒲公英库 | STOP | 0 | 如用户仅需原站详情，改用 `note.md` get_note_detail |
 | 空数据 | 笔记暂无可取商业化数据 | 返回"暂无可取商业化数据" | 0 | — |

@@ -21,7 +21,7 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 
 | 用户目标 | 链路 | 字段流 (json_path → 下游参数) | 中间步失败时的容错 |
 |---------|------|-------|-------------------|
-| 搜索笔记 → 看详情 | search_notes → note.md 的 get_image_note_detail | `$.data.items[].note_id` → `note_id` | 跨文件链路 |
+| 搜索笔记 → 看详情 | search_notes → note.md 的 get_note_detail | `$.data.items[].note_id` → `note_id` | 跨文件链路 |
 | 搜索用户 → 看主页 | search_users → user.md 的 get_user_info | `$.data.users[].user_id` → `user_id` | 跨文件链路 |
 | 搜索商品 → 看详情 | search_products → product.md 的 get_product_detail | `$.data.items[].sku_id` → `sku_id` | 跨文件链路 |
 | 首页推荐 → 看详情 | fetch_homefeed → note.md | `$.data.items[].note_id` → `note_id` | 跨文件链路 |

@@ -2,16 +2,16 @@
 slug: maxhub-xiaohongshu-search
 displayName: 小红书 · 笔记与种草分析
 name: maxhub-xiaohongshu-search
-version: 1.0.0
+version: 1.0.1
 display_name: 小红书 · 笔记与种草分析
-display_name_en: MaxHub Xiaohongshu · Post and Product Recommendation Analysis
+display_name_en: MaxHub Xiaohongshu · Post and Product Analysis
 description_zh: 按关键词搜索小红书图文和视频笔记，分析评论里读者在意的卖点和顾虑。还可查看博主主页、历史笔记和商品详情，为选题或达人合作提供依据。
 description_en: Search public Xiaohongshu (RED) posts and videos. Review comments for buying motives and concerns, then compare creator profiles, past posts and product details.
 description: 按关键词搜索小红书图文和视频笔记，分析评论里读者在意的卖点和顾虑。还可查看博主主页、历史笔记和商品详情，为选题或达人合作提供依据。仅需改写、创作或分析已提供的内容时无需联网。
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.0
+  version: 1.0.1
   openclaw:
     capability: read_only
     requires_confirmation:

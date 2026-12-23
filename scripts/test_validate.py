@@ -75,7 +75,7 @@ class ValidationTests(unittest.TestCase):
                 self.assertIn(f"/{folder.name}) | {en} | `{fm['name']}` |", row)
 
     def test_inconsistent_version(self):
-        self.rejects("wechat-mp", "SKILL.md", "version: 1.0.0", "version: 1.0.1", "metadata.version")
+        self.rejects("wechat-mp", "SKILL.md", "version: 1.0.1", "version: 1.0.2", "metadata.version")
 
     def test_missing_guide_link(self):
         self.rejects("wechat-mp", "SKILL.md", "(GUIDE.md)", "(missing.md)", "入口")

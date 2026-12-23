@@ -2,7 +2,7 @@
 slug: maxhub-wechat-channels-search
 displayName: 微信视频号 · 作品与直播分析
 name: maxhub-wechat-channels-search
-version: 1.0.0
+version: 1.0.1
 display_name: 微信视频号 · 作品与直播分析
 display_name_en: MaxHub WeChat Channels · Video and Livestream Analysis
 description_zh: 搜索微信视频号作品，查看视频互动、评论和作者主页。还可通过视频号短号查账号，浏览作品合集和直播回放。
@@ -11,7 +11,7 @@ description: 搜索微信视频号作品，查看视频互动、评论和作者�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.0
+  version: 1.0.1
   openclaw:
     capability: read_only
     requires_confirmation:

@@ -32,7 +32,7 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | web_fetch_user_like_videos | ⭐ 降级 | 取用户喜欢视频（Web，需 cookie） | POST | /api/v1/douyin/web/fetch_user_like_videos | **high** |
 | web_fetch_user_collection_videos | ⭐ 特殊 | 取用户收藏视频（需 cookie） | POST | /api/v1/douyin/web/fetch_user_collection_videos | **high** |
 | web_fetch_user_collects | ⭐ 特殊 | 取用户收藏夹列表（需 cookie） | POST | /api/v1/douyin/web/fetch_user_collects | **high** |
-| web_fetch_user_collects_videos | ⭐⭐ 条件 | 取收藏夹内视频 | GET | /api/v1/douyin/web/fetch_user_collects_videos | low |
+| web_fetch_user_collects_videos | ⭐⭐ 条件 | 取收藏夹内视频 | POST | /api/v1/douyin/web/fetch_user_collects_videos | low |
 | web_fetch_user_mix_videos | ⭐⭐ 条件 | 取用户合辑视频 | GET | /api/v1/douyin/web/fetch_user_mix_videos | low |
 
 ---

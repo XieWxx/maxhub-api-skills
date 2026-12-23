@@ -2,7 +2,7 @@
 slug: maxhub-douyin-search
 displayName: 抖音 · 热榜与视频分析
 name: maxhub-douyin-search
-version: 1.0.0
+version: 1.0.1
 display_name: 抖音 · 热榜与视频分析
 display_name_en: MaxHub Douyin · Trend and Video Analysis
 description_zh: 查抖音热榜，搜索同类短视频，对比播放、点赞和评论表现。还可查看达人主页、近期作品和直播信息，寻找下一条视频的选题。
@@ -11,7 +11,7 @@ description: 查抖音热榜，搜索同类短视频，对比播放、点赞和�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.0
+  version: 1.0.1
   openclaw:
     capability: read_only_with_write
     requires_confirmation:

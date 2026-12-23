@@ -2,7 +2,7 @@
 slug: maxhub-kuaishou-search
 displayName: 快手 · 作品与主播分析
 name: maxhub-kuaishou-search
-version: 1.0.0
+version: 1.0.1
 display_name: 快手 · 作品与主播分析
 display_name_en: MaxHub Kuaishou · Video and Host Analysis
 description_zh: 查快手热榜和创作者热门作品，了解哪些短视频正在引发讨论。还可查看作品评论、主播资料和直播信息。
@@ -11,7 +11,7 @@ description: 查快手热榜和创作者热门作品，了解哪些短视频正�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.0
+  version: 1.0.1
   openclaw:
     capability: read_only
     requires_confirmation:

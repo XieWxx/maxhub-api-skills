@@ -2,7 +2,7 @@
 slug: maxhub-weibo-search
 displayName: 微博 · 热搜与舆情分析
 name: maxhub-weibo-search
-version: 1.0.0
+version: 1.0.1
 display_name: 微博 · 热搜与舆情分析
 display_name_en: MaxHub Weibo · Trend and Sentiment Analysis
 description_zh: 查看微博热搜，搜索相关博文，梳理评论和转发中的主要观点。结合账号公开动态，追踪事件进展与用户反馈。
@@ -11,7 +11,7 @@ description: 查看微博热搜，搜索相关博文，梳理评论和转发中�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.0
+  version: 1.0.1
   openclaw:
     capability: read_only
     requires_confirmation:

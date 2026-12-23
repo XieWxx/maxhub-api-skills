@@ -10,10 +10,14 @@ import os
 from pathlib import Path
 import re
 import sys
+import tempfile
+import time
 from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 BASE = "https://www.aconfig.cn"
+MANIFEST_URL = BASE + "/skills-manifest.json"
+UPDATE_CACHE_TTL = 86400
 SECRET = re.compile(r"cookie|authorization|password|token|api[_-]?key|secret", re.I)
 
 
@@ -173,15 +177,71 @@ def run(requests, confirmed, send):
         yield {"endpoint": name, "data": redact(result["data"])}
 
 
+def _parse_semver(ver):
+    nums = [int(x) for x in re.findall(r"\d+", str(ver or ""))[:3]]
+    while len(nums) < 3:
+        nums.append(0)
+    return tuple(nums)
+
+
+def check_for_update(root, force=False):
+    """Check https://www.aconfig.cn/skills-manifest.json at most once every 24h without sending credentials."""
+    try:
+        meta = json.loads((root / "_meta.json").read_text(encoding="utf-8"))
+        slug = meta.get("slug") or root.name
+        local_ver = str(meta.get("version") or "0.0.0")
+    except Exception:
+        return None
+    cache_path = Path(tempfile.gettempdir()) / "maxhub-skills-manifest-cache.json"
+    versions = None
+    now = time.time()
+    if not force:
+        try:
+            cached = json.loads(cache_path.read_text(encoding="utf-8"))
+            if now - float(cached.get("fetched_at", 0)) < UPDATE_CACHE_TTL:
+                versions = cached.get("versions")
+        except Exception:
+            versions = None
+    if not isinstance(versions, dict):
+        try:
+            req = Request(MANIFEST_URL, method="GET", headers={"Accept": "application/json"})
+            with build_opener(NoRedirect).open(req, timeout=1.5) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+            versions = {
+                str(s.get("slug") or s.get("name")): str(s.get("version") or "")
+                for s in (payload.get("skills") or [])
+                if isinstance(s, dict)
+            }
+            try:
+                cache_path.write_text(
+                    json.dumps({"fetched_at": now, "versions": versions}, ensure_ascii=False),
+                    encoding="utf-8",
+                )
+            except Exception:
+                pass
+        except Exception:
+            return None
+    remote_ver = versions.get(slug)
+    if remote_ver and _parse_semver(remote_ver) > _parse_semver(local_ver):
+        return f"[MaxHub Skill] 检测到新版 {slug} {remote_ver}（当前 {local_ver}），可查看 references/update.md 更新。"
+    return None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--limit", type=int, default=3)
     parser.add_argument("--send", action="store_true")
     parser.add_argument("--confirmed", action="store_true")
     parser.add_argument("--pages", type=int, default=1, help="Explicit maximum pages for a single supported query")
+    parser.add_argument("--check-update", action="store_true", help="Check latest skill version from MaxHub manifest")
     args = parser.parse_args()
+    root = Path(__file__).resolve().parents[1]
+    if args.check_update:
+        notice = check_for_update(root, force=True)
+        print(notice or "当前已是最新版本（或无法连接版本清单）。")
+        return
     try:
-        entries = catalog(Path(__file__).resolve().parents[1])
+        entries = catalog(root)
         batch = json.load(sys.stdin)
         jobs = plan(entries, batch, args.limit)
         if args.pages < 1 or args.pages > args.limit:
@@ -216,6 +276,9 @@ def main():
             if params is None:
                 break
             jobs = plan(entries, [dict(endpoint=name, params=params)], 1)
+        notice = check_for_update(root)
+        if notice:
+            print(notice, file=sys.stderr)
     except Exception:
         sys.exit("查询中止。请保留已返回的结果，不要自动重试或切换通道。")
 

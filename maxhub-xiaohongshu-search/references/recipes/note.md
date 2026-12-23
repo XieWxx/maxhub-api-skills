@@ -12,7 +12,7 @@
 | step | atom | in_map | extract (json_path → var) | on_err |
 |------|------|--------|---------------------------|--------|
 | 1 | search_notes | keyword → keyword | `$.data.items[].note_id` → note_id | STOP，告知未找到 |
-| 2 | get_image_note_detail | note_id → note_id | — | 返回搜索概要 + "详情暂不可取" |
+| 2 | get_note_detail | note_id → note_id | — | 返回搜索概要 + "详情暂不可取" |
 
 ### Output
 - 笔记详情（必有）
@@ -36,7 +36,7 @@
 ### Atomic Steps
 | step | atom | in_map | extract (json_path → var) | on_err |
 |------|------|--------|---------------------------|--------|
-| 1 | get_image_note_detail | note_id → note_id | `$.data.note_id` → note_id | STOP |
+| 1 | get_note_detail | note_id → note_id | 已有 note_id 直接复用 | STOP |
 | 2 | get_note_comments | note_id → note_id | — | 返回笔记详情 + "评论暂不可取" |
 
 ### Output
@@ -86,7 +86,7 @@
 ### Atomic Steps
 | step | atom | in_map | extract (json_path → var) | on_err |
 |------|------|--------|---------------------------|--------|
-| 1 | get_image_note_detail | note_id → note_id | `$.data.user.user_id` → user_id | STOP |
+| 1 | get_note_detail | note_id → note_id | 响应有 `$.data.user.user_id` 时提取 user_id | STOP |
 | 2 | cross_ref:user.md#get_user_info | user_id → user_id | — | 返回笔记详情 + "作者主页暂不可取" |
 
 ### Output
@@ -112,7 +112,7 @@
 | step | atom | in_map | extract (json_path → var) | on_err |
 |------|------|--------|---------------------------|--------|
 | 1 | get_user_posted_notes | user_id → user_id | `$.data.data.notes[].note_id` → note_id | STOP |
-| 2 | cross_ref:note.md#get_image_note_detail | note_id → note_id | — | 返回笔记列表概要 |
+| 2 | cross_ref:note.md#get_note_detail | note_id → note_id | — | 返回笔记列表概要 |
 
 ### Output
 - 笔记详情（必有）
@@ -137,7 +137,7 @@
 | step | atom | in_map | extract (json_path → var) | on_err |
 |------|------|--------|---------------------------|--------|
 | 1 | fetch_homefeed | — | `$.data.items[].note_id` → note_id | STOP |
-| 2 | cross_ref:note.md#get_image_note_detail | note_id → note_id | — | 返回推荐概要 |
+| 2 | cross_ref:note.md#get_note_detail | note_id → note_id | — | 返回推荐概要 |
 
 ### Output
 - 推荐列表（必有）
@@ -161,7 +161,7 @@
 ### Atomic Steps
 | step | atom | in_map | extract (json_path → var) | on_err |
 |------|------|--------|---------------------------|--------|
-| 1 | get_image_note_detail | share_text → share_text | — | STOP |
+| 1 | get_note_detail | share_text → share_text | — | STOP |
 
 ### Output
 - 笔记详情（必有）
@@ -184,7 +184,7 @@
 ### Atomic Steps
 | step | atom | in_map | extract (json_path → var) | on_err |
 |------|------|--------|---------------------------|--------|
-| 1 | get_image_note_detail | note_id → note_id | `$.data.note_id` → note_id | STOP |
+| 1 | get_note_detail | note_id → note_id | 已有 note_id 直接复用 | STOP |
 | 2 | get_note_comments | note_id → note_id | `$.data.data.comments[].comment_id` → comment_id | 返回笔记详情 + "评论暂不可取" |
 | 3 | get_note_sub_comments | comment_id → comment_id | — | 返回截止数据 + "回复缺失" |
 

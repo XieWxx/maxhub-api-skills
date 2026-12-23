@@ -2,7 +2,7 @@
 slug: maxhub-pipixia-search
 displayName: 皮皮虾 · 热榜与评论分析
 name: maxhub-pipixia-search
-version: 1.0.0
+version: 1.0.1
 display_name: 皮皮虾 · 热榜与评论分析
 display_name_en: MaxHub Pipixia · Trend and Comment Analysis
 description_zh: 查皮皮虾热搜榜、话题和热门段子，查看帖子互动数据及评论。结合原帖和高频回复，解释一个梗为什么受欢迎。
@@ -11,7 +11,7 @@ description: 查皮皮虾热搜榜、话题和热门段子，查看帖子互动�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.0
+  version: 1.0.1
   openclaw:
     capability: read_only
     requires_confirmation:

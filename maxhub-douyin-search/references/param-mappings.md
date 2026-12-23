@@ -162,7 +162,7 @@ Skill: `maxhub-douyin-search` · Base URL: `https://www.aconfig.cn` · Version: 
 | web_fetch_user_like_videos | 取用户喜欢视频（Web） | user.md | POST | **high** |
 | web_fetch_user_collection_videos | 取用户收藏视频 | user.md | POST | **high** |
 | web_fetch_user_collects | 取用户收藏夹列表 | user.md | POST | **high** |
-| web_fetch_user_collects_videos | 取收藏夹内视频 | user.md | GET | low |
+| web_fetch_user_collects_videos | 取收藏夹内视频 | user.md | POST | low |
 | web_fetch_user_mix_videos | 取用户合辑视频 | user.md | GET | low |
 
 ### comments.md — 评论相关

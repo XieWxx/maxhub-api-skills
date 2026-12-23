@@ -18,7 +18,7 @@ Skill: `maxhub-xiaohongshu-search` · Base URL: `https://www.aconfig.cn` · Vers
 
 1. **路径禁止臆造**：所有路径必须逐字符匹配 [`endpoints_whitelist.yaml`](./endpoints_whitelist.yaml)；不在清单中 → **STOP**，禁止"换一个版本试试"、"改一改路径段试试"、"把 app_v2 改成 web_v2 试探"。
 2. **404 / 400 必须先做防臆造自检**：见 [§ 3.1](#-31-防臆造自检清单404--400-处理前置步骤)，绕过自检直接重试或改路径都属于违反防臆造红线。
-3. **只读 Skill 无写入操作（PGY 域例外）**：本 skill 33 个端点为 **GET 只读**，PGY 域 10 个端点为 **POST 写入式查询**（`write_operation: true`，仅查询蒲公英侧数据，不写入用户账户/发布内容，但调用前必须显式向用户确认）；用户请求写入/删除/修改账户/发布类操作必须直接告知不支持。
+3. **只读 Skill 无写入操作（PGY 域例外）**：本 skill 27 个端点为 **GET 只读**，PGY 域 10 个端点为 **POST 写入式查询**（`write_operation: true`，仅查询蒲公英侧数据，不写入用户账户/发布内容，但调用前必须显式向用户确认）；用户请求写入/删除/修改账户/发布类操作必须直接告知不支持。
 4. **5xx 重试 ≤ 1 次**：所有端点（含 PGY 域 POST 写入式查询）5xx 可重试 1 次；业务 `code != 0` 不重试。
 5. **找不到能力必须 STOP 并告知用户**：用户请求小红书不支持的能力（见下方"不支持能力清单"）→ 直接告知该 skill 不支持，**禁止**用其他端点拼凑伪造结果。
 6. **替换/降级前必须显式告知用户**：例如"由于 X 失败，已切换到 Y，数据完整度可能下降"；禁止静默降级。
@@ -31,7 +31,7 @@ Skill: `maxhub-xiaohongshu-search` · Base URL: `https://www.aconfig.cn` · Vers
 
 ## 0.1 ❌ 本 skill 不支持的能力 (Out of Scope)
 
-> 用户请求以下功能时，**直接告知不支持并 STOP**。**禁止**用现有 43 个端点"拼凑"或"模拟"以下能力：
+> 用户请求以下功能时，**直接告知不支持并 STOP**。**禁止**用现有 37 个端点"拼凑"或"模拟"以下能力：
 
 | 不支持的能力 | 说明 |
 |------------|------|
@@ -78,30 +78,14 @@ Skill: `maxhub-xiaohongshu-search` · Base URL: `https://www.aconfig.cn` · Vers
 
 ## 0.4 📍 endpoints_whitelist.yaml 域内导航 (Loading Map)
 
-> 此 yaml 共 **372 行**。**禁止全文加载**——按下表用 `sed -n` 精确加载所需 domain 段。
-> Agent 调用前用 `grep '<endpoint_id>' references/endpoints_whitelist.yaml` 一次确认 id 存在即可，无需读完整文件。
-
-| 域 (Domain) | 端点数 | 行号区间 | 加载命令 |
-|------------|-------|---------|---------|
-| `Notes (note.md) — App V2` | 4 | 30–58 | `sed -n '30,58p' references/endpoints_whitelist.yaml` |
-| `Notes (note.md) — Web V2` | 4 | 59–87 | `sed -n '59,87p' references/endpoints_whitelist.yaml` |
-| `Notes (note.md) — Web V3` | 1 | 88–95 | `sed -n '88,95p' references/endpoints_whitelist.yaml` |
-| `Users (user.md) — App V2` | 3 | 96–117 | `sed -n '96,117p' references/endpoints_whitelist.yaml` |
-| `Users (user.md) — Web V2` | 2 | 118–132 | `sed -n '118,132p' references/endpoints_whitelist.yaml` |
-| `Users (user.md) — Web V3` | 1 | 133–147 | `sed -n '133,147p' references/endpoints_whitelist.yaml` |
-| `Search (search.md) — App V2` | 5 | 148–183 | `sed -n '148,183p' references/endpoints_whitelist.yaml` |
-| `Search (search.md) — Web V2` | 1 | 184–191 | `sed -n '184,191p' references/endpoints_whitelist.yaml` |
-| `Search (search.md) — Web V3` | 3 | 192–207 | `sed -n '192,207p' references/endpoints_whitelist.yaml` |
-| `Products & Topics (product.md) — App V2` | 8 | 209–264 | `sed -n '209,264p' references/endpoints_whitelist.yaml` |
-| `PGY API (pgy.md) — 蒲公英创作者数据` | 10 | 266–355 | `sed -n '266,355p' references/endpoints_whitelist.yaml` |
-| `Search (search.md) — Web V3 Hot List` | 1 | 357–363 | `sed -n '357,363p' references/endpoints_whitelist.yaml` |
-| `Pre-call verification protocol` | 0 | 365–372 | `sed -n '365,372p' references/endpoints_whitelist.yaml` |
+按端点 ID 定位条目，避免维护容易过期的行号：`rg -n -A 8 '  - id: get_note_detail$' references/endpoints_whitelist.yaml`。其他端点替换命令中的 ID；调用前逐字符核对路径、方法和参数。
 
 ## 1. 端点路由索引 (Endpoint Routing Index)
 
 | ID | 一句话用途 | Reference File | Method | Risk |
 |----|----------|---------------|--------|------|
 | **note.md** |||||
+| get_note_detail | 用 note_id/分享链接统一取图文或视频笔记详情 | note.md | GET | low |
 | get_image_note_detail | 用 note_id/分享链接 取图文笔记详情 | note.md | GET | low |
 | get_video_note_detail | 用 note_id/分享链接 取视频笔记详情 | note.md | GET | low |
 | get_note_comments | 用 note_id/分享链接 取笔记一级评论（App V2） | note.md | GET | low |
@@ -157,7 +141,7 @@ Skill: `maxhub-xiaohongshu-search` · Base URL: `https://www.aconfig.cn` · Vers
   - `pgy_get_blogger_notes` → `$.data.notes[].note_id`（PGY 域，POST）
   - `pgy_get_note_detail` → `$.data.note_id`（PGY 域回显，POST）
 - **可作为输入（IN）**：
-  - `get_image_note_detail` / `get_video_note_detail`（与 share_text 二选一）
+  - `get_note_detail` / `get_image_note_detail` / `get_video_note_detail`（与 share_text 二选一）
   - `get_note_comments`（与 share_text 二选一）
   - `fetch_note_detail`（必填，需同时传 xsec_token）
   - `get_topic_info`（可选，从笔记跳转话题时传）
@@ -166,7 +150,7 @@ Skill: `maxhub-xiaohongshu-search` · Base URL: `https://www.aconfig.cn` · Vers
 ### `user_id` — 用户 ID（24 位 hex 字符串）
 - **可从这些端点产出（OUT）**：
   - `search_users` → `$.data.users[].user_id`
-  - `get_image_note_detail` / `get_video_note_detail` → `$.data.user.user_id`
+  - `get_note_detail` / `get_image_note_detail` / `get_video_note_detail` → 响应存在 `$.data.user.user_id` 时提取
   - `get_user_info` → `$.data.data.user_id`（回显）
   - `get_note_comments` → `$.data.data.comments[].user.user_id`
   - `pgy_get_blogger_list` → `$.data.list[].user_id`（PGY 域，POST；候选博主 user_id）
@@ -289,7 +273,7 @@ Skill: `maxhub-xiaohongshu-search` · Base URL: `https://www.aconfig.cn` · Vers
    - string 是否被错传成了 number？数组是否被传成 JSON 字符串？
    - 是否符合 `pattern` / `enum` / `min` / `max` 等 Constraints？
 4. **传参方式正确**
-   - GET 端点（非 PGY 域 33 个）：参数应放在 query string，不应放在 request body
+   - GET 端点（非 PGY 域 27 个）：参数应放在 query string，不应放在 request body
    - POST 端点（PGY 域 10 个）：参数应放在 request body（JSON），不应放在 query string
    - 是否使用了不被该端点支持的 header / cookie？
    - Authorization 头格式是否为 `Bearer $MAXHUB_API_KEY`？
@@ -333,17 +317,18 @@ Skill: `maxhub-xiaohongshu-search` · Base URL: `https://www.aconfig.cn` · Vers
 > **强约束**：
 > - 替换前必须**显式告知**用户："由于 X 失败，已切换到 Y，数据完整度可能下降"
 > - 替换次数 ≤ 1 次（禁止无限链式替换）
-> - 非 PGY 域 33 个端点为 GET 只读；PGY 域 10 个端点为 POST 写入式查询（仅查询蒲公英侧数据，不写入用户账户/发布内容）
+> - 非 PGY 域 27 个端点为 GET 只读；PGY 域 10 个端点为 POST 写入式查询（仅查询蒲公英侧数据，不写入用户账户/发布内容）
 
 | 首选端点 | 替代端点 | 替代条件 | 数据差异 |
 |---------|---------|---------|---------|
+| get_note_detail | get_image_note_detail / get_video_note_detail（App V2） | 已确认笔记类型且结果明确失败、可安全重试 | 专用端点字段可能不同；仅选一个 |
 | get_image_note_detail | fetch_note_detail（Web V3） | 需有 xsec_token | 需额外传 xsec_token；字段结构可能不同 |
 | get_video_note_detail | fetch_note_detail（Web V3） | 需有 xsec_token | 同上 |
 | get_user_info | fetch_user_info（Web V3） | 有 user_id（不支持 share_text） | 同上 |
-| fetch_note_detail | get_image_note_detail / get_video_note_detail（App V2） | 有 note_id 或 share_text | App V2 不需要 xsec_token；需区分图文/视频 |
+| fetch_note_detail | get_note_detail（App V2） | 有 note_id 或 share_text | App V2 不需要 xsec_token，也无需区分图文/视频 |
 | pgy_get_blogger_core_data | pgy_get_blogger_data_summary（PGY 域内） | 有 user_id | 概览字段较少，无 CPE/CPM 等核心商业化指标 |
 | pgy_get_blogger_notes | get_user_posted_notes（App V2，跨域降级） | 有 user_id 或 share_text | 取小红书原站笔记列表，无 PGY 商业化字段（如广告标记/转化率） |
-| pgy_get_note_detail | get_image_note_detail / get_video_note_detail（App V2，跨域降级） | 有 note_id 或 share_text | 取原站笔记详情，无 PGY 商业化数据（如合作品牌/广告标记） |
+| pgy_get_note_detail | get_note_detail（App V2，跨域降级） | 有 note_id 或 share_text | 取原站笔记详情，无 PGY 商业化数据（如合作品牌/广告标记） |
 | pgy_get_note_detail | fetch_note_detail（Web V3，跨域降级） | 有 note_id + xsec_token | 取原站笔记详情，需 xsec_token；无 PGY 商业化数据 |
 | pgy_get_blogger_detail | get_user_info（App V2，跨域降级） | 有 user_id 或 share_text | 取原站用户资料，无 PGY 商业化资料（如标签/报价/合作历史） |
 

@@ -6,6 +6,7 @@
 
 | atom_id | endpoint_id | file | domain | risk | idempotent | write_op | chain_role |
 |---------|------------|------|--------|------|-----------|---------|------------|
+| get_note_detail | get_note_detail | note.md | 笔记 | low | ✓ | ✗ | starter |
 | get_image_note_detail | get_image_note_detail | note.md | 笔记 | low | ✓ | ✗ | starter |
 | get_video_note_detail | get_video_note_detail | note.md | 笔记 | low | ✓ | ✗ | starter |
 | get_note_comments | get_note_comments | note.md | 评论 | low | ✓ | ✗ | relay |

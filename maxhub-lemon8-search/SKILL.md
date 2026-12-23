@@ -2,7 +2,7 @@
 slug: maxhub-lemon8-search
 displayName: Lemon8 · 话题与笔记分析
 name: maxhub-lemon8-search
-version: 1.0.0
+version: 1.0.1
 display_name: Lemon8 · 话题与笔记分析
 display_name_en: MaxHub Lemon8 · Topic and Post Analysis
 description_zh: 从 Lemon8 热搜词和话题页找笔记，查看正文、评论和作者资料。适合比较同类产品的使用体验，整理读者购买前的疑问。
@@ -11,7 +11,7 @@ description: 从 Lemon8 热搜词和话题页找笔记，查看正文、评论�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.0
+  version: 1.0.1
   openclaw:
     capability: read_only
     requires_confirmation:

@@ -25,7 +25,7 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | 商品详情 + 评论 | get_product_detail → get_product_review_overview + get_product_reviews | sku_id 复用 | 第 2 步失败：返回商品详情 + "评论暂不可取" |
 | 商品详情 + 推荐 | get_product_detail → get_product_recommendations | sku_id 复用 | 第 2 步空数据：返回商品详情 + "暂无推荐" |
 | 话题详情 + 笔记 | get_topic_info → get_topic_feed | `$.data.page_id` → `page_id` | 第 2 步空数据：返回话题详情 + "暂无笔记" |
-| 话题笔记 → 笔记详情 | get_topic_feed → note.md 的 get_image_note_detail | `$.data.notes[].note_id` → `note_id` | 跨文件链路 |
+| 话题笔记 → 笔记详情 | get_topic_feed → note.md 的 get_note_detail | `$.data.notes[].note_id` → `note_id` | 跨文件链路 |
 
 ## 跨 reference 链路 (In-Chain)
 - **流入本文件**：`search.md` 的 `search_products` 输出 `$.data.items[].sku_id` → 本文件商品系端点

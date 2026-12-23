@@ -2,7 +2,7 @@
 slug: maxhub-threads-search
 displayName: Threads · 帖子与回复分析
 name: maxhub-threads-search
-version: 1.0.0
+version: 1.0.1
 display_name: Threads · 帖子与回复分析
 display_name_en: MaxHub Threads · Post and Reply Analysis
 description_zh: 按关键词查 Threads 热门或最新帖子，阅读评论和作者回复。对比热门讨论与最新反馈，了解一个话题的关注点如何变化。
@@ -11,7 +11,7 @@ description: 按关键词查 Threads 热门或最新帖子，阅读评论和作�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.0
+  version: 1.0.1
   openclaw:
     capability: read_only
     requires_confirmation:

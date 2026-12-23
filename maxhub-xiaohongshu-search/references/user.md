@@ -20,11 +20,11 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | 看用户资料 + 笔记 | get_user_info → get_user_posted_notes | `$.data.data.user_id` → `user_id`（直接复用） | 第 1 步失败：可改用 search_users 取候选；第 2 步失败：返回资料 + "笔记列表暂不可取" |
 | 分享链接 → 用户主页 | get_user_info（传 share_text） | share_text 直接入参 | 无需链式 |
 | 用户名 → 用户主页 | search_users → get_user_info | `$.data.users[0].user_id` → `user_id` | 第 1 步空：STOP，告知用户名未命中 |
-| 用户笔记 → 笔记详情 | get_user_posted_notes → 跳到 `note.md` 的 get_image_note_detail | `$.data.data.notes[].note_id` → `note_id` | 跨文件链路 |
+| 用户笔记 → 笔记详情 | get_user_posted_notes → 跳到 `note.md` 的 get_note_detail | `$.data.data.notes[].note_id` → `note_id` | 跨文件链路 |
 | 用户收藏 → 笔记详情 | get_user_faved_notes → 跳到 `note.md` | `$.data.data.notes[].note_id` → `note_id` | 跨文件链路 |
 
 ## 跨 reference 链路 (In-Chain)
-- **流入本文件**：`note.md` 的 `get_image_note_detail` / `get_video_note_detail` 输出 `$.data.user.user_id` → 本文件全部 user 系端点
+- **流入本文件**：`note.md` 的 `get_note_detail` / `get_image_note_detail` / `get_video_note_detail` 在响应含 `$.data.user.user_id` 时 → 本文件 user 系端点
 - **流入本文件**：`note.md` 的 `get_note_comments` 输出 `$.data.data.comments[].user.user_id` → 本文件
 - **流入本文件**：`search.md` 的 `search_users` 输出 `$.data.users[].user_id` → 本文件
 - **流出本文件**：`get_user_posted_notes` 的 `$.data.data.notes[].note_id` → `note.md` 多端点

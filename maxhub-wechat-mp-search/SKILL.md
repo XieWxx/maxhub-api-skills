@@ -2,16 +2,16 @@
 slug: maxhub-wechat-mp-search
 displayName: 微信公众号 · 文章与阅读量分析
 name: maxhub-wechat-mp-search
-version: 1.0.0
+version: 1.0.1
 display_name: 微信公众号 · 文章与阅读量分析
-display_name_en: MaxHub WeChat Official Accounts · Article and Readership Analysis
+display_name_en: MaxHub WeChat Official Accounts · Article Analysis
 description_zh: 输入微信公众号文章链接，查看正文、阅读量、点赞、在看和精选评论。还可搜索公众号、浏览历史文章，比较不同选题的读者反馈。
 description_en: Use a public WeChat article link to review the text, reads, likes, recommendations and featured comments. Search Official Accounts and compare past articles.
 description: 输入微信公众号文章链接，查看正文、阅读量、点赞、在看和精选评论。还可搜索公众号、浏览历史文章，比较不同选题的读者反馈。仅需改写、创作或分析已提供的内容时无需联网。
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.0
+  version: 1.0.1
   openclaw:
     capability: read_only
     requires_confirmation:

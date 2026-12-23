@@ -21,18 +21,18 @@ Auth: `Authorization: Bearer $MAXHUB_API_KEY`
 
 | # | 端点 ID | 方法 | 路径 | 推荐度 | 一句话用途 |
 |---|---------|------|------|--------|-----------|
-| 1 | get_ads_detail | GET | /api/v1/tiktok/ads/get_ads_detail | ★★★★★ | 获取单个广告详情 |
-| 2 | search_ads | GET | /api/v1/tiktok/ads/search_ads | ★★★★★ | 多维度搜索广告 |
-| 3 | get_top_ads_spotlight | GET | /api/v1/tiktok/ads/get_top_ads_spotlight | ★★★★ | 获取热门广告聚光灯 |
-| 4 | get_ad_keyframe_analysis | GET | /api/v1/tiktok/ads/get_ad_keyframe_analysis | ★★★ | 广告关键帧留存分析 |
-| 5 | get_ad_percentile | GET | /api/v1/tiktok/ads/get_ad_percentile | ★★★ | 广告百分位排名 |
-| 6 | get_ad_interactive_analysis | GET | /api/v1/tiktok/ads/get_ad_interactive_analysis | ★★★ | 广告互动时间分析 |
-| 7 | get_recommended_ads | GET | /api/v1/tiktok/ads/get_recommended_ads | ★★★★ | 获取相似推荐广告 |
-| 8 | get_query_suggestions | GET | /api/v1/tiktok/ads/get_query_suggestions | ★★★★ | 获取搜索关键词建议 |
-| 9 | get_configure_safety | GET | /api/v1/tiktok/ads/get_configure_safety | ★★ | 获取搜索板块安全配置 |
-| 10 | get_location_list | GET | /api/v1/tiktok/ads/get_location_list | ★★★ | 获取支持的国家地区列表 |
-| 11 | get_trends_hashtag_list | GET | /api/v1/tiktok/ads/get_trends_hashtag_list | ★★★★ | 获取热门标签榜单 |
-| 12 | get_trends_hashtag_detail | GET | /api/v1/tiktok/ads/get_trends_hashtag_detail | ★★★ | 获取热门标签详情 |
+| 1 | get_ads_detail | POST | /api/v1/tiktok/ads/get_ads_detail | ★★★★★ | 获取单个广告详情 |
+| 2 | search_ads | POST | /api/v1/tiktok/ads/search_ads | ★★★★★ | 多维度搜索广告 |
+| 3 | get_top_ads_spotlight | POST | /api/v1/tiktok/ads/get_top_ads_spotlight | ★★★★ | 获取热门广告聚光灯 |
+| 4 | get_ad_keyframe_analysis | POST | /api/v1/tiktok/ads/get_ad_keyframe_analysis | ★★★ | 广告关键帧留存分析 |
+| 5 | get_ad_percentile | POST | /api/v1/tiktok/ads/get_ad_percentile | ★★★ | 广告百分位排名 |
+| 6 | get_ad_interactive_analysis | POST | /api/v1/tiktok/ads/get_ad_interactive_analysis | ★★★ | 广告互动时间分析 |
+| 7 | get_recommended_ads | POST | /api/v1/tiktok/ads/get_recommended_ads | ★★★★ | 获取相似推荐广告 |
+| 8 | get_query_suggestions | POST | /api/v1/tiktok/ads/get_query_suggestions | ★★★★ | 获取搜索关键词建议 |
+| 9 | get_configure_safety | POST | /api/v1/tiktok/ads/get_configure_safety | ★★ | 获取搜索板块安全配置 |
+| 10 | get_location_list | POST | /api/v1/tiktok/ads/get_location_list | ★★★ | 获取支持的国家地区列表 |
+| 11 | get_trends_hashtag_list | POST | /api/v1/tiktok/ads/get_trends_hashtag_list | ★★★★ | 获取热门标签榜单 |
+| 12 | get_trends_hashtag_detail | POST | /api/v1/tiktok/ads/get_trends_hashtag_detail | ★★★ | 获取热门标签详情 |
 
 ---
 
@@ -117,7 +117,7 @@ get_configure_safety()
 
 ### 1. get_ads_detail
 
-`GET /api/v1/tiktok/ads/get_ads_detail`
+`POST /api/v1/tiktok/ads/get_ads_detail`
 
 #### 用途
 
@@ -176,7 +176,7 @@ get_configure_safety()
 
 ### 2. search_ads
 
-`GET /api/v1/tiktok/ads/search_ads`
+`POST /api/v1/tiktok/ads/search_ads`
 
 #### 用途
 
@@ -242,7 +242,7 @@ get_configure_safety()
 
 ### 3. get_top_ads_spotlight
 
-`GET /api/v1/tiktok/ads/get_top_ads_spotlight`
+`POST /api/v1/tiktok/ads/get_top_ads_spotlight`
 
 #### 用途
 
@@ -286,7 +286,7 @@ get_configure_safety()
 
 ### 4. get_ad_keyframe_analysis
 
-`GET /api/v1/tiktok/ads/get_ad_keyframe_analysis`
+`POST /api/v1/tiktok/ads/get_ad_keyframe_analysis`
 
 #### 用途
 
@@ -336,7 +336,7 @@ get_configure_safety()
 
 ### 5. get_ad_percentile
 
-`GET /api/v1/tiktok/ads/get_ad_percentile`
+`POST /api/v1/tiktok/ads/get_ad_percentile`
 
 #### 用途
 
@@ -389,7 +389,7 @@ get_configure_safety()
 
 ### 6. get_ad_interactive_analysis
 
-`GET /api/v1/tiktok/ads/get_ad_interactive_analysis`
+`POST /api/v1/tiktok/ads/get_ad_interactive_analysis`
 
 #### 用途
 
@@ -440,7 +440,7 @@ get_configure_safety()
 
 ### 7. get_recommended_ads
 
-`GET /api/v1/tiktok/ads/get_recommended_ads`
+`POST /api/v1/tiktok/ads/get_recommended_ads`
 
 #### 用途
 
@@ -490,7 +490,7 @@ get_configure_safety()
 
 ### 8. get_query_suggestions
 
-`GET /api/v1/tiktok/ads/get_query_suggestions`
+`POST /api/v1/tiktok/ads/get_query_suggestions`
 
 #### 用途
 
@@ -528,7 +528,7 @@ get_configure_safety()
 
 ### 9. get_configure_safety
 
-`GET /api/v1/tiktok/ads/get_configure_safety`
+`POST /api/v1/tiktok/ads/get_configure_safety`
 
 #### 用途
 
@@ -565,7 +565,7 @@ get_configure_safety()
 
 ### 10. get_location_list
 
-`GET /api/v1/tiktok/ads/get_location_list`
+`POST /api/v1/tiktok/ads/get_location_list`
 
 #### 用途
 
@@ -600,7 +600,7 @@ get_configure_safety()
 
 ### 11. get_trends_hashtag_list
 
-`GET /api/v1/tiktok/ads/get_trends_hashtag_list`
+`POST /api/v1/tiktok/ads/get_trends_hashtag_list`
 
 #### 用途
 
@@ -647,7 +647,7 @@ get_configure_safety()
 
 ### 12. get_trends_hashtag_detail
 
-`GET /api/v1/tiktok/ads/get_trends_hashtag_detail`
+`POST /api/v1/tiktok/ads/get_trends_hashtag_detail`
 
 #### 用途
 

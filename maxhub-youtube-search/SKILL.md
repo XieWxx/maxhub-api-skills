@@ -2,7 +2,7 @@
 slug: maxhub-youtube-search
 displayName: YouTube · 字幕与频道分析
 name: maxhub-youtube-search
-version: 1.0.0
+version: 1.0.1
 display_name: YouTube · 字幕与频道分析
 display_name_en: MaxHub YouTube · Transcript and Channel Analysis
 description_zh: 搜索 YouTube 视频，提取可用字幕并整理内容要点。结合观众评论、频道作品和相关视频，发现值得继续讲解的话题。
@@ -11,7 +11,7 @@ description: 搜索 YouTube 视频，提取可用字幕并整理内容要点。�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.0
+  version: 1.0.1
   openclaw:
     capability: read_only
     requires_confirmation:

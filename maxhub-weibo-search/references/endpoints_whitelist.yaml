@@ -17,7 +17,7 @@
 # ║    476–482    调用前校验协议                                   (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
 skill: maxhub-weibo-search
-version: "1.0.0"
+version: "1.0.1"
 base_url: https://www.aconfig.cn
 
 endpoints:

@@ -2,7 +2,7 @@
 slug: maxhub-reddit-search
 displayName: Reddit · 社区与讨论分析
 name: maxhub-reddit-search
-version: 1.0.0
+version: 1.0.1
 display_name: Reddit · 社区与讨论分析
 display_name_en: MaxHub Reddit · Community and Discussion Analysis
 description_zh: 搜索 Reddit 社区和帖子，展开评论与楼中楼，梳理不同观点和争议。适合从真实讨论中提炼产品反馈、常见问题和使用场景。
@@ -11,7 +11,7 @@ description: 搜索 Reddit 社区和帖子，展开评论与楼中楼，梳理�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.0
+  version: 1.0.1
   openclaw:
     capability: read_only
     requires_confirmation:

@@ -2,7 +2,7 @@
 # Agent 在调用 API 前必须逐字符核对本文件，不在清单中的路径禁止调用。
 
 skill: maxhub-xigua-search
-version: "1.0.0"
+version: "1.0.1"
 base_url: https://www.aconfig.cn
 
 endpoints:

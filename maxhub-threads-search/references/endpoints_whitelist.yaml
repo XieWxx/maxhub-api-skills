@@ -4,7 +4,7 @@
 # Do NOT mutate version segments, append paths, or invent new endpoints from patterns.
 
 skill: maxhub-threads-search
-version: "1.0.0"
+version: "1.0.1"
 base_url: https://www.aconfig.cn
 
 endpoints:
@@ -97,6 +97,39 @@ endpoints:
     risk: low
     required: [query]
     optional: []
+
+  - id: fetch_post_detail_v4
+    method: GET
+    path: /api/v1/threads/web/fetch_post_detail_v4
+    summary: "获取帖子详情 V4（支持数字 ID、短代码和链接）/Get post detail V4 by ID, short code or URL"
+    risk: low
+    required:
+      oneOf: [post_id, url]
+    optional: []
+
+  - id: search_posts_v2
+    method: GET
+    path: /api/v1/threads/web/search_posts_v2
+    summary: "搜索帖子 V2/Search posts V2"
+    risk: low
+    required: [query]
+    optional: [end_cursor, exact_match, start_time, end_time]
+
+  - id: search_recent_v2
+    method: GET
+    path: /api/v1/threads/web/search_recent_v2
+    summary: "搜索最新内容 V2/Search recent content V2"
+    risk: low
+    required: [query]
+    optional: [end_cursor, exact_match, start_time, end_time]
+
+  - id: search_top_v2
+    method: GET
+    path: /api/v1/threads/web/search_top_v2
+    summary: "搜索热门内容 V2/Search top content V2"
+    risk: low
+    required: [query]
+    optional: [end_cursor, exact_match, start_time, end_time]
 
   # ========== MaxHub Meta API ==========
   - id: maxhub_get_balance

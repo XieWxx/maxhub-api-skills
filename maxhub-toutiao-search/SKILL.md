@@ -2,7 +2,7 @@
 slug: maxhub-toutiao-search
 displayName: 今日头条 · 内容与评论分析
 name: maxhub-toutiao-search
-version: 1.0.0
+version: 1.0.1
 display_name: 今日头条 · 内容与评论分析
 display_name_en: MaxHub Toutiao · Content and Comment Analysis
 description_zh: 通过今日头条文章或视频 ID 查看内容详情、评论和作者资料。对照原文与读者反馈，归纳主要观点和争议。
@@ -11,7 +11,7 @@ description: 通过今日头条文章或视频 ID 查看内容详情、评论和
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.0
+  version: 1.0.1
   openclaw:
     capability: read_only
     requires_confirmation:

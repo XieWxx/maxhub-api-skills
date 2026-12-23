@@ -20,7 +20,7 @@
 # ║    300–307    Pre-call verification protocol            (  0 endpoints)
 # ╚══════════════════════════════════════════════════════════════════╝
 skill: maxhub-youtube-search
-version: "1.0.0"
+version: "1.0.1"
 base_url: https://www.aconfig.cn
 
 endpoints:

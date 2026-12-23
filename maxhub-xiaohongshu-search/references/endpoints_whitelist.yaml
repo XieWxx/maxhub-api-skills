@@ -6,30 +6,22 @@
 
 
 
-# ╔══════════════════════════════════════════════════════════════════╗
-# ║  📍 LOADING MAP — 372 lines total. Agent: load by section.  ║
-# ║  Use:  sed -n '<from>,<to>p' references/endpoints_whitelist.yaml  ║
-# ╠══════════════════════════════════════════════════════════════════╣
-# ║     30–58     Notes (note.md) — App V2                  (  4 endpoints)
-# ║     59–87     Notes (note.md) — Web V2                  (  4 endpoints)
-# ║     88–95     Notes (note.md) — Web V3                  (  1 endpoints)
-# ║     96–117    Users (user.md) — App V2                  (  3 endpoints)
-# ║    118–132    Users (user.md) — Web V2                  (  2 endpoints)
-# ║    133–147    Users (user.md) — Web V3                  (  1 endpoints)
-# ║    148–183    Search (search.md) — App V2               (  5 endpoints)
-# ║    184–191    Search (search.md) — Web V2               (  1 endpoints)
-# ║    192–207    Search (search.md) — Web V3               (  3 endpoints)
-# ║    209–264    Products & Topics (product.md) — App V2   (  8 endpoints)
-# ║    266–355    PGY API (pgy.md) — 蒲公英创作者数据       ( 10 endpoints)
-# ║    357–363    Search (search.md) — Web V3 Hot List      (  1 endpoints)
-# ║    365–372    Pre-call verification protocol            (  0 endpoints)
-# ╚══════════════════════════════════════════════════════════════════╝
+# 按需定位端点：rg -n 'get_note_detail|^  # =' references/endpoints_whitelist.yaml
 skill: maxhub-xiaohongshu-search
-version: "1.0.0"
+version: "1.0.1"
 base_url: https://www.aconfig.cn
 
 endpoints:
   # ========== Notes (note.md) — App V2 ==========
+  - id: get_note_detail
+    method: GET
+    path: /api/v1/xiaohongshu/app_v2/get_note_detail
+    summary: "统一获取图文/视频笔记详情/Get note detail"
+    risk: low
+    required: { oneOf: [note_id, share_text] }
+    defaults: {note_id: "", share_text: ""}
+    optional: [note_id, share_text]
+
   - id: get_image_note_detail
     method: GET
     path: /api/v1/xiaohongshu/app_v2/get_image_note_detail
@@ -384,6 +376,14 @@ endpoints:
     optional: []
 
   # ========== Web V3 Hot List API (search.md) ==========
+  - id: get_notes_detail_batch
+    method: POST
+    path: /api/v1/xiaohongshu/app_v2/get_notes_detail_batch
+    summary: "批量解析笔记详情（图文/视频通用）/Batch get note details (image & video)"
+    risk: low
+    required: [notes]
+    optional: []
+
   # ========== MaxHub Meta API ==========
   - id: maxhub_get_balance
     method: GET

@@ -2,7 +2,7 @@
 slug: maxhub-xigua-search
 displayName: 西瓜视频 · 作品与评论分析
 name: maxhub-xigua-search
-version: 1.0.0
+version: 1.0.1
 display_name: 西瓜视频 · 作品与评论分析
 display_name_en: MaxHub Xigua Video · Video and Comment Analysis
 description_zh: 按关键词搜索西瓜视频，查看视频详情、评论和作者作品列表。对比同一主题下不同作者的内容，找出观众希望深入了解的问题。
@@ -11,7 +11,7 @@ description: 按关键词搜索西瓜视频，查看视频详情、评论和作�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.0
+  version: 1.0.1
   openclaw:
     capability: read_only
     requires_confirmation:

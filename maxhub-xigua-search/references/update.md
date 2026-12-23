@@ -1,6 +1,6 @@
 # SKILL 更新机制 / Update Mechanism
 
-Skill: `maxhub-xigua-search` · Current version: `1.0.0` · Owner: `maxhub-skills`
+Skill: `maxhub-xigua-search` · Current version: `1.0.1` · Owner: `maxhub-skills`
 
 > 本文件定义本 SKILL 的版本检查与更新流程。
 
@@ -28,7 +28,7 @@ Skill: `maxhub-xigua-search` · Current version: `1.0.0` · Owner: `maxhub-skill
 
 ## 3. 安装与更新（由 Agent 执行）
 
-本 skill 发布于 GitHub 仓库 [XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)，当前版本 `1.0.0`，包含 8 个端点。
+本 skill 发布于 GitHub 仓库 [XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)，当前版本 `1.0.1`，包含 8 个端点。
 
 用户**无需手动执行任何命令**，只需对 Agent 说出诉求（如「安装西瓜视频 skill」「更新这个 skill」），Agent 按下述流程完成。
 
@@ -44,15 +44,15 @@ cd /tmp/maxhub-api-skills && git sparse-checkout set maxhub-xigua-search
 mkdir -p ~/.trae-cn/skills && cp -R maxhub-xigua-search ~/.trae-cn/skills/
 ```
 
-4. 校验 `maxhub-xigua-search/_meta.json` 中 `version` 与仓库一致（应为 `1.0.0`）
-5. 向用户回报：「已安装 maxhub-xigua-search v1.0.0（8 个端点）」
+4. 校验 `maxhub-xigua-search/_meta.json` 中 `version` 与仓库一致（应为 `1.0.1`）
+5. 向用户回报：「已安装 maxhub-xigua-search v1.0.1（8 个端点）」
 
 ### 3.2 更新（用户说"更新本 skill"或检测到端点 404/410 时）
 
 1. 读取远端版本：
 
 ```bash
-curl -s https://raw.githubusercontent.com/XieWxx/maxhub-api-skills/main/maxhub-xigua-search/_meta.json
+curl -s https://www.aconfig.cn/skills-manifest.json
 ```
 
 2. 与本地 `_meta.json` 的 `version` 比较
@@ -71,7 +71,7 @@ curl -s https://raw.githubusercontent.com/XieWxx/maxhub-api-skills/main/maxhub-x
 > "路径 `<path>` 在白名单中合法，但服务返回 404。建议更新：`cd maxhub-api-skills && git pull`"
 
 ### 场景 B：用户询问版本
-> "本 SKILL 当前版本：**1.0.0**。检查最新版本：`git -C maxhub-api-skills log -1 --format="%h %cd"
+> "本 SKILL 当前版本：**1.0.1**。检查最新版本：`git -C maxhub-api-skills log -1 --format="%h %cd"
 
 ---
 
@@ -79,7 +79,7 @@ curl -s https://raw.githubusercontent.com/XieWxx/maxhub-api-skills/main/maxhub-x
 
 ### 更新前
 - 备份本地对 references/ 的自定义修改
-- 记录当前版本号 `1.0.0`
+- 记录当前版本号 `1.0.1`
 
 ### 更新后
 - 重新读取 [`../_meta.json`](../_meta.json) 确认新版本号

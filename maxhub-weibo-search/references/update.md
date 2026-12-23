@@ -1,6 +1,6 @@
 # SKILL 更新机制 / Update Mechanism
 
-Skill: `maxhub-weibo-search` · Current version: `1.0.0` · Owner: `maxhub-skills`
+Skill: `maxhub-weibo-search` · Current version: `1.0.1` · Owner: `maxhub-skills`
 
 > 本文件定义本 SKILL 的版本检查与更新流程。**Agent 在判断到 SKILL 可能过时**（如频繁 404、字段语义不符、用户主动询问"有没有新版"）时，应引导用户走更新流程。
 
@@ -41,7 +41,7 @@ Skill version 采用 **MAJOR.MINOR.PATCH** 三段式：
 
 ## 3. 安装与更新（由 Agent 执行）
 
-本 skill 发布于 GitHub 仓库 [XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)，当前版本 `1.0.0`，包含 54 个端点。
+本 skill 发布于 GitHub 仓库 [XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)，当前版本 `1.0.1`，包含 54 个端点。
 
 用户**无需手动执行任何命令**，只需对 Agent 说出诉求（如「安装微博 skill」「更新这个 skill」），Agent 按下述流程完成。
 
@@ -57,15 +57,15 @@ cd /tmp/maxhub-api-skills && git sparse-checkout set maxhub-weibo-search
 mkdir -p ~/.trae-cn/skills && cp -R maxhub-weibo-search ~/.trae-cn/skills/
 ```
 
-4. 校验 `maxhub-weibo-search/_meta.json` 中 `version` 与仓库一致（应为 `1.0.0`）
-5. 向用户回报：「已安装 maxhub-weibo-search v1.0.0（54 个端点）」
+4. 校验 `maxhub-weibo-search/_meta.json` 中 `version` 与仓库一致（应为 `1.0.1`）
+5. 向用户回报：「已安装 maxhub-weibo-search v1.0.1（54 个端点）」
 
 ### 3.2 更新（用户说"更新本 skill"或检测到端点 404/410 时）
 
 1. 读取远端版本：
 
 ```bash
-curl -s https://raw.githubusercontent.com/XieWxx/maxhub-api-skills/main/maxhub-weibo-search/_meta.json
+curl -s https://www.aconfig.cn/skills-manifest.json
 ```
 
 2. 与本地 `_meta.json` 的 `version` 比较
@@ -84,7 +84,7 @@ curl -s https://raw.githubusercontent.com/XieWxx/maxhub-api-skills/main/maxhub-w
 
 ### 场景 A：合法路径返回 404（疑似 SKILL 过时）
 
-> "刚才调用的路径 `<path>` 在本 SKILL 的白名单中合法，但服务返回 404。这通常表示该端点已下线，或本地 SKILL 版本（1.0.0）落后于当前接口版本。
+> "刚才调用的路径 `<path>` 在本 SKILL 的白名单中合法，但服务返回 404。这通常表示该端点已下线，或本地 SKILL 版本（1.0.1）落后于当前接口版本。
 >
 > 建议执行更新：
 > - 运行 `cd maxhub-api-skills && git pull`
@@ -92,7 +92,7 @@ curl -s https://raw.githubusercontent.com/XieWxx/maxhub-api-skills/main/maxhub-w
 
 ### 场景 B：用户主动询问版本
 
-> "本 SKILL 当前版本：**1.0.0**。
+> "本 SKILL 当前版本：**1.0.1**。
 >
 > 检查最新版本：
 > - 在 https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-weibo-search 查看
@@ -112,7 +112,7 @@ curl -s https://raw.githubusercontent.com/XieWxx/maxhub-api-skills/main/maxhub-w
 
 ### 更新前
 - 备份本地任何对 references/ 的自定义修改（如有）
-- 记录当前版本号 `1.0.0`
+- 记录当前版本号 `1.0.1`
 
 ### 更新后
 - 重新读取 [`../_meta.json`](../_meta.json) 确认新版本号

@@ -2,7 +2,7 @@
 slug: maxhub-instagram-search
 displayName: Instagram · 图文与短视频分析
 name: maxhub-instagram-search
-version: 1.0.0
+version: 1.0.1
 display_name: Instagram · 图文与短视频分析
 display_name_en: MaxHub Instagram · Post and Reels Analysis
 description_zh: 查看 Instagram 公开账号的图文帖子和 Reels，比较不同形式的互动表现。结合评论，找出受众感兴趣的产品、场景和拍摄风格。
@@ -11,7 +11,7 @@ description: 查看 Instagram 公开账号的图文帖子和 Reels，比较不�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.0
+  version: 1.0.1
   openclaw:
     capability: read_only
     requires_confirmation:

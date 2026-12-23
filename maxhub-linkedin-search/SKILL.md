@@ -2,7 +2,7 @@
 slug: maxhub-linkedin-search
 displayName: LinkedIn · 公司与职位分析
 name: maxhub-linkedin-search
-version: 1.0.0
+version: 1.0.1
 display_name: LinkedIn · 公司与职位分析
 display_name_en: MaxHub LinkedIn · Company and Job Analysis
 description_zh: 按关键词搜索 LinkedIn 职位，查看岗位要求、公司资料和公开动态。还可阅读职业主页、帖子及评论，了解团队关注的业务方向。
@@ -11,7 +11,7 @@ description: 按关键词搜索 LinkedIn 职位，查看岗位要求、公司资
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.0
+  version: 1.0.1
   openclaw:
     capability: read_only
     requires_confirmation:

@@ -8,8 +8,10 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 ## 端点索引 (Endpoint Index)
 | ID | 推荐度 | 一句话用途 | Method | Path | Risk |
 |----|-------|----------|--------|------|------|
-| get_image_note_detail | ⭐⭐⭐ 首选 | 用 note_id/分享链接 取图文笔记详情（**链式起点**） | GET | /api/v1/xiaohongshu/app_v2/get_image_note_detail | low |
-| get_video_note_detail | ⭐⭐⭐ 首选 | 用 note_id/分享链接 取视频笔记详情（**链式起点**） | GET | /api/v1/xiaohongshu/app_v2/get_video_note_detail | low |
+| get_note_detail | ⭐⭐⭐ 首选 | 用 note_id/分享链接统一获取图文或视频笔记详情（App V2） | GET | /api/v1/xiaohongshu/app_v2/get_note_detail | low |
+| get_notes_detail_batch | ⭐⭐⭐ 批量 | 批量解析笔记详情（图文/视频通用，最多 20 条） | POST | /api/v1/xiaohongshu/app_v2/get_notes_detail_batch | low |
+| get_image_note_detail | ⭐⭐ 保留 | 图文专用详情（当前不稳定，若失败请改用 get_note_detail） | GET | /api/v1/xiaohongshu/app_v2/get_image_note_detail | low |
+| get_video_note_detail | ⭐⭐ 保留 | 视频专用详情（当前不稳定，若失败请改用 get_note_detail） | GET | /api/v1/xiaohongshu/app_v2/get_video_note_detail | low |
 | get_note_comments | ⭐⭐⭐ 首选 | 用 note_id/分享链接 取笔记一级评论（App V2，支持排序/折叠） | GET | /api/v1/xiaohongshu/app_v2/get_note_comments | low |
 | get_note_sub_comments | ⭐⭐ 条件 | 用 comment_id 取二级评论回复（App V2，仅当用户明确要"回复"） | GET | /api/v1/xiaohongshu/app_v2/get_note_sub_comments | low |
 | fetch_note_detail | ⭐⭐ 条件 | 用 note_id+xsec_token 取笔记详情（Web V3，需安全令牌） | GET | /api/v1/xiaohongshu/web_v3/fetch_note_detail | low |
@@ -18,12 +20,12 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 
 | 用户目标 | 链路 | 字段流 (json_path → 下游参数) | 中间步失败时的容错 |
 |---------|------|-------|-------------------|
-| 看笔记 + 评论 | get_image_note_detail → get_note_comments | `$.data.note_id` → `note_id` | 第 1 步失败：STOP；第 2 步失败：返回笔记详情 + "评论暂不可取" |
+| 看笔记 + 评论 | get_note_detail → get_note_comments | 已知 `note_id` 直接复用；仅当响应中存在 `$.data.note_id` 时提取 | 第 1 步失败：STOP；第 2 步失败：返回笔记详情 + "评论暂不可取" |
 | 看评论 + 回复 | get_note_comments → get_note_sub_comments | `$.data.data.comments[].comment_id` → `comment_id` | 第 2 步失败：返回已有评论 + "回复缺失" |
-| 看笔记 + 评论 + 回复 | get_image_note_detail → get_note_comments → get_note_sub_comments | note_id → comment_id 接力 | 任意中间步失败：返回截止失败前的数据 |
-| 看笔记 + 作者主页 | get_image_note_detail → 跳转 `user.md` 的 get_user_info | `$.data.user.user_id` → `user_id` | 跨文件链路，详见 user.md |
-| 分享链接 → 笔记详情 | get_image_note_detail（传 share_text） | share_text 直接入参 | 无需链式 |
-| Web V3 笔记详情 | fetch_note_detail（需 xsec_token） | note_id + xsec_token 直接入参 | 缺 xsec_token → 降级到 App V2 |
+| 看笔记 + 评论 + 回复 | get_note_detail → get_note_comments → get_note_sub_comments | note_id → comment_id 接力 | 任意中间步失败：返回截止失败前的数据 |
+| 看笔记 + 作者主页 | get_note_detail → 跳转 `user.md` 的 get_user_info | 响应含 `$.data.user.user_id` 时传 `user_id` | 跨文件链路，详见 user.md |
+| 分享链接 → 笔记详情 | get_note_detail（传 share_text） | share_text 直接入参 | 无需链式 |
+| Web V3 笔记详情 | fetch_note_detail（需 xsec_token） | note_id + xsec_token 直接入参 | 缺 xsec_token → 改用 App V2 通用端点 |
 
 ## 跨 reference 链路 (In-Chain)
 - **流入本文件**：`search.md` 的 `search_notes` 输出 `$.data.items[].note_id` → 本文件多个端点的 `note_id`
@@ -82,6 +84,30 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 
 ## 端点详情
 
+### get_note_detail — 统一获取笔记详情（图文/视频）
+
+**Full path:** `/api/v1/xiaohongshu/app_v2/get_note_detail`
+**Method:** GET · **Risk:** low
+
+#### 用途
+用一个 App V2 请求解析图文或视频笔记详情。笔记类型未知、搜索或列表中混有两种类型时优先使用。
+
+#### 输入 (IN)
+| name | type | required | constraints | 说明 |
+|------|------|----------|-------------|------|
+| note_id | string | oneOf(note_id, share_text) | 24 位 hex | 笔记 ID |
+| share_text | string | oneOf(note_id, share_text) | xhslink.com 链接 | 分享链接 |
+
+两者传其一；已有 `note_id` 时直接使用，避免重复解析分享链接。
+
+#### 输出可链式字段 (OUT)
+以实际响应为准。响应包含 `$.data.note_id` 时可用于评论查询；包含 `$.data.user.user_id` 时可用于作者查询。图文图片或视频媒体字段只在对应类型的响应中读取，缺失时不要臆造。
+
+#### 错误处理 (ERR · 端点特化)
+404/410 先按本文件的路径与参数自检规则处理；确认资源不存在或接口下线后停止。请求结果不明时停止，不自动调用专用端点重复计费。
+
+---
+
 ### get_image_note_detail — 获取图文笔记详情
 
 **Full path:** `/api/v1/xiaohongshu/app_v2/get_image_note_detail`
@@ -129,7 +155,7 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 #### 何时使用 / 不使用
 - ✅ 用户提供 note_id 或分享链接，想看视频笔记详情
 - ❌ 想看图文笔记 → 用 `get_image_note_detail`
-- ❌ 不确定笔记类型 → 可先尝试 get_image_note_detail，失败后再试本端点
+- ❌ 不确定笔记类型 → 用 `get_note_detail`
 
 #### 输入 (IN)
 | name | type | required | constraints | 说明 |
@@ -260,6 +286,6 @@ Base URL: `https://www.aconfig.cn` · Auth: `Authorization: Bearer $MAXHUB_API_K
 | code | 含义 | 行动 | 重试 | 降级/替换 |
 |------|------|------|------|----------|
 | 404 | note_id 不存在或 xsec_token 无效 | STOP | 0 | 降级到 App V2 端点（无需 xsec_token） |
-| 5xx | 服务故障 | 等 3s 重试 | ≤1 次 | 降级到 get_image_note_detail / get_video_note_detail |
+| 5xx | 服务故障 | 等 3s 重试 | ≤1 次 | 可安全重试时改用 get_note_detail（App V2） |
 
 ---

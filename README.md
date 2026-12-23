@@ -141,11 +141,11 @@ MaxHub 官网：https://www.aconfig.cn/product/
 | [TikTok · 趋势与达人分析](https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-tiktok-search) | MaxHub TikTok · Trend and Creator Analysis | `maxhub-tiktok-search` |
 | [YouTube · 字幕与频道分析](https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-youtube-search) | MaxHub YouTube · Transcript and Channel Analysis | `maxhub-youtube-search` |
 | [西瓜视频 · 作品与评论分析](https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-xigua-search) | MaxHub Xigua Video · Video and Comment Analysis | `maxhub-xigua-search` |
-| [小红书 · 笔记与种草分析](https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-xiaohongshu-search) | MaxHub Xiaohongshu · Post and Product Recommendation Analysis | `maxhub-xiaohongshu-search` |
+| [小红书 · 笔记与种草分析](https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-xiaohongshu-search) | MaxHub Xiaohongshu · Post and Product Analysis | `maxhub-xiaohongshu-search` |
 | [微博 · 热搜与舆情分析](https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-weibo-search) | MaxHub Weibo · Trend and Sentiment Analysis | `maxhub-weibo-search` |
 | [知乎 · 问答与观点分析](https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-zhihu-search) | MaxHub Zhihu · Q&A and Opinion Analysis | `maxhub-zhihu-search` |
 | [今日头条 · 内容与评论分析](https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-toutiao-search) | MaxHub Toutiao · Content and Comment Analysis | `maxhub-toutiao-search` |
-| [微信公众号 · 文章与阅读量分析](https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-wechat-mp-search) | MaxHub WeChat Official Accounts · Article and Readership Analysis | `maxhub-wechat-mp-search` |
+| [微信公众号 · 文章与阅读量分析](https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-wechat-mp-search) | MaxHub WeChat Official Accounts · Article Analysis | `maxhub-wechat-mp-search` |
 | [微信视频号 · 作品与直播分析](https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-wechat-channels-search) | MaxHub WeChat Channels · Video and Livestream Analysis | `maxhub-wechat-channels-search` |
 | [皮皮虾 · 热榜与评论分析](https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-pipixia-search) | MaxHub Pipixia · Trend and Comment Analysis | `maxhub-pipixia-search` |
 | [Instagram · 图文与短视频分析](https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-instagram-search) | MaxHub Instagram · Post and Reels Analysis | `maxhub-instagram-search` |

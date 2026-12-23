@@ -2,7 +2,7 @@
 slug: maxhub-tiktok-search
 displayName: TikTok · 趋势与达人分析
 name: maxhub-tiktok-search
-version: 1.0.0
+version: 1.0.1
 display_name: TikTok · 趋势与达人分析
 display_name_en: MaxHub TikTok · Trend and Creator Analysis
 description_zh: 搜索 TikTok 视频，比较创作者作品和评论反馈，找出热门内容的共同点。还可查询商品和广告素材，研究产品如何在短视频中展示。
@@ -11,7 +11,7 @@ description: 搜索 TikTok 视频，比较创作者作品和评论反馈，找�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.0
+  version: 1.0.1
   openclaw:
     capability: read_only_with_write
     requires_confirmation:

@@ -2,7 +2,7 @@
 slug: maxhub-zhihu-search
 displayName: 知乎 · 问答与观点分析
 name: maxhub-zhihu-search
-version: 1.0.0
+version: 1.0.1
 display_name: 知乎 · 问答与观点分析
 display_name_en: MaxHub Zhihu · Q&A and Opinion Analysis
 description_zh: 查看知乎问题和回答，搜索专栏文章，梳理不同作者的论点和依据。结合评论与热榜，找出争议点和读者追问。
@@ -11,7 +11,7 @@ description: 查看知乎问题和回答，搜索专栏文章，梳理不同作�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.0
+  version: 1.0.1
   openclaw:
     capability: read_only
     requires_confirmation:

@@ -2,7 +2,7 @@
 slug: maxhub-twitter-search
 displayName: X（推特） · 趋势与推文分析
 name: maxhub-twitter-search
-version: 1.0.0
+version: 1.0.1
 display_name: X（推特） · 趋势与推文分析
 display_name_en: MaxHub X (Twitter) · Trend and Post Analysis
 description_zh: 查 X（Twitter）热门趋势，按关键词搜索推文，查看回复、转发用户和账号动态。适合追踪事件进展，比较不同立场的讨论。
@@ -11,7 +11,7 @@ description: 查 X（Twitter）热门趋势，按关键词搜索推文，查看�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.0
+  version: 1.0.1
   openclaw:
     capability: read_only
     requires_confirmation:

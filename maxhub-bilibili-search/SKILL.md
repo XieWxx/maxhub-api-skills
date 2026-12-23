@@ -2,7 +2,7 @@
 slug: maxhub-bilibili-search
 displayName: B站 · 视频与弹幕分析
 name: maxhub-bilibili-search
-version: 1.0.0
+version: 1.0.1
 display_name: B站 · 视频与弹幕分析
 display_name_en: MaxHub Bilibili · Video and Danmaku Analysis
 description_zh: 查 B 站（哔哩哔哩）视频详情、字幕和弹幕，对照评论找出观众最关心的片段。还可查看 UP 主投稿、视频合集和直播信息。
@@ -11,7 +11,7 @@ description: 查 B 站（哔哩哔哩）视频详情、字幕和弹幕，对照�
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.0
+  version: 1.0.1
   openclaw:
     capability: read_only
     emoji: 📺
