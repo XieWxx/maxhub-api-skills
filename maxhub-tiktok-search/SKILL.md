@@ -99,7 +99,7 @@ metadata:
 
 ## 怎么开始
 
-> **推荐接入 MaxHub MCP**：一次配置，19 个 Skill 通用且自动同步最新接口与最优优先级，后续免更新 Skill。配置方式见 [MaxHub MCP 接入指南](https://www.aconfig.cn/skills?guide=mcp)。
+> **推荐接入 MaxHub MCP**：一次配置，19 个 Skill 通用且自动同步最新接口与最优优先级，后续免更新 Skill。配置方式见 [MaxHub MCP 接入指南](https://www.aconfig.cn/mcp-guide)。
 
 告诉我关键词、创作者或一条视频，再说说你想了解什么。你可以指定结果形式，比如“只列三个要点”或“做成对比表”。
 
