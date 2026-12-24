@@ -19,7 +19,8 @@
 <br />
 
 <p align="center">
-  <a href="https://www.aconfig.cn">🔑 获取 API Key</a> ·
+  <a href="https://www.aconfig.cn/mcp-guide">⚡ MCP 一键配置指南（12 款工具）</a> ·
+  <a href="https://www.aconfig.cn/auth/register">🔑 免费注册获取 API Key</a> ·
   <a href="https://agentskills.io">📖 Agent Skills 标准</a> ·
   <a href="https://github.com/XieWxx/maxhub-api-skills">⭐ Star</a>
 </p>
@@ -63,7 +64,7 @@ MaxHub 官网：https://www.aconfig.cn/product/
 
 ### MCP 连接
 
-19 个 Skill 共用一个 `maxhub` 服务，配置一次即可。以下示例适用于支持 `servers` 和 `streamableHttp` 的客户端。已有其他服务时，仅合并 `servers.maxhub`，保留原有配置。
+19 个 Skill 共用一个 `maxhub` 服务（`https://www.aconfig.cn/mcp`），**免 API Key 即可直接连接探索全平台接口列表**；需要拉取真实数据时，前往 [MaxHub 注册页](https://www.aconfig.cn/auth/register) 获取 `mh_sk_xxx` 并填入请求头 `x-api-key`。以下示例适用于支持 `servers` 和 `streamableHttp` 的客户端。已有其他服务时，仅合并 `servers.maxhub`，保留原有配置。
 
 ```json title="请自行校验 JSON 合法性"
 {
@@ -81,7 +82,31 @@ MaxHub 官网：https://www.aconfig.cn/product/
 
 `$YOUR_API_KEY` 是占位符。请按客户端的密钥引用语法绑定 MaxHub API Key，确保实际发送的 `x-api-key` 为密钥值。不要把密钥写入仓库或对话。连接后，在客户端查看 `maxhub` 提供的工具列表。
 
-[查看可复制的 MCP 配置文件](./mcp.example.json)
+[查看可复制的 MCP 配置文件](./mcp.example.json) · [12 款主流 AI 工具一键配置指南](https://www.aconfig.cn/mcp-guide)
+
+### Cursor / Claude Code 快速配置
+
+**Cursor / TRAE（`mcp.json`）**
+
+```json
+{
+  "mcpServers": {
+    "maxhub": {
+      "url": "https://www.aconfig.cn/mcp",
+      "headers": {
+        "x-api-key": "$YOUR_API_KEY"
+      }
+    }
+  }
+}
+```
+
+**Claude Code（一行命令）**
+
+```bash
+claude mcp add --transport http maxhub https://www.aconfig.cn/mcp \
+  --header "x-api-key: $MAXHUB_API_KEY"
+```
 
 ### 安装后怎么用
 
