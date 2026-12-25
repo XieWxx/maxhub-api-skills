@@ -1,13 +1,18 @@
 <div align="center">
 
-# MaxHub API Skills
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:2563eb,50:7c3aed,100:0f766e&height=190&section=header&text=MaxHub%20API%20Skills&fontSize=42&fontColor=ffffff&fontAlignY=36&desc=%E8%AE%A9%20AI%20Agent%20%E7%9B%B4%E6%8E%A5%E6%9F%A5%E8%AF%A2%E4%B8%BB%E6%B5%81%E5%B9%B3%E5%8F%B0%E6%95%B0%E6%8D%AE&descAlignY=56&descSize=16" width="100%" alt="MaxHub API Skills" />
+
+<img src="https://readme-typing-svg.demolab.com?font=Noto+Sans+SC&weight=600&size=20&duration=2600&pause=900&color=2563EB&center=true&vCenter=true&width=720&height=36&lines=49+%E4%B8%AA+Skill+%C2%B7+47+%E4%B8%AA%E5%B9%B3%E5%8F%B0+%C2%B7+619+%E4%B8%AA+V2+%E6%A0%87%E5%87%86%E6%8E%A5%E5%8F%A3;Skill+%2B+MCP+%2B+HTTP+API%EF%BC%8C%E4%B8%89%E7%A7%8D%E7%94%A8%E6%B3%95%E4%BB%BB%E9%80%89;%E8%96%84%E5%A3%B3%E5%8A%A8%E6%80%81%E5%8F%91%E7%8E%B0%EF%BC%8C%E6%96%B0%E5%A2%9E%E6%8E%A5%E5%8F%A3%E8%87%AA%E5%8A%A8%E7%94%9F%E6%95%88" alt="49 个 Skill · 47 个平台 · 619 个 V2 标准接口" />
 
 **让 AI Agent 直接查询小红书、抖音、TikTok、B 站等主流平台数据**
 
-[![官网](https://img.shields.io/badge/%E5%AE%98%E7%BD%91-aconfig.cn-2563eb)](https://www.aconfig.cn)
-[![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-7c3aed)](https://www.aconfig.cn/mcp)
-[![SkillHub](https://img.shields.io/badge/SkillHub-%E4%BD%9C%E8%80%85%E4%B8%BB%E9%A1%B5-f97316)](https://skillhub.cn/user/user_2a9d366c)
-[![接口文档](https://img.shields.io/badge/%E6%8E%A5%E5%8F%A3%E6%96%87%E6%A1%A3-docs.aconfig.cn-0f766e)](https://docs.aconfig.cn)
+[![官网](https://img.shields.io/badge/%E5%AE%98%E7%BD%91-aconfig.cn-2563eb?style=flat-square)](https://www.aconfig.cn)
+[![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-7c3aed?style=flat-square)](https://www.aconfig.cn/mcp)
+[![SkillHub](https://img.shields.io/badge/SkillHub-%E4%BD%9C%E8%80%85%E4%B8%BB%E9%A1%B5-f97316?style=flat-square)](https://skillhub.cn/user/user_2a9d366c)
+[![接口文档](https://img.shields.io/badge/%E6%8E%A5%E5%8F%A3%E6%96%87%E6%A1%A3-docs.aconfig.cn-0f766e?style=flat-square)](https://docs.aconfig.cn)
+[![Stars](https://img.shields.io/github/stars/XieWxx/maxhub-api-skills?style=flat-square&color=2563eb&label=Stars)](https://github.com/XieWxx/maxhub-api-skills/stargazers)
+[![Forks](https://img.shields.io/github/forks/XieWxx/maxhub-api-skills?style=flat-square&color=7c3aed&label=Forks)](https://github.com/XieWxx/maxhub-api-skills/forks)
+[![Last commit](https://img.shields.io/github/last-commit/XieWxx/maxhub-api-skills/main?style=flat-square&color=0f766e&label=Last%20commit)](https://github.com/XieWxx/maxhub-api-skills/commits/main)
 
 [官网](https://www.aconfig.cn) · [MCP 接入](https://www.aconfig.cn/mcp) · [SkillHub](https://skillhub.cn/user/user_2a9d366c) · [接口文档](https://docs.aconfig.cn) · [平台表](#-平台与-skill-清单) · [文档索引](#-文档索引) · [FAQ](#-faq)
 
@@ -234,3 +239,21 @@ python3 -B -m unittest discover -s scripts -p 'test_*.py'
 python3 scripts/build_upload.py
 python3 scripts/build_codex.py
 ```
+
+## ⭐ Star 历史与贡献者
+
+<div align="center">
+
+<a href="https://star-history.com/#XieWxx/maxhub-api-skills&Date">
+  <img src="https://api.star-history.com/svg?repos=XieWxx/maxhub-api-skills&type=Date" width="640" alt="Star History Chart" />
+</a>
+
+<br />
+
+<a href="https://github.com/XieWxx/maxhub-api-skills/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=XieWxx/maxhub-api-skills" alt="Contributors" />
+</a>
+
+</div>
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f766e,50:7c3aed,100:2563eb&height=110&section=footer" width="100%" alt="" />
