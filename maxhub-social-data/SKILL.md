@@ -1,13 +1,13 @@
 ---
 slug: maxhub-social-data
-displayName: MaxHub · 全平台社媒、电商与商业数据（45 平台总入口）
+displayName: MaxHub · 全平台社媒、影视电商与商业数据（47 平台总入口）
 name: maxhub-social-data
 version: 2.0.0
-display_name: MaxHub · 全平台社媒、电商与商业数据（45 平台总入口）
-display_name_en: MaxHub · All-in-One Social, E-Commerce & Market Data (45 Platforms V2)
-description_zh: 一站式查询并分析 6 大分类 45 个主流平台的公开数据（短视频与直播、图文与社交社区、即时通讯与职场资讯、国内与跨境电商、应用商店与开发者、搜索商业与金融行情），自动动态发现最新 V2 接口并支持多步链式分析。
-description_en: All-in-one public data across 45 major platforms in 6 categories (short video, social, messaging, e-commerce, app stores, search & finance) with live V2 catalog discovery, short-link expansion, video transcripts, and multi-step workflows.
-description: 一站式查询并分析 6 大分类 45 个主流平台的公开数据（短视频与直播、图文与社交社区、即时通讯与职场资讯、国内与跨境电商、应用商店与开发者、搜索商业与金融行情），自动动态发现最新 V2 接口并支持多步链式分析。仅需改写、创作或分析已提供的内容时无需联网。
+display_name: MaxHub · 全平台社媒、影视电商与商业数据（47 平台总入口）
+display_name_en: MaxHub · All-in-One Social, Entertainment, E-Commerce & Market Data (47 Platforms V2)
+description_zh: 一站式查询并分析 7 大分类 47 个主流平台的公开数据（短视频与直播、影视与短剧、图文与社交社区、即时通讯与职场资讯、国内与跨境电商、应用商店与开发者、搜索商业与金融行情），自动动态发现最新 V2 接口并支持多步链式分析。
+description_en: All-in-one public data across 47 major platforms in 7 categories (short video, film & short drama, social, messaging, e-commerce, app stores, search & finance) with live V2 catalog discovery, short-link expansion, video transcripts, and multi-step workflows.
+description: 一站式查询并分析 7 大分类 47 个主流平台的公开数据（短视频与直播、影视与短剧、图文与社交社区、即时通讯与职场资讯、国内与跨境电商、应用商店与开发者、搜索商业与金融行情），自动动态发现最新 V2 接口并支持多步链式分析。仅需改写、创作或分析已提供的内容时无需联网。
 license: MIT-0
 metadata:
   author: maxhub
@@ -72,17 +72,18 @@ metadata:
     - en
 ---
 
-# MaxHub · 全平台社媒、电商与商业数据（45 平台总入口）
+# MaxHub · 全平台社媒、影视电商与商业数据（47 平台总入口）
 
-一站式查询并分析 **6 大分类、45 个主流平台、576 个 V2 标准接口**的公开数据，通过 MCP 或公开 Catalog 实时动态发现最新接口与参数，服务端持续扩容无需重装本 Skill。
+一站式查询并分析 **7 大分类、47 个主流平台、619 个 V2 标准接口**的公开数据，通过 MCP 或公开 Catalog 实时动态发现最新接口与参数，服务端持续扩容无需重装本 Skill。
 
-## 45 平台分类速查表
+## 47 平台分类速查表
 
 > 调用 `maxhub_list_endpoints(platform="<平台标识>")` 或 `GET https://www.aconfig.cn/api/maxhub/v2/catalog?platform=<平台标识>` 即可实时获取任意平台的全部接口与参数。
 
 | 平台分类 | 覆盖平台（括号内为 `platform` 标识） | 核心场景 |
 |---|---|---|
 | **短视频与直播**（5） | 抖音(`douyin`)、TikTok(`tiktok`)、YouTube(`youtube`)、B站(`bilibili`)、快手(`kuaishou`) | 搜视频/热榜、短链直传详情、口播文稿(`transcript`)、评论/弹幕、星图商业分析、TikTok Shop & 广告素材 |
+| **影视与短剧**（2） | 猫眼(`maoyan`)、红果短剧(`hongguo`) | 实时/每日电影票房、正在热映/即将上映、全国影院排片与短评；红果短剧热榜、短剧详情/分集/弹幕/评论、演员作品、上线日历 |
 | **图文与社交社区**（10） | 小红书(`xiaohongshu`)、Instagram(`instagram`)、Twitter/X(`twitter`)、微博(`weibo`)、知乎(`zhihu`)、Reddit(`reddit`)、Threads(`threads`)、Facebook(`facebook`)、Pinterest(`pinterest`)、豆瓣(`douban`) | 搜帖/评论/批量评论、免 token 笔记详情、AI 痛点调研(`painpoint`)、推文自串、KOL 互动率/画像、FB/Pinterest 广告库与画板 |
 | **即时通讯与职场资讯**（4） | 微信(`wechat`，含公众号+视频号)、LinkedIn(`linkedin`)、Telegram(`telegram`)、今日头条(`toutiao`) | 公众号文章/统计/评论/微信指数、视频号搜索与评论、LinkedIn 公司/员工/职位、TG 频道/群组历史消息 |
 | **国内与跨境电商**（13） | 淘宝(`taobao`)、京东(`jd`)、1688(`alibaba1688`)、闲鱼(`xianyu`)、得物(`dewu`)、Amazon(`amazon`)、Shopee(`shopee`)、速卖通(`aliexpress`)、eBay(`ebay`)、Etsy(`etsy`)、Walmart(`walmart`)、Temu(`temu`)、Google 购物(`google_shopping`) | 商品搜索/详情/SKU/库存/畅销榜、1688 以图搜货、买家评价与差评痛点挖掘、竞品与关键词搜索量 |
@@ -114,7 +115,7 @@ metadata:
 ```
 
 - **获取密钥**：前往 `https://www.aconfig.cn` 注册并创建 API Key（格式 `mh_sk_xxx`，新用户赠体验积分）。
-- **免 Key 体验发现**：不填 `headers` 也可先调用 `maxhub_list_endpoints` 免费浏览全部 45 平台 576 个实时接口。
+- **免 Key 体验发现**：不填 `headers` 也可先调用 `maxhub_list_endpoints` 免费浏览全部 47 平台 619 个实时接口。
 - **HTTP 直连备选**（客户端不支持 MCP 时）：通过环境变量 `MAXHUB_API_KEY` 发送 `Authorization: $MAXHUB_API_KEY` 到 `POST https://www.aconfig.cn/api/maxhub/v2/...`；严禁在聊天中直接粘贴密钥。
 
 ## 怎么开始
