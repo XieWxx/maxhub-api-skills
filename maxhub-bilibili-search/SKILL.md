@@ -2,16 +2,17 @@
 slug: maxhub-bilibili-search
 displayName: B站 · 视频与弹幕分析
 name: maxhub-bilibili-search
-version: 1.0.2
+version: 2.0.0
 display_name: B站 · 视频与弹幕分析
 display_name_en: MaxHub Bilibili · Video and Danmaku Analysis
 description_zh: 查 B 站（哔哩哔哩）视频详情、字幕和弹幕，对照评论找出观众最关心的片段。还可查看 UP 主投稿、视频合集和直播信息。
-description_en: Explore public Bilibili videos, subtitles, danmaku and comments to identify key moments. Browse creator uploads, collections and livestream information.
+description_en: Explore public Bilibili videos, subtitles, danmaku and comments to
+  identify key moments. Browse creator uploads, collections and livestream information.
 description: 查 B 站（哔哩哔哩）视频详情、字幕和弹幕，对照评论找出观众最关心的片段。还可查看 UP 主投稿、视频合集和直播信息。仅需改写、创作或分析已提供的内容时无需联网。
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.2
+  version: 2.0.0
   openclaw:
     capability: read_only
     emoji: 📺
@@ -28,15 +29,12 @@ metadata:
     skillClass: maxhub-api-skill
     platform: bilibili
     authType: bearer_env
-    dataSource: MaxHub API via https://www.aconfig.cn
+    dataSource: MaxHub V2 API via https://www.aconfig.cn
     agentUse:
       entrypoint: GUIDE.md 执行入口
-      intentIndex: references/recipes/_index.md
-      chainDetails: references/recipes/<domain>.md
-      fieldFlow: references/param-mappings.md
-      endpointWhitelist: references/endpoints_whitelist.yaml
-      selectionPolicy: goal_and_inputs_first; reuse_results; ask_if_ambiguous
-      parameterPolicy: use recipe extract/in_map and field-flow dictionary; never invent path or parameters
+      mcpServer: https://www.aconfig.cn/mcp
+      catalogUrl: https://www.aconfig.cn/api/maxhub/v2/catalog?platform=bilibili
+      discoveryPolicy: discover_via_mcp_or_v2_catalog_before_calling; never_hardcode_v1_paths
     privacy:
       thirdParty: https://www.aconfig.cn
       transmits:
@@ -44,7 +42,8 @@ metadata:
       - user_supplied_ids
       - keywords
       - urls
-      guidance: Use only for authorized data processing; minimize personal data; do not expose secrets in logs or prompts.
+      guidance: Use only for authorized data processing; minimize personal data; do
+        not expose secrets in logs or prompts.
   hermes:
     tags:
     - bilibili

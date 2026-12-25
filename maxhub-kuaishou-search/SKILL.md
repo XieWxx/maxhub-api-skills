@@ -2,16 +2,17 @@
 slug: maxhub-kuaishou-search
 displayName: 快手 · 作品与主播分析
 name: maxhub-kuaishou-search
-version: 1.0.2
+version: 2.0.0
 display_name: 快手 · 作品与主播分析
 display_name_en: MaxHub Kuaishou · Video and Host Analysis
 description_zh: 查快手热榜和创作者热门作品，了解哪些短视频正在引发讨论。还可查看作品评论、主播资料和直播信息。
-description_en: Explore public Kuaishou rankings, popular creator videos and audience comments. Look up creator profiles and livestream information.
+description_en: Explore public Kuaishou rankings, popular creator videos and audience
+  comments. Look up creator profiles and livestream information.
 description: 查快手热榜和创作者热门作品，了解哪些短视频正在引发讨论。还可查看作品评论、主播资料和直播信息。仅需改写、创作或分析已提供的内容时无需联网。
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.2
+  version: 2.0.0
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -31,15 +32,12 @@ metadata:
     skillClass: maxhub-api-skill
     platform: kuaishou
     authType: bearer_env
-    dataSource: MaxHub API via https://www.aconfig.cn
+    dataSource: MaxHub V2 API via https://www.aconfig.cn
     agentUse:
       entrypoint: GUIDE.md 执行入口
-      intentIndex: references/recipes/_index.md
-      chainDetails: references/recipes/<domain>.md
-      fieldFlow: references/param-mappings.md
-      endpointWhitelist: references/endpoints_whitelist.yaml
-      selectionPolicy: goal_and_inputs_first; reuse_results; ask_if_ambiguous
-      parameterPolicy: use recipe extract/in_map and field-flow dictionary; never invent path or parameters
+      mcpServer: https://www.aconfig.cn/mcp
+      catalogUrl: https://www.aconfig.cn/api/maxhub/v2/catalog?platform=kuaishou
+      discoveryPolicy: discover_via_mcp_or_v2_catalog_before_calling; never_hardcode_v1_paths
     privacy:
       thirdParty: https://www.aconfig.cn
       transmits:
@@ -48,7 +46,8 @@ metadata:
       - keywords
       - urls
       - optional_cookies_or_tokens
-      guidance: Use only for authorized data processing; minimize personal data; do not expose secrets in logs or prompts.
+      guidance: Use only for authorized data processing; minimize personal data; do
+        not expose secrets in logs or prompts.
   hermes:
     tags:
     - kuaishou

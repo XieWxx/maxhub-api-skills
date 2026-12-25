@@ -1,60 +1,75 @@
-"""Sync the quick reference, UI and optional direct client into standalone skills."""
+"""Sync generated agents/openai.yaml and root skills.json for V2 thin-shell skills."""
 import argparse
-import csv
 import json
 from pathlib import Path
 
 import yaml
 
 HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+REPO_URL = "https://github.com/XieWxx/maxhub-api-skills"
 
 
-def routes(skill):
-    with (HERE / "routes.tsv").open(encoding="utf-8") as stream:
-        return [r for r in csv.DictReader(stream, delimiter="\t")
-                if skill.name == "maxhub-" + r["platform"] + "-search"]
-
-
-def artifacts(skill):
-    rows = []
-    for route in routes(skill):
-        steps = " → ".join(f"`{e}`" for e in route["endpoints"].split())
-        rows.append(f"| {route['goal']} | {steps} | {route['decision']} |")
-    if len(rows) != 3:
-        raise ValueError(f"{skill.name}: 请为三个首页问题提供查询计划")
-    intro = (HERE / "quickstart.md").read_text().replace("{{routes}}", "\n".join(rows))
-    guide = (skill / "GUIDE.md").read_text()
-    head, start, rest = guide.partition("## 执行入口")
-    _, end, tail = rest.partition("## 0. 能力速览")
-    if not start or not end:
-        raise ValueError("找不到执行入口或能力速览")
-    yield "GUIDE.md", head + intro + "\n" + end + tail
-    _, header, body = (skill / "SKILL.md").read_text().split("---\n", 2)
+def render_openai_yaml(skill: Path) -> str:
+    _, header, body = (skill / "SKILL.md").read_text(encoding="utf-8").split("---\n", 2)
     fm = yaml.safe_load(header)
     description = fm["description_zh"].split("。")[0] + "。"
     if len(description) < 25:
         description = fm["description_zh"][:64]
     question = body.split("## 可以这样问")[1].strip().splitlines()[0].removeprefix("- ")
-    fields = dict(display_name=fm["display_name"], short_description=description,
-                  default_prompt=f"请使用 ${fm['name']}，{question}")
-    yield "agents/openai.yaml", "interface:\n" + "".join(
-        f"  {key}: {json.dumps(value, ensure_ascii=False)}\n" for key, value in fields.items())
-    yield "scripts/request.py", (HERE / "request.py").read_text()
+    fields = dict(
+        display_name=fm["display_name"],
+        short_description=description,
+        default_prompt=f"请使用 ${fm['name']}，{question}",
+    )
+    return "interface:\n" + "".join(
+        f"  {key}: {json.dumps(value, ensure_ascii=False)}\n" for key, value in fields.items()
+    )
 
 
-if __name__ == "__main__":
+def render_skills_json(skill_dirs: list[Path]) -> str:
+    entries = []
+    for folder in skill_dirs:
+        meta = json.loads((folder / "_meta.json").read_text(encoding="utf-8"))
+        entries.append(
+            {
+                "name": folder.name,
+                "slug": folder.name,
+                "version": str(meta["version"]),
+                "homepage": f"{REPO_URL}/tree/main/{folder.name}",
+                "directory": folder.name,
+            }
+        )
+    payload = {"total": len(entries), "skills": entries, "repository": REPO_URL}
+    return json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+
+
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--only", help="例如 maxhub-xiaohongshu-search")
     args = parser.parse_args()
-    for folder in sorted(HERE.parent.glob("maxhub-*")):
-        if args.only and args.only != folder.name:
-            continue
-        for name, data in artifacts(folder):
-            dest = folder / name
-            if dest.exists() and dest.read_text() == data:
-                continue
+
+    skill_dirs = sorted(d for d in ROOT.glob("maxhub-*") if d.is_dir())
+    targets = [d for d in skill_dirs if not args.only or d.name == args.only]
+
+    for folder in targets:
+        dest = folder / "agents" / "openai.yaml"
+        data = render_openai_yaml(folder)
+        if not dest.exists() or dest.read_text(encoding="utf-8") != data:
             if args.check:
                 raise SystemExit(f"请运行 scripts/sync_skills.py 同步 {dest}")
             dest.parent.mkdir(exist_ok=True)
             dest.write_text(data, encoding="utf-8")
+
+    if not args.only:
+        reg_dest = ROOT / "skills.json"
+        reg_data = render_skills_json(skill_dirs)
+        if not reg_dest.exists() or reg_dest.read_text(encoding="utf-8") != reg_data:
+            if args.check:
+                raise SystemExit("请运行 scripts/sync_skills.py 同步 skills.json")
+            reg_dest.write_text(reg_data, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

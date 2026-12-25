@@ -2,16 +2,17 @@
 slug: maxhub-twitter-search
 displayName: X（推特） · 趋势与推文分析
 name: maxhub-twitter-search
-version: 1.0.2
+version: 2.0.0
 display_name: X（推特） · 趋势与推文分析
 display_name_en: MaxHub X (Twitter) · Trend and Post Analysis
 description_zh: 查 X（Twitter）热门趋势，按关键词搜索推文，查看回复、转发用户和账号动态。适合追踪事件进展，比较不同立场的讨论。
-description_en: Explore trends and search public posts on X (Twitter). Review replies, reposts and account timelines to compare reactions to an event.
+description_en: Explore trends and search public posts on X (Twitter). Review replies,
+  reposts and account timelines to compare reactions to an event.
 description: 查 X（Twitter）热门趋势，按关键词搜索推文，查看回复、转发用户和账号动态。适合追踪事件进展，比较不同立场的讨论。仅需改写、创作或分析已提供的内容时无需联网。
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.2
+  version: 2.0.0
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -31,15 +32,12 @@ metadata:
     skillClass: maxhub-api-skill
     platform: twitter
     authType: bearer_env
-    dataSource: MaxHub API via https://www.aconfig.cn
+    dataSource: MaxHub V2 API via https://www.aconfig.cn
     agentUse:
       entrypoint: GUIDE.md 执行入口
-      intentIndex: references/recipes/_index.md
-      chainDetails: references/recipes/<domain>.md
-      fieldFlow: references/param-mappings.md
-      endpointWhitelist: references/endpoints_whitelist.yaml
-      selectionPolicy: goal_and_inputs_first; reuse_results; ask_if_ambiguous
-      parameterPolicy: use recipe extract/in_map and field-flow dictionary; never invent path or parameters
+      mcpServer: https://www.aconfig.cn/mcp
+      catalogUrl: https://www.aconfig.cn/api/maxhub/v2/catalog?platform=twitter
+      discoveryPolicy: discover_via_mcp_or_v2_catalog_before_calling; never_hardcode_v1_paths
     privacy:
       thirdParty: https://www.aconfig.cn
       transmits:
@@ -48,7 +46,8 @@ metadata:
       - keywords
       - urls
       - optional_cookies_or_tokens
-      guidance: Use only for authorized data processing; minimize personal data; do not expose secrets in logs or prompts.
+      guidance: Use only for authorized data processing; minimize personal data; do
+        not expose secrets in logs or prompts.
   hermes:
     tags:
     - twitter

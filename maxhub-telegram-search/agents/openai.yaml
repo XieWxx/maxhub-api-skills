@@ -1,0 +1,4 @@
+interface:
+  display_name: "Telegram · 频道与公开群组分析"
+  short_description: "检索 Telegram 公开频道、群组与历史消息，查看频道订阅规模、群组资料与热点讨论，辅助海外资讯追踪与社群调研。"
+  default_prompt: "请使用 $maxhub-telegram-search，搜一下 Telegram 上最近关于 AI Agent 的公开频道讨论，整理 5 个核心观点。"

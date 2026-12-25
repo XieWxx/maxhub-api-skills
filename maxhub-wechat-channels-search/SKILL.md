@@ -2,16 +2,17 @@
 slug: maxhub-wechat-channels-search
 displayName: 微信视频号 · 作品与直播分析
 name: maxhub-wechat-channels-search
-version: 1.0.2
+version: 2.0.0
 display_name: 微信视频号 · 作品与直播分析
 display_name_en: MaxHub WeChat Channels · Video and Livestream Analysis
 description_zh: 搜索微信视频号作品，查看视频互动、评论和作者主页。还可通过视频号短号查账号，浏览作品合集和直播回放。
-description_en: Search public WeChat Channels videos, inspect engagement and comments, and look up creators by channel ID. Browse video collections and livestream replays.
+description_en: Search public WeChat Channels videos, inspect engagement and comments,
+  and look up creators by channel ID. Browse video collections and livestream replays.
 description: 搜索微信视频号作品，查看视频互动、评论和作者主页。还可通过视频号短号查账号，浏览作品合集和直播回放。仅需改写、创作或分析已提供的内容时无需联网。
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.2
+  version: 2.0.0
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -29,17 +30,14 @@ metadata:
     riskLevel: low
     defaultMode: read_only
     skillClass: maxhub-api-skill
-    platform: wechat-channels
+    platform: wechat
     authType: bearer_env
-    dataSource: MaxHub API via https://www.aconfig.cn
+    dataSource: MaxHub V2 API via https://www.aconfig.cn
     agentUse:
       entrypoint: GUIDE.md 执行入口
-      intentIndex: references/recipes/_index.md
-      chainDetails: references/recipes/<domain>.md
-      fieldFlow: references/param-mappings.md
-      endpointWhitelist: references/endpoints_whitelist.yaml
-      selectionPolicy: goal_and_inputs_first; reuse_results; ask_if_ambiguous
-      parameterPolicy: use recipe extract/in_map and field-flow dictionary; never invent path or parameters
+      mcpServer: https://www.aconfig.cn/mcp
+      catalogUrl: https://www.aconfig.cn/api/maxhub/v2/catalog?platform=wechat
+      discoveryPolicy: discover_via_mcp_or_v2_catalog_before_calling; never_hardcode_v1_paths
     privacy:
       thirdParty: https://www.aconfig.cn
       transmits:
@@ -47,7 +45,8 @@ metadata:
       - user_supplied_ids
       - keywords
       - urls
-      guidance: Use only for authorized data processing; minimize personal data; do not expose secrets in logs or prompts.
+      guidance: Use only for authorized data processing; minimize personal data; do
+        not expose secrets in logs or prompts.
   hermes:
     tags:
     - wechat

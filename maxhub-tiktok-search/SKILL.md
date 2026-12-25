@@ -2,16 +2,17 @@
 slug: maxhub-tiktok-search
 displayName: TikTok · 趋势与达人分析
 name: maxhub-tiktok-search
-version: 1.0.2
+version: 2.0.0
 display_name: TikTok · 趋势与达人分析
 display_name_en: MaxHub TikTok · Trend and Creator Analysis
 description_zh: 搜索 TikTok 视频，比较创作者作品和评论反馈，找出热门内容的共同点。还可查询商品和广告素材，研究产品如何在短视频中展示。
-description_en: Search public TikTok videos, compare creators and review audience comments. Explore product listings and ad creatives to study how products are presented.
+description_en: Search public TikTok videos, compare creators and review audience
+  comments. Explore product listings and ad creatives to study how products are presented.
 description: 搜索 TikTok 视频，比较创作者作品和评论反馈，找出热门内容的共同点。还可查询商品和广告素材，研究产品如何在短视频中展示。仅需改写、创作或分析已提供的内容时无需联网。
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.2
+  version: 2.0.0
   openclaw:
     capability: read_only_with_write
     requires_confirmation:
@@ -32,15 +33,12 @@ metadata:
     skillClass: maxhub-api-skill
     platform: tiktok
     authType: bearer_env
-    dataSource: MaxHub API via https://www.aconfig.cn
+    dataSource: MaxHub V2 API via https://www.aconfig.cn
     agentUse:
       entrypoint: GUIDE.md 执行入口
-      intentIndex: references/recipes/_index.md
-      chainDetails: references/recipes/<domain>.md
-      fieldFlow: references/param-mappings.md
-      endpointWhitelist: references/endpoints_whitelist.yaml
-      selectionPolicy: goal_and_inputs_first; reuse_results; ask_if_ambiguous
-      parameterPolicy: use recipe extract/in_map and field-flow dictionary; never invent path or parameters
+      mcpServer: https://www.aconfig.cn/mcp
+      catalogUrl: https://www.aconfig.cn/api/maxhub/v2/catalog?platform=tiktok
+      discoveryPolicy: discover_via_mcp_or_v2_catalog_before_calling; never_hardcode_v1_paths
     privacy:
       thirdParty: https://www.aconfig.cn
       transmits:
@@ -49,7 +47,8 @@ metadata:
       - keywords
       - urls
       - optional_cookies_or_tokens
-      guidance: Use only for authorized data processing; minimize personal data; do not expose secrets in logs or prompts.
+      guidance: Use only for authorized data processing; minimize personal data; do
+        not expose secrets in logs or prompts.
   hermes:
     tags:
     - tiktok

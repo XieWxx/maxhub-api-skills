@@ -2,16 +2,18 @@
 slug: maxhub-zhihu-search
 displayName: 知乎 · 问答与观点分析
 name: maxhub-zhihu-search
-version: 1.0.2
+version: 2.0.0
 display_name: 知乎 · 问答与观点分析
 display_name_en: MaxHub Zhihu · Q&A and Opinion Analysis
 description_zh: 查看知乎问题和回答，搜索专栏文章，梳理不同作者的论点和依据。结合评论与热榜，找出争议点和读者追问。
-description_en: Explore public Zhihu questions and answers, and search for articles. Compare arguments and supporting evidence, then review comments and trending topics for open questions.
+description_en: Explore public Zhihu questions and answers, and search for articles.
+  Compare arguments and supporting evidence, then review comments and trending topics
+  for open questions.
 description: 查看知乎问题和回答，搜索专栏文章，梳理不同作者的论点和依据。结合评论与热榜，找出争议点和读者追问。仅需改写、创作或分析已提供的内容时无需联网。
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.2
+  version: 2.0.0
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -31,15 +33,12 @@ metadata:
     skillClass: maxhub-api-skill
     platform: zhihu
     authType: bearer_env
-    dataSource: MaxHub API via https://www.aconfig.cn
+    dataSource: MaxHub V2 API via https://www.aconfig.cn
     agentUse:
       entrypoint: GUIDE.md 执行入口
-      intentIndex: references/recipes/_index.md
-      chainDetails: references/recipes/<domain>.md
-      fieldFlow: references/param-mappings.md
-      endpointWhitelist: references/endpoints_whitelist.yaml
-      selectionPolicy: goal_and_inputs_first; reuse_results; ask_if_ambiguous
-      parameterPolicy: use recipe extract/in_map and field-flow dictionary; never invent path or parameters
+      mcpServer: https://www.aconfig.cn/mcp
+      catalogUrl: https://www.aconfig.cn/api/maxhub/v2/catalog?platform=zhihu
+      discoveryPolicy: discover_via_mcp_or_v2_catalog_before_calling; never_hardcode_v1_paths
     privacy:
       thirdParty: https://www.aconfig.cn
       transmits:
@@ -48,7 +47,8 @@ metadata:
       - keywords
       - urls
       - optional_cookies_or_tokens
-      guidance: Use only for authorized data processing; minimize personal data; do not expose secrets in logs or prompts.
+      guidance: Use only for authorized data processing; minimize personal data; do
+        not expose secrets in logs or prompts.
   hermes:
     tags:
     - zhihu

@@ -2,16 +2,17 @@
 slug: maxhub-linkedin-search
 displayName: LinkedIn · 公司与职位分析
 name: maxhub-linkedin-search
-version: 1.0.2
+version: 2.0.0
 display_name: LinkedIn · 公司与职位分析
 display_name_en: MaxHub LinkedIn · Company and Job Analysis
 description_zh: 按关键词搜索 LinkedIn 职位，查看岗位要求、公司资料和公开动态。还可阅读职业主页、帖子及评论，了解团队关注的业务方向。
-description_en: Search LinkedIn jobs, review role requirements and explore public company profiles and posts. Read professional profiles and comments for context.
+description_en: Search LinkedIn jobs, review role requirements and explore public
+  company profiles and posts. Read professional profiles and comments for context.
 description: 按关键词搜索 LinkedIn 职位，查看岗位要求、公司资料和公开动态。还可阅读职业主页、帖子及评论，了解团队关注的业务方向。仅需改写、创作或分析已提供的内容时无需联网。
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.2
+  version: 2.0.0
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -31,15 +32,12 @@ metadata:
     skillClass: maxhub-api-skill
     platform: linkedin
     authType: bearer_env
-    dataSource: MaxHub API via https://www.aconfig.cn
+    dataSource: MaxHub V2 API via https://www.aconfig.cn
     agentUse:
       entrypoint: GUIDE.md 执行入口
-      intentIndex: references/recipes/_index.md
-      chainDetails: references/recipes/<domain>.md
-      fieldFlow: references/param-mappings.md
-      endpointWhitelist: references/endpoints_whitelist.yaml
-      selectionPolicy: goal_and_inputs_first; reuse_results; ask_if_ambiguous
-      parameterPolicy: use recipe extract/in_map and field-flow dictionary; never invent path or parameters
+      mcpServer: https://www.aconfig.cn/mcp
+      catalogUrl: https://www.aconfig.cn/api/maxhub/v2/catalog?platform=linkedin
+      discoveryPolicy: discover_via_mcp_or_v2_catalog_before_calling; never_hardcode_v1_paths
     privacy:
       thirdParty: https://www.aconfig.cn
       transmits:
@@ -48,7 +46,8 @@ metadata:
       - keywords
       - urls
       - optional_cookies_or_tokens
-      guidance: Use only for authorized data processing; minimize personal data; do not expose secrets in logs or prompts.
+      guidance: Use only for authorized data processing; minimize personal data; do
+        not expose secrets in logs or prompts.
   hermes:
     tags:
     - linkedin

@@ -2,16 +2,17 @@
 slug: maxhub-douyin-search
 displayName: 抖音 · 热榜与视频分析
 name: maxhub-douyin-search
-version: 1.0.2
+version: 2.0.0
 display_name: 抖音 · 热榜与视频分析
 display_name_en: MaxHub Douyin · Trend and Video Analysis
 description_zh: 查抖音热榜，搜索同类短视频，对比播放、点赞和评论表现。还可查看达人主页、近期作品和直播信息，寻找下一条视频的选题。
-description_en: Search public Douyin videos and trending topics. Compare views, likes and comments, then explore creator profiles, recent posts and livestream information.
+description_en: Search public Douyin videos and trending topics. Compare views, likes
+  and comments, then explore creator profiles, recent posts and livestream information.
 description: 查抖音热榜，搜索同类短视频，对比播放、点赞和评论表现。还可查看达人主页、近期作品和直播信息，寻找下一条视频的选题。仅需改写、创作或分析已提供的内容时无需联网。
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.2
+  version: 2.0.0
   openclaw:
     capability: read_only_with_write
     requires_confirmation:
@@ -32,15 +33,12 @@ metadata:
     skillClass: maxhub-api-skill
     platform: douyin
     authType: bearer_env
-    dataSource: MaxHub API via https://www.aconfig.cn
+    dataSource: MaxHub V2 API via https://www.aconfig.cn
     agentUse:
       entrypoint: GUIDE.md 执行入口
-      intentIndex: references/recipes/_index.md
-      chainDetails: references/recipes/<domain>.md
-      fieldFlow: references/param-mappings.md
-      endpointWhitelist: references/endpoints_whitelist.yaml
-      selectionPolicy: goal_and_inputs_first; reuse_results; ask_if_ambiguous
-      parameterPolicy: use recipe extract/in_map and field-flow dictionary; never invent path or parameters
+      mcpServer: https://www.aconfig.cn/mcp
+      catalogUrl: https://www.aconfig.cn/api/maxhub/v2/catalog?platform=douyin
+      discoveryPolicy: discover_via_mcp_or_v2_catalog_before_calling; never_hardcode_v1_paths
     privacy:
       thirdParty: https://www.aconfig.cn
       transmits:
@@ -49,7 +47,8 @@ metadata:
       - keywords
       - urls
       - optional_cookies_or_tokens
-      guidance: Use only for authorized data processing; minimize personal data; do not expose secrets in logs or prompts.
+      guidance: Use only for authorized data processing; minimize personal data; do
+        not expose secrets in logs or prompts.
   hermes:
     tags:
     - douyin

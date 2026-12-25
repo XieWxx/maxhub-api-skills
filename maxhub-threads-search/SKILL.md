@@ -2,16 +2,17 @@
 slug: maxhub-threads-search
 displayName: Threads · 帖子与回复分析
 name: maxhub-threads-search
-version: 1.0.2
+version: 2.0.0
 display_name: Threads · 帖子与回复分析
 display_name_en: MaxHub Threads · Post and Reply Analysis
 description_zh: 按关键词查 Threads 热门或最新帖子，阅读评论和作者回复。对比热门讨论与最新反馈，了解一个话题的关注点如何变化。
-description_en: Search top and recent public Threads posts. Compare comments and creator replies to see how discussion of a topic is changing.
+description_en: Search top and recent public Threads posts. Compare comments and creator
+  replies to see how discussion of a topic is changing.
 description: 按关键词查 Threads 热门或最新帖子，阅读评论和作者回复。对比热门讨论与最新反馈，了解一个话题的关注点如何变化。仅需改写、创作或分析已提供的内容时无需联网。
 license: MIT-0
 metadata:
   author: maxhub
-  version: 1.0.2
+  version: 2.0.0
   openclaw:
     capability: read_only
     requires_confirmation:
@@ -31,15 +32,12 @@ metadata:
     skillClass: maxhub-api-skill
     platform: threads
     authType: bearer_env
-    dataSource: MaxHub API via https://www.aconfig.cn
+    dataSource: MaxHub V2 API via https://www.aconfig.cn
     agentUse:
       entrypoint: GUIDE.md 执行入口
-      intentIndex: references/recipes/_index.md
-      chainDetails: references/recipes/<domain>.md
-      fieldFlow: references/param-mappings.md
-      endpointWhitelist: references/endpoints_whitelist.yaml
-      selectionPolicy: goal_and_inputs_first; reuse_results; ask_if_ambiguous
-      parameterPolicy: use recipe extract/in_map and field-flow dictionary; never invent path or parameters
+      mcpServer: https://www.aconfig.cn/mcp
+      catalogUrl: https://www.aconfig.cn/api/maxhub/v2/catalog?platform=threads
+      discoveryPolicy: discover_via_mcp_or_v2_catalog_before_calling; never_hardcode_v1_paths
     privacy:
       thirdParty: https://www.aconfig.cn
       transmits:
@@ -48,7 +46,8 @@ metadata:
       - keywords
       - urls
       - optional_cookies_or_tokens
-      guidance: Use only for authorized data processing; minimize personal data; do not expose secrets in logs or prompts.
+      guidance: Use only for authorized data processing; minimize personal data; do
+        not expose secrets in logs or prompts.
   hermes:
     tags:
     - threads

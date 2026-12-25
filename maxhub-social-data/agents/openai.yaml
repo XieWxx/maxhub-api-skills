@@ -1,0 +1,4 @@
+interface:
+  display_name: "MaxHub · 全平台社媒与内容数据（16 平台总入口）"
+  short_description: "一站式查询并分析 16 个主流社媒与内容平台的公开数据（小红书、抖音、TikTok、B站、快手、微博、知乎、YouTube、Instagram、Twitter/X、Reddit、Threads、LinkedIn、微信、今日头条、Telegram），自动动态发现最新 V2 接口并支持多步链式分析。"
+  default_prompt: "请使用 $maxhub-social-data，对比小红书、抖音和 B站上关于「AI 编程」的热门内容与评论关注点，做成对比表。"
