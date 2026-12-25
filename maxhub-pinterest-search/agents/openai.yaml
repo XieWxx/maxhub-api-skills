@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pinterest · 灵感画板与广告素材分析"
+  short_description: "检索 Pinterest 图钉（Pins）、灵感画板（Boards）、分区、用户粉丝与评论，并支持查询 Pinterest 广告库广告主与投放素材详情，辅助海外视觉趋势研究、独立站选品与创意灵感采集。"
+  default_prompt: "请使用 $maxhub-pinterest-search，在 Pinterest 搜一下 minimalist home office 的热门图钉和灵感画板。"

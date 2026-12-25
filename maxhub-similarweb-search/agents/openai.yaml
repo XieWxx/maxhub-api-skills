@@ -1,0 +1,4 @@
+interface:
+  display_name: "SimilarWeb · 网站流量与受众竞品分析"
+  short_description: "查询目标网站的 SimilarWeb 流量估算、受众国家/人群画像及同类竞品网站列表，辅助海外独立站竞品监控、SaaS 增长评估与市场规模测算。"
+  default_prompt: "请使用 $maxhub-similarweb-search，帮我查一下 cursor.com 的 SimilarWeb 流量概况、受众画像和主要竞品网站。"

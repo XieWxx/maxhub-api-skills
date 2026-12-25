@@ -1,0 +1,4 @@
+interface:
+  display_name: "淘宝 · 商品问答与店铺评价分析"
+  short_description: "检索淘宝与天猫商品、查看商品详情、买家评价、问大家问题列表及店铺资料，辅助国内电商选品、消费者疑虑挖掘与竞店分析。"
+  default_prompt: "请使用 $maxhub-taobao-search，在淘宝搜一下“防晒衣女”，整理热销款的价格区间和卖点关键词。"

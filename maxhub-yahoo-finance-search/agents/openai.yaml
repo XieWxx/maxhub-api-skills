@@ -1,0 +1,4 @@
+interface:
+  display_name: "Yahoo Finance · 美股财报与期权行情"
+  short_description: "查询 Yahoo Finance 美股/港股等全球标的检索、热门榜、历史 K 线行情、核心财务指标、财报与 EPS、分析师评级、机构持仓、期权链及财经新闻，辅助投资研究与基本面分析。"
+  default_prompt: "请使用 $maxhub-yahoo-finance-search，查一下 NVDA 最新的财务指标、近 4 个季度财报 EPS 表现和华尔街分析师评级。"

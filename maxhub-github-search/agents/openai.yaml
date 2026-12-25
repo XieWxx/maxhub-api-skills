@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitHub · 开源趋势与仓库 Issue 分析"
+  short_description: "查看 GitHub 开源热榜（Trending）、仓库详情、贡献者、Forks、Issue 与 PR 列表、Issue 评论讨论及开发者主页仓库，辅助开源技术选型、生态追踪与竞品缺陷分析。"
+  default_prompt: "请使用 $maxhub-github-search，查一下今天 GitHub Trending 上最火的 10 个 AI / TypeScript 开源项目。"

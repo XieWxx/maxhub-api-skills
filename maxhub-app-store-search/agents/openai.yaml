@@ -1,0 +1,4 @@
+interface:
+  display_name: "App Store · iOS ASO 与竞品分析"
+  short_description: "检索苹果 App Store 应用、详情资料、用户评论、竞品应用、ASO 关键词排名、多 App 共同词与批量排名指标，辅助 iOS 独立开发选品、ASO 优化与竞品复盘。"
+  default_prompt: "请使用 $maxhub-app-store-search，在 App Store 美区搜一下 habit tracker，对比前 8 款应用的评分和核心卖点。"

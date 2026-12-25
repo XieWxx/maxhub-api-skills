@@ -1,0 +1,4 @@
+interface:
+  display_name: "猫眼电影 · 票房与影院排片分析"
+  short_description: "查询猫眼实时票房榜、日票房、影片逐日票房走势、即将上映与最受期待榜，并支持按城市查影院列表、影院排片场次票价及影片短评，辅助影视发行与观影决策。"
+  default_prompt: "请使用 $maxhub-maoyan-search，查一下今天的猫眼实时票房榜前 10 名，按票房和排片占比整理成表格。"

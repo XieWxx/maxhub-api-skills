@@ -1,0 +1,4 @@
+interface:
+  display_name: "Facebook · 广告库、主页与市集分析"
+  short_description: "查询 Meta/Facebook 广告库投放素材与广告主、公开主页帖子、视频帖口播文稿、评论、公开群组讨论、活动及 Facebook Marketplace 市集商品，辅助出海广告投放复盘与海外社媒调研。"
+  default_prompt: "请使用 $maxhub-facebook-search，在 Facebook 广告库搜一下这个出海品牌，看看它近期在投哪些爆款广告素材。"

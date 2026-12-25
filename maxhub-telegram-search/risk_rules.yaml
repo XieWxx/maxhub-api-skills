@@ -1,10 +1,10 @@
-# 风险检测规则 - maxhub-douyin-search
+# 风险检测规则 - maxhub-telegram-search
 # 供 agent 模式匹配用户请求和端点标志，触发定向合规提醒
-# 本文件为 maxhub-douyin-search 专属定制版本，修改此文件即可更新该 skill 的风险检测逻辑
+# 本文件为 maxhub-telegram-search 专属定制版本，修改此文件即可更新该 skill 的风险检测逻辑
 
 version: 1.0.0
-platform: maxhub-douyin-search
-platform_warning: "抖音对未授权数据访问可能采取封号、诉讼等法律行动"
+platform: maxhub-telegram-search
+platform_warning: "请遵守 Telegram 平台公开频道与群组访问规范，严禁用于私域隐私采集或违规自动化操作"
 
 # 风险类别定义
 risk_categories:

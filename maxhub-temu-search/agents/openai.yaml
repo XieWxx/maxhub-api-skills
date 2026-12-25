@@ -1,0 +1,4 @@
+interface:
+  display_name: "Temu · 跨境低价选品调研"
+  short_description: "检索 Temu 跨境在售商品与详情概况，对比全托管/半托管热销品的价格带与销量表现，辅助跨境电商选品与竞价参考。"
+  default_prompt: "请使用 $maxhub-temu-search，在 Temu 搜一下 desk organizer，列出前 10 款的售价和销量表现。"

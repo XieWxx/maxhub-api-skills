@@ -1,0 +1,4 @@
+interface:
+  display_name: "速卖通 · 跨境商品与变体评价分析"
+  short_description: "查询速卖通（AliExpress）跨境商品搜索、商品详情、多规格变体价格、综合评分汇总与海外买家评价，辅助跨境铺货与选品调研。"
+  default_prompt: "请使用 $maxhub-aliexpress-search，在速卖通搜一下 smart pet feeder，列出前 10 个商品的售价和销量。"

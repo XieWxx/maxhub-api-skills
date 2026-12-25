@@ -1,0 +1,4 @@
+interface:
+  display_name: "京东 · 商品 SKU 与评价分析"
+  short_description: "检索京东商品列表、商品详情、实时价格、全量 SKU 变体价格、商详介绍图、用户评价与店铺资料，辅助国内电商选品、价格监控与口碑调研。"
+  default_prompt: "请使用 $maxhub-jd-search，在京东搜一下“人体工学椅”，对比销量靠前 8 款的价格区间和店铺类型。"

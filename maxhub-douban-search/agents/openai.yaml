@@ -1,0 +1,4 @@
+interface:
+  display_name: "豆瓣 · 影评书评与小组话题分析"
+  short_description: "检索豆瓣电影、图书、剧集条目、提取短评与深度影评/书评，以及浏览豆瓣小组讨论话题，辅助文化内容口碑调研、观众情绪分析与选题挖掘。"
+  default_prompt: "请使用 $maxhub-douban-search，搜一下这部新上映电影在豆瓣的短评和长评，总结观众最满意和最吐槽的 3 个点。"

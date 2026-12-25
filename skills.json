@@ -1,12 +1,75 @@
 {
-  "total": 18,
+  "total": 49,
   "skills": [
+    {
+      "name": "maxhub-1688-search",
+      "slug": "maxhub-1688-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-1688-search",
+      "directory": "maxhub-1688-search"
+    },
+    {
+      "name": "maxhub-aliexpress-search",
+      "slug": "maxhub-aliexpress-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-aliexpress-search",
+      "directory": "maxhub-aliexpress-search"
+    },
+    {
+      "name": "maxhub-amazon-search",
+      "slug": "maxhub-amazon-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-amazon-search",
+      "directory": "maxhub-amazon-search"
+    },
+    {
+      "name": "maxhub-app-store-search",
+      "slug": "maxhub-app-store-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-app-store-search",
+      "directory": "maxhub-app-store-search"
+    },
     {
       "name": "maxhub-bilibili-search",
       "slug": "maxhub-bilibili-search",
       "version": "2.0.0",
       "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-bilibili-search",
       "directory": "maxhub-bilibili-search"
+    },
+    {
+      "name": "maxhub-company-data-search",
+      "slug": "maxhub-company-data-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-company-data-search",
+      "directory": "maxhub-company-data-search"
+    },
+    {
+      "name": "maxhub-crypto-market-search",
+      "slug": "maxhub-crypto-market-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-crypto-market-search",
+      "directory": "maxhub-crypto-market-search"
+    },
+    {
+      "name": "maxhub-crypto-news-search",
+      "slug": "maxhub-crypto-news-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-crypto-news-search",
+      "directory": "maxhub-crypto-news-search"
+    },
+    {
+      "name": "maxhub-dewu-search",
+      "slug": "maxhub-dewu-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-dewu-search",
+      "directory": "maxhub-dewu-search"
+    },
+    {
+      "name": "maxhub-douban-search",
+      "slug": "maxhub-douban-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-douban-search",
+      "directory": "maxhub-douban-search"
     },
     {
       "name": "maxhub-douyin-search",
@@ -16,11 +79,88 @@
       "directory": "maxhub-douyin-search"
     },
     {
+      "name": "maxhub-ebay-search",
+      "slug": "maxhub-ebay-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-ebay-search",
+      "directory": "maxhub-ebay-search"
+    },
+    {
+      "name": "maxhub-etsy-search",
+      "slug": "maxhub-etsy-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-etsy-search",
+      "directory": "maxhub-etsy-search"
+    },
+    {
+      "name": "maxhub-facebook-search",
+      "slug": "maxhub-facebook-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-facebook-search",
+      "directory": "maxhub-facebook-search"
+    },
+    {
+      "name": "maxhub-github-search",
+      "slug": "maxhub-github-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-github-search",
+      "directory": "maxhub-github-search"
+    },
+    {
+      "name": "maxhub-google-ads-search",
+      "slug": "maxhub-google-ads-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-google-ads-search",
+      "directory": "maxhub-google-ads-search"
+    },
+    {
+      "name": "maxhub-google-news-search",
+      "slug": "maxhub-google-news-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-google-news-search",
+      "directory": "maxhub-google-news-search"
+    },
+    {
+      "name": "maxhub-google-play-search",
+      "slug": "maxhub-google-play-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-google-play-search",
+      "directory": "maxhub-google-play-search"
+    },
+    {
+      "name": "maxhub-google-shopping-search",
+      "slug": "maxhub-google-shopping-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-google-shopping-search",
+      "directory": "maxhub-google-shopping-search"
+    },
+    {
+      "name": "maxhub-google-trends-search",
+      "slug": "maxhub-google-trends-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-google-trends-search",
+      "directory": "maxhub-google-trends-search"
+    },
+    {
+      "name": "maxhub-hongguo-search",
+      "slug": "maxhub-hongguo-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-hongguo-search",
+      "directory": "maxhub-hongguo-search"
+    },
+    {
       "name": "maxhub-instagram-search",
       "slug": "maxhub-instagram-search",
       "version": "2.0.0",
       "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-instagram-search",
       "directory": "maxhub-instagram-search"
+    },
+    {
+      "name": "maxhub-jd-search",
+      "slug": "maxhub-jd-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-jd-search",
+      "directory": "maxhub-jd-search"
     },
     {
       "name": "maxhub-kuaishou-search",
@@ -37,11 +177,46 @@
       "directory": "maxhub-linkedin-search"
     },
     {
+      "name": "maxhub-maoyan-search",
+      "slug": "maxhub-maoyan-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-maoyan-search",
+      "directory": "maxhub-maoyan-search"
+    },
+    {
+      "name": "maxhub-pinterest-search",
+      "slug": "maxhub-pinterest-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-pinterest-search",
+      "directory": "maxhub-pinterest-search"
+    },
+    {
+      "name": "maxhub-producthunt-search",
+      "slug": "maxhub-producthunt-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-producthunt-search",
+      "directory": "maxhub-producthunt-search"
+    },
+    {
       "name": "maxhub-reddit-search",
       "slug": "maxhub-reddit-search",
       "version": "2.0.0",
       "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-reddit-search",
       "directory": "maxhub-reddit-search"
+    },
+    {
+      "name": "maxhub-shopee-search",
+      "slug": "maxhub-shopee-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-shopee-search",
+      "directory": "maxhub-shopee-search"
+    },
+    {
+      "name": "maxhub-similarweb-search",
+      "slug": "maxhub-similarweb-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-similarweb-search",
+      "directory": "maxhub-similarweb-search"
     },
     {
       "name": "maxhub-social-data",
@@ -51,11 +226,25 @@
       "directory": "maxhub-social-data"
     },
     {
+      "name": "maxhub-taobao-search",
+      "slug": "maxhub-taobao-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-taobao-search",
+      "directory": "maxhub-taobao-search"
+    },
+    {
       "name": "maxhub-telegram-search",
       "slug": "maxhub-telegram-search",
       "version": "2.0.0",
       "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-telegram-search",
       "directory": "maxhub-telegram-search"
+    },
+    {
+      "name": "maxhub-temu-search",
+      "slug": "maxhub-temu-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-temu-search",
+      "directory": "maxhub-temu-search"
     },
     {
       "name": "maxhub-threads-search",
@@ -86,6 +275,20 @@
       "directory": "maxhub-twitter-search"
     },
     {
+      "name": "maxhub-walmart-search",
+      "slug": "maxhub-walmart-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-walmart-search",
+      "directory": "maxhub-walmart-search"
+    },
+    {
+      "name": "maxhub-web-search",
+      "slug": "maxhub-web-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-web-search",
+      "directory": "maxhub-web-search"
+    },
+    {
       "name": "maxhub-wechat-channels-search",
       "slug": "maxhub-wechat-channels-search",
       "version": "2.0.0",
@@ -107,11 +310,25 @@
       "directory": "maxhub-weibo-search"
     },
     {
+      "name": "maxhub-xianyu-search",
+      "slug": "maxhub-xianyu-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-xianyu-search",
+      "directory": "maxhub-xianyu-search"
+    },
+    {
       "name": "maxhub-xiaohongshu-search",
       "slug": "maxhub-xiaohongshu-search",
       "version": "2.0.0",
       "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-xiaohongshu-search",
       "directory": "maxhub-xiaohongshu-search"
+    },
+    {
+      "name": "maxhub-yahoo-finance-search",
+      "slug": "maxhub-yahoo-finance-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-yahoo-finance-search",
+      "directory": "maxhub-yahoo-finance-search"
     },
     {
       "name": "maxhub-youtube-search",

@@ -1,0 +1,4 @@
+interface:
+  display_name: "全网网页搜索 · 实时公开信息检索"
+  short_description: "通过 MaxHub V2 网页搜索实时检索全网公开网页结果，快速获取官方文档、行业报告、公告与最新公开资料，辅助事实核查与跨平台信息补全。"
+  default_prompt: "请使用 $maxhub-web-search，帮我全网搜索一下 2026 年跨境电商独立站的最新合规政策，整理 5 条要点并附出处。"

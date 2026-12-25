@@ -1,0 +1,4 @@
+interface:
+  display_name: "Google 趋势 · 全球搜索热度走势"
+  short_description: "查询 Google Trends 关键词按时间维度的全球或分国家搜索热度走势，辅助跨境选品季节性判断、品牌声量对比与出海趋势验证。"
+  default_prompt: "请使用 $maxhub-google-trends-search，查一下 “AI Agent” 过去 12 个月在美国的 Google Trends 搜索热度走势。"

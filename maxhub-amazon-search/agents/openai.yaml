@@ -1,0 +1,4 @@
+interface:
+  display_name: "Amazon · 选品榜单与关键词分析"
+  short_description: "查询 Amazon 商品搜索、畅销榜、类目热销、卖家报价与库存估算、评论口碑，以及关键词搜索量、反查出单词与竞品共同关键词，辅助亚马逊跨境选品与 Listing 优化。"
+  default_prompt: "请使用 $maxhub-amazon-search，在 Amazon 美国站搜一下 wireless charger，列出前 10 个商品的价格、评分和评论数。"

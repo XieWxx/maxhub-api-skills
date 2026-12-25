@@ -1,0 +1,4 @@
+interface:
+  display_name: "加密资讯 · 行业快讯与新闻检索"
+  short_description: "实时获取加密货币与 Web3 行业最新资讯流，并支持按币种、项目或宏观事件关键词精准搜索新闻报道，辅助每日行情早报生成与事件驱动研究。"
+  default_prompt: "请使用 $maxhub-crypto-news-search，拉一下最新的加密行业资讯流，帮我整理成 5 条重点早报。"

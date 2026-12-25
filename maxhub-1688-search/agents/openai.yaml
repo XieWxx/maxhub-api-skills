@@ -1,0 +1,4 @@
+interface:
+  display_name: "1688 · 源头货源与图搜选品"
+  short_description: "支持 1688 关键词找货、以图搜同款源头货源及查看批发商品详情与起批量阶梯价，辅助电商找工厂、测算拿货成本与跨境一件代发选品。"
+  default_prompt: "请使用 $maxhub-1688-search，用这张商品图片 URL 在 1688 以图搜同款，找 5 家批发价最低的货源。"

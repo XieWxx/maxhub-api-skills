@@ -1,0 +1,4 @@
+interface:
+  display_name: "Walmart · 商品报价与卖家调研"
+  short_description: "检索美国 Walmart 在售商品、查看商品详情、买家评价与第三方卖家在售商品列表，辅助北美全渠道跨境选品与价格监控。"
+  default_prompt: "请使用 $maxhub-walmart-search，在 Walmart 搜一下 air fryer，列出前 10 款的价格、评分和评论数。"

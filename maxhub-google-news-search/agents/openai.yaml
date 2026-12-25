@@ -1,0 +1,4 @@
+interface:
+  display_name: "Google 新闻 · 全球热点舆情检索"
+  short_description: "实时检索 Google News 全球主流媒体新闻报道，支持按品牌、行业、人物或突发事件追踪多地区舆情动态，辅助公关监测与市场情报简报编写。"
+  default_prompt: "请使用 $maxhub-google-news-search，搜一下 Google 新闻上最近一周关于 OpenAI 和 Anthropic 的重点报道，按时间线整理。"

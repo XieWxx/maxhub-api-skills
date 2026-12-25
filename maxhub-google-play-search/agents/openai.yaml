@@ -1,0 +1,4 @@
+interface:
+  display_name: "Google Play · 安卓 ASO 与竞品分析"
+  short_description: "查询 Google Play 安卓应用与游戏榜单、图书搜索、应用详情、用户评论、竞品应用、ASO 关键词排名、多 App 共同关键词及批量排名指标，辅助出海 App 选品与 ASO 优化。"
+  default_prompt: "请使用 $maxhub-google-play-search，在 Google Play 搜一下 AI note taker，列出头部 8 款应用的评分和下载体量。"

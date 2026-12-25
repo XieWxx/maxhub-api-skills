@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Hunt · 科技新品榜单与评论分析"
+  short_description: "获取 Product Hunt 科技新品热榜、产品详情页、Maker 与早期用户评论及产品评价，辅助 AI 与 SaaS 创业灵感捕捉、海外发榜复盘与竞品追踪。"
+  default_prompt: "请使用 $maxhub-producthunt-search，查一下今天 Product Hunt 热榜前 10 的新品，重点标出 AI Agent 和效率工具类。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "红果短剧 · 剧集排行与弹幕分析"
+  short_description: "检索红果短剧题材分类、热播与新剧排期、短剧详情与分集列表，支持提取单集点赞评论、弹幕分布、剧评回复及二创社区推荐流，辅助短剧投流选品与爆款剧本拆解。"
+  default_prompt: "请使用 $maxhub-hongguo-search，查一下红果短剧目前的题材分类和最近一周的新剧上线排期。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Etsy · 手作创意商品与店铺分析"
+  short_description: "检索 Etsy 创意手作与定制礼品、查看商品详情、买家晒图评价与独立店铺资料，辅助文创出海、POD 定制选品与设计趋势洞察。"
+  default_prompt: "请使用 $maxhub-etsy-search，在 Etsy 搜一下 personalized pet portrait，总结热销商品的定价区间和定制玩法。"

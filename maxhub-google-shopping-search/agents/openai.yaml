@@ -1,0 +1,4 @@
+interface:
+  display_name: "Google 购物 · 全球比价与选品检索"
+  short_description: "检索 Google Shopping 全球商品比价结果，覆盖独立站与海外主流电商平台报价、商家分布与评分，辅助 DTC 独立站竞品发现与全球定价调研。"
+  default_prompt: "请使用 $maxhub-google-shopping-search，在 Google 购物搜一下 ergonomic standing desk，整理美国市场主流商家的报价区间。"

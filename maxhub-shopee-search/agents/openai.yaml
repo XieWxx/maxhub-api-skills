@@ -1,0 +1,4 @@
+interface:
+  display_name: "Shopee · 东南亚选品与热搜分析"
+  short_description: "检索 Shopee 东南亚各站点热搜词、类目表、商品搜索、商品详情规格、买家评价与店铺概况，辅助东南亚跨境选品、定价与竞店监控。"
+  default_prompt: "请使用 $maxhub-shopee-search，查一下 Shopee 马来西亚站当前的热搜词和美妆类目热销商品。"

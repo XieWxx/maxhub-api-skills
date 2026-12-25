@@ -1,0 +1,4 @@
+interface:
+  display_name: "闲鱼 · 二手行情与卖家商品调研"
+  short_description: "检索闲鱼二手与同城闲置商品、查看商品详情与指定卖家在售清单，辅助二手数码/潮玩/闲置商品实时行情估价与套利监控。"
+  default_prompt: "请使用 $maxhub-xianyu-search，在闲鱼搜一下“MacBook Air M3 16G”，统计目前在售的常见价位区间。"

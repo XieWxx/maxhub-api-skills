@@ -1,0 +1,4 @@
+interface:
+  display_name: "商业情报 · 企业画像与竞品分析"
+  short_description: "检索全球企业与品牌信息，支持按域名或名称补全公司画像（规模、融资、行业、所在地等）及自动识别同行与竞争对手，辅助 B2B 获客线索丰富、行研与竞品地图绘制。"
+  default_prompt: "请使用 $maxhub-company-data-search，帮我补全 stripe.com 的公司画像，并列出它的主要同行和竞争对手。"

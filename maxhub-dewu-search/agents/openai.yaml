@@ -1,0 +1,4 @@
+interface:
+  display_name: "得物 · 潮牌球鞋行情价格查询"
+  short_description: "查询得物（Poizon）球鞋、潮牌、美妆与数码商品的实时行情价格概要，辅助球鞋二级市场估价、潮玩比价与品牌定价调研。"
+  default_prompt: "请使用 $maxhub-dewu-search，查一下这款球鞋货号在得物上的最新行情价格概要。"

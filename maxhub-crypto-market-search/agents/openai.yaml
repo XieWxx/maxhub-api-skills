@@ -1,0 +1,4 @@
+interface:
+  display_name: "加密行情 · 代币价格与解锁日历"
+  short_description: "查询加密货币实时价格、市值/涨幅排行、历史价格走势图、代币解锁时间表（Tokenomics）与 TGE 状态，辅助加密资产投研与抛压风险评估。"
+  default_prompt: "请使用 $maxhub-crypto-market-search，查一下 BTC、ETH、SOL 当前的价格和近 7 天走势，以及今日加密市值排行前 10。"
