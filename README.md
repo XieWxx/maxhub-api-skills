@@ -23,7 +23,7 @@
 }
 ```
 
-- **免 Key 发现**：不填 `x-api-key` 也可直接调用 `maxhub_list_endpoints` 浏览全部 16 平台 394 个 V2 标准接口。
+- **免 Key 发现**：不填 `x-api-key` 也可直接调用 `maxhub_list_endpoints` 浏览全部 6 大分类、45 个平台、576 个 V2 标准接口。
 - **获取密钥**：前往 [MaxHub 控制台](https://www.aconfig.cn) 注册并创建 `mh_sk_xxx`（新用户赠体验积分）。
 - **HTTP 公开目录（无 MCP 环境）**：
   - 全站平台概览：`GET https://www.aconfig.cn/api/maxhub/v2/catalog/platforms`
@@ -36,7 +36,7 @@
 
 | Skill 目录 | 适用平台 | 说明 |
 |---|---|---|
-| [maxhub-social-data](maxhub-social-data) | **全 16 平台总入口** | 只装 1 个 Skill 即可动态调用全站 394 个 V2 标准接口，支持跨平台对比 |
+| [maxhub-social-data](maxhub-social-data) | **全 45 平台总入口（6 大分类）** | 只装 1 个 Skill 即可动态调用全站 576 个 V2 标准接口（社媒 + 国内外电商 + 应用商店 + 商业与金融） |
 | [maxhub-xiaohongshu-search](maxhub-xiaohongshu-search) | 小红书 | 搜笔记/博主/商品、免 token 详情、评论/批量评论、蒲公英 |
 | [maxhub-douyin-search](maxhub-douyin-search) | 抖音 | 搜索、短链详情、口播文稿、热榜/热榜历史、星图全维分析、抖音电商 |
 | [maxhub-tiktok-search](maxhub-tiktok-search) | TikTok（含 Shop） | 搜索、短链详情、口播文稿、主页建联、广告素材、TikTok Shop 全套 |

@@ -29,7 +29,7 @@
 
 ## 2. 平台范围与输入约定
 
-- **适用范围**：全平台（16 平台统一入口）（`platform=all`），典型域名/入口：覆盖小红书、抖音、TikTok、B站、快手、微博、知乎、YouTube、Instagram、Twitter/X、Reddit、Threads、LinkedIn、微信（公众号/视频号）、今日头条、Telegram。
+- **适用范围**：全平台（6 大分类 · 45 平台统一入口，`platform=all`），涵盖短视频与直播（抖音/TikTok/YouTube/B站/快手）、图文与社交社区（小红书/IG/Twitter/微博/知乎/Reddit/Threads/Facebook/Pinterest/豆瓣）、即时通讯与职场资讯（微信/LinkedIn/Telegram/头条）、国内与跨境电商（淘宝/京东/1688/闲鱼/得物/Amazon/Shopee/速卖通/eBay/Etsy/Walmart/Temu/Google 购物）、应用商店与开发者（App Store/Google Play/GitHub/Product Hunt）、搜索商业与金融行情（SimilarWeb/Google 趋势与新闻/SERP/Yahoo Finance/加密行情/企业情报）。可先调 `GET https://www.aconfig.cn/api/maxhub/v2/catalog/platforms` 查看完整分类分组。
 - **短链与分享文案**：支持小红书、抖音、TikTok、B站、快手分享短链及整段分享文案直传 `url`，服务端自动安全展开。
 - **统一翻页协议**：列表接口统一返回 `data.items[]`、`data.count` 与 `pagination: { has_more, next_cursor }`。仅在用户需要更多样本时翻页，将 `next_cursor` 原样传入下一次请求的 `cursor` 字段；`has_more: false` 或 `next_cursor: null` 时立即停止。
 - **预算与高价提示**：单次简单查询 1–3 次调用；多步分析通常 3–8 次。预计超过 10 次调用或涉及高单价专项接口（如 `price_points >= 10`）时，先向用户说明预计消耗并征得确认。
