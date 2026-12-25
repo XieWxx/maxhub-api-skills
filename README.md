@@ -2,7 +2,7 @@
 
 > **架构说明**：自 `v2.0.0` 起，`main` 分支全面升级为 **V2 薄壳动态发现架构**——Skill 内不再硬编码任何 `/api/v1/*` 静态路径，所有接口路径、参数与单价均在运行时通过 **MaxHub MCP**（`maxhub_list_endpoints`）或免费公开目录（`GET /api/maxhub/v2/catalog`）实时发现，服务端持续扩展新接口后 **无需更新本地 Skill 即可自动生效**。
 >
-> 如需查看早期的静态白名单架构（`v1.0.2`，含 19 个静态白名单 Skill），请切换至归档分支 [`legacy/v1-static-skills`](https://github.com/XieWxx/maxhub-api-skills/tree/legacy/v1-static-skills) 或标签 `v1.0.2-legacy`。
+> 如需查看早期的静态白名单架构（`v1.0.2`，含 19 个静态白名单 Skill），请切换至归档分支 [`legacy/v1-static-skills`](https://github.com/XieWxx/maxhub-api-skills/tree/legacy/v1-static-skills) 或标签 `archive-v1.0.2-legacy`。
 
 ---
 
