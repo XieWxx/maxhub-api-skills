@@ -24,7 +24,7 @@
 ```
 
 - **免 Key 发现**：不填 `x-api-key` 也可直接调用 `maxhub_list_endpoints` 浏览全部 16 平台 394 个 V2 标准接口。
-- **获取密钥**：前往 [MaxHub 控制台](https://www.aconfig.cn) 注册并创建 `mh_sk_xxx`（新用户赠体验积分），完整教程见 [MCP 接入指南](https://www.aconfig.cn/mcp-guide)。
+- **获取密钥**：前往 [MaxHub 控制台](https://www.aconfig.cn) 注册并创建 `mh_sk_xxx`（新用户赠体验积分）。
 - **HTTP 公开目录（无 MCP 环境）**：
   - 全站平台概览：`GET https://www.aconfig.cn/api/maxhub/v2/catalog/platforms`
   - 紧凑接口检索：`GET https://www.aconfig.cn/api/maxhub/v2/catalog?platform=douyin&keyword=评论`

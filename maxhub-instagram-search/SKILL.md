@@ -94,6 +94,27 @@ metadata:
 - 这组照片的评论里，大家最常问到哪些单品？
 - 看这位博主的短视频，按主题整理成一份选题清单。
 
+## 接入 MaxHub MCP（直接配置，免跳转）
+
+在 Claude Desktop、Cursor、Codex、OpenClaw、Windsurf 等客户端的 MCP 配置文件中加入：
+
+```json
+{
+  "mcpServers": {
+    "maxhub": {
+      "url": "https://www.aconfig.cn/mcp",
+      "headers": {
+        "x-api-key": "mh_sk_你的密钥"
+      }
+    }
+  }
+}
+```
+
+- **获取密钥**：前往 `https://www.aconfig.cn` 注册并创建 API Key（格式 `mh_sk_xxx`，新用户赠体验积分）。
+- **免 Key 体验发现**：不填 `headers` 也可先调用 `maxhub_list_endpoints` 免费浏览实时接口列表。
+- **HTTP 直连备选**（客户端不支持 MCP 时）：通过环境变量 `MAXHUB_API_KEY` 发送 `Authorization: $MAXHUB_API_KEY` 到 `POST https://www.aconfig.cn/api/maxhub/v2/...`；严禁在聊天中直接粘贴密钥。
+
 ## 怎么开始
 
 告诉我公开账号、帖子或短视频，再说说你想了解什么。你可以指定结果形式，比如“只列三个要点”或“做成对比表”。
