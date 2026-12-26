@@ -185,6 +185,7 @@
 | [官网 / 控制台](https://www.aconfig.cn) | 注册、创建 `mh_sk_xxx` 密钥与用量管理 |
 | [SkillHub 作者主页](https://skillhub.cn/user/user_2a9d366c) | 已上架 Skill 列表（数量以页面实时显示为准） |
 | [docs/ 平台数据采集指南](docs) | 各平台数据采集回答型文章，见下方 |
+| [社媒数据API选型指南](docs/social-media-data-api-guide.md) | 中英双语选型指南 |
 
 **平台数据采集指南**（`docs/`）：
 
