@@ -1,0 +1,4 @@
+interface:
+  display_name: "阿里国际站 · 跨境 B2B 找厂与图搜货源"
+  short_description: "支持阿里国际站（Alibaba.com）关键词与以图搜货、外贸工厂与供应商排行检索、商品详情/运费估算/优惠券、买家求购 RFQ 与评价分析，辅助跨境选品与 B2B 找厂。"
+  default_prompt: "请使用 $maxhub-alibaba-intl-search，在阿里国际站搜一下 “portable espresso maker”，挑出 5 家高评分供应商对比起订量和单价。"

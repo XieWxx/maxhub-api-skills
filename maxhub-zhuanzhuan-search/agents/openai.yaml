@@ -1,0 +1,4 @@
+interface:
+  display_name: "转转 · 官方验二手行情与回收估价"
+  short_description: "支持转转官方验二手商品搜索、验机报告与商品详情、机型二手行情、回收参考价、同机型在售比价及黄金回收价查询，辅助二手数码估价与捡漏比价。"
+  default_prompt: "请使用 $maxhub-zhuanzhuan-search，查一下转转上 iPhone 15 Pro 256G 的二手行情价和当前官方验在售比价。"
