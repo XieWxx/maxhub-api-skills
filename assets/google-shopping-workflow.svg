@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 230" width="1200" height="230" role="img" aria-label="MaxHub API 动态发现与调用流程">
+  <defs>
+    <linearGradient id="wbg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="lineFlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4285f4"/>
+      <stop offset="100%" stop-color="#34a853"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .font { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .dash { stroke-dasharray: 8 6; animation: flow 1.2s linear infinite; }
+    @keyframes flow {
+      from { stroke-dashoffset: 28; }
+      to { stroke-dashoffset: 0; }
+    }
+  </style>
+
+  <rect width="1200" height="230" rx="16" fill="url(#wbg)" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="36" y="38" class="mono" font-size="12" fill="#94a3b8" letter-spacing="1.2">EXECUTION PIPELINE · DISCOVER BEFORE CALL</text>
+
+  <rect x="36" y="60" width="240" height="134" rx="14" fill="#131c31" stroke="#4285f4" stroke-opacity="0.38"/>
+  <rect x="52" y="76" width="38" height="22" rx="6" fill="#4285f4" fill-opacity="0.16"/>
+  <text x="71" y="91" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#4285f4">01</text>
+  <text x="52" y="122" class="font" font-size="16" font-weight="700" fill="#f8fafc">自然语言提问</text>
+  <text x="52" y="147" class="font" font-size="12.5" fill="#94a3b8">输入关键词 / 链接 / 目标标识</text>
+  <text x="52" y="168" class="font" font-size="12.5" fill="#94a3b8">明确分析目标与预算上限</text>
+
+  <line x1="276" y1="127" x2="332" y2="127" stroke="url(#lineFlow)" stroke-width="2.5" class="dash"/>
+  <polygon points="332,121 342,127 332,133" fill="#818cf8"/>
+
+  <rect x="342" y="60" width="240" height="134" rx="14" fill="#131c31" stroke="#818cf8" stroke-opacity="0.4"/>
+  <rect x="358" y="76" width="38" height="22" rx="6" fill="#818cf8" fill-opacity="0.2"/>
+  <text x="377" y="91" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#a5b4fc">02</text>
+  <text x="358" y="122" class="font" font-size="16" font-weight="700" fill="#f8fafc">实时目录发现</text>
+  <text x="358" y="147" class="mono" font-size="11.5" fill="#a5b4fc">maxhub_list_endpoints</text>
+  <text x="358" y="168" class="font" font-size="12.5" fill="#94a3b8">免费免 Key · 查真实参数与单价</text>
+
+  <line x1="582" y1="127" x2="638" y2="127" stroke="url(#lineFlow)" stroke-width="2.5" class="dash"/>
+  <polygon points="638,121 648,127 638,133" fill="#34a853"/>
+
+  <rect x="648" y="60" width="240" height="134" rx="14" fill="#131c31" stroke="#34a853" stroke-opacity="0.42"/>
+  <rect x="664" y="76" width="38" height="22" rx="6" fill="#34a853" fill-opacity="0.18"/>
+  <text x="683" y="91" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#34a853">03</text>
+  <text x="664" y="122" class="font" font-size="16" font-weight="700" fill="#f8fafc">调用 V2 Google 购</text>
+  <text x="664" y="147" class="mono" font-size="11.5" fill="#e2e8f0">maxhub_call_api / HTTP</text>
+  <text x="664" y="168" class="font" font-size="12.5" fill="#94a3b8">关键词搜 · V2 实 · MCP  </text>
+
+  <line x1="888" y1="127" x2="944" y2="127" stroke="url(#lineFlow)" stroke-width="2.5" class="dash"/>
+  <polygon points="944,121 954,127 944,133" fill="#34d399"/>
+
+  <rect x="954" y="60" width="210" height="134" rx="14" fill="#131c31" stroke="#34d399" stroke-opacity="0.4"/>
+  <rect x="970" y="76" width="38" height="22" rx="6" fill="#34d399" fill-opacity="0.18"/>
+  <text x="989" y="91" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#6ee7b7">04</text>
+  <text x="970" y="122" class="font" font-size="16" font-weight="700" fill="#f8fafc">输出结构化结论</text>
+  <text x="970" y="147" class="font" font-size="12.5" fill="#94a3b8">对比表 · 痛点归因</text>
+  <text x="970" y="168" class="font" font-size="12.5" fill="#94a3b8">严格区分 null 与 0</text>
+</svg>

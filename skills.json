@@ -1,5 +1,5 @@
 {
-  "total": 49,
+  "total": 52,
   "skills": [
     {
       "name": "maxhub-1688-search",
@@ -7,6 +7,13 @@
       "version": "2.0.0",
       "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-1688-search",
       "directory": "maxhub-1688-search"
+    },
+    {
+      "name": "maxhub-alibaba-intl-search",
+      "slug": "maxhub-alibaba-intl-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-alibaba-intl-search",
+      "directory": "maxhub-alibaba-intl-search"
     },
     {
       "name": "maxhub-aliexpress-search",
@@ -184,6 +191,13 @@
       "directory": "maxhub-maoyan-search"
     },
     {
+      "name": "maxhub-pinduoduo-search",
+      "slug": "maxhub-pinduoduo-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-pinduoduo-search",
+      "directory": "maxhub-pinduoduo-search"
+    },
+    {
       "name": "maxhub-pinterest-search",
       "slug": "maxhub-pinterest-search",
       "version": "2.0.0",
@@ -343,6 +357,13 @@
       "version": "2.0.0",
       "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-zhihu-search",
       "directory": "maxhub-zhihu-search"
+    },
+    {
+      "name": "maxhub-zhuanzhuan-search",
+      "slug": "maxhub-zhuanzhuan-search",
+      "version": "2.0.0",
+      "homepage": "https://github.com/XieWxx/maxhub-api-skills/tree/main/maxhub-zhuanzhuan-search",
+      "directory": "maxhub-zhuanzhuan-search"
     }
   ],
   "repository": "https://github.com/XieWxx/maxhub-api-skills"

@@ -1,4 +1,0 @@
-interface:
-  display_name: "拼多多 · 爆款比价与百亿补贴选品"
-  short_description: "支持拼多多关键词搜品、百亿补贴与限时秒杀筛选、商品详情与评价深挖、店铺商品和直播间榜查询，辅助电商比价选品与口碑分析。"
-  default_prompt: "请使用 $maxhub-pinduoduo-search，在拼多多搜一下“无线洗车机”，对比销量前 10 的价格和是否进入百亿补贴。"

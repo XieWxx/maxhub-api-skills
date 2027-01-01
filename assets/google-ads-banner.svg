@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Google 广告透明度 · 竞品投放素材检索">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070a14"/>
+      <stop offset="52%" stop-color="#0e1428"/>
+      <stop offset="100%" stop-color="#141122"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="18%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#4285f4" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#4285f4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="84%" cy="76%" r="52%">
+      <stop offset="0%" stop-color="#ea4335" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#ea4335" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4285f4"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#ea4335"/>
+    </linearGradient>
+    <linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="1200" height="320" rx="20"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .font { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .sweep { animation: sweepMove 6.5s ease-in-out infinite; }
+    .pulseDot { animation: pulse 2.2s ease-in-out infinite; transform-origin: 83px 54px; }
+    .floatWave { animation: waveDrift 5s ease-in-out infinite; }
+    @keyframes sweepMove {
+      0% { transform: translateX(-380px); }
+      55% { transform: translateX(1320px); }
+      100% { transform: translateX(1320px); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.35); }
+    }
+    @keyframes waveDrift {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+  </style>
+
+  <g clip-path="url(#cardClip)">
+    <rect width="1200" height="320" fill="url(#bg)"/>
+    <rect width="1200" height="320" fill="url(#grid)"/>
+    <rect width="1200" height="320" fill="url(#glowA)"/>
+    <rect width="1200" height="320" fill="url(#glowB)"/>
+    <rect x="0" y="0" width="1200" height="3.5" fill="url(#accentLine)"/>
+
+    <g class="floatWave" opacity="0.9">
+      <rect x="874" y="64" width="268" height="192" rx="16" fill="#0b1020" fill-opacity="0.72" stroke="#ffffff" stroke-opacity="0.1"/>
+      <text x="898" y="96" class="mono" font-size="11.5" fill="#94a3b8" letter-spacing="0.8">LIVE SIGNAL · GOOGLE ADS</text>
+      <circle cx="1116" cy="91" r="4" fill="#4285f4"/>
+      <circle cx="1102" cy="91" r="4" fill="#ea4335"/>
+      <path d="M 898 168 L 930 156 L 962 162 L 994 132 L 1026 140 L 1058 112 L 1090 120 L 1118 98" fill="none" stroke="url(#accentLine)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="1058" cy="112" r="4.5" fill="#4285f4"/>
+      <circle cx="1118" cy="98" r="5" fill="#ea4335"/>
+      <line x1="898" y1="186" x2="1118" y2="186" stroke="#ffffff" stroke-opacity="0.08"/>
+      <text x="898" y="212" class="mono" font-size="11" fill="#64748b">V2 CAPABILITIES</text>
+      <text x="898" y="236" class="font" font-size="22" font-weight="700" fill="#f8fafc">1</text>
+      <text x="1026" y="212" class="mono" font-size="11" fill="#64748b">PROTOCOLS</text>
+      <text x="1026" y="236" class="font" font-size="16" font-weight="700" fill="#4285f4">MCP + HTTP</text>
+    </g>
+
+    <rect x="64" y="38" width="234" height="32" rx="16" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14"/>
+    <circle cx="83" cy="54" r="4.5" fill="#34d399" class="pulseDot"/>
+    <text x="98" y="59" class="mono" font-size="12.5" font-weight="600" fill="#e2e8f0" letter-spacing="0.6">MAXHUB API · V2 REALTIME</text>
+
+    <text x="64" y="128" class="font" font-size="36" font-weight="800" fill="#ffffff" letter-spacing="-0.4">Google 广告透明度 · 竞品投放素材检索</text>
+    <text x="64" y="168" class="font" font-size="16.5" fill="#cbd5e1">覆盖 1 项 Google 广告透明度标准化 V2 能力 · 运行时动态发现最新接口 · MC…</text>
+
+    <g transform="translate(64, 206)">
+      <rect x="0" y="0" width="118" height="38" rx="10" fill="#4285f4" fill-opacity="0.12" stroke="#4285f4" stroke-opacity="0.38"/>
+      <text x="59.0" y="24" text-anchor="middle" class="font" font-size="13.5" font-weight="600" fill="#f8fafc">广告素材</text>
+      <rect x="130" y="0" width="132" height="38" rx="10" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.16"/>
+      <text x="196.0" y="24" text-anchor="middle" class="font" font-size="13.5" font-weight="600" fill="#e2e8f0">V2 实时目录</text>
+      <rect x="274" y="0" width="174" height="38" rx="10" fill="#ea4335" fill-opacity="0.14" stroke="#ea4335" stroke-opacity="0.38"/>
+      <text x="361.0" y="24" text-anchor="middle" class="font" font-size="13.5" font-weight="600" fill="#f8fafc">MCP + HTTP</text>
+      <rect x="460" y="0" width="118" height="38" rx="10" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.16"/>
+      <text x="519.0" y="24" text-anchor="middle" class="font" font-size="13.5" font-weight="600" fill="#e2e8f0">保守预算控制</text>
+    </g>
+
+    <text x="64" y="286" class="mono" font-size="12.5" fill="#64748b">www.aconfig.cn/mcp  ·  GET /api/maxhub/v2/catalog?platform=google_ads_transparency</text>
+    <polygon points="0,0 220,0 120,320 -100,320" fill="url(#sweepGrad)" class="sweep"/>
+  </g>
+</svg>
