@@ -4,7 +4,7 @@ displayName: Facebook · 广告库、主页与市集分析
 name: maxhub-facebook-search
 version: 2.0.0
 display_name: Facebook · 广告库、主页与市集分析
-display_name_en: MaxHub Facebook · Ad Library, Pages, Groups and Marketplace Analysis
+display_name_en: MaxHub Facebook · Ad Library and Pages Analysis
 description_zh: 查询 Meta/Facebook 广告库投放素材与广告主、公开主页帖子、视频帖口播文稿、评论、公开群组讨论、活动及 Facebook Marketplace 市集商品，辅助出海广告投放复盘与海外社媒调研。
 description_en: Analyze Facebook Ad Library creatives, public pages, posts, video transcripts, comments, public groups, events, and Marketplace listings.
 description: 查询 Meta/Facebook 广告库投放素材与广告主、公开主页帖子、视频帖口播文稿、评论、公开群组讨论、活动及 Facebook Marketplace 市集商品，辅助出海广告投放复盘与海外社媒调研。仅需改写、创作或分析已提供的内容时无需联网。
@@ -145,10 +145,10 @@ metadata:
 
 若当前工具不支持 MCP，可直接通过 HTTP 调用 MaxHub API V2（通过环境变量 `MAXHUB_API_KEY` 注入密钥，**严禁在聊天框明文粘贴密钥**）：
 
-**1. 免 Key 发现最新接口与参数**
+**1. 免 Key 发现最新接口与参数（可按需追加 `&keyword=关键词` 过滤）**
 
 ```bash
-curl -s "https://www.aconfig.cn/api/maxhub/v2/catalog?platform=facebook&keyword=<意图词>"
+curl -s "https://www.aconfig.cn/api/maxhub/v2/catalog?platform=facebook"
 ```
 
 **2. 带环境变量 Key 调用 V2 接口**

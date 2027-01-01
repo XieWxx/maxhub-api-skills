@@ -4,7 +4,7 @@ displayName: GitHub · 开源趋势与仓库 Issue 分析
 name: maxhub-github-search
 version: 2.0.0
 display_name: GitHub · 开源趋势与仓库 Issue 分析
-display_name_en: MaxHub GitHub · Trending Repos, Contributors and Issue Analysis
+display_name_en: MaxHub GitHub · Trending Repos and Issue Analysis
 description_zh: 查看 GitHub 开源热榜（Trending）、仓库详情、贡献者、Forks、Issue 与 PR 列表、Issue 评论讨论及开发者主页仓库，辅助开源技术选型、生态追踪与竞品缺陷分析。
 description_en: Track GitHub trending repositories, inspect repo details, contributors, forks, issues, PRs, issue comments, and developer profiles.
 description: 查看 GitHub 开源热榜（Trending）、仓库详情、贡献者、Forks、Issue 与 PR 列表、Issue 评论讨论及开发者主页仓库，辅助开源技术选型、生态追踪与竞品缺陷分析。仅需改写、创作或分析已提供的内容时无需联网。
@@ -137,10 +137,10 @@ metadata:
 
 若当前工具不支持 MCP，可直接通过 HTTP 调用 MaxHub API V2（通过环境变量 `MAXHUB_API_KEY` 注入密钥，**严禁在聊天框明文粘贴密钥**）：
 
-**1. 免 Key 发现最新接口与参数**
+**1. 免 Key 发现最新接口与参数（可按需追加 `&keyword=关键词` 过滤）**
 
 ```bash
-curl -s "https://www.aconfig.cn/api/maxhub/v2/catalog?platform=github&keyword=<意图词>"
+curl -s "https://www.aconfig.cn/api/maxhub/v2/catalog?platform=github"
 ```
 
 **2. 带环境变量 Key 调用 V2 接口**

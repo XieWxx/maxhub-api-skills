@@ -139,10 +139,10 @@ metadata:
 
 若当前工具不支持 MCP，可直接通过 HTTP 调用 MaxHub API V2（通过环境变量 `MAXHUB_API_KEY` 注入密钥，**严禁在聊天框明文粘贴密钥**）：
 
-**1. 免 Key 发现最新接口与参数**
+**1. 免 Key 发现最新接口与参数（可按需追加 `&keyword=关键词` 过滤）**
 
 ```bash
-curl -s "https://www.aconfig.cn/api/maxhub/v2/catalog?platform=telegram&keyword=<意图词>"
+curl -s "https://www.aconfig.cn/api/maxhub/v2/catalog?platform=telegram"
 ```
 
 **2. 带环境变量 Key 调用 V2 接口**

@@ -4,7 +4,7 @@ displayName: 全网网页搜索 · 实时公开信息检索
 name: maxhub-web-search
 version: 2.0.0
 display_name: 全网网页搜索 · 实时公开信息检索
-display_name_en: MaxHub Web Search · Real-time Public Web Information Retrieval
+display_name_en: MaxHub Web Search · Real-time Public Retrieval
 description_zh: 通过 MaxHub V2 网页搜索实时检索全网公开网页结果，快速获取官方文档、行业报告、公告与最新公开资料，辅助事实核查与跨平台信息补全。
 description_en: Perform real-time public web searches to retrieve official documentation, industry reports, announcements, and up-to-date facts.
 description: 通过 MaxHub V2 网页搜索实时检索全网公开网页结果，快速获取官方文档、行业报告、公告与最新公开资料，辅助事实核查与跨平台信息补全。仅需改写、创作或分析已提供的内容时无需联网。
@@ -127,10 +127,10 @@ metadata:
 
 若当前工具不支持 MCP，可直接通过 HTTP 调用 MaxHub API V2（通过环境变量 `MAXHUB_API_KEY` 注入密钥，**严禁在聊天框明文粘贴密钥**）：
 
-**1. 免 Key 发现最新接口与参数**
+**1. 免 Key 发现最新接口与参数（可按需追加 `&keyword=关键词` 过滤）**
 
 ```bash
-curl -s "https://www.aconfig.cn/api/maxhub/v2/catalog?platform=web&keyword=<意图词>"
+curl -s "https://www.aconfig.cn/api/maxhub/v2/catalog?platform=web"
 ```
 
 **2. 带环境变量 Key 调用 V2 接口**

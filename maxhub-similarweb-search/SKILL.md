@@ -4,7 +4,7 @@ displayName: SimilarWeb · 网站流量与受众竞品分析
 name: maxhub-similarweb-search
 version: 2.0.0
 display_name: SimilarWeb · 网站流量与受众竞品分析
-display_name_en: MaxHub SimilarWeb · Website Traffic, Audience and Competitor Analysis
+display_name_en: MaxHub SimilarWeb · Traffic and Competitor Analysis
 description_zh: 查询目标网站的 SimilarWeb 流量估算、受众国家/人群画像及同类竞品网站列表，辅助海外独立站竞品监控、SaaS 增长评估与市场规模测算。
 description_en: Analyze website traffic estimates, audience demographics/geography, and top competing domains via SimilarWeb data.
 description: 查询目标网站的 SimilarWeb 流量估算、受众国家/人群画像及同类竞品网站列表，辅助海外独立站竞品监控、SaaS 增长评估与市场规模测算。仅需改写、创作或分析已提供的内容时无需联网。
@@ -129,10 +129,10 @@ metadata:
 
 若当前工具不支持 MCP，可直接通过 HTTP 调用 MaxHub API V2（通过环境变量 `MAXHUB_API_KEY` 注入密钥，**严禁在聊天框明文粘贴密钥**）：
 
-**1. 免 Key 发现最新接口与参数**
+**1. 免 Key 发现最新接口与参数（可按需追加 `&keyword=关键词` 过滤）**
 
 ```bash
-curl -s "https://www.aconfig.cn/api/maxhub/v2/catalog?platform=similarweb&keyword=<意图词>"
+curl -s "https://www.aconfig.cn/api/maxhub/v2/catalog?platform=similarweb"
 ```
 
 **2. 带环境变量 Key 调用 V2 接口**

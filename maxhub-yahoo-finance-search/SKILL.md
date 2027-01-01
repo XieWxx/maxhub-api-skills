@@ -4,7 +4,7 @@ displayName: Yahoo Finance · 美股财报与期权行情
 name: maxhub-yahoo-finance-search
 version: 2.0.0
 display_name: Yahoo Finance · 美股财报与期权行情
-display_name_en: MaxHub Yahoo Finance · Stocks, Earnings, Financials and Options
+display_name_en: MaxHub Yahoo Finance · Stocks and Financials
 description_zh: 查询 Yahoo Finance 美股/港股等全球标的检索、热门榜、历史 K 线行情、核心财务指标、财报与 EPS、分析师评级、机构持仓、期权链及财经新闻，辅助投资研究与基本面分析。
 description_en: Query Yahoo Finance symbols, trending tickers, historical prices, financials, earnings/EPS, analyst ratings, institutional holdings, options chains, and financial news.
 description: 查询 Yahoo Finance 美股/港股等全球标的检索、热门榜、历史 K 线行情、核心财务指标、财报与 EPS、分析师评级、机构持仓、期权链及财经新闻，辅助投资研究与基本面分析。仅需改写、创作或分析已提供的内容时无需联网。
@@ -138,10 +138,10 @@ metadata:
 
 若当前工具不支持 MCP，可直接通过 HTTP 调用 MaxHub API V2（通过环境变量 `MAXHUB_API_KEY` 注入密钥，**严禁在聊天框明文粘贴密钥**）：
 
-**1. 免 Key 发现最新接口与参数**
+**1. 免 Key 发现最新接口与参数（可按需追加 `&keyword=关键词` 过滤）**
 
 ```bash
-curl -s "https://www.aconfig.cn/api/maxhub/v2/catalog?platform=yahoo_finance&keyword=<意图词>"
+curl -s "https://www.aconfig.cn/api/maxhub/v2/catalog?platform=yahoo_finance"
 ```
 
 **2. 带环境变量 Key 调用 V2 接口**

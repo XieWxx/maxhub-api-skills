@@ -4,7 +4,7 @@ displayName: MaxHub · 全平台社媒、影视电商与商业数据（47 平台
 name: maxhub-social-data
 version: 2.0.0
 display_name: MaxHub · 全平台社媒、影视电商与商业数据（47 平台总入口）
-display_name_en: MaxHub · All-in-One Social, Entertainment, E-Commerce & Market Data (47 Platforms V2)
+display_name_en: MaxHub · Unified Social and Market Data
 description_zh: 一站式查询并分析 7 大分类 47 个主流平台的公开数据（短视频与直播、影视与短剧、图文与社交社区、即时通讯与职场资讯、国内与跨境电商、应用商店与开发者、搜索商业与金融行情），自动动态发现最新 V2 接口并支持多步链式分析。
 description_en: All-in-one public data across 47 major platforms in 7 categories (short video, film & short drama, social, messaging, e-commerce, app stores, search & finance) with live V2 catalog discovery, short-link expansion, video transcripts, and multi-step workflows.
 description: 一站式查询并分析 7 大分类 47 个主流平台的公开数据（短视频与直播、影视与短剧、图文与社交社区、即时通讯与职场资讯、国内与跨境电商、应用商店与开发者、搜索商业与金融行情），自动动态发现最新 V2 接口并支持多步链式分析。仅需改写、创作或分析已提供的内容时无需联网。
@@ -156,10 +156,10 @@ metadata:
 
 若当前工具不支持 MCP，可直接通过 HTTP 调用 MaxHub API V2（通过环境变量 `MAXHUB_API_KEY` 注入密钥，**严禁在聊天框明文粘贴密钥**）：
 
-**1. 免 Key 发现最新接口与参数**
+**1. 免 Key 发现最新接口与参数（可按需追加 `&keyword=关键词` 过滤）**
 
 ```bash
-curl -s "https://www.aconfig.cn/api/maxhub/v2/catalog?platform=<平台标识>&keyword=<意图词>"
+curl -s "https://www.aconfig.cn/api/maxhub/v2/catalog?limit=50"
 ```
 
 **2. 带环境变量 Key 调用 V2 接口**

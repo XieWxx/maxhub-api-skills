@@ -4,7 +4,7 @@ displayName: Walmart · 商品报价与卖家调研
 name: maxhub-walmart-search
 version: 2.0.0
 display_name: Walmart · 商品报价与卖家调研
-display_name_en: MaxHub Walmart · Product Pricing, Reviews and Seller Analysis
+display_name_en: MaxHub Walmart · Pricing and Seller Analysis
 description_zh: 检索美国 Walmart 在售商品、查看商品详情、买家评价与第三方卖家在售商品列表，辅助北美全渠道跨境选品与价格监控。
 description_en: Search Walmart US catalog, inspect product details, customer reviews, and third-party seller product catalogs.
 description: 检索美国 Walmart 在售商品、查看商品详情、买家评价与第三方卖家在售商品列表，辅助北美全渠道跨境选品与价格监控。仅需改写、创作或分析已提供的内容时无需联网。
@@ -132,10 +132,10 @@ metadata:
 
 若当前工具不支持 MCP，可直接通过 HTTP 调用 MaxHub API V2（通过环境变量 `MAXHUB_API_KEY` 注入密钥，**严禁在聊天框明文粘贴密钥**）：
 
-**1. 免 Key 发现最新接口与参数**
+**1. 免 Key 发现最新接口与参数（可按需追加 `&keyword=关键词` 过滤）**
 
 ```bash
-curl -s "https://www.aconfig.cn/api/maxhub/v2/catalog?platform=walmart&keyword=<意图词>"
+curl -s "https://www.aconfig.cn/api/maxhub/v2/catalog?platform=walmart"
 ```
 
 **2. 带环境变量 Key 调用 V2 接口**

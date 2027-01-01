@@ -4,7 +4,7 @@ displayName: Google Play · 安卓 ASO 与竞品分析
 name: maxhub-google-play-search
 version: 2.0.0
 display_name: Google Play · 安卓 ASO 与竞品分析
-display_name_en: MaxHub Google Play · Android ASO, Reviews and Competitor Analysis
+display_name_en: MaxHub Google Play · ASO and Review Analysis
 description_zh: 查询 Google Play 安卓应用与游戏榜单、图书搜索、应用详情、用户评论、竞品应用、ASO 关键词排名、多 App 共同关键词及批量排名指标，辅助出海 App 选品与 ASO 优化。
 description_en: Analyze Google Play apps, games, books, user reviews, competitor apps, ASO ranked keywords, keyword intersections, and bulk ranking metrics.
 description: 查询 Google Play 安卓应用与游戏榜单、图书搜索、应用详情、用户评论、竞品应用、ASO 关键词排名、多 App 共同关键词及批量排名指标，辅助出海 App 选品与 ASO 优化。仅需改写、创作或分析已提供的内容时无需联网。
@@ -137,10 +137,10 @@ metadata:
 
 若当前工具不支持 MCP，可直接通过 HTTP 调用 MaxHub API V2（通过环境变量 `MAXHUB_API_KEY` 注入密钥，**严禁在聊天框明文粘贴密钥**）：
 
-**1. 免 Key 发现最新接口与参数**
+**1. 免 Key 发现最新接口与参数（可按需追加 `&keyword=关键词` 过滤）**
 
 ```bash
-curl -s "https://www.aconfig.cn/api/maxhub/v2/catalog?platform=google_play&keyword=<意图词>"
+curl -s "https://www.aconfig.cn/api/maxhub/v2/catalog?platform=google_play"
 ```
 
 **2. 带环境变量 Key 调用 V2 接口**

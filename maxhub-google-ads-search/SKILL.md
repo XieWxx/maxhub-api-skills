@@ -4,7 +4,7 @@ displayName: Google 广告透明度 · 竞品投放素材检索
 name: maxhub-google-ads-search
 version: 2.0.0
 display_name: Google 广告透明度 · 竞品投放素材检索
-display_name_en: MaxHub Google Ads Transparency · Competitor Ad Creative Lookup
+display_name_en: MaxHub Google Ads · Competitor Creative Lookup
 description_zh: 检索 Google 广告透明度中心（Ads Transparency Center）公开披露的竞品投放广告素材，涵盖搜索广告、展示广告与 YouTube 广告，辅助出海增长与投放创意拆解。
 description_en: Look up competitor ad creatives disclosed in the Google Ads Transparency Center across Search, Display, and YouTube placements.
 description: 检索 Google 广告透明度中心（Ads Transparency Center）公开披露的竞品投放广告素材，涵盖搜索广告、展示广告与 YouTube 广告，辅助出海增长与投放创意拆解。仅需改写、创作或分析已提供的内容时无需联网。
@@ -127,10 +127,10 @@ metadata:
 
 若当前工具不支持 MCP，可直接通过 HTTP 调用 MaxHub API V2（通过环境变量 `MAXHUB_API_KEY` 注入密钥，**严禁在聊天框明文粘贴密钥**）：
 
-**1. 免 Key 发现最新接口与参数**
+**1. 免 Key 发现最新接口与参数（可按需追加 `&keyword=关键词` 过滤）**
 
 ```bash
-curl -s "https://www.aconfig.cn/api/maxhub/v2/catalog?platform=google_ads_transparency&keyword=<意图词>"
+curl -s "https://www.aconfig.cn/api/maxhub/v2/catalog?platform=google_ads_transparency"
 ```
 
 **2. 带环境变量 Key 调用 V2 接口**

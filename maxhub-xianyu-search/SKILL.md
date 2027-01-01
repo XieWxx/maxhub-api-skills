@@ -4,7 +4,7 @@ displayName: 闲鱼 · 二手行情与卖家商品调研
 name: maxhub-xianyu-search
 version: 2.0.0
 display_name: 闲鱼 · 二手行情与卖家商品调研
-display_name_en: MaxHub Xianyu · Secondhand Market Pricing and Seller Listings
+display_name_en: MaxHub Xianyu · Secondhand Pricing and Listings
 description_zh: 检索闲鱼二手与同城闲置商品、查看商品详情与指定卖家在售清单，辅助二手数码/潮玩/闲置商品实时行情估价与套利监控。
 description_en: Search Xianyu secondhand listings, inspect item details, and list seller inventory for resale valuation and market price tracking.
 description: 检索闲鱼二手与同城闲置商品、查看商品详情与指定卖家在售清单，辅助二手数码/潮玩/闲置商品实时行情估价与套利监控。仅需改写、创作或分析已提供的内容时无需联网。
@@ -130,10 +130,10 @@ metadata:
 
 若当前工具不支持 MCP，可直接通过 HTTP 调用 MaxHub API V2（通过环境变量 `MAXHUB_API_KEY` 注入密钥，**严禁在聊天框明文粘贴密钥**）：
 
-**1. 免 Key 发现最新接口与参数**
+**1. 免 Key 发现最新接口与参数（可按需追加 `&keyword=关键词` 过滤）**
 
 ```bash
-curl -s "https://www.aconfig.cn/api/maxhub/v2/catalog?platform=xianyu&keyword=<意图词>"
+curl -s "https://www.aconfig.cn/api/maxhub/v2/catalog?platform=xianyu"
 ```
 
 **2. 带环境变量 Key 调用 V2 接口**
