@@ -19,6 +19,13 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL_DIRS = sorted(d for d in ROOT.iterdir() if d.is_dir() and d.name.startswith("maxhub-"))
 LISTING_FIELDS = ("version", "display_name", "display_name_en", "description_zh", "description_en")
 
+# 精简版结构：每个技能只保留 SKILL.md + _meta.json
+REQUIRED_FILES = ("SKILL.md", "_meta.json")
+# 合规文件已上移到仓库根目录，统一由根级文件约束
+ROOT_COMPLIANCE_DOCS = ("COMPLIANCE_GATE.md", "COMPLIANCE_CHECKLIST.md", "DATA_USAGE_POLICY.md")
+# 平台对英文展示名的上限
+DISPLAY_NAME_EN_LIMIT = 60
+
 FAIL, WARN = "FAIL", "WARN"
 results = []
 
@@ -101,35 +108,47 @@ def check_slug_and_version(skill: Path):
 
 
 def check_entrypoint(skill: Path):
-    for required in ("SKILL.md", "GUIDE.md", "_meta.json", "COMPLIANCE_GATE.md", "risk_rules.yaml", "agents/openai.yaml"):
+    for required in REQUIRED_FILES:
         if not (skill / required).exists():
             add(FAIL, skill.name, "entrypoint", f"缺少必需文件 {required}")
 
 
+def check_root_compliance():
+    for doc in ROOT_COMPLIANCE_DOCS:
+        if not (ROOT / doc).exists():
+            add(FAIL, "_root", "compliance", f"根目录缺少合规文件 {doc}")
+
+
+def check_naming(skill: Path):
+    fm, _ = parse_frontmatter(skill / "SKILL.md")
+    en = str(fm.get("display_name_en") or "")
+    if len(en) > DISPLAY_NAME_EN_LIMIT:
+        add(FAIL, skill.name, "naming", f"display_name_en 长度 {len(en)} 超过 {DISPLAY_NAME_EN_LIMIT} 字符上限")
+
+
 def check_links(skill: Path):
-    for md_name in ("SKILL.md", "GUIDE.md"):
-        p = skill / md_name
-        if not p.exists():
+    p = skill / "SKILL.md"
+    if not p.exists():
+        return
+    text = p.read_text(encoding="utf-8")
+    for match in MD_LINK_RE.finditer(text):
+        target = match.group(1).strip()
+        if not target or target.startswith(("http://", "https://", "mailto:", "#")):
             continue
-        text = p.read_text(encoding="utf-8")
-        for match in MD_LINK_RE.finditer(text):
-            target = match.group(1).strip()
-            if not target or target.startswith(("http://", "https://", "mailto:")):
-                continue
-            if not (skill / target).exists():
-                add(FAIL, skill.name, "links", f"{md_name} 存在断链: {target}")
+        if not (skill / target).exists():
+            add(FAIL, skill.name, "links", f"SKILL.md 存在断链: {target}")
 
 
 def check_v2_thin_shell(skill: Path):
     if (skill / "references" / "endpoints_whitelist.yaml").exists():
         add(FAIL, skill.name, "v2_thin_shell", "不应残留旧版静态 endpoints_whitelist.yaml")
-    guide = skill / "GUIDE.md"
-    if guide.exists():
-        gtext = guide.read_text(encoding="utf-8")
-        if "maxhub_list_endpoints" not in gtext:
-            add(FAIL, skill.name, "v2_thin_shell", "GUIDE.md 缺少 MCP 动态发现指令 maxhub_list_endpoints")
-        if "/api/maxhub/v2/catalog" not in gtext:
-            add(FAIL, skill.name, "v2_thin_shell", "GUIDE.md 缺少 V2 公开目录地址 /api/maxhub/v2/catalog")
+    entry = skill / "SKILL.md"
+    if entry.exists():
+        etext = entry.read_text(encoding="utf-8")
+        if "maxhub_list_endpoints" not in etext:
+            add(FAIL, skill.name, "v2_thin_shell", "SKILL.md 缺少 MCP 动态发现指令 maxhub_list_endpoints")
+        if "/api/maxhub/v2/catalog" not in etext:
+            add(FAIL, skill.name, "v2_thin_shell", "SKILL.md 缺少 V2 公开目录地址 /api/maxhub/v2/catalog")
     for p in skill.rglob("*.md"):
         txt = p.read_text(encoding="utf-8")
         if LEGACY_V1_PATH.search(txt):
@@ -141,6 +160,7 @@ def check_v2_thin_shell(skill: Path):
 CHECKS = {
     "yaml": check_yaml,
     "listing": check_listing,
+    "naming": check_naming,
     "version": check_slug_and_version,
     "entrypoint": check_entrypoint,
     "links": check_links,
@@ -179,6 +199,8 @@ def main():
                 CHECKS[name](skill)
     if not args.only or "version" in selected or "slug" in selected:
         check_root_registry()
+    if not args.only or "entrypoint" in selected:
+        check_root_compliance()
 
     fails = [r for r in results if r["level"] == FAIL]
     warns = [r for r in results if r["level"] == WARN]

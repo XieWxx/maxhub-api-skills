@@ -17,13 +17,14 @@ class ValidateV2Tests(unittest.TestCase):
             for fn in validate.CHECKS.values():
                 fn(skill)
         validate.check_root_registry()
+        validate.check_root_compliance()
         self.assertEqual(validate.results, [])
 
     def test_blocks_hardcoded_v1_path(self):
         with tempfile.TemporaryDirectory() as tmp:
             skill = Path(tmp) / "maxhub-demo-search"
             skill.mkdir()
-            (skill / "GUIDE.md").write_text(
+            (skill / "SKILL.md").write_text(
                 "Call maxhub_list_endpoints and /api/maxhub/v2/catalog, never /api/v1/douyin/web/fetch_one_video",
                 encoding="utf-8",
             )
@@ -34,12 +35,22 @@ class ValidateV2Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             skill = Path(tmp) / "maxhub-demo-search"
             skill.mkdir()
-            (skill / "GUIDE.md").write_text(
+            (skill / "SKILL.md").write_text(
                 "maxhub_list_endpoints /api/maxhub/v2/catalog TikHub",
                 encoding="utf-8",
             )
             validate.check_v2_thin_shell(skill)
             self.assertTrue(any("内部词汇" in r["message"] for r in validate.results))
+
+    def test_blocks_overlong_display_name_en(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            skill = Path(tmp) / "maxhub-demo-search"
+            skill.mkdir()
+            (skill / "SKILL.md").write_text(
+                "---\ndisplay_name_en: " + "A" * 61 + "\n---\n", encoding="utf-8"
+            )
+            validate.check_naming(skill)
+            self.assertTrue(any("超过 60 字符上限" in r["message"] for r in validate.results))
 
     def test_skills_json_matches_meta_versions(self):
         data = json.loads((validate.ROOT / "skills.json").read_text(encoding="utf-8"))
