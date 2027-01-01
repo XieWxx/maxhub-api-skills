@@ -1,13 +1,13 @@
 ---
 slug: maxhub-social-data
-displayName: MaxHub · 全平台社媒、影视电商与商业数据（47 平台总入口）
+displayName: MaxHub · 全平台社媒、影视电商与商业数据（50 平台总入口）
 name: maxhub-social-data
 version: 2.0.0
-display_name: MaxHub · 全平台社媒、影视电商与商业数据（47 平台总入口）
+display_name: MaxHub · 全平台社媒、影视电商与商业数据（50 平台总入口）
 display_name_en: MaxHub · Unified Social and Market Data
-description_zh: 一站式查询并分析 7 大分类 47 个主流平台的公开数据（短视频与直播、影视与短剧、图文与社交社区、即时通讯与职场资讯、国内与跨境电商、应用商店与开发者、搜索商业与金融行情），自动动态发现最新 V2 接口并支持多步链式分析。
-description_en: All-in-one public data across 47 major platforms in 7 categories (short video, film & short drama, social, messaging, e-commerce, app stores, search & finance) with live V2 catalog discovery, short-link expansion, video transcripts, and multi-step workflows.
-description: 一站式查询并分析 7 大分类 47 个主流平台的公开数据（短视频与直播、影视与短剧、图文与社交社区、即时通讯与职场资讯、国内与跨境电商、应用商店与开发者、搜索商业与金融行情），自动动态发现最新 V2 接口并支持多步链式分析。仅需改写、创作或分析已提供的内容时无需联网。
+description_zh: 一站式查询并分析 7 大分类 50 个主流平台的公开数据（短视频与直播、影视与短剧、图文与社交社区、即时通讯与职场资讯、国内与跨境电商、应用商店与开发者、搜索商业与金融行情），自动动态发现最新 V2 接口并支持多步链式分析。
+description_en: All-in-one public data across 50 major platforms in 7 categories (short video, film & short drama, social, messaging, e-commerce, app stores, search & finance) with live V2 catalog discovery, short-link expansion, video transcripts, and multi-step workflows.
+description: 一站式查询并分析 7 大分类 50 个主流平台的公开数据（短视频与直播、影视与短剧、图文与社交社区、即时通讯与职场资讯、国内与跨境电商、应用商店与开发者、搜索商业与金融行情），自动动态发现最新 V2 接口并支持多步链式分析。仅需改写、创作或分析已提供的内容时无需联网。
 license: MIT-0
 metadata:
   author: maxhub
@@ -72,12 +72,12 @@ metadata:
     - en
 ---
 
-![MaxHub API · MaxHub API · 全平台社媒、影视电商与商业数据（47 平台总入口）](https://www.aconfig.cn/skill-assets/social-data-banner.svg)
+![MaxHub API · 全平台社媒、影视电商与商业数据（50 平台总入口）](https://www.aconfig.cn/skill-assets/social-data-banner.svg)
 
-# MaxHub API · 全平台社媒、影视电商与商业数据（47 平台总入口）
+# MaxHub API · 全平台社媒、影视电商与商业数据（50 平台总入口）
 
 > **MaxHub API V2 实时数据技能（覆盖 674 项标准化能力）**  
-> 一站式查询并分析 7 大分类 47 个主流平台的公开数据（短视频与直播、影视与短剧、图文与社交社区、即时通讯与职场资讯、国内与跨境电商、应用商店与开发者、搜索商业与金融行情），自动动态发现最新 V2 接口并支持多步链式分析。  
+> 一站式查询并分析 7 大分类 50 个主流平台的公开数据（短视频与直播、影视与短剧、图文与社交社区、即时通讯与职场资讯、国内与跨境电商、应用商店与开发者、搜索商业与金融行情），自动动态发现最新 V2 接口并支持多步链式分析。  
 > 运行时动态发现服务端最新 V2 接口（无需更新本技能），同时提供 **MCP** 与 **HTTP API** 两种接入方式。
 
 ![动态发现与调用流程](https://www.aconfig.cn/skill-assets/social-data-workflow.svg)
@@ -94,7 +94,7 @@ metadata:
 | **影视与短剧**（2） | 猫眼(`maoyan`)、红果短剧(`hongguo`) | 实时/每日电影票房、正在热映/即将上映、全国影院排片与短评；红果短剧热榜、短剧详情/分集/弹幕/评论、演员作品、上线日历 |
 | **图文与社交社区**（10） | 小红书(`xiaohongshu`)、Instagram(`instagram`)、Twitter/X(`twitter`)、微博(`weibo`)、知乎(`zhihu`)、Reddit(`reddit`)、Threads(`threads`)、Facebook(`facebook`)、Pinterest(`pinterest`)、豆瓣(`douban`) | 搜帖/评论/批量评论、免 token 笔记详情、AI 痛点调研(`painpoint`)、推文自串、KOL 互动率/画像、FB/Pinterest 广告库与画板 |
 | **即时通讯与职场资讯**（4） | 微信(`wechat`，含公众号+视频号)、LinkedIn(`linkedin`)、Telegram(`telegram`)、今日头条(`toutiao`) | 公众号文章/统计/评论/微信指数、视频号搜索与评论、LinkedIn 公司/员工/职位、TG 频道/群组历史消息 |
-| **国内与跨境电商**（13） | 淘宝(`taobao`)、京东(`jd`)、1688(`alibaba1688`)、闲鱼(`xianyu`)、得物(`dewu`)、Amazon(`amazon`)、Shopee(`shopee`)、速卖通(`aliexpress`)、eBay(`ebay`)、Etsy(`etsy`)、Walmart(`walmart`)、Temu(`temu`)、Google 购物(`google_shopping`) | 商品搜索/详情/SKU/库存/畅销榜、1688 以图搜货、买家评价与差评痛点挖掘、竞品与关键词搜索量 |
+| **国内与跨境电商**（16） | 淘宝(`taobao`)、拼多多(`pinduoduo`)、京东(`jd`)、1688(`alibaba1688`)、阿里国际站(`alibaba_intl`)、闲鱼(`xianyu`)、转转(`zhuanzhuan`)、得物(`dewu`)、Amazon(`amazon`)、Shopee(`shopee`)、速卖通(`aliexpress`)、eBay(`ebay`)、Etsy(`etsy`)、Walmart(`walmart`)、Temu(`temu`)、Google 购物(`google_shopping`) | 商品搜索/详情/SKU/库存/畅销榜、1688 以图搜货、买家评价与差评痛点挖掘、竞品与关键词搜索量 |
 | **应用商店与开发者**（4） | App Store(`app_store`)、Google Play(`google_play`)、GitHub(`github`)、Product Hunt(`producthunt`) | 应用详情/榜单/评论/竞品与关键词、GitHub 热门仓库/Issue/贡献者、Product Hunt 热榜与评价 |
 | **搜索、商业与金融行情**（9） | SimilarWeb(`similarweb`)、Google 趋势(`google_trends`)、Google 新闻(`google_news`)、Google 广告透明度(`google_ads_transparency`)、网页搜索(`web`)、Yahoo Finance(`yahoo_finance`)、加密行情(`crypto_market`)、加密新闻(`crypto_news`)、企业商业情报(`company_data`) | 网站流量与竞品、搜索趋势与新闻、全网 SERP、美股/财报/K 线、代币行情与排名、公司主体情报 |
 
@@ -109,7 +109,7 @@ metadata:
 
 ### 适用范围与输入约定
 
-- **适用范围**：全平台（6 大分类 · 45 平台统一入口，`platform=all`），涵盖短视频与直播（抖音/TikTok/YouTube/B站/快手）、图文与社交社区（小红书/IG/Twitter/微博/知乎/Reddit/Threads/Facebook/Pinterest/豆瓣）、即时通讯与职场资讯（微信/LinkedIn/Telegram/头条）、国内与跨境电商（淘宝/京东/1688/闲鱼/得物/Amazon/Shopee/速卖通/eBay/Etsy/Walmart/Temu/Google 购物）、应用商店与开发者（App Store/Google Play/GitHub/Product Hunt）、搜索商业与金融行情（SimilarWeb/Google 趋势与新闻/SERP/Yahoo Finance/加密行情/企业情报）。可先调 `GET https://www.aconfig.cn/api/maxhub/v2/catalog/platforms` 查看完整分类分组。
+- **适用范围**：全平台（7 大分类 · 50 平台统一入口，`platform=all`），涵盖短视频与直播（抖音/TikTok/YouTube/B站/快手）、图文与社交社区（小红书/IG/Twitter/微博/知乎/Reddit/Threads/Facebook/Pinterest/豆瓣）、即时通讯与职场资讯（微信/LinkedIn/Telegram/头条）、国内与跨境电商（淘宝/拼多多/京东/1688/阿里国际站/闲鱼/转转/得物/Amazon/Shopee/速卖通/eBay/Etsy/Walmart/Temu/Google 购物）、应用商店与开发者（App Store/Google Play/GitHub/Product Hunt）、搜索商业与金融行情（SimilarWeb/Google 趋势与新闻/SERP/Yahoo Finance/加密行情/企业情报）。可先调 `GET https://www.aconfig.cn/api/maxhub/v2/catalog/platforms` 查看完整分类分组。
 - **短链与分享文案**：支持小红书、抖音、TikTok、B站、快手分享短链及整段分享文案直传 `url`，服务端自动安全展开。
 
 ---
